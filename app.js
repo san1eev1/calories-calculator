@@ -46,13 +46,6 @@ const LIFT = {compound:[5,3],isolation:[3.5,2.5],core:[3.8,1.5],cardio:[7,20]};
 const METRICS = {fat:['Body fat','%',2,70],waist:['Waist','cm',30,250],hips:['Hips','cm',30,250],chest:['Chest','cm',30,250],arm:['Upper arm','cm',10,80],thigh:['Thigh','cm',20,120],rhr:['Resting heart rate','bpm',25,200],sleep:['Sleep','hours',0,24],steps:['Steps','',0,100000],glucose:['Fasting glucose','mg/dL',30,600]};
 const ACCENTS = [['','Leaf','#17603E'],['#0E6783','Ocean'],['#3D4DB0','Indigo'],['#6D3EA3','Jamun'],['#A02458','Beetroot'],['#B03A20','Chilli'],['#8A5A00','Turmeric'],['#46525A','Slate']];
 const WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const FIRST_ROUTINE = `Incline DB press 3 sets
-Bench press 3 sets
-Weighted dips 2 sets
-Cable fly 2 sets
-Overhead triceps extension / lying skull crushers + close grip bench press 3 sets
-Triceps pushdown 3 sets
-Machine ab crunches 3 sets`;
 const DEFAULT_GOALS = {calorieGoal:2000,proteinGoal:75,carbGoal:270,fatGoal:65,fiberGoal:30,sodiumLimit:2300,potassiumGoal:3500,calciumGoal:1000,ironGoal:18,vitAGoal:900,vitCGoal:90,
   weightGoalKg:null,startWeightKg:null,unit:'metric',theme:'system',waterGoalMl:2500,accent:'',addBurn:true};
 const GLASS = 250;
@@ -127,7 +120,7 @@ const defaultMealSlots = ()=> [['meal-1','Breakfast'],['meal-2','Lunch'],['meal-
 const defaultProfile = ()=>({name:'',sex:null,age:null,heightCm:null,heightUnit:'cm',activityLevel:'moderate',goalType:'maintain',weeklyRateKg:0.5});
 const clamp = (v,a,b)=> Math.max(a, Math.min(b, v));
 const defaultState = ()=>({goals:{...DEFAULT_GOALS},profile:defaultProfile(),diary:{},weightLog:[],customFoods:[],customMeals:[],barcodeMap:{},mealSlots:defaultMealSlots(),seen:{},
-  routines:[{id:'routine-1',name:'Chest + Triceps',ex:parseRoutine(FIRST_ROUTINE)}],week:{},metrics:[],fast:null,fasts:[],packs:[],favs:[],locks:[]});
+  routines:[],week:{},metrics:[],fast:null,fasts:[],packs:[],favs:[],locks:[]});
 /* A routine is typed or pasted as plain lines: "1. Bench press 3 sets", "Plank 3x", "Treadmill 20 min". */
 function parseRoutine(text){
   return String(text).split('\n').map(l=> l.replace(/^\s*(?:\d+\s*[.)]|[-*•])\s*/,'').trim()).filter(Boolean).slice(0,40).map(l=>{
@@ -539,7 +532,7 @@ function sessionCard(s){
 }
 function viewWorkout(){
   const s = day(date).session, p = planned(date), rt = routine(p), order = rt ? [rt].concat(STATE.routines.filter(x=> x !== rt)) : STATE.routines;
-  const pick = `<section class="card meal"><div class="head"><h2>${rt ? `${esc(rt.name)} is planned` : p === 'rest' ? 'Rest day' : 'Choose a workout'}</h2></div>${order.map(x=> `<div class="row"><button data-act="routine" data-id="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><i>${planText(x.ex)}</i></span></button><button class="btn ${x === rt || !rt ? 'main' : ''}" style="min-height:42px;padding:0 16px;margin-right:14px" data-act="sstart" data-id="${esc(x.id)}">Start</button></div>`).join('') || '<div class="row"><span class="main mute">Save your first workout below.</span></div>'}</section>`;
+  const pick = `<section class="card meal"><div class="head"><h2>${rt ? `${esc(rt.name)} is planned` : p === 'rest' ? 'Rest day' : 'Choose a workout'}</h2></div>${order.map(x=> `<div class="row"><button data-act="routine" data-id="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><i>${planText(x.ex)}</i></span></button><button class="btn ${x === rt || !rt ? 'main' : ''}" style="min-height:42px;padding:0 16px;margin-right:14px" data-act="sstart" data-id="${esc(x.id)}">Start</button></div>`).join('') || '<div class="row"><span class="main mute">Add your exercises once, then tick off each set as you train.</span></div><button class="btn main" style="margin:4px 16px 16px;width:calc(100% - 32px)" data-act="routine">Create a workout</button>'}</section>`;
   return dateBar('Workout',longDate(date)) + weekStrip() + (s ? sessionCard(s) : pick)
   + `<button class="btn wide" style="margin-top:12px;background:var(--card)" data-act="workout">${ICON.plus} Log another activity</button>
   <h2 class="title">Your workouts</h2><div class="list" style="margin-top:6px">${STATE.routines.map(x=> `<div class="row"><button data-act="routine" data-id="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><i>${planText(x.ex)}</i></span><span class="mute">${ICON.edit}</span></button></div>`).join('')}<button class="btn" data-act="routine">New workout</button></div>
