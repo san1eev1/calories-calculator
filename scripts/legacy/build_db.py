@@ -233,7 +233,7 @@ ids = [f["id"] for f in foods]
 dupes = set([i for i in ids if ids.count(i) > 1])
 print(f"Duplicate ids: {dupes}")
 
-with open("/home/claude/food_db.json", "w") as f:
+with open("food_db.json", "w") as f:
     json.dump(foods, f, indent=None, separators=(",", ":"))
 
 print("Written food_db.json, size bytes:", len(json.dumps(foods)))

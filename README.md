@@ -1,24 +1,63 @@
 # Thali
 
-A private food diary for the cooking of the Indian subcontinent and beyond. 1,355 foods and dishes, 8,900 packaged products, 49 nutrients,
-workouts, water, weight and fasting. No account, no server, works offline. (Formerly "Tiffin"; the storage key and app id keep the old name so
-existing diaries and installs carry on.)
+A free food and workout diary built around Indian cooking. It runs on an iPhone from the home screen, works offline,
+and keeps everything on your phone: no account, no ads, no server.
 
-## Put it on an iPhone (free, no App Store, no Developer Mode)
+**[Open Thali](https://san1eev1.github.io/calories-calculator/)**
 
-1. Once, in the repo on GitHub: **Settings → Pages → Source: Deploy from a branch**, pick the branch and the
-   **/docs** folder, **Save**. After a minute or two the app is at `https://<user>.github.io/<repo>/`.
-2. On the iPhone, open that address in **Safari**, tap **Share → Add to Home Screen**.
-3. Open Thali from the home screen. The installed app has its own diary, separate from the Safari tab.
+<p>
+  <img src="screenshots/today.png" width="195" alt="Today: calories left, macros, water and activity">
+  <img src="screenshots/workout.png" width="195" alt="Workout: sets ticked off with weight, reps and effort">
+  <img src="screenshots/foods.png" width="195" alt="Food search showing packaged oats from Indian brands">
+  <img src="screenshots/trends.png" width="195" alt="Trends: a week of calories and averages">
+</p>
 
-Data lives only on the phone. Deleting the app deletes the diary, so use **Me → Save backup** now and then.
+## What it does
 
-## Updating the phone
+**Food**
+- 1,355 dishes and ingredients from across the subcontinent and beyond, and about 8,900 packaged products sold in India
+- Search that forgives spelling: *bhindi* or *bindi*, *chole* or *chhole*, *daal* or *dal*
+- Barcode scanning, favourites, your own foods and recipes, and saved meals you can add in one tap
+- 49 nutrients, from protein and fibre to B12, leucine and cholesterol
+- Paste a whole diet plan and get it back as ready-made meals
+- Optional AI lookup for foods that aren't listed, and for reading a photo of a label
 
-Pushing a new `docs/` publishes it. On the phone, **Me → Update app** fetches it, or it arrives by itself the
-second time the app is opened.
+**Training**
+- Your own workouts and a weekly plan, ticked off set by set with weight, reps and effort
+- Calories burned for each set, plus 47 other activities from cricket to surya namaskar
 
-## How a few things are worked out
+**Progress**
+- Daily targets that adjust to fit each other, with a lock on any number you want to hold
+- Energy used, split into resting, daily movement, digestion and exercise
+- Weight trend and the date you're likely to reach your goal
+- Water, fasting, body measurements, notes and a calendar
+
+## Install it on an iPhone
+
+1. Open [the link](https://san1eev1.github.io/calories-calculator/) in **Safari**.
+2. Tap **Share**, then **Add to Home Screen**.
+3. Open Thali from the home screen and fill in your details.
+
+Your diary lives only on your phone, so deleting the app deletes it. Use **Me → Save backup** now and then.
+To get a new version, tap **Me → Update app**.
+
+## Where the numbers come from
+
+Every food in the app shows where its numbers came from:
+
+- **Lab-measured** (274): raw ingredients from the Indian Food Composition Tables 2017, National Institute of
+  Nutrition, Hyderabad, via [`@ifct2017/compositions`](https://www.npmjs.com/package/@ifct2017/compositions) (MIT).
+- **Calculated** (944): dishes summed from a typical recipe, with standard vitamin losses for cooking. Ingredients
+  the tables lack (sugar, sauces, cheese, pasta and so on) use general reference values.
+- **From the label** (8,900 packaged products sold in India): [Open Food Facts](https://world.openfoodfacts.org),
+  Open Database License 1.0, from its published data file. `offFood()` in `app.js` checks each one: the label must be
+  complete, its calories must agree with its protein, carbs and fat, and the total must be plausible for that kind of
+  food. About two thirds of the entries fail, nearly all for having no nutrition typed in. The same checks run on live lookups.
+- **Reference** (126): everyday foods the tables lack.
+
+The tables don't measure B12, choline, iodine or creatine, so those are set per food group and are the least certain.
+
+## How the calculations work
 
 - **Calories burned** use Compendium of Physical Activities MET values, minus 1 for the resting burn the daily target
   already contains. A set counts as 3 minutes for a compound lift, 2.5 for isolation and 1.5 for core, rest included.
@@ -32,9 +71,13 @@ second time the app is opened.
   With 14 logged days and 4 weigh-ins, the app also measures the real figure from intake and weight change.
 - **Sets** with weight, reps and effort (1-10) use time under load plus rest, a MET scaled by effort, and the
   mechanical work of the lift at 22% efficiency.
-- **AI food search** calls Gemini or Claude straight from the phone with the user's own key, with web search on. "From a
-  label" is shown only if the search returned that page. The key has its own storage slot, outside the diary and its
-  backups. The food's name, or a label photo the user takes, is all that is sent.
+- **AI food search** runs from the phone with each person's own key, with web search on. "From a label" is shown only if
+  the search really returned that page. The key is stored apart from the diary and never goes into a backup. Only the
+  food's name, or a label photo the user takes, is sent.
+
+Thali gives estimates, not medical advice.
+
+# For developers
 
 ## Layout
 
@@ -44,6 +87,7 @@ second time the app is opened.
 | `web/` | Service worker, manifest, icons, font, barcode decoder |
 | `data/` | Food sources: lab tables, recipes, the original 332 foods |
 | `food_db.json` `products.json` | Generated. Don't edit by hand |
+| `screenshots/` | Images for this page |
 | `docs/` | The built app that GitHub Pages serves. Generated |
 | `ios/` `android/` | Capacitor projects wrapping `dist/` |
 
@@ -69,20 +113,13 @@ Lemon rasam|nimmakaya charu|dal|1 bowl|200|toor 5,tomato 25,limejuice 8,ghee 2,m
 Ingredient names are defined in `scripts/build_foods.py`. The script rejects unknown ingredients, duplicates,
 and servings that weigh less than their own protein, carbs and fat.
 
-## Where the numbers come from
+### Publishing
 
-Every food in the app shows one of these:
+GitHub Pages serves the `docs/` folder. To run your own copy, fork the repo and choose **Settings → Pages → Deploy from
+a branch**, then your branch and `/docs`. Pushing a rebuilt `docs/` publishes it.
 
-- **Lab-measured** (274): raw ingredients from the Indian Food Composition Tables 2017, National Institute of
-  Nutrition, Hyderabad, via [`@ifct2017/compositions`](https://www.npmjs.com/package/@ifct2017/compositions) (MIT).
-- **Calculated** (944): dishes summed from a typical recipe, with standard vitamin losses for cooking. Ingredients
-  the tables lack (sugar, sauces, cheese, pasta and so on) use general reference values.
-- **From the label** (8,900 packaged products sold in India): [Open Food Facts](https://world.openfoodfacts.org),
-  Open Database License 1.0, from its published data file. `offFood()` in `app.js` checks each one: the label must be
-  complete, its calories must agree with its protein, carbs and fat, and the total must be plausible for that kind of
-  food. About two thirds of the entries fail, nearly all for having no nutrition typed in. The same checks run on live lookups.
-- **Reference** (126): everyday foods the tables lack.
+The app was once called "Tiffin". Its storage key and app id keep that name so existing diaries carry on.
 
-The tables don't measure B12, choline, iodine or creatine, so those are set per food group and are the least certain.
+## Credits
 
 Font: Anek Latin (OFL). Barcode decoding: ZXing (Apache 2.0).
