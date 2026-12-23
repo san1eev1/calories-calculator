@@ -1,0 +1,333 @@
+# id|region|kind|diet|source|other names      source: IFCT code, or a recipe (raw g per serving), or blank = original estimate
+rice-cooked-white|Pan-India|Rice|v|rice 55|chawal, bhaat, steamed rice, plain rice, saadam, anna
+rice-cooked-brown|Pan-India|Rice|v|brownrice 55|
+roti-chapati-whole-wheat|Pan-India|Breads|v|atta 32|chapathi, phulka, rotli, chapatti, poli
+naan|North India|Breads|v|maida 58,curd 10,oil 3,sugar 2,salt 0.8|nan
+paratha-plain|North India|Breads|v|atta 48,oil 9,salt 0.6|parantha, parotha
+aloo-paratha|North India|Breads|v|atta 50,potato 60,oil 9,mas 1,salt 1.1|potato paratha, alu parantha
+methi-thepla|West India|Breads|v|atta 26,methi 9,curd 5,oil 5,mas 0.5,salt 0.5|thepla
+idli|South India|Breakfast|v|parrice 11.5,urad 4.5,salt 0.35|idly, idlee
+rava-idli|South India|Breakfast|v|sooji 14,curd 14,oil 2,cashew 0.7,salt 0.4|
+dosa-plain|South India|Breakfast|v|parrice 27,urad 8,oil 4,salt 0.6|sada dosa, dosai, thosai
+uttapam|South India|Breakfast|v|parrice 28,urad 9,onion 20,oil 4,salt 0.8|oothappam, uthappam
+poha|West India|Breakfast|v||aval, chivda, flattened rice, pohe
+upma|South India|Breakfast|v||uppuma, uppittu
+khichdi|Pan-India|Rice|v||khichri, moong dal khichdi
+vegetable-pulao|North India|Rice|v||veg pulav, pilaf
+chicken-biryani|Pan-India|Rice|n||biriyani, briyani
+vegetable-biryani|Pan-India|Rice|v||veg biriyani
+curd-rice|South India|Rice|v||thayir sadam, dahi chawal
+sabudana-khichdi|West India|Breakfast|v||sago
+bisi-bele-bath|South India|Rice|v||bisibele bhath
+dal-tadka-toor|North India|Dals|v|toor 30,gr 25,ghee 5,mas 1.5,salt 1.3|arhar dal, tarka dal, yellow dal, tuvar
+moong-dal|North India|Dals|v|moong 30,gr 20,oil 4.5,mas 1.5,salt 1.3|mung dal, dhuli moong
+dal-makhani|North India|Dals|v|uradw 30,rajma 8,gr 35,butter 9,cream 10,mas 2,salt 1.3|maa ki dal, black dal
+rajma|North India|Dals|v|rajma 38,gr 55,oil 6,mas 3,salt 1.3|kidney bean curry, rajmah
+chana-masala-chole|North India|Dals|v|kabuli 42,gr 55,oil 8,mas 3,salt 1.4|chhole, chickpea curry, choley
+sambar|South India|Dals|v|toor 20,drumstick 15,pumpkin 15,onion 15,tomato 15,tamarind 3,oil 3,mas 2,salt 1.3|sambhar, saambar
+rasam|South India|Dals|v|toor 5,tomato 30,tamarind 4,oil 2,mas 2,salt 1.2|saaru, chaaru, pepper water
+kadhi|North India|Dals|v|curd 70,besan 14,oil 4,mas 1,salt 1.2|karhi
+palak-paneer|North India|Vegetables|v|spinach 110,paneer 55,gr 40,oil 8,cream 5,mas 2,salt 1.3|spinach paneer, saag paneer
+paneer-butter-masala|North India|Vegetables|v|paneer 60,gr 80,butter 11,cream 14,cashew 7,oil 4,sugar 2,mas 2,salt 1.4|paneer makhani, butter paneer
+butter-chicken|North India|Meat, fish & egg|n|chicken 100,gr 80,butter 12,cream 18,cashew 5,curd 12,sugar 2,mas 3,salt 1.5|murgh makhani
+chicken-curry|Pan-India|Meat, fish & egg|n|chicken 110,gr 80,oil 10,mas 4,salt 1.5|murgh masala, kozhi kuzhambu
+egg-curry|Pan-India|Meat, fish & egg|e|egg 100,gr 80,oil 9,mas 3,salt 1.4|anda curry, muttai kuzhambu
+fish-curry|Pan-India|Meat, fish & egg|n|rohu 110,gr 60,oil 9,mas 3,salt 1.4|machli curry, meen kuzhambu
+mutton-curry|Pan-India|Meat, fish & egg|n|mutton 115,gr 75,oil 11,mas 4,salt 1.6|gosht curry, bakra
+keema-mince-curry|North India|Meat, fish & egg|n|muttonm 95,gr 60,peas 15,oil 8,mas 3,salt 1.4|kheema, qeema
+aloo-gobi|North India|Vegetables|v|potato 70,gobi 85,gr 25,oil 8,mas 2,salt 1.2|potato cauliflower
+baingan-bharta|North India|Vegetables|v|baingan 180,gr 50,oil 8,mas 2,salt 1.2|roasted eggplant, brinjal bharta
+bhindi-masala|North India|Vegetables|v|okra 130,gr 40,oil 9,mas 2,salt 1.2|okra, ladies finger, bhindi fry
+mixed-vegetable-curry|Pan-India|Vegetables|v|potato 40,carrot 30,beans 30,peas 25,gobi 30,gr 40,oil 8,mas 2,salt 1.3|mix veg sabzi
+samosa|North India|Snacks|v||singara, sambosa
+pakora-mixed-vegetable|North India|Snacks|v||pakoda, bhajiya, bhaji, bajji
+vada-medu|South India|Snacks|v||medu vada, ulundu vadai, garelu, uddina vade
+dhokla|West India|Snacks|v||dokla
+vada-pav|West India|Snacks|v||wada pav, vada pao
+pav-bhaji|West India|Meals|v||pao bhaji
+chole-bhature|North India|Meals|v||chhole bhature, bhatura
+puri|North India|Breads|v||poori
+papad-roasted|Pan-India|Sides|v||appalam, papadum, pappadam
+bhel-puri|West India|Snacks|v||bhelpuri
+pani-puri-6-pieces|Pan-India|Snacks|v||golgappa, gol gappe, puchka
+kachori|North India|Snacks|v||kachauri
+momos-vegetable-6-pc|Northeast India|Snacks|v||dumplings, veg momo
+momos-chicken-6-pc|Northeast India|Snacks|n||dumplings, chicken momo
+gulab-jamun|North India|Sweets|v||gulaab jaman
+jalebi|North India|Sweets|v||jilapi
+rasgulla|East India|Sweets|v||rosogolla, rasagola
+besan-ladoo|North India|Sweets|v||laddu, laddoo
+kaju-barfi|North India|Sweets|v||kaju katli, burfi
+gajar-ka-halwa|North India|Sweets|v||carrot halwa, gajrela
+kheer|Pan-India|Sweets|v||rice pudding, payasam
+shrikhand|West India|Sweets|v||
+curd-dahi-plain|Pan-India|Dairy & eggs|v|curd 100|yogurt, yoghurt, thayir, mosaru, perugu
+buttermilk-chaas|Pan-India|Drinks|v||mattha, moru, majjige, chhachh
+paneer-raw|Pan-India|Dairy & eggs|v|L003|cottage cheese, chhena
+ghee|Pan-India|Oils & fats|v||clarified butter, neyyi, thuppa
+masala-chai-with-milk-sugar|Pan-India|Drinks|v||tea, chaha
+lassi-sweet|North India|Drinks|v||meethi lassi
+pickle-achar-mixed|Pan-India|Sides|v||oorugai, uppinakayi
+roasted-chana|Pan-India|Snacks|v||bhuna chana, chutney dal
+peanut-chikki|West India|Sweets|v||gud patti, kadalai mittai
+moong-dal-chilla|North India|Breakfast|v||cheela
+besan-chilla|North India|Breakfast|v||cheela, pudla
+raita|Pan-India|Sides|v||
+kachumber-salad|Pan-India|Sides|v||onion tomato salad
+sprouts-salad|Pan-India|Sides|v||ankurit
+chicken-tikka|North India|Meat, fish & egg|n||
+tandoori-chicken|North India|Meat, fish & egg|n||tandoori murgh
+omelette-indian-style-2-eggs|Pan-India|Breakfast|e||omlet, anda
+chicken-breast-grilled|Everyday drinks & basics|Meat & poultry|n||
+chicken-thigh-cooked|Everyday drinks & basics|Meat & poultry|n||
+salmon-cooked|Everyday drinks & basics|Fish & seafood|n||
+tuna-canned-in-water|Everyday drinks & basics|Fish & seafood|n||
+egg-boiled|Pan-India|Dairy & eggs|e|M004|anda, ubla anda, muttai
+egg-white|Pan-India|Dairy & eggs|e|M002|
+ground-beef-85-lean-cooked|American|Meat & poultry|n||mince
+beef-steak-grilled|American|Meat & poultry|n||
+pork-chop-cooked|American|Meat & poultry|n||
+bacon|American|Meat & poultry|n||
+turkey-breast-cooked|American|Meat & poultry|n||
+shrimp-cooked|Everyday drinks & basics|Fish & seafood|n||prawns
+tofu-firm|Everyday drinks & basics|Dairy & eggs|v||soya paneer
+greek-yogurt-plain-nonfat|Everyday drinks & basics|Dairy & eggs|v||
+milk-whole|Everyday drinks & basics|Dairy & eggs|v||doodh
+milk-skim|Everyday drinks & basics|Dairy & eggs|v||
+almond-milk-unsweetened|Everyday drinks & basics|Dairy & eggs|v||
+cheddar-cheese|Everyday drinks & basics|Dairy & eggs|v||
+mozzarella-cheese|Everyday drinks & basics|Dairy & eggs|v||
+cottage-cheese|Everyday drinks & basics|Dairy & eggs|v||
+butter|Everyday drinks & basics|Oils & fats|v||makhan
+oats-rolled-dry|Everyday drinks & basics|Grains|v||
+oatmeal-cooked|Everyday drinks & basics|Breakfast|v||porridge
+bread-white|Everyday drinks & basics|Breads|v||
+bread-whole-wheat|Everyday drinks & basics|Breads|v||
+bagel-plain|American|Breads|v||
+croissant|French & European|Breads|v||
+pasta-white-cooked|Italian|Meals|v||
+pasta-whole-wheat-cooked|Italian|Meals|v||
+quinoa-cooked|Everyday drinks & basics|Rice|v||
+sweet-potato-baked|Pan-India|Vegetables|v||shakarkandi
+potato-boiled|Pan-India|Vegetables|v||ubla aloo
+corn-flakes-cereal|Everyday drinks & basics|Breakfast|v||
+granola-bar|American|Snacks|v||
+pancake|American|Breakfast|e||
+waffle|American|Breakfast|e||
+broccoli-steamed|Everyday drinks & basics|Vegetables|v||
+spinach-cooked|Pan-India|Vegetables|v||palak
+kale-raw|Everyday drinks & basics|Leafy greens|v||
+carrot-raw|Ingredients|Vegetables|v|F002|gajar
+tomato-raw|Ingredients|Vegetables|v|D075|tamatar
+cucumber-raw|Ingredients|Vegetables|v|D043|kheera
+bell-pepper-raw|Ingredients|Vegetables|v|D033|capsicum, shimla mirch
+onion-raw|Ingredients|Vegetables|v|G017|pyaz, kanda
+garlic-raw|Ingredients|Spices & aromatics|v|G011|lehsun
+banana|Ingredients|Fruits|v||kela
+apple|Ingredients|Fruits|v||seb
+orange|Ingredients|Fruits|v||santra
+mango-sliced|Ingredients|Fruits|v||aam, alphonso, hapus
+grapes|Ingredients|Fruits|v||angoor
+strawberries|Ingredients|Fruits|v|E063|
+blueberries|Ingredients|Fruits|v||
+avocado|Ingredients|Fruits|v||butter fruit, makhanphal
+almonds|Ingredients|Nuts & seeds|v|H001|badam
+walnuts|Ingredients|Nuts & seeds|v|H021|akhrot
+cashews|Ingredients|Nuts & seeds|v|H005|kaju
+peanut-butter|Everyday drinks & basics|Nuts & seeds|v||
+olive-oil|Ingredients|Oils & fats|v||
+chia-seeds|Ingredients|Nuts & seeds|v||
+flax-seeds|Ingredients|Nuts & seeds|v|H014|alsi, linseed
+peanuts-roasted|Ingredients|Nuts & seeds|v||moongphali
+lentils-cooked|Everyday drinks & basics|Dals|v||
+chickpeas-cooked|Everyday drinks & basics|Dals|v||
+black-beans-cooked|Mexican & Latin American|Dals|v||
+kidney-beans-cooked|Everyday drinks & basics|Dals|v||
+pizza-cheese|Italian|Meals|v||
+burger-beef-plain|American|Meals|n||hamburger
+french-fries|American|Snacks|v||finger chips
+potato-chips|American|Snacks|v||wafers, crisps
+chocolate-dark-70|Everyday drinks & basics|Sweets|v||
+chocolate-milk|Everyday drinks & basics|Sweets|v||
+ice-cream-vanilla|Everyday drinks & basics|Sweets|v||
+whey-protein-powder|Everyday drinks & basics|Dairy & eggs|v||protein shake
+hummus|Middle Eastern & Mediterranean|Sides|v||
+popcorn-air-popped|American|Snacks|v||
+mayonnaise|Everyday drinks & basics|Sides|e||
+ketchup|Everyday drinks & basics|Sides|v||tomato sauce
+mustard|Everyday drinks & basics|Sides|v||
+soy-sauce|Everyday drinks & basics|Sides|v||
+coffee-black|Everyday drinks & basics|Drinks|v||
+tea-black-no-sugar|Everyday drinks & basics|Drinks|v||
+orange-juice|Everyday drinks & basics|Drinks|v||
+apple-juice|Everyday drinks & basics|Drinks|v||
+soda-cola|Everyday drinks & basics|Drinks|v||coke, pepsi, thums up, cold drink
+beer|Everyday drinks & basics|Drinks|v||
+wine-red|Everyday drinks & basics|Drinks|v||
+milk-toned-packaged-3-fat|Packaged|Dairy & eggs|v||taaza
+milk-full-cream-packaged-6-fat|Packaged|Dairy & eggs|v||gold milk
+milk-double-toned-15-fat-packaged|Packaged|Dairy & eggs|v||
+milk-skimmed-packaged|Packaged|Dairy & eggs|v||
+curd-packaged-full-fat|Packaged|Dairy & eggs|v||
+curd-packaged-low-fat|Packaged|Dairy & eggs|v||
+paneer-packaged-branded|Packaged|Dairy & eggs|v||
+tofu-packaged-indian-brand|Packaged|Dairy & eggs|v||
+protein-oats-chocolate-branded|Packaged|Breakfast|v||
+muesli-fruit-nut-branded|Packaged|Breakfast|v||
+whey-protein-chocolate-branded-india|Packaged|Dairy & eggs|v||
+plant-protein-pea-rice-blend-branded|Packaged|Dairy & eggs|v||
+soy-milk-packaged-unsweetened|Packaged|Drinks|v||
+buttermilk-packaged-branded-salted|Packaged|Drinks|v||
+amul-style-butter-packaged|Packaged|Oils & fats|v||
+sweetened-flavoured-yogurt-branded|Packaged|Dairy & eggs|v||
+cheese-slice-processed-branded|Packaged|Dairy & eggs|v||
+multigrain-atta-bread-branded|Packaged|Breads|v||
+brown-bread-branded|Packaged|Breads|v||
+rusk-plain-branded|Packaged|Snacks|v||toast
+digestive-biscuits-branded-2-pc|Packaged|Snacks|v||
+marie-biscuits-branded-4-pc|Packaged|Snacks|v||
+cream-filled-biscuits-branded-3-pc|Packaged|Snacks|v||
+instant-noodles-masala-branded|Packaged|Meals|v||maggi, yippee
+poha-mix-instant-branded|Packaged|Breakfast|v||
+sev-namkeen-branded|Packaged|Snacks|v||
+bhujia-namkeen-branded|Packaged|Snacks|v||
+banana-chips-fried-branded|Packaged|Snacks|v||
+roasted-makhana-fox-nuts-branded|Packaged|Snacks|v||phool makhana, lotus seeds
+protein-bar-chocolate-branded-india|Packaged|Snacks|v||
+multigrain-khakhra-branded-2-pc|Packaged|Snacks|v||
+ready-to-eat-dal-makhani-branded-tetra-pack|Packaged|Dals|v||
+ready-to-eat-rajma-branded-tetra-pack|Packaged|Dals|v||
+frozen-paratha-plain-branded-cooked|Packaged|Breads|v||
+frozen-samosa-cooked-branded|Packaged|Snacks|v||
+ragi-flour-porridge-finger-millet|South India|Breakfast|v||ragi malt, ragi java, ambali, koozh
+bajra-roti-pearl-millet|West India|Breads|v|bajra 38|
+jowar-roti-sorghum|West India|Breads|v|jowar 38|bhakri, jowar bhakri
+sprout-vegetable-chaat|Pan-India|Snacks|v||
+dahi-vada|North India|Snacks|v||dahi bhalla, thayir vadai
+undhiyu-mixed-vegetable-gujarati|West India|Vegetables|v||undhiu
+litti-chokha|East India|Meals|v||
+misal-pav|West India|Meals|v||
+idiyappam-string-hoppers|South India|Breakfast|v||nool puttu, sevai, noolappam
+appam-plain|South India|Breakfast|v||palappam, vellayappam
+malabar-parotta|South India|Breads|v||kerala porotta, barotta
+egg-biryani|Pan-India|Rice|e||anda biryani
+fish-fry-indian-style|Pan-India|Meat, fish & egg|n||
+prawn-curry|Pan-India|Meat, fish & egg|n||jhinga curry, chemmeen curry
+mutton-biryani|Pan-India|Rice|n||gosht biryani
+chicken-65|South India|Snacks|n||
+paneer-tikka|North India|Snacks|v||
+rava-upma-with-vegetables|South India|Breakfast|v||
+coconut-chutney|South India|Sides|v||thengai chutney, nariyal chutney
+green-chutney-mint-coriander|Pan-India|Sides|v||hari chutney, pudina chutney
+tamarind-chutney|Pan-India|Sides|v||imli chutney, saunth, meethi chutney
+egg-raw-anda|Ingredients|Dairy & eggs|e|M001|
+egg-yolk-raw-anda-ki-jardi|Ingredients|Dairy & eggs|e|M003|
+chicken-raw-whole-with-skin|Ingredients|Meat & poultry|n||murgh
+chicken-breast-raw-boneless-skinless|Ingredients|Meat & poultry|n||
+mutton-raw-bakri-goat-meat|Ingredients|Meat & poultry|n|O001|gosht, khasi
+fish-raw-rohu|Ingredients|Fish & seafood|n|S006|rui
+fish-raw-pomfret|Ingredients|Fish & seafood|n|P057|paplet
+prawns-raw-jhinga|Ingredients|Fish & seafood|n|Q008|shrimp
+mustard-oil-sarson-ka-tel|Ingredients|Oils & fats|v||
+groundnut-oil-peanut-oil|Ingredients|Oils & fats|v||
+sunflower-oil|Ingredients|Oils & fats|v||
+coconut-oil-nariyal-tel|Ingredients|Oils & fats|v||
+sesame-oil-til-ka-tel|Ingredients|Oils & fats|v||gingelly oil, nallennai
+vanaspati-hydrogenated-fat-dalda|Ingredients|Oils & fats|v||
+rice-bran-oil|Ingredients|Oils & fats|v||
+wheat-flour-whole-atta-raw|Ingredients|Grains|v|A019|gehu ka atta
+maida-refined-flour-raw|Ingredients|Grains|v|A018|all purpose flour
+besan-gram-flour-raw|Ingredients|Pulses|v|B001|kadalai maavu
+rava-sooji-semolina-raw|Ingredients|Grains|v|A022|suji, rawa
+rice-raw-uncooked-white|Ingredients|Grains|v|A015|
+rice-raw-uncooked-brown|Ingredients|Grains|v|A013|
+toor-dal-raw-dry-arhar|Ingredients|Pulses|v|B021|tuvar dal
+moong-dal-raw-dry-split|Ingredients|Pulses|v|B010|
+chana-dal-raw-dry|Ingredients|Pulses|v|B001|
+urad-dal-raw-dry-whole|Ingredients|Pulses|v|B004|sabut urad
+masoor-dal-raw-dry|Ingredients|Pulses|v|B013|
+poha-raw-flattened-rice-dry|Ingredients|Grains|v|A011|chivda, aval
+vermicelli-semiya-raw|Ingredients|Grains|v|A023|seviyan
+sabudana-sago-tapioca-pearls-raw|Ingredients|Grains|v||
+ragi-flour-finger-millet-raw|Ingredients|Grains|v|A010|nachni
+bitter-gourd-raw-karela|Ingredients|Vegetables|v|D004|
+bottle-gourd-raw-lauki|Ingredients|Vegetables|v|D007|doodhi, ghiya
+ridge-gourd-raw-turai|Ingredients|Vegetables|v|D068|tori, beerakaya
+drumstick-raw-moringa-sahjan|Ingredients|Vegetables|v|D046|saragva
+brinjal-eggplant-raw-baingan|Ingredients|Vegetables|v|D031|
+cabbage-raw-patta-gobi|Ingredients|Vegetables|v|C015|
+cauliflower-raw-phool-gobi|Ingredients|Vegetables|v|D036|
+fenugreek-leaves-raw-methi-saag|Ingredients|Leafy greens|v|C020|
+green-peas-raw-matar|Ingredients|Vegetables|v|D061|
+taro-root-raw-arbi|Ingredients|Vegetables|v|F004|colocasia
+pointed-gourd-raw-parwal|Ingredients|Vegetables|v|D060|potol
+ivy-gourd-raw-tindora-tendli|Ingredients|Vegetables|v|D055|kundru, kovakkai
+cluster-beans-raw-gawar|Ingredients|Vegetables|v|D039|guar
+amaranth-leaves-raw-chaulai-saag|Ingredients|Leafy greens|v|C002|
+guava-raw-amrud|Ingredients|Fruits|v|E028|
+papaya-raw-papita|Ingredients|Fruits|v|E049|
+watermelon-raw-tarbooz|Ingredients|Fruits|v|E065|
+pomegranate-raw-anar|Ingredients|Fruits|v|E055|
+custard-apple-raw-sitaphal|Ingredients|Fruits|v|E016|sharifa
+chikoo-raw-sapodilla|Ingredients|Fruits|v|E060|sapota
+jackfruit-raw-kathal-ripe|Ingredients|Fruits|v|E030|
+lychee-raw-litchi|Ingredients|Fruits|v|E035|
+muskmelon-raw-kharbuja|Ingredients|Fruits|v|E045|
+sweet-lime-raw-mosambi|Ingredients|Fruits|v|E034|
+jamun-java-plum-raw|Ingredients|Fruits|v||black plum
+nimbu-pani-lemonade-sweetened|Pan-India|Drinks|v||shikanjvi
+jaljeera|North India|Drinks|v||
+aam-panna|North India|Drinks|v||kairi panha
+badam-milk-sweetened-almond-milk-drink|South India|Drinks|v||
+filter-coffee-south-indian-with-milk-sugar|South India|Drinks|v||kaapi
+rooh-afza-sharbat|North India|Drinks|v||rose sharbat
+coconut-water-raw-nariyal-pani|Pan-India|Drinks|v|K002|tender coconut, elaneer, daab
+khoya-mawa|Ingredients|Dairy & eggs|v|L004|khoa
+condensed-milk-sweetened|Ingredients|Dairy & eggs|v||milkmaid
+milk-powder-whole|Ingredients|Dairy & eggs|v||
+turmeric-powder-haldi|Ingredients|Spices & aromatics|v|G033|
+cumin-seeds-jeera|Ingredients|Spices & aromatics|v|G025|
+coriander-powder-dhania|Ingredients|Spices & aromatics|v|G024|
+garam-masala|Ingredients|Spices & aromatics|v||
+red-chilli-powder-lal-mirch|Ingredients|Spices & aromatics|v|G022|
+hing-asafoetida|Ingredients|Spices & aromatics|v|G019|
+salt-table-namak|Ingredients|Spices & aromatics|v||
+sugar-white-cheeni|Ingredients|Spices & aromatics|v||chini, shakkar
+jaggery-gur|Ingredients|Spices & aromatics|v|I001|gud, vellam, bella
+sarson-ka-saag|North India|Vegetables|v|mustardleaf 130,spinach 50,maize 5,ghee 9,gr 25,salt 1.3|mustard greens
+makki-di-roti|North India|Breads|v|maize 45,ghee 4,salt 0.4|makki ki roti, corn roti
+handvo-gujarati-savoury-cake|West India|Snacks|v||
+puran-poli|West India|Sweets|v||obbattu
+modak-steamed|West India|Sweets|v||ukadiche modak, kozhukattai
+sandesh-bengali-sweet|East India|Sweets|v||shondesh
+mishti-doi|East India|Sweets|v||sweet curd
+rasmalai|East India|Sweets|v||
+kulfi|North India|Sweets|v||
+falooda|North India|Sweets|v||
+dal-fry|North India|Dals|v||
+egg-bhurji|Pan-India|Breakfast|e||anda bhurji, muttai podimas
+aloo-tikki|North India|Snacks|v||
+gobi-paratha|North India|Breads|v|atta 50,gobi 45,oil 9,mas 1,salt 1|cauliflower paratha
+paneer-paratha|North India|Breads|v|atta 42,paneer 28,oil 7,mas 1,salt 1|
+chicken-seekh-kebab|North India|Snacks|n||
+fish-tikka|North India|Snacks|n||
+malai-kofta|North India|Vegetables|v||
+navratan-korma|North India|Vegetables|v||
+vegetable-korma|South India|Vegetables|v||kurma, sagu
+pesarattu-moong-dal-dosa|South India|Breakfast|v||green gram dosa
+set-dosa|South India|Breakfast|v||
+neer-dosa|South India|Breakfast|v||
+lemon-rice|South India|Rice|v||nimmakaya pulihora, elumichai sadam
+tamarind-rice-puliyodarai|South India|Rice|v||pulihora, puliyogare
+coconut-rice|South India|Rice|v||thengai sadam
+puttu|South India|Breakfast|v||
+thattai-chakli|South India|Snacks|v||
+murukku|South India|Snacks|v||chakli, chakri
+mathri|North India|Snacks|v||
+shakarpara|North India|Sweets|v||shankarpali
+boondi-sweet|North India|Sweets|v||meethi boondi
+dabeli|West India|Snacks|v||kutchi dabeli
+veg-frankie-kathi-roll|West India|Snacks|v||
+chicken-frankie-kathi-roll|West India|Snacks|n||
+sabudana-vada|West India|Snacks|v||
+sol-kadhi|West India|Drinks|v||

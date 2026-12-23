@@ -1,0 +1,209 @@
+# IFCT code|Name|other names|serving label|serving g|kind   (nutrients come straight from the lab tables)
+A001|Amaranth seed, black (Rajgira)|ramdana|1/4 cup|45|Grains
+A002|Amaranth seed (Rajgira)|ramdana, chaulai seed|1/4 cup|45|Grains
+A003|Bajra, whole (Pearl millet)|kambu, sajje|1/4 cup|45|Grains
+A004|Barley (Jau)|jav|1/4 cup|45|Grains
+A005|Jowar, whole (Sorghum)|cholam, jola|1/4 cup|45|Grains
+A006|Maize, dry (Makka)|corn grain|1/4 cup|40|Grains
+A007|Corn on the cob, local, raw (Bhutta)|maize tender|1 cob|100|Grains
+A008|Sweet corn, raw|american corn|1/2 cup|75|Grains
+A009|Quinoa, raw||1/4 cup|43|Grains
+A012|Puffed rice (Murmura)|muri, mamra, pori, kurmura|1 cup|15|Grains
+A014|Parboiled rice, raw (Ukda chawal)|sela, ukadiche|1/4 cup|45|Grains
+A016|Little millet, raw (Kutki, Samai)|samai, moraiyo, sama|1/4 cup|45|Grains
+A017|Kodo millet, raw (Varagu)|kodra|1/4 cup|45|Grains
+A020|Whole wheat grain (Gehu)||1/4 cup|48|Grains
+A021|Bulgur wheat, raw (Dalia)|broken wheat, lapsi, daliya|1/4 cup|40|Grains
+B002|Chana, whole, raw (Bengal gram)|kala chana, kabuli|1/4 cup|45|Pulses
+B003|Urad dal, split white, raw (Dhuli urad)|black gram dal|1/4 cup|45|Pulses
+B005|Lobia, brown, raw (Cowpea)|chawli, black eyed peas|1/4 cup|42|Pulses
+B006|Lobia, white, raw (Cowpea)|chawli, karamani|1/4 cup|42|Pulses
+B009|Field bean, raw (Val, Sem ke beej)|avarekai, mochai, lablab|1/4 cup|45|Pulses
+B011|Moong, whole, raw (Green gram)|sabut moong, payaru|1/4 cup|48|Pulses
+B012|Horse gram, raw (Kulthi)|kollu, hurali, ulavalu, gahat|1/4 cup|45|Pulses
+B014|Masoor, whole brown, raw|sabut masoor, lentil|1/4 cup|48|Pulses
+B016|Moth bean, raw (Matki)|moth dal|1/4 cup|48|Pulses
+B017|Dried peas, raw (Safed matar)|vatana, white peas|1/4 cup|48|Pulses
+B020|Rajma, red, raw (Kidney beans)|rajmah|1/4 cup|45|Pulses
+B022|Toor, whole, raw (Pigeon pea)|arhar, tuvar|1/4 cup|48|Pulses
+B023|Rice bean, raw|naurangi dal|1/4 cup|45|Pulses
+B025|Soya bean, raw (white)|soybean|1/4 cup|45|Pulses
+C001|Agathi leaves, raw|agase, hummingbird tree|1 cup|40|Leafy greens
+C003|Amaranth leaves, red, raw (Lal saag)|lal math, laal shaak|1 cup|40|Leafy greens
+C007|Malabar spinach, raw (Poi saag)|pui shaak, basale, bachali|1 cup|45|Leafy greens
+C008|Bathua, raw|chenopodium, pigweed|1 cup|40|Leafy greens
+C009|Beet greens, raw||1 cup|40|Leafy greens
+C010|Betel leaf (Paan ka patta)|vetrilai|2 leaves|8|Leafy greens
+C013|Chinese cabbage, raw|napa cabbage|1 cup|75|Leafy greens
+C014|Collard greens, raw (Haak saag)|haakh, karam saag|1 cup|40|Leafy greens
+C016|Red cabbage, raw|purple cabbage|1 cup|80|Leafy greens
+C018|Colocasia leaves, raw (Arbi ke patte)|alu leaves, patra, taro leaves|2 leaves|30|Leafy greens
+C019|Moringa leaves, raw (Sahjan patta)|drumstick leaves, murungai keerai|1 cup|25|Leafy greens
+C021|Garden cress leaves, raw (Halim)|chandrasur|1 cup|40|Leafy greens
+C022|Gongura leaves, raw (Ambadi)|sorrel, pulicha keerai, pitwaa|1 cup|40|Leafy greens
+C025|Lettuce, raw||1 cup|40|Leafy greens
+C026|Mustard leaves, raw (Sarson)|rai saag|1 cup|50|Leafy greens
+C027|Pak choi, raw|bok choy|1 cup|70|Leafy greens
+C028|Parsley, fresh||1/4 cup|15|Leafy greens
+C030|Pumpkin leaves, raw|kumro shaak|1 cup|40|Leafy greens
+C031|Radish leaves, raw (Mooli ke patte)||1 cup|40|Leafy greens
+D001|Ash gourd, raw (Petha, Safed kaddu)|winter melon, kumbalanga, poosanikai|1 cup|130|Vegetables
+D002|Bamboo shoot, raw|khorisa, bans, tama|1/2 cup|75|Vegetables
+D032|Broad beans, raw (Papdi)|bakla, fava|1 cup|100|Vegetables
+D034|Red capsicum, raw|red bell pepper|1/2 cup|75|Vegetables
+D035|Yellow capsicum, raw|yellow bell pepper|1/2 cup|75|Vegetables
+D037|Celery stalk, raw|ajmoda|1 stalk|40|Vegetables
+D038|Chow chow, raw (Chayote)|seeme badnekai, squash, iskus|1 cup|130|Vegetables
+D042|Baby corn, raw||1/2 cup|75|Vegetables
+D049|French beans, raw (Farasbi)|green beans, beans|1 cup|100|Vegetables
+D051|Raw jackfruit (Kathal)|echor, chakka, polos|1 cup|100|Vegetables
+D052|Jackfruit seeds, raw|chakka kuru|5 seeds|40|Vegetables
+D053|Kohlrabi, raw (Ganth gobi)|knol khol, navilkosu, monj|1 cup|130|Vegetables
+D056|Okra, raw (Bhindi)|ladies finger, vendakkai, bendekai|1 cup|100|Vegetables
+D057|Raw mango (Kairi)|kaccha aam, ambi, mangai|1/2 cup|80|Vegetables
+D058|Spring onion, raw (Hara pyaz)|scallion, green onion|1/4 cup|25|Vegetables
+D059|Raw papaya (Kaccha papita)|green papaya, omita|1 cup|140|Vegetables
+D062|Banana flower, raw (Mocha)|vazhaipoo, kele ka phool|1 cup|100|Vegetables
+D063|Raw banana (Kaccha kela)|plantain, vazhakkai, kancha kola|1 medium|120|Vegetables
+D064|Banana stem, raw (Thor)|vazhaithandu, bale dindu|1 cup|100|Vegetables
+D066|Pumpkin, raw (Kaddu)|sitaphal, kumro, parangikai, bhopla|1 cup|115|Vegetables
+D067|Green toor, fresh (Tuver lilva)|pigeon pea tender|1/2 cup|75|Vegetables
+D070|Snake gourd, raw (Chichinda)|padwal, pudalangai, chichinga|1 cup|100|Vegetables
+D073|Tinda, raw (Apple gourd)|round gourd, tendsi|2 pieces|100|Vegetables
+D074|Green tomato, raw||1 medium|100|Vegetables
+D077|Zucchini, raw|courgette|1 cup|120|Vegetables
+F001|Beetroot, raw (Chukandar)|beet|1 medium|80|Vegetables
+F003|Red carrot, raw (Desi gajar)|delhi carrot|1 medium|70|Vegetables
+F005|Lotus root, raw (Kamal kakdi)|nadru, bhein, bhee|1 cup|100|Vegetables
+F010|White radish, raw (Mooli)|daikon, mullangi|1 cup|115|Vegetables
+F011|Red radish, raw||5 pieces|50|Vegetables
+F014|Sweet potato, raw (Shakarkand)|ratalu, genasu|1 medium|130|Vegetables
+F015|Tapioca, raw (Cassava)|kappa, maravalli kizhangu, simla alu|1 cup|130|Vegetables
+F016|Water chestnut, raw (Singhara)|paniphal|10 pieces|80|Vegetables
+F017|Elephant yam, raw (Suran)|jimikand, senai kizhangu, ol|1 cup|125|Vegetables
+F018|Yam, raw (Ratalu)|kand, purple yam|1 cup|130|Vegetables
+J001|Button mushroom, raw|khumb|1 cup|80|Vegetables
+J003|Shiitake mushroom, raw||1 cup|80|Vegetables
+J004|Oyster mushroom, dried (Dhingri)||10 g|10|Vegetables
+E002|Green apple|granny smith|1 medium|170|Fruits
+E005|Dried apricot (Khubani)|jardalu, khumani|5 pieces|35|Fruits
+E008|Bael (Wood apple, Bel)|bilva|1/2 fruit|100|Fruits
+E011|Red banana (Lal kela)|chevvazhai|1 medium|110|Fruits
+E012|Banana, robusta|kela|1 medium|118|Fruits
+E013|Blackberry||1 cup|140|Fruits
+E014|Cherries, red||1 cup|140|Fruits
+E015|Black currants||1/2 cup|60|Fruits
+E018|Dry dates (Chuara)|kharik|5 pieces|35|Fruits
+E019|Dates, soft (Khajoor)|pind khajur|3 pieces|30|Fruits
+E020|Fig, fresh (Anjeer)|athi pazham|2 medium|80|Fruits
+E021|Amla (Indian gooseberry)|nellikai, awla, amlaki|2 pieces|60|Fruits
+E022|Black grapes, seeded (Kale angoor)||1 cup|150|Fruits
+E026|Green grapes, seedless (Angoor)|sultana|1 cup|150|Fruits
+E029|Pink guava (Lal amrud)|peru, koyya|1 medium|100|Fruits
+E032|Karonda, raw|karvanda, kalakkai|1/2 cup|60|Fruits
+E033|Lemon juice (Nimbu ras)||1 tbsp|15|Fruits
+E036|Mango, Banganapalli (Safeda)|benishan|1 cup sliced|165|Fruits
+E038|Mango, Himsagar|bengal mango|1 cup sliced|165|Fruits
+E039|Mango, Kesar|gir kesar|1 cup sliced|165|Fruits
+E040|Mango, Neelam||1 cup sliced|165|Fruits
+E042|Mango, Totapuri|bangalora|1 cup sliced|165|Fruits
+E043|Mangosteen (Kokum family)|mangustan|3 pieces|75|Fruits
+E044|Manila tamarind (Jungle jalebi)|kodukkapuli, vilayati imli|10 pieces|50|Fruits
+E047|Orange, Nagpur (Santra)|narangi, kamala|1 medium|130|Fruits
+E048|Ice apple (Tadgola)|nungu, palm fruit, taal shash|3 pieces|100|Fruits
+E050|Peach (Aadoo)||1 medium|150|Fruits
+E051|Pear (Nashpati)|babugosha|1 medium|170|Fruits
+E052|Phalsa berries|grewia|1/2 cup|70|Fruits
+E053|Pineapple (Ananas)||1 cup|165|Fruits
+E054|Plum (Aloo bukhara)|alubukhara|2 medium|130|Fruits
+E056|Pomelo (Chakotra)|batabi lebu, bablimas|1 cup|190|Fruits
+E057|Black raisins (Kali kishmish)|munakka|2 tbsp|20|Fruits
+E058|Golden raisins (Kishmish)|draksha|2 tbsp|20|Fruits
+E059|Rambutan||5 pieces|60|Fruits
+E061|Soursop (Lakshman phal)|graviola, mullatha|1 cup|200|Fruits
+E062|Star fruit (Kamrakh)|carambola|1 medium|90|Fruits
+E064|Tamarind pulp (Imli)|puli, tentul|1 tbsp|15|Fruits
+E067|Wood apple (Kaitha, Kavath)|kothbel, vilam pazham|1/2 fruit|80|Fruits
+E068|Ber (Indian jujube)|bor, elantha pazham, kul|10 pieces|80|Fruits
+G008|Green chilli, raw (Hari mirch)|pachai milagai|2 pieces|10|Spices & aromatics
+G009|Coriander leaves (Hara dhania)|cilantro, kothmir|1/4 cup|8|Spices & aromatics
+G010|Curry leaves (Kadi patta)|karuveppilai, karibevu|15 leaves|5|Spices & aromatics
+G014|Ginger, fresh (Adrak)|inji, shunti|1 inch|7|Spices & aromatics
+G015|Mango ginger (Amba haldi)|manga inji|1 inch|7|Spices & aromatics
+G016|Mint leaves (Pudina)||1/4 cup|8|Spices & aromatics
+G018|Shallots (Sambar onion)|chinna vengayam, small onion|5 pieces|40|Spices & aromatics
+G020|Green cardamom (Elaichi)|elakkai|3 pods|1|Spices & aromatics
+G021|Black cardamom (Badi elaichi)||1 pod|2|Spices & aromatics
+G023|Cloves (Laung)|lavangam, grambu|5 pieces|0.5|Spices & aromatics
+G026|Fenugreek seeds (Methi dana)|vendhayam, menthulu|1 tsp|4|Spices & aromatics
+G027|Mace (Javitri)|jathipathri|1 blade|0.5|Spices & aromatics
+G028|Nutmeg (Jaiphal)|jathikai|1/4 tsp|0.5|Spices & aromatics
+G029|Carom seeds (Ajwain)|omam, vaamu|1 tsp|2|Spices & aromatics
+G030|Long pepper (Pippali)||1 tsp|2|Spices & aromatics
+G031|Black pepper (Kali mirch)|milagu, golmorich|1 tsp|2|Spices & aromatics
+G032|Poppy seeds (Khus khus)|posto, gasagasa|1 tbsp|9|Spices & aromatics
+H006|Dry coconut (Copra, Khopra)|kobbari|2 tbsp|15|Nuts & seeds
+H007|Coconut, fresh (Nariyal)|thengai, narikel|1/4 cup grated|20|Nuts & seeds
+H008|Garden cress seeds (Aliv, Halim)|aahliv, asalio|1 tbsp|10|Nuts & seeds
+H009|Black sesame seeds (Kala til)|ellu|1 tbsp|9|Nuts & seeds
+H011|White sesame seeds (Safed til)|ellu, nuvvulu|1 tbsp|9|Nuts & seeds
+H012|Peanuts, raw (Moongphali)|groundnut, verkadalai, singdana|1 handful|30|Nuts & seeds
+H013|Mustard seeds (Rai, Sarson)|kadugu, avalu|1 tsp|3|Nuts & seeds
+H015|Niger seeds (Ramtil)|khurasani, uchellu|1 tbsp|9|Nuts & seeds
+H017|Pine nuts (Chilgoza)|neja|1 handful|28|Nuts & seeds
+H018|Pistachios (Pista)||1 handful|28|Nuts & seeds
+H019|Safflower seeds (Kardi)||1 tbsp|9|Nuts & seeds
+H020|Sunflower seeds (Surajmukhi beej)||2 tbsp|18|Nuts & seeds
+I002|Sugarcane juice (Ganne ka ras)|karumbu saaru, aakher rosh|1 glass|250|Drinks
+K001|Toddy, fresh (Tadi)|kallu, palm wine|1 glass|200|Drinks
+L001|Buffalo milk (Bhains ka doodh)||1 glass|250|Dairy & eggs
+L002|Cow milk (Gai ka doodh)||1 glass|250|Dairy & eggs
+M009|Desi egg, boiled (Country hen)|nattu kozhi muttai|1 egg|45|Dairy & eggs
+M011|Duck egg, boiled||1 egg|65|Dairy & eggs
+M015|Quail eggs, boiled (Bater ke ande)|kaadai muttai|5 eggs|45|Dairy & eggs
+N001|Chicken leg, raw, skinless||100 g|100|Meat & poultry
+N002|Chicken thigh, raw, skinless||100 g|100|Meat & poultry
+N004|Chicken wing, raw, skinless||100 g|100|Meat & poultry
+N005|Chicken liver, raw (Kaleji)||100 g|100|Meat & poultry
+N006|Chicken gizzard, raw (Pathri)||100 g|100|Meat & poultry
+N009|Country chicken, raw (Desi murgi)|nattu kozhi, gavran|100 g|100|Meat & poultry
+N011|Duck, raw, with skin (Batakh)|haah, tharavu|100 g|100|Meat & poultry
+N015|Quail, raw (Bater)|kaadai|100 g|100|Meat & poultry
+O002|Goat chops, raw (Bakra chaap)|mutton chops|100 g|100|Meat & poultry
+O003|Goat leg, raw (Bakra raan)|mutton leg|100 g|100|Meat & poultry
+O004|Goat brain, raw (Bheja)|magaz|100 g|100|Meat & poultry
+O008|Goat liver, raw (Kaleji)|mutton liver|100 g|100|Meat & poultry
+O009|Goat tripe, raw (Boti, Ojri)|kudal, bhunni|100 g|100|Meat & poultry
+O011|Goat kidney, raw (Gurda)||100 g|100|Meat & poultry
+O014|Lamb shoulder, raw (Bhed)|sheep|100 g|100|Meat & poultry
+O025|Beef shoulder, raw|buff, gosht|100 g|100|Meat & poultry
+O048|Pork shoulder, raw|sukar|100 g|100|Meat & poultry
+O061|Rabbit, raw|khargosh|100 g|100|Meat & poultry
+P003|Anchovy, raw (Nethili)|kozhuva, mandeli|100 g|100|Fish & seafood
+P005|Bhetki, raw (Barramundi)|sea bass, koduva, jitada|100 g|100|Fish & seafood
+P007|Bombay duck, raw (Bombil)|loitta|100 g|100|Fish & seafood
+P017|Hilsa, raw (Ilish)|pulasa, palla|100 g|100|Fish & seafood
+P026|Pearl spot, raw (Karimeen)|koral|100 g|100|Fish & seafood
+P034|Mackerel, raw (Bangda)|ayala, kanangeluthi|100 g|100|Fish & seafood
+P037|Milkfish, raw|poomeen, pal kendai|100 g|100|Fish & seafood
+P039|Mullet, raw (Parshe)|thirutha, boi|100 g|100|Fish & seafood
+P055|Black pomfret, raw (Halwa)|vavval, avoli|100 g|100|Fish & seafood
+P065|Red snapper, raw (Rane)|chempalli, sankara|100 g|100|Fish & seafood
+P071|Sardine, raw (Tarli, Mathi)|chaalai, pedvey|100 g|100|Fish & seafood
+P072|Shark, raw (Mushi)|sura|100 g|100|Fish & seafood
+P083|Tilapia, raw|jalebi fish|100 g|100|Fish & seafood
+P084|Tuna, raw (Choora)|kera, soorai|100 g|100|Fish & seafood
+P087|Seer fish, raw (Surmai)|vanjaram, neymeen, king fish|100 g|100|Fish & seafood
+Q001|Crab, raw (Kekda)|nandu, njandu, kankra|100 g|100|Fish & seafood
+Q003|Lobster, raw|kakka, shevand|100 g|100|Fish & seafood
+Q006|Oyster, raw|kalwa|100 g|100|Fish & seafood
+R001|Clams, raw (Tisrya)|kakka, marwai|100 g|100|Fish & seafood
+R003|Octopus, raw||100 g|100|Fish & seafood
+R004|Squid, raw (Makul)|koonthal, kanava, calamari|100 g|100|Fish & seafood
+S001|Catfish, raw (Singhara machhi)|magur, kelutti|100 g|100|Fish & seafood
+S002|Catla, raw (Katla)||100 g|100|Fish & seafood
+S005|Pangas, raw (Basa)|pangasius|100 g|100|Fish & seafood
+S008|Prawns, freshwater, raw (Golda chingri)|jhinga, scampi|100 g|100|Fish & seafood
+T007|Palm oil||1 tbsp|14|Oils & fats
+T011|Soyabean oil||1 tbsp|14|Oils & fats
+T009|Safflower oil (Kardi tel)||1 tbsp|14|Oils & fats

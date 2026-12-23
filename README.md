@@ -1,86 +1,60 @@
-# Tiffin — nutrition tracker
+# Thali
 
-A self-contained, single-file HTML/CSS/JS nutrition tracker (Cronometer-style,
-Indian + international food focus). No build tooling, no framework, no backend —
-everything runs client-side and persists to `localStorage`.
+A private food diary for the cooking of the Indian subcontinent and beyond. 1,344 foods, 45 nutrients,
+no account, no server, works offline. (Formerly "Tiffin"; the storage key and app id keep the old name so
+existing diaries and installs carry on.)
 
-## Structure
+## Put it on an iPhone (free, no App Store, no Developer Mode)
 
-```
-shell.html        HTML template with three placeholders (see build.py)
-app.css           All styles (design tokens, components, responsive layout)
-app.js            All application logic (vanilla JS, single IIFE)
-food_db.json      Food database — 332 items, 45 nutrient fields each
-build.py          Assembles the four files above into one dist/tiffin.html
-scripts/          One-off scripts used to generate/extend food_db.json (see below)
-```
+1. Once, in the repo on GitHub: **Settings → Pages → Source: Deploy from a branch**, pick the branch and the
+   **/docs** folder, **Save**. After a minute or two the app is at `https://<user>.github.io/<repo>/`.
+2. On the iPhone, open that address in **Safari**, tap **Share → Add to Home Screen**.
+3. Open Thali from the home screen. The installed app has its own diary, separate from the Safari tab.
 
-The app itself is one big IIFE in `app.js` using plain event delegation
-(a single `click`/`input`/`change`/`submit` listener on `document`, dispatching
-on `data-action` attributes) — no build step, no bundler, no framework.
-State lives in one `STATE` object, persisted to `localStorage` under the key
-`tiffin_state_v1`.
+Data lives only on the phone. Deleting the app deletes the diary, so use **Me → Save backup** now and then.
 
-## Building
+## Layout
+
+| Path | What it is |
+|---|---|
+| `shell.html` `app.css` `app.js` | The app: vanilla JS, one file each, no framework |
+| `web/` | Service worker, manifest, icons, font, barcode decoder |
+| `data/` | Food sources: lab tables, recipes, the original 332 foods |
+| `food_db.json` | Generated from `data/`. Don't edit by hand |
+| `docs/` | The built app that GitHub Pages serves. Generated |
+| `ios/` `android/` | Capacitor projects wrapping `dist/` |
+
+## Working on it
 
 ```bash
-python3 build.py               # -> dist/tiffin.html
-python3 build.py -o tiffin.html
+npm run foods       # data/ -> food_db.json, with sanity checks
+npm run build       # -> dist/
+npm run build:web   # -> docs/   run this before committing, or the live app won't change
+npm test            # search, data, backups, then every flow in Chromium at five screen sizes
 ```
 
-Then just open the resulting HTML file in a browser (or serve it with
-`python3 -m http.server` if you want camera-based barcode scanning to work,
-since some browsers restrict camera access on `file://` URLs).
+### Adding a dish
 
-## `scripts/` — food database generation history
+Add one line to `data/recipes_subcontinent.txt` or `data/recipes_world.txt`, under its region, with raw grams
+per serving, then run `npm run foods`:
 
-`food_db.json` is already fully built — you don't need to re-run these unless
-you're changing the underlying data generation logic:
+```
+Lemon rasam|nimmakaya charu|dal|1 bowl|200|toor 5,tomato 25,limejuice 8,ghee 2,mas 1,salt 1.2
+```
 
-- `build_db.py` — original hand-authored ~165 items (13 nutrient fields each)
-- `extend_db.py` — added a rule-engine that derives ~30 extra nutrients
-  (vitamins, minerals, fat subtypes, etc.) from each food's macros, plus a
-  first batch of packaged/branded-generic Indian items (→ 221 items, 45 fields)
-- `extend_db2.py` — added more raw ingredients, cooking oils, and dishes,
-  plus Hindi/vernacular names in parentheses on many items (→ 332 items)
+Ingredient names are defined in `scripts/build_foods.py`. The script rejects unknown ingredients, duplicates,
+and servings that weigh less than their own protein, carbs and fat.
 
-Each script reads the current `food_db.json`, adds to it, and overwrites it —
-so they were applied in that order and are kept mainly for provenance/reuse if
-you want to extend the database further with the same approach.
+## Where the numbers come from
 
-**Known limitation, worth knowing before you extend this further:** most of
-the ~45 nutrient fields per food are *estimates* — derived from each food's
-macro profile via heuristics, with manual overrides only for foods where a
-nutrient is genuinely significant (fish → omega-3, dairy/egg/meat → B12,
-leafy greens → vitamin K, etc.). They are not lab measurements. A few fields
-(individual amino acids, creatine beyond meat/fish, melatonin) were left out
-entirely since reliable per-food data for those doesn't really exist in
-standard nutrition databases either.
+Every food in the app shows one of these:
 
-## Picking this up in Claude Code
+- **Lab-measured** (274): raw ingredients from the Indian Food Composition Tables 2017, National Institute of
+  Nutrition, Hyderabad, via [`@ifct2017/compositions`](https://www.npmjs.com/package/@ifct2017/compositions) (MIT).
+- **Calculated** (842): dishes summed from a typical recipe, with standard vitamin losses for cooking. Ingredients
+  the tables lack (sugar, sauces, cheese, pasta and so on) use general reference values.
+- **Estimated** (228): the remaining original foods, mostly packaged products and snacks.
 
-This is a normal static multi-file project, so it works fine as a Claude Code
-project directory as-is:
+The tables don't measure B12, choline, iodine or creatine, so those are set per food group and are the least certain.
 
-1. Put this folder somewhere on disk and open it in Claude Code.
-2. Ask Claude Code to run `build.py` after any edit to `app.js`/`app.css`/
-   `shell.html`/`food_db.json`, or ask it to set up a small watch script if
-   you want that automatic.
-3. For quick visual iteration, open `dist/tiffin.html` directly in a browser
-   and refresh after each build.
-
-## Current feature set
-
-- Home: calorie ring (fills consumed vs. target, tap for a BMR/TDEE/TEF energy
-  breakdown), macro bars, water tracker (tap-to-fill glasses + quick-add),
-  workout log with a 14-day heatmap, editable meal slots
-- Add-food flow: search → pick a food → choose serving type (grams/small/
-  medium/large) and a free-form amount → add → repeat → Finish
-- Foods tab: browse/search the database, create custom foods and custom meals
-- Nutrients tab: ~40 nutrients grouped into Macros/Fats/Vitamins/Minerals/Other
-- Progress tab: weight log + chart (Chart.js, lazy-loaded), logging streak
-- Profile: body metrics (sex/age/height in cm or ft-in/activity level), goal
-  type + weekly rate presets → auto-calculates calorie/macro targets; unit
-  (metric/imperial), theme, backup export/import
-- Barcode scanning via the browser's `BarcodeDetector` API (camera + manual
-  entry fallback), with a way to link barcodes to foods
+Font: Anek Latin (OFL). Barcode decoding: ZXing (Apache 2.0).

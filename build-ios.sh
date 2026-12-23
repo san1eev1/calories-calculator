@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "🍎 Tiffin iOS App Builder"
+echo "🍎 Thali iOS App Builder"
 echo "========================="
 echo ""
 

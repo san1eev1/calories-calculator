@@ -1,6 +1,6 @@
 {
   "appId": "com.calories.tiffin",
-  "appName": "Tiffin",
+  "appName": "Thali",
   "webDir": "dist",
   "server": {
     "androidScheme": "https",

@@ -1,14 +1,15 @@
 {
-  "name": "calories-calculator",
+  "name": "thali",
   "version": "1.0.0",
-  "description": "A self-contained, single-file HTML/CSS/JS nutrition tracker (Cronometer-style, Indian + international food focus). No build tooling, no framework, no backend — everything runs client-side and persists to `localStorage`.",
+  "description": "A private food diary for the cooking of the Indian subcontinent and beyond.",
   "main": "app.js",
   "scripts": {
     "build": "python3 build.py",
     "build:android": "npm run build && npx cap sync android && npx cap open android",
     "build:ios": "npm run build && npx cap sync ios && npx cap open ios",
-    "build:web": "npm run build && echo 'Web build complete. Open dist/index.html in a browser.'",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:web": "python3 build.py -o docs",
+    "test": "node tests/foods.test.mjs && python3 build.py && NODE_PATH=$(npm root -g) node tests/e2e.test.mjs",
+    "foods": "python3 scripts/build_foods.py"
   },
   "repository": {
     "type": "git",

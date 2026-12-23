@@ -1,0 +1,230 @@
+# Same format as recipes_subcontinent.txt
+@Chinese
+Hakka noodles, veg|indo chinese noodles, chowmein|main|1 plate|300|noodles 78,cabbage 35,carrot 25,capsicum 22,onion 22,oil 15,soysauce 9,salt 1
+Schezwan noodles||main|1 plate|300|noodles 78,cabbage 32,carrot 22,capsicum 22,oil 18,ketchup 14,soysauce 8,redchilli 3,garlic 5,salt 1.1
+Veg fried rice|vegetable fried rice|main|1 plate|300|rice 78,carrot 25,beans 22,capsicum 18,onion 18,oil 13,soysauce 8,salt 1.1
+Egg fried rice||main|1 plate|320|rice 78,egg 55,carrot 18,onion 22,oil 14,soysauce 8,salt 1.2
+Chicken fried rice||main|1 plate|330|rice 78,chicken 60,egg 28,carrot 18,onion 18,oil 14,soysauce 9,salt 1.2
+Schezwan fried rice||main|1 plate|310|rice 78,carrot 22,beans 18,cabbage 20,oil 17,ketchup 14,soysauce 7,redchilli 3,garlic 5,salt 1.1
+Veg manchurian, gravy||veg|1 katori|220|cabbage 65,carrot 30,maida 15,cornstarch 12,oil 16,soysauce 11,ketchup 12,garlic 5,salt 0.8
+Gobi manchurian|cauliflower manchurian|snack|1 plate|200|gobi 130,maida 16,cornstarch 14,oil 20,soysauce 9,ketchup 14,garlic 5,salt 0.8
+Chilli chicken||meat|1 plate|220|chicken 135,cornstarch 13,egg 8,capsicum 30,onion 28,oil 18,soysauce 11,ketchup 7,salt 0.7
+Chilli paneer||snack|1 plate|200|paneer 90,cornstarch 11,capsicum 32,onion 28,oil 16,soysauce 9,ketchup 9,salt 0.6
+Chicken manchurian||meat|1 katori|230|chicken 120,cornstarch 14,egg 8,oil 17,soysauce 12,onion 22,garlic 5,ketchup 8,salt 0.7
+Dragon chicken||meat|1 plate|200|chicken 130,cornstarch 13,cashew 8,capsicum 20,oil 18,ketchup 16,soysauce 7,sugar 4,salt 0.8
+Spring rolls, veg (2 pc)||snack|2 pieces|120|maida 32,cabbage 38,carrot 18,oil 13,soysauce 3,salt 0.7
+Hot and sour soup, veg||side|1 bowl|250|cabbage 22,carrot 18,mushroom 18,tofu 18,cornstarch 9,soysauce 10,oil 2,salt 0.9
+Sweet corn soup, veg|corn soup|side|1 bowl|250|corn 60,carrot 14,cornstarch 9,sugar 3,butter 2,salt 1.5
+Manchow soup||side|1 bowl|250|cabbage 22,carrot 18,noodles 9,cornstarch 8,oil 7,soysauce 9,garlic 3,salt 0.9
+Kung pao chicken|gong bao|meat|1 plate|230|chickenbreast 130,peanut 16,capsicum 28,oil 13,soysauce 13,sugar 5,cornstarch 6,salt 0.3
+Sweet and sour chicken||meat|1 plate|250|chickenbreast 115,cornstarch 18,pineapple 38,capsicum 25,ketchup 22,sugar 13,oil 16,salt 1
+Mapo tofu||meat|1 bowl|250|tofu 160,pork 38,oil 11,soysauce 9,garlic 4,cornstarch 4,salt 0.5
+Dim sum, prawn (4 pc)|har gow|snack|4 pieces|110|prawn 65,cornstarch 24,oil 3,salt 0.8
+Wonton soup||main|1 bowl|350|maida 38,pork 48,prawn 16,spinach 28,oil 2,soysauce 9,salt 1.1
+Char siu pork|bbq pork|meat|1 serving|120|pork 150,honey 13,soysauce 12,sugar 5,salt 0.2
+Peking duck with pancakes||main|3 rolls|200|duck 125,maida 38,cucumber 18,onionstalk 11,soysauce 7,sugar 5
+@Japanese
+Sushi, salmon nigiri (6 pc)||main|6 pieces|200|rice 58,salmon 85,sugar 4,soysauce 5,salt 0.6
+Sushi, maki roll (8 pc)|california roll|main|8 pieces|200|rice 58,crab 28,avocado 22,cucumber 18,seaweed 3,mayo 9,sugar 4,salt 0.8
+Ramen, pork|tonkotsu ramen|main|1 bowl|600|noodles 95,pork 75,egg 38,onionstalk 11,oil 11,soysauce 22,miso 6,salt 1.2
+Miso soup||side|1 bowl|200|miso 15,tofu 28,seaweed 3,onionstalk 5
+Chicken teriyaki||meat|1 serving|180|chicken 160,soysauce 17,sugar 11,oil 6
+Chicken katsu curry|japanese curry|main|1 plate|500|rice 85,chickenbreast 105,maida 16,bread 14,egg 11,potato 42,carrot 28,onion 38,oil 20,mas 3,salt 2.1
+Tempura, prawn (5 pc)||snack|5 pieces|150|prawn 90,maida 32,egg 11,oil 18,salt 0.7
+Edamame||snack|1 cup|120|edamame 120,salt 0.7
+Udon noodle soup||main|1 bowl|500|maida 92,tofu 22,onionstalk 11,seaweed 2,soysauce 20,salt 1
+@Korean
+Bibimbap||main|1 bowl|500|rice 85,beefmince 52,egg 48,spinach 48,carrot 32,mushroom 28,oil 13,gochujang 20,salt 1.1
+Kimchi||side|1 katori|80|kimchi 80
+Korean fried chicken||meat|5 pieces|220|chicken 185,cornstarch 24,oil 20,gochujang 18,honey 13,garlic 5,salt 0.9
+Bulgogi|korean bbq beef|meat|1 serving|180|beef 165,onion 28,soysauce 15,sugar 8,oil 7,garlic 4
+Tteokbokki|spicy rice cakes|snack|1 bowl|300|rice 88,gochujang 28,sugar 9,onionstalk 11,cabbage 28,egg 22,salt 0.5
+Japchae|glass noodles|main|1 plate|280|glassnoodle 62,beef 38,spinach 38,carrot 22,mushroom 22,oil 11,soysauce 13,sugar 5
+Kimbap|gimbap|main|1 roll|230|rice 62,egg 26,carrot 22,spinach 22,seaweed 3,ham 22,oil 5,salt 0.9
+Kimchi fried rice||main|1 plate|350|rice 82,kimchi 75,egg 48,oil 13,soysauce 4,salt 0.6
+@Thai & Southeast Asian
+Pad thai, prawn|phad thai|main|1 plate|350|ricenoodle 78,prawn 62,egg 48,peanut 14,tofu 28,oil 16,tamarind 9,sugar 11,fishsauce 13
+Thai green curry, chicken|gaeng keow wan|meat|1 bowl|300|chicken 95,coconutmilk 115,baingan 38,beans 22,oil 5,fishsauce 11,sugar 5,chilli 7
+Thai red curry, veg||veg|1 bowl|300|coconutmilk 115,tofu 58,capsicum 32,beans 28,pumpkin 28,oil 5,redchilli 3,sugar 5,salt 1.5
+Tom yum soup, prawn|tom yam|side|1 bowl|350|prawn 75,mushroom 38,tomato 28,limejuice 11,fishsauce 13,chilli 4,oil 2
+Massaman curry||meat|1 bowl|320|beef 88,potato 65,coconutmilk 100,peanut 13,onion 22,sugar 7,fishsauce 11,mas 4
+Thai basil chicken with rice|pad kra pao|main|1 plate|380|chicken 105,rice 72,egg 48,oil 16,chilli 5,garlic 6,fishsauce 9,soysauce 6,sugar 4
+Som tam|green papaya salad|side|1 plate|200|papayaraw 130,tomato 28,peanut 11,beans 13,sugar 9,fishsauce 9,limejuice 9
+Mango sticky rice||sweet|1 plate|250|rice 52,mango 95,coconutmilk 52,sugar 20,salt 0.3
+Pho, beef|vietnamese noodle soup|main|1 bowl|600|ricenoodle 82,beef 82,onion 22,fishsauce 16,salt 1.2,oil 2
+Banh mi, pork|vietnamese baguette|main|1 sandwich|250|breadroll 88,pork 65,carrot 22,cucumber 22,mayo 13,soysauce 6,sugar 3,salt 0.4
+Fresh spring rolls (2 pc)|summer rolls, goi cuon|snack|2 pieces|180|ricenoodle 26,prawn 45,pork 18,lettuce 28,carrot 13,peanutbutter 9,sugar 3,salt 0.5
+Nasi goreng|indonesian fried rice|main|1 plate|350|rice 82,egg 48,chicken 42,prawn 22,oil 16,soysauce 11,sugar 5,onion 28,salt 0.9
+Mee goreng||main|1 plate|350|noodles 82,egg 32,prawn 32,tofu 28,oil 18,soysauce 11,ketchup 11,cabbage 28,salt 0.7
+Nasi lemak|malaysian coconut rice|main|1 plate|400|rice 82,coconutmilk 52,egg 48,peanut 16,dryfish 9,cucumber 28,oil 11,redchilli 4,sugar 5,salt 1.3
+Laksa||main|1 bowl|550|ricenoodle 68,coconutmilk 95,prawn 58,tofu 38,oil 9,redchilli 4,fishsauce 11,salt 0.9
+Satay, chicken (6 sticks)|sate|snack|6 sticks|200|chicken 135,peanutbutter 24,coconutmilk 18,sugar 7,oil 6,soysauce 5,mas 2,salt 0.6
+Beef rendang||meat|1 katori|200|beef 145,coconutmilk 68,coconutdry 7,onion 22,sugar 4,mas 5,salt 1.4
+Hainanese chicken rice||main|1 plate|400|rice 85,chicken 135,oil 9,ginger 4,cucumber 28,garlic 4,soysauce 5,salt 1.4
+Khao suey|khow suey, burmese noodles|main|1 bowl|450|noodles 68,chicken 68,coconutmilk 85,besan 9,egg 22,onion 32,oil 13,peanut 7,mas 3,salt 1.9
+Tea leaf salad|lahpet thoke|side|1 plate|150|cabbage 65,tomato 32,peanut 16,sesame 4,mothbean 6,oil 9,dryfish 3,salt 0.7
+@Italian
+Pizza, margherita||main|2 slices|210|maida 78,mozz 58,tomatopaste 9,tomato 45,oliveoil 7,salt 1.2
+Pizza, paneer tikka|indian style pizza|main|2 slices|230|maida 78,mozz 48,paneer 28,capsicum 16,onion 16,tomatopaste 9,oil 6,mas 1,salt 1.3
+Pizza, pepperoni||main|2 slices|220|maida 78,mozz 58,sausage 26,tomatopaste 9,tomato 35,oliveoil 4,salt 1
+Pizza, chicken||main|2 slices|230|maida 78,mozz 52,chickenbreast 38,tomatopaste 9,onion 16,oliveoil 5,salt 1.3
+Spaghetti bolognese||main|1 plate|380|pasta 82,beefmince 78,tomato 85,tomatopaste 11,onion 28,oliveoil 9,parm 7,salt 1.4
+Spaghetti carbonara||main|1 plate|320|pasta 88,egg 48,bacon 26,parm 18,oliveoil 4,salt 0.7
+Pasta arrabbiata|red sauce pasta, penne|main|1 plate|320|pasta 82,tomato 125,tomatopaste 9,oliveoil 13,garlic 5,parm 6,redchilli 1,salt 1.4
+Pasta alfredo|white sauce pasta|main|1 plate|320|pasta 80,cream 42,butter 13,parm 16,milk 38,salt 0.9
+Pasta pesto||main|1 plate|280|pasta 82,oliveoil 20,cashew 8,parm 11,coriander 16,garlic 3,salt 0.9
+Lasagna, beef|lasagne|main|1 piece|300|pasta 45,beefmince 72,mozz 42,milk 62,maida 5,butter 6,tomato 65,parm 6,salt 1.2
+Lasagna, vegetable||main|1 piece|300|pasta 48,mozz 42,spinach 48,capsicum 28,milk 65,maida 5,butter 7,tomato 60,salt 1.3
+Mac and cheese|macaroni cheese|main|1 bowl|250|pasta 65,cheese 42,milk 85,butter 9,maida 6,salt 0.7
+Risotto, mushroom||main|1 bowl|300|rice 65,mushroom 75,butter 13,parm 16,oliveoil 5,onion 18,salt 1.1
+Ravioli, cheese||main|1 plate|280|maida 52,egg 18,paneer 45,parm 9,tomato 65,oliveoil 8,salt 1.2
+Gnocchi, tomato sauce||main|1 plate|300|potato 185,maida 48,egg 11,tomato 65,oliveoil 9,parm 7,salt 1.3
+Bruschetta (2 pc)||snack|2 pieces|120|breadroll 45,tomato 65,oliveoil 8,garlic 2,salt 0.4
+Garlic bread||snack|2 slices|80|breadroll 55,butter 15,garlic 3,salt 0.1
+Caprese salad||side|1 plate|180|mozz 65,tomato 105,oliveoil 9,salt 0.4
+Tiramisu||sweet|1 slice|120|creamcheese 32,cream 16,egg 16,sugar 18,maida 11,cocoa 2,coffee 1
+Panna cotta||sweet|1 cup|120|cream 62,milk 42,sugar 15,strawberry 14
+Gelato||sweet|1 scoop|90|milk 65,cream 11,sugar 16,skimpowder 3
+@French & European
+Croque monsieur|grilled ham cheese|main|1 sandwich|180|bread 68,ham 38,cheese 38,butter 10,milk 25,maida 3
+Quiche lorraine||main|1 slice|160|maida 30,butter 18,egg 38,cream 30,bacon 13,cheese 16,salt 0.4
+Ratatouille||veg|1 bowl|250|baingan 65,zucchini 65,capsicum 48,tomato 75,onion 28,oliveoil 13,salt 1.1
+French onion soup||side|1 bowl|300|onion 145,butter 13,breadroll 22,cheese 22,salt 1.6
+Crepe, plain||breakfast|2 pieces|130|maida 32,milk 68,egg 28,butter 7,sugar 3,salt 0.2
+Crepe, nutella||sweet|1 piece|130|maida 24,milk 48,egg 20,butter 6,hazelnutspread 32
+Macaron (3 pc)||sweet|3 pieces|45|almond 13,sugar 21,eggwhite 9,butter 6
+Eclair, chocolate||sweet|1 piece|90|maida 13,butter 10,egg 22,milk 32,sugar 14,chocdark 8
+Fish and chips||main|1 plate|400|betki 155,maida 38,potato 225,oil 38,salt 1.8
+Shepherd's pie|cottage pie|main|1 bowl|350|lamb 85,potato 165,peas 22,carrot 22,butter 9,milk 18,onion 22,salt 1.6
+English breakfast|full english|breakfast|1 plate|450|egg 100,sausage 85,bacon 26,bread 58,beansbaked 95,tomato 55,mushroom 45,oil 11,salt 0.4
+Baked beans on toast||breakfast|1 plate|270|beansbaked 185,bread 62,butter 7
+Scone with jam and cream||snack|1 piece|110|maida 38,butter 10,milk 20,sugar 6,cream 14,jam 16,salt 0.3
+Schnitzel, chicken||meat|1 piece|180|chickenbreast 135,bread 20,egg 13,maida 10,oil 16,salt 1.1
+Beef goulash||meat|1 bowl|300|beef 125,onion 65,capsicum 38,tomato 38,potato 38,oil 9,mas 3,salt 1.7
+Bratwurst in bun||snack|1 piece|170|sausage 105,bun 55,mustardseed 2
+Paella, seafood||main|1 plate|350|rice 78,prawn 48,squid 38,chicken 28,peas 18,capsicum 22,oliveoil 13,salt 1.7
+Spanish omelette|tortilla espanola|main|1 slice|150|egg 68,potato 85,onion 22,oliveoil 13,salt 0.8
+Churros with chocolate||sweet|4 pieces|120|maida 38,oil 16,sugar 13,chocdark 14,milk 22,salt 0.3
+Pierogi, potato cheese||main|6 pieces|220|maida 62,potato 68,feta 18,butter 11,onion 18,salt 0.9
+Borscht|beet soup|side|1 bowl|350|beet 72,cabbage 38,potato 38,carrot 18,beef 32,cream 9,oil 4,salt 1.6
+Swedish meatballs||meat|6 pieces + sauce|250|beefmince 95,pork 38,bread 9,milk 22,cream 20,butter 9,onion 13,salt 1.5
+@Middle Eastern & Mediterranean
+Falafel (4 pc)||snack|4 pieces|100|kabuli 42,onion 13,coriander 9,oil 14,sesame 2,mas 1,salt 0.9
+Falafel wrap||main|1 wrap|260|kabuli 38,pita 65,tahini 13,tomato 28,cucumber 28,lettuce 13,oil 13,mas 1,salt 1
+Shawarma, chicken|chicken wrap|main|1 wrap|280|chicken 115,pita 68,mayo 16,tomato 22,cucumber 18,oil 7,garlic 3,mas 2,salt 1.2
+Doner kebab||main|1 wrap|300|lamb 115,pita 75,cabbage 28,tomato 28,curd 24,salt 1.5
+Tabbouleh||side|1 bowl|150|bulgur 20,parsley 48,tomato 55,oliveoil 13,limejuice 11,mint 6,salt 0.7
+Fattoush||side|1 bowl|180|lettuce 55,tomato 48,cucumber 48,pita 20,oliveoil 12,limejuice 7,salt 0.7
+Baba ganoush|smoked eggplant dip|side|1/4 cup|60|baingan 75,tahini 9,oliveoil 4,limejuice 4,garlic 1,salt 0.4
+Pita bread||bread|1 piece|60|pita 60
+Shakshuka||breakfast|2 eggs + sauce|300|egg 100,tomato 165,capsicum 38,onion 32,oliveoil 13,mas 2,salt 1.4
+Labneh|strained yogurt|side|1/4 cup|60|hungcurd 60,oliveoil 4,salt 0.4
+Kibbeh (3 pc)||snack|3 pieces|130|beefmince 58,bulgur 28,onion 18,oil 13,cashew 5,mas 1,salt 1
+Lamb kofta kebab|kofte|meat|3 pieces|150|lamb 155,onion 18,parsley 5,oil 3,mas 2,salt 1.4
+Mandi, chicken|yemeni rice|rice|1 plate|420|rice 92,chicken 155,onion 18,ghee 11,raisin 5,mas 3,salt 2.3
+Kabsa|machboos, arabian rice|rice|1 plate|420|rice 92,chicken 140,tomato 38,carrot 18,oil 13,almond 5,mas 3,salt 2.3
+Greek salad||side|1 bowl|220|tomato 75,cucumber 65,onion 18,olives 18,feta 38,oliveoil 13,salt 0.2
+Moussaka||main|1 piece|300|baingan 105,lamb 75,potato 38,milk 48,cheese 13,maida 5,oliveoil 15,tomato 38,salt 1.4
+Gyros, pork|gyro wrap|main|1 wrap|280|pork 105,pita 72,curd 28,tomato 28,onion 13,potato 20,oil 7,salt 1.5
+Tzatziki||side|1/4 cup|60|hungcurd 45,cucumber 18,oliveoil 3,garlic 1,salt 0.3
+Baklava||sweet|1 piece|60|maida 13,butter 11,pista 6,walnut 7,sugar 16,honey 4
+Kunafa|knafeh|sweet|1 piece|130|vermicelli 28,mozz 38,butter 14,sugar 28,pista 4
+Dates, Medjool (2 pc)|khajoor|snack|2 pieces|48|datesfresh 48
+Injera with lentil stew|ethiopian misir wot|main|1 plate|400|ragi 48,rice 28,masoor 48,onion 45,oil 13,redchilli 4,salt 2
+Jollof rice|west african rice|rice|1 plate|330|parrice 82,tomato 75,tomatopaste 13,onion 28,capsicum 28,oil 14,mas 1,salt 1.8
+Tagine, chicken|moroccan stew|meat|1 bowl|350|chicken 125,kabuli 20,carrot 38,onion 42,apricotdry 11,oliveoil 9,mas 3,salt 1.8
+Couscous, cooked||rice|1 cup|160|sooji 55,oliveoil 3,salt 0.5
+@American
+Cheeseburger||main|1 burger|200|beefmince 95,bun 58,cheese 22,ketchup 11,lettuce 9,onion 8,oil 2,salt 0.8
+Chicken burger|crispy chicken burger, zinger|main|1 burger|210|chickenbreast 85,bun 58,maida 13,mayo 16,lettuce 13,oil 11,salt 1.1
+Veg burger|aloo tikki burger, veggie burger|main|1 burger|200|potato 65,peas 13,bun 58,bread 9,mayo 13,tomato 16,onion 9,oil 9,salt 0.8
+Paneer burger||main|1 burger|220|paneer 65,bun 58,cornstarch 8,mayo 14,lettuce 11,oil 10,salt 0.8
+Hot dog||main|1 piece|150|sausage 75,bun 50,ketchup 11,mustardseed 1
+Fried chicken|kfc style chicken, broasted|meat|2 pieces|220|chicken 205,maida 28,oil 22,salt 2
+Chicken nuggets (6 pc)||snack|6 pieces|100|chickenbreast 62,maida 14,bread 5,oil 14,salt 0.9
+Chicken wings, buffalo||meat|6 pieces|180|chicken 180,butter 13,oil 9,redchilli 2,salt 1.8
+Club sandwich||main|1 sandwich|280|bread 92,chickenbreast 65,bacon 13,egg 28,mayo 16,tomato 28,lettuce 13,salt 0.4
+Grilled cheese sandwich||main|1 sandwich|130|bread 65,cheese 45,butter 13
+Chicken sandwich||main|1 sandwich|190|bread 65,chickenbreast 65,mayo 14,lettuce 14,tomato 22,salt 0.4
+Veg sandwich||main|1 sandwich|160|bread 65,cucumber 28,tomato 32,onion 9,butter 9,cheese 11,salt 0.2
+Egg sandwich||main|1 sandwich|160|bread 65,egg 65,mayo 11,lettuce 9,salt 0.4
+Tuna sandwich||main|1 sandwich|180|bread 65,tuna 58,mayo 16,onion 9,lettuce 11,salt 0.5
+Submarine sandwich, veg|sub|main|6 inch|230|breadroll 85,cucumber 32,tomato 32,lettuce 22,cheese 18,olives 9,mayo 9
+Submarine sandwich, chicken|sub|main|6 inch|260|breadroll 85,chickenbreast 72,tomato 28,lettuce 22,cheese 14,mayo 9,salt 0.4
+Steak with vegetables||main|1 plate|350|beef 215,potato 92,beans 48,butter 13,salt 1.4
+BBQ ribs, pork||meat|4 ribs|200|pork 215,ketchup 28,sugar 9,oil 4,salt 1.3
+Pulled pork sandwich||main|1 sandwich|240|pork 125,bun 60,ketchup 18,sugar 5,cabbage 28,mayo 7,salt 0.9
+Caesar salad, chicken||main|1 bowl|280|chickenbreast 95,lettuce 115,parm 13,bread 14,mayo 24,oliveoil 4,salt 0.4
+Garden salad||side|1 bowl|180|lettuce 72,tomato 48,cucumber 42,carrot 18,oliveoil 7,limejuice 5,salt 0.3
+Coleslaw||side|1 cup|120|cabbage 82,carrot 18,mayo 18,sugar 3,salt 0.2
+Potato salad||side|1 cup|180|potato 125,mayo 22,egg 18,onion 9,salt 0.6
+Mashed potatoes||side|1 cup|210|potato 195,butter 13,milk 28,salt 1
+Potato wedges|jacket wedges|snack|1 plate|150|potato 200,oil 13,salt 1
+Onion rings||snack|8 pieces|100|onion 55,maida 27,oil 15,salt 0.7
+Clam chowder||side|1 bowl|300|clam 65,potato 65,cream 24,milk 85,bacon 7,butter 7,maida 5,salt 1.3
+Tomato soup, cream of||side|1 bowl|250|tomato 175,cream 14,butter 7,maida 4,sugar 4,salt 1.4
+Chicken noodle soup||side|1 bowl|350|chickenbreast 48,noodles 26,carrot 28,onion 18,oil 3,salt 1.8
+Pancakes with maple syrup||breakfast|3 pieces|230|maida 62,milk 82,egg 26,butter 13,sugar 5,honey 38,salt 0.6
+French toast||breakfast|2 slices|150|bread 65,egg 48,milk 42,butter 9,sugar 7
+Avocado toast||breakfast|1 slice|120|breadwhole 42,avocado 68,oliveoil 4,limejuice 3,salt 0.4
+Overnight oats with fruit||breakfast|1 bowl|280|oats 42,milk 135,curd 38,banana 48,chia 6,honey 9
+Porridge oats with milk|oatmeal milk|breakfast|1 bowl|250|oats 42,milk 185,sugar 7
+Smoothie bowl, berry||breakfast|1 bowl|300|banana 95,strawberry 95,curd 75,oats 16,honey 9,almond 7
+Protein shake with milk||drink|1 glass|330|wheyprotein 30,milk 290
+Banana shake|banana milkshake|drink|1 glass|300|banana 95,milk 195,sugar 11
+Mango shake|mango milkshake|drink|1 glass|300|mango 105,milk 180,sugar 16
+Oreo shake|cookies and cream milkshake|drink|1 glass|320|milk 175,icecream 72,cookie 36,sugar 7
+Chocolate milkshake||drink|1 glass|320|milk 205,icecream 72,cocoa 7,sugar 16
+Strawberry smoothie||drink|1 glass|300|strawberry 125,curd 95,milk 68,honey 13
+Brownie, chocolate||sweet|1 piece|60|chocdark 13,butter 11,sugar 18,egg 11,maida 10,cocoa 2,walnut 3
+Chocolate chip cookie||sweet|1 large|40|maida 14,butter 8,sugar 12,chocdark 6,egg 4,salt 0.1
+Chocolate cake||sweet|1 slice|100|maida 23,sugar 32,butter 14,egg 16,cocoa 6,milk 18,cream 9,salt 0.2
+Black forest cake||sweet|1 slice|110|maida 20,sugar 26,egg 20,cream 28,cherry 14,cocoa 4,chocdark 5
+Cheesecake||sweet|1 slice|120|creamcheese 62,sugar 20,egg 16,cookie 18,butter 7
+Red velvet cake||sweet|1 slice|110|maida 24,sugar 33,creamcheese 16,butter 13,egg 11,oil 6,cocoa 1,milk 15
+Apple pie||sweet|1 slice|130|apple 75,maida 26,butter 14,sugar 16,salt 0.2
+Doughnut, glazed|donut|sweet|1 piece|60|maida 26,oil 11,sugar 15,milk 9,egg 4,salt 0.3
+Muffin, blueberry||sweet|1 piece|110|maida 38,sugar 24,butter 12,egg 14,milk 24,blueberry 18,salt 0.4
+Banana bread||sweet|1 slice|80|banana 30,maida 24,sugar 13,butter 9,egg 9,walnut 3,salt 0.3
+Cupcake, vanilla||sweet|1 piece|70|maida 18,sugar 27,butter 14,egg 9,milk 9
+@Mexican & Latin American
+Tacos, chicken (2 pc)||main|2 tacos|220|tortillacorn 52,chicken 92,onion 18,tomato 28,cheese 13,oil 5,limejuice 4,mas 1,salt 0.9
+Tacos, beef (2 pc)||main|2 tacos|220|tortillacorn 52,beefmince 88,lettuce 18,tomato 28,cheese 16,mas 1,salt 0.9
+Burrito, bean and rice||main|1 burrito|330|tortillaflour 72,rice 30,blackbean 28,cheese 22,tomato 28,capsicum 18,oil 7,mas 1,salt 1.1
+Burrito, chicken||main|1 burrito|360|tortillaflour 72,chicken 88,rice 28,blackbean 16,cheese 20,tomato 25,oil 6,mas 1,salt 1.2
+Quesadilla, cheese||main|1 piece|180|tortillaflour 72,cheese 62,capsicum 18,onion 13,oil 6
+Nachos with cheese and salsa||snack|1 plate|200|tortillacorn 62,oil 15,cheese 42,tomato 45,onion 9,olives 5,salt 0.6
+Guacamole||side|1/4 cup|60|avocado 48,onion 6,tomato 6,limejuice 3,salt 0.3
+Salsa, tomato||side|1/4 cup|60|tomato 52,onion 9,chilli 2,limejuice 2,salt 0.4
+Enchiladas, chicken||main|2 pieces|300|tortillacorn 58,chicken 92,cheese 32,tomato 75,oil 9,redchilli 3,salt 1.4
+Burrito bowl, veg||main|1 bowl|400|rice 52,blackbean 32,corn 38,tomato 45,avocado 38,cheese 18,lettuce 28,oil 6,mas 1,salt 1.4
+Chilli con carne||main|1 bowl|300|beefmince 95,rajma 24,tomato 95,onion 32,oil 6,mas 4,salt 1.6
+Ceviche||side|1 bowl|200|betki 125,limejuice 32,onion 28,tomato 22,coriander 5,salt 0.9
+Arepa with cheese||snack|1 piece|140|maize 52,feta 32,butter 6,salt 0.4
+Feijoada|brazilian black bean stew|main|1 bowl|350|blackbean 48,pork 62,sausage 28,onion 22,oil 5,garlic 4,salt 1.2
+@Everyday drinks & basics
+Cappuccino||drink|1 cup|180|milk 150,coffee 2.5
+Latte|cafe latte|drink|1 cup|240|milk 215,coffee 2.5
+Cold coffee|iced coffee with milk|drink|1 glass|280|milk 205,coffee 3,sugar 16,icecream 28
+Americano|black coffee large|drink|1 cup|240|coffee 4
+Espresso||drink|1 shot|30|coffee 2.2
+Mocha||drink|1 cup|250|milk 195,coffee 2.5,cocoa 5,sugar 13
+Hot chocolate||drink|1 cup|220|milk 200,cocoa 7,sugar 16
+Iced tea, lemon||drink|1 glass|300|tea 2,sugar 20,limejuice 5
+Bubble tea|boba milk tea|drink|1 glass|450|milk 110,tea 3,sugar 30,sabudana 32
+Fresh lime soda, sweet|nimbu soda|drink|1 glass|250|limejuice 16,sugar 18,salt 0.3
+Watermelon juice||drink|1 glass|250|watermelon 250
+Pomegranate juice|anar juice|drink|1 glass|250|pomegranate 235
+Pineapple juice||drink|1 glass|250|pineapple 235
+Mixed fruit salad|fruit chaat|side|1 bowl|200|apple 48,banana 48,papaya 38,pomegranate 24,orange 32,grapes 18
+Fruit custard||sweet|1 bowl|200|milk 125,cornstarch 7,sugar 16,banana 28,apple 22,grapes 18
+Jelly with fruit||sweet|1 cup|150|sugar 19,gelatin 2.5,grapes 14,apple 14
+Boiled corn on cob with butter|bhutta|snack|1 cob|130|corn 125,butter 5,salt 0.5
+Boiled vegetables||side|1 bowl|200|carrot 48,beans 48,gobi 55,peas 28,salt 0.5
+Grilled fish||meat|1 fillet|150|betki 175,oil 6,limejuice 4,salt 1
+Grilled chicken salad||main|1 bowl|300|chickenbreast 115,lettuce 85,tomato 48,cucumber 42,oliveoil 8,salt 0.9
+Stir fried vegetables||veg|1 bowl|200|broccoli 58,carrot 38,capsicum 38,mushroom 32,oil 8,soysauce 6,garlic 3,salt 0.3
+Scrambled eggs||breakfast|2 eggs|120|egg 100,milk 14,butter 7,salt 0.6
+Fried egg|half fry, sunny side up|breakfast|1 egg|50|egg 50,oil 4,salt 0.2
+Masala omelette|onion chilli omelette|breakfast|2 eggs|130|egg 100,onion 22,chilli 2,oil 7,salt 0.7
+Poached egg||breakfast|1 egg|50|egg 50

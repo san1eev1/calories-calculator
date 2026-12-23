@@ -4,38 +4,30 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="__CSP__">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Tiffin — Nutrition Tracker</title>
+<title>Thali</title>
+<meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Tiffin">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#FF6B4A">
-<link rel="apple-touch-icon" href="data:image/png;base64,__ICONB64__">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Thali">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#E9EEEA">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 /*__CSS__*/
 </style>
 </head>
 <body>
-<div class="topbar">
-  <strong id="topbarTitle" style="font-family:var(--font-display);">Today</strong>
-  <span style="font-size:20px;">🍱</span>
-</div>
 <div class="app">
-  <nav class="sidenav" id="sideNav"></nav>
-  <main class="main">
-    <div id="viewRoot"></div>
-  </main>
+  <main id="view" tabindex="-1"></main>
 </div>
-<nav class="bottomnav" id="bottomNav"></nav>
-
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal" id="modalContent"></div>
-</div>
-<div class="toast-wrap" id="toastWrap"></div>
-
+<nav class="tabs" id="tabs" aria-label="Main"></nav>
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" hidden></section>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<noscript>Thali needs JavaScript to run.</noscript>
 <script>
 const FOOD_DB = /*__FOODDB__*/;
 </script>

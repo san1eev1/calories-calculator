@@ -1,6 +1,6 @@
 # iOS App Build Guide
 
-This guide walks you through building the Tiffin iOS app on your Mac.
+This guide walks you through building the Thali iOS app on your Mac.
 
 ## Prerequisites
 
@@ -139,7 +139,7 @@ The IPA will be at: `build/ipa/App.ipa`
 2. Click **My Apps** → **+** to create a new app
 3. Choose platform: **iOS**
 4. Fill in app details:
-   - **Name**: Tiffin
+   - **Name**: Thali
    - **Bundle ID**: com.calories.tiffin
    - **SKU**: any unique identifier
    - **Primary Language**: English

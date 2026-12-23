@@ -1,0 +1,16 @@
+{
+  "name": "Thali",
+  "short_name": "Thali",
+  "description": "A private food diary for the cooking of the Indian subcontinent and beyond.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E9EEEA",
+  "theme_color": "#E9EEEA",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,597 @@
+# Name|other names, spellings|type|serving label|serving g|raw ingredients in grams per serving
+# types: main bread rice dal veg meat snack sweet drink side breakfast
+@North India
+Aloo matar|aloo mutter, potato peas|veg|1 katori|180|potato 80,peas 45,gr 50,oil 7,mas 2,salt 1.2
+Aloo palak|potato spinach|veg|1 katori|170|potato 70,spinach 90,gr 25,oil 7,mas 2,salt 1.2
+Aloo methi|potato fenugreek|veg|1 katori|150|potato 100,methi 50,oil 8,mas 2,salt 1.2
+Jeera aloo|cumin potatoes|veg|1 katori|150|potato 150,oil 8,mas 3,salt 1.2
+Dum aloo, Punjabi|dam aloo|veg|1 katori|200|potato 120,gr 60,curd 25,cashew 6,oil 10,mas 3,salt 1.4
+Dum aloo, Kashmiri|kashmiri dam aloo|veg|1 katori|200|potato 130,curd 50,mus 12,mas 4,salt 1.4
+Matar paneer|mutter paneer, peas cottage cheese|veg|1 katori|200|paneer 55,peas 45,gr 70,oil 9,mas 3,salt 1.4
+Shahi paneer|royal paneer curry|veg|1 katori|200|paneer 65,gr 60,cream 20,cashew 12,oil 8,sugar 2,mas 2,salt 1.4
+Kadai paneer|karahi paneer|veg|1 katori|200|paneer 65,capsicum 35,gr 70,oil 11,mas 3,salt 1.4
+Paneer bhurji|scrambled paneer|veg|1 katori|150|paneer 80,gr 50,capsicum 15,oil 7,mas 2,salt 1.2
+Paneer do pyaza||veg|1 katori|200|paneer 65,onion 80,tomato 30,oil 10,mas 3,salt 1.4
+Paneer lababdar||veg|1 katori|200|paneer 65,gr 70,cream 15,cashew 8,butter 6,oil 5,mas 2,salt 1.4
+Methi matar malai|fenugreek peas cream|veg|1 katori|180|methi 45,peas 45,cream 25,cashew 8,onion 30,oil 6,milk 40,salt 1.2
+Matar mushroom|mushroom peas curry|veg|1 katori|180|mushroom 80,peas 40,gr 60,oil 8,mas 2,salt 1.3
+Mushroom masala|kadai mushroom|veg|1 katori|180|mushroom 110,gr 70,oil 9,mas 3,salt 1.3
+Lauki sabzi|bottle gourd, ghiya, doodhi|veg|1 katori|170|lauki 170,tomato 25,oil 6,mas 2,salt 1.2
+Lauki kofta|ghiya kofta, bottle gourd dumplings|veg|1 katori|200|lauki 90,besan 20,gr 70,oil 16,mas 3,salt 1.4
+Tinda masala|apple gourd|veg|1 katori|170|tinda 150,gr 40,oil 7,mas 2,salt 1.2
+Turai sabzi|ridge gourd, tori|veg|1 katori|160|turai 180,gr 30,oil 7,mas 2,salt 1.2
+Karela sabzi|bitter gourd fry|veg|1 katori|120|karela 130,onion 40,oil 10,mas 3,salt 1.2
+Bharwa karela|stuffed bitter gourd|veg|2 pieces|120|karela 120,besan 10,onion 25,oil 12,mas 4,salt 1.3
+Arbi masala|taro root, ghuiya|veg|1 katori|150|arbi 130,oil 9,mas 3,salt 1.2
+Kaddu ki sabzi|pumpkin curry, sitaphal|veg|1 katori|170|pumpkin 180,oil 7,jaggery 4,mas 2,salt 1.2
+Gajar matar|carrot peas|veg|1 katori|150|carrot 100,peas 50,oil 7,mas 2,salt 1.2
+Patta gobhi sabzi|cabbage stir fry, band gobi|veg|1 katori|150|cabbage 140,peas 20,oil 7,mas 2,salt 1.2
+Gobi matar|cauliflower peas|veg|1 katori|160|gobi 120,peas 35,gr 30,oil 8,mas 2,salt 1.2
+Baingan masala|brinjal curry, eggplant|veg|1 katori|170|baingan 140,gr 50,oil 11,mas 3,salt 1.3
+Bharwa baingan|stuffed brinjal|veg|2 pieces|150|baingan 130,peanut 8,onion 20,oil 12,mas 4,salt 1.3
+Shimla mirch aloo|capsicum potato|veg|1 katori|160|capsicum 80,potato 80,oil 8,mas 2,salt 1.2
+Nutri kulcha|soya chunk curry with kulcha|main|1 plate|280|soyachunk 25,gr 70,oil 12,maida 65,curd 15,butter 6,mas 3,salt 2.2
+Soya chunk curry|nutrela, soya bari|veg|1 katori|200|soyachunk 28,gr 80,oil 8,mas 3,salt 1.4
+Rajma chawal|kidney beans with rice|main|1 plate|380|rajma 40,rice 65,gr 70,oil 8,mas 3,salt 2
+Kadhi pakora|punjabi kadhi, karhi|dal|1 katori|220|curd 80,besan 28,onion 25,oil 11,mas 2,salt 1.6
+Kadhi chawal|curd curry with rice|main|1 plate|380|curd 80,besan 26,rice 65,oil 11,mas 2,salt 2
+Chole chawal|chana chawal, chickpea rice|main|1 plate|380|kabuli 42,rice 65,gr 70,oil 9,mas 3,salt 2
+Kala chana curry|black chickpea|dal|1 katori|200|chana 45,gr 60,oil 7,mas 3,salt 1.4
+Lobia masala|black eyed peas, chawli|dal|1 katori|200|lobia 45,gr 60,oil 7,mas 3,salt 1.4
+Masoor dal|red lentil dal|dal|1 katori|200|masoor 40,gr 30,oil 6,mas 1.5,salt 1.3
+Chana dal|split bengal gram|dal|1 katori|200|chanadal 42,gr 30,oil 6,mas 1.5,salt 1.3
+Urad dal, white|dhuli urad, maash ki dal|dal|1 katori|180|urad 40,gr 35,ghee 8,mas 1.5,salt 1.3
+Panchmel dal|panchratna, mixed five lentils|dal|1 katori|200|toor 10,chanadal 10,moong 10,masoor 8,urad 6,gr 30,ghee 7,mas 2,salt 1.3
+Dal palak|spinach dal|dal|1 katori|200|moong 35,spinach 60,gr 25,oil 6,mas 1.5,salt 1.3
+Lauki chana dal|bottle gourd dal|dal|1 katori|200|chanadal 32,lauki 80,gr 25,oil 6,mas 1.5,salt 1.3
+Sabut moong dal|whole green gram|dal|1 katori|200|moongw 42,gr 35,oil 6,mas 1.5,salt 1.3
+Amritsari kulcha|stuffed kulcha|bread|1 piece|140|maida 75,potato 45,onion 10,butter 10,oil 3,curd 8,salt 1.6
+Bhatura|bhature|bread|1 piece|80|maida 48,curd 8,oil 13,salt 0.6
+Tandoori roti||bread|1 piece|60|atta 45,salt 0.4
+Butter naan||bread|1 piece|100|maida 65,curd 10,butter 9,sugar 2,salt 0.9
+Garlic naan||bread|1 piece|105|maida 65,curd 10,butter 9,garlic 5,sugar 2,salt 0.9
+Cheese naan||bread|1 piece|130|maida 62,mozz 30,curd 10,butter 7,salt 1
+Rumali roti||bread|1 piece|60|maida 28,atta 14,milk 8,oil 1,salt 0.4
+Missi roti|besan roti|bread|1 piece|65|besan 24,atta 22,onion 8,oil 4,mas 1,salt 0.6
+Laccha paratha|lachha parantha|bread|1 piece|85|atta 52,ghee 11,salt 0.6
+Mooli paratha|radish paratha|bread|1 piece|120|atta 50,mooli 50,oil 8,mas 1,salt 1
+Pyaz paratha|onion paratha|bread|1 piece|115|atta 50,onion 45,oil 8,mas 1,salt 1
+Methi paratha|fenugreek paratha|bread|1 piece|95|atta 50,methi 25,oil 8,mas 1,salt 0.9
+Dal paratha|chana dal paratha|bread|1 piece|115|atta 48,chanadal 18,oil 8,mas 1,salt 1
+Sattu paratha||bread|1 piece|115|atta 48,sattu 22,onion 10,mus 8,mas 1,salt 1
+Palak paratha|spinach paratha|bread|1 piece|95|atta 50,spinach 30,oil 8,mas 1,salt 0.9
+Bedmi puri|bedai|bread|2 pieces|80|atta 40,urad 14,oil 15,mas 2,salt 0.9
+Butter chicken with naan|murgh makhani naan|main|1 plate|360|chicken 100,gr 80,cream 22,butter 18,cashew 6,maida 65,curd 25,sugar 4,oil 4,mas 3,salt 3
+Kadai chicken|karahi murgh|meat|1 katori|220|chicken 120,gr 90,capsicum 25,oil 12,mas 4,salt 1.6
+Chicken tikka masala||meat|1 katori|220|chicken 115,gr 90,curd 20,cream 15,oil 10,mas 4,sugar 2,salt 1.7
+Chicken korma, Mughlai|murgh korma|meat|1 katori|220|chicken 115,curd 40,onion 45,cashew 10,ghee 14,mas 3,salt 1.6
+Chicken do pyaza||meat|1 katori|220|chicken 115,onion 90,tomato 25,oil 12,mas 3,salt 1.6
+Methi chicken|methi murgh|meat|1 katori|220|chicken 115,methi 40,gr 60,curd 20,oil 11,mas 3,salt 1.6
+Saag chicken|palak chicken|meat|1 katori|230|chicken 110,spinach 100,gr 40,oil 11,mas 3,salt 1.6
+Achari chicken|pickle spiced chicken|meat|1 katori|220|chicken 120,gr 70,curd 20,mus 12,mas 4,salt 1.8
+Malai tikka, chicken|reshmi tikka|meat|6 pieces|150|chicken 160,cream 14,hungcurd 18,cheese 8,oil 4,mas 2,salt 1.5
+Tangdi kebab|tangri, drumstick kebab|meat|2 pieces|160|chicken 175,hungcurd 25,oil 7,mas 4,salt 1.7
+Galouti kebab|galawati, tunday kebab|meat|3 pieces|120|muttonm 100,besan 8,ghee 14,onion 15,mas 4,salt 1.4
+Shami kebab||meat|2 pieces|100|muttonm 65,chanadal 16,egg 8,oil 9,onion 8,mas 3,salt 1.1
+Mutton seekh kebab||meat|2 pieces|120|muttonm 115,onion 15,oil 7,mas 4,salt 1.4
+Rogan josh|kashmiri mutton|meat|1 katori|220|mutton 130,curd 30,onion 30,mus 13,mas 5,salt 1.6
+Mutton korma||meat|1 katori|220|mutton 125,curd 40,onion 45,cashew 8,ghee 13,mas 4,salt 1.6
+Nihari|nalli nihari|meat|1 bowl|300|mutton 140,atta 8,onion 30,ghee 16,mas 5,salt 2.2
+Mutton rara|rara gosht|meat|1 katori|220|mutton 85,muttonm 45,gr 60,oil 12,mas 4,salt 1.7
+Laal maas|rajasthani red mutton curry|meat|1 katori|220|mutton 135,curd 30,onion 35,garlic 6,ghee 16,redchilli 5,mas 3,salt 1.8
+Yakhni, mutton|kashmiri yogurt mutton|meat|1 katori|250|mutton 120,curd 90,ghee 10,mas 2,salt 1.6
+Rista|kashmiri meatballs in red gravy|meat|3 pieces|200|muttonm 120,onion 25,mus 12,mas 4,salt 1.6
+Gushtaba|goshtaba, kashmiri yogurt meatballs|meat|2 pieces|220|muttonm 120,curd 90,ghee 10,mas 2,salt 1.6
+Haakh|kashmiri collard greens|veg|1 katori|160|collard 150,mus 9,garlic 3,salt 1.2
+Nadru yakhni|lotus stem in yogurt|veg|1 katori|200|lotus 110,curd 80,oil 8,mas 2,salt 1.3
+Modur pulao|kashmiri sweet rice|rice|1 cup|200|rice 60,ghee 12,sugar 18,cashew 5,almond 5,raisin 6,salt 0.6
+Amritsari fish|fish amritsari, machhi|meat|4 pieces|150|catfish 130,besan 22,oil 14,mas 3,salt 1.5
+Egg masala|anda masala|meat|2 eggs + gravy|220|egg 100,gr 90,oil 10,mas 3,salt 1.5
+Jeera rice|cumin rice|rice|1 cup|180|rice 65,ghee 6,mas 1,salt 0.9
+Matar pulao|peas pulao|rice|1 cup|200|rice 60,peas 35,onion 15,ghee 7,mas 1,salt 1
+Ghee rice||rice|1 cup|180|rice 65,ghee 12,cashew 4,onion 10,salt 0.9
+Tahri|tehri, UP vegetable rice|rice|1 plate|280|rice 65,potato 40,peas 25,gobi 25,gr 25,oil 9,mas 2,salt 1.5
+Paneer pulao||rice|1 cup|220|rice 60,paneer 35,peas 15,ghee 8,mas 1,salt 1.1
+Lucknowi biryani, mutton|awadhi dum biryani|rice|1 plate|350|rice 80,mutton 100,curd 25,onion 30,ghee 16,milk 10,mas 4,salt 2.3
+Aloo puri|poori bhaji, puri sabzi|breakfast|4 puris + aloo|300|atta 70,potato 130,tomato 30,oil 28,mas 3,salt 2.2
+Chole kulche|matar kulcha|main|1 plate|320|kabuli 45,maida 70,gr 50,oil 9,butter 5,curd 10,mas 4,salt 2.6
+Besan cheela with paneer|paneer chilla|breakfast|2 pieces|180|besan 50,paneer 35,onion 20,oil 7,mas 1,salt 1.2
+Bread pakora|bread pakoda|snack|1 piece|110|bread 35,potato 40,besan 18,oil 12,mas 2,salt 1
+Paneer pakora||snack|4 pieces|120|paneer 60,besan 28,oil 14,mas 2,salt 1.1
+Aloo pakora|aloo bajji|snack|5 pieces|100|potato 55,besan 28,oil 14,mas 1,salt 1
+Onion pakora|pyaz bhajiya, kanda bhaji|snack|1 plate|100|onion 65,besan 32,oil 16,mas 1,salt 1
+Mirchi pakora||snack|2 pieces|110|chilli 40,potato 35,besan 22,oil 13,mas 1,salt 1
+Aloo chaat|fried potato chaat|snack|1 plate|180|potato 160,oil 14,tamarind 6,sugar 5,mas 2,salt 1.6
+Papdi chaat|papri chaat|snack|1 plate|200|maida 25,potato 40,curd 60,kabuli 10,sev 8,oil 10,sugar 8,tamarind 4,mas 2,salt 1.5
+Dahi puri|dahi batata puri|snack|6 pieces|200|maida 20,potato 45,curd 65,sev 8,moongw 6,oil 9,sugar 8,tamarind 4,mas 1,salt 1.4
+Raj kachori||snack|1 piece|280|maida 30,potato 45,curd 80,moongw 12,sev 10,oil 16,sugar 12,tamarind 5,mas 2,salt 1.8
+Samosa chaat||snack|1 plate|250|maida 32,potato 65,kabuli 15,curd 45,oil 18,sugar 6,tamarind 4,mas 3,salt 2
+Ram ladoo|moong dal pakodi|snack|6 pieces|130|moong 40,mooli 25,oil 13,mas 1,salt 1.1
+Matar kachori|peas kachori|snack|1 piece|80|maida 32,peas 28,oil 14,mas 1,salt 0.7
+Pyaz kachori|onion kachori, jodhpuri|snack|1 piece|110|maida 38,onion 35,besan 5,oil 20,mas 2,salt 1
+Paneer roll|paneer kathi roll|snack|1 roll|200|maida 48,paneer 55,onion 25,capsicum 15,oil 12,mas 2,salt 1.7
+Honey chilli potato||snack|1 plate|180|potato 150,cornstarch 14,honey 16,oil 18,soysauce 6,ketchup 10,capsicum 15,salt 0.8
+Paneer tikka roll||snack|1 roll|210|maida 48,paneer 60,hungcurd 15,onion 25,oil 10,mas 3,salt 1.7
+Dahi ke kebab|curd kebab|snack|3 pieces|110|hungcurd 70,paneer 20,besan 12,oil 9,mas 2,salt 0.9
+Hara bhara kebab|spinach peas kebab|snack|3 pieces|110|spinach 45,peas 30,potato 45,besan 7,oil 9,mas 2,salt 1
+Dal baati churma||main|1 plate|350|atta 95,ghee 38,toor 14,chanadal 12,moong 10,jaggery 22,gr 20,mas 3,salt 2.2
+Gatte ki sabzi|besan dumplings curry|veg|1 katori|200|besan 38,curd 55,gr 30,oil 12,mas 4,salt 1.6
+Ker sangri|desert beans|veg|1 katori|120|clusterbean 60,mothbean 12,oil 11,mas 4,raisin 4,salt 1.4
+Papad ki sabzi||veg|1 katori|180|papad 18,curd 60,gr 35,oil 9,mas 3,salt 0.6
+Bajra khichdi|bajre ka khichda|main|1 bowl|300|bajra 55,moong 20,ghee 10,mas 1,salt 1.6
+Raab|bajra raab|drink|1 glass|250|bajra 18,curd 60,salt 0.9
+Bejad roti|mixed grain roti|bread|1 piece|55|barley 14,atta 14,besan 12,salt 0.3
+Kulfi falooda||sweet|1 glass|250|milk 150,sugar 26,vermicelli 14,rosesyrup 12,almond 4,khoya 12
+Lassi, salted|namkeen lassi|drink|1 glass|250|curd 140,salt 1
+Lassi, mango|aam lassi|drink|1 glass|300|curd 130,mango 90,sugar 16,milk 30
+Thandai||drink|1 glass|250|milk 210,sugar 18,almond 9,melonseed 4,poppy 2,mas 0.5
+Shikanji|masala lemonade|drink|1 glass|250|limejuice 18,sugar 16,salt 0.8
+Kanji, carrot|fermented carrot drink|drink|1 glass|250|carrot 15,mustardseed 1.5,salt 1.4
+Haldi doodh|golden milk, turmeric latte|drink|1 cup|200|milk 200,turmeric 1.5,sugar 5
+Kesar milk|saffron milk|drink|1 glass|220|milk 210,sugar 12,almond 4
+Tandoori chai|kulhad chai|drink|1 cup|150|milk 85,sugar 9,tea 2.5
+Green tea|kahwa plain|drink|1 cup|200|tea 1.5
+Kashmiri kahwa|saffron almond tea|drink|1 cup|180|tea 1,almond 3,honey 7
+Noon chai|sheer chai, pink tea|drink|1 cup|180|milk 80,tea 2,salt 0.9
+Besan barfi||sweet|1 piece|35|besan 11,ghee 8,sugar 13,almond 1
+Milk cake|kalakand alwar|sweet|1 piece|45|khoya 26,sugar 15,milk 20
+Kalakand||sweet|1 piece|45|paneer 18,milkpowder 6,sugar 12,milk 20
+Peda|pera, mathura peda|sweet|1 piece|25|khoya 17,sugar 8
+Motichoor ladoo|boondi laddu|sweet|1 piece|45|besan 13,sugar 20,ghee 10,melonseed 1
+Atta ladoo|wheat laddu|sweet|1 piece|40|atta 15,ghee 11,sugar 13,almond 2
+Gond ladoo|edible gum laddu|sweet|1 piece|45|atta 12,ghee 14,jaggery 13,almond 3,cashew 2,coconutdry 2
+Moong dal halwa||sweet|1 katori|120|moong 26,ghee 26,sugar 32,milk 50,almond 3
+Sooji halwa|sheera, rava kesari|sweet|1 katori|130|sooji 30,ghee 18,sugar 30,cashew 3,raisin 3
+Atta halwa|kada prasad|sweet|1 katori|120|atta 30,ghee 26,sugar 30
+Lauki halwa|doodhi halwa|sweet|1 katori|130|lauki 120,milk 90,sugar 24,ghee 10,khoya 10,cashew 3
+Rabri|rabdi|sweet|1 katori|120|milk 330,sugar 18,almond 3
+Phirni|firni|sweet|1 bowl|150|milk 170,rice 12,sugar 20,almond 3
+Seviyan kheer|vermicelli kheer, semiya payasam|sweet|1 bowl|180|milk 180,vermicelli 16,sugar 18,ghee 4,cashew 3,raisin 3
+Makhana kheer|fox nut kheer|sweet|1 bowl|180|milk 210,makhana 12,sugar 16,ghee 4,cashew 3
+Sabudana kheer||sweet|1 bowl|180|milk 170,sabudana 18,sugar 18,cashew 3
+Ghevar||sweet|1 piece|100|maida 26,ghee 26,sugar 38,milk 30,khoya 8
+Malpua||sweet|1 piece|60|maida 16,milk 22,ghee 11,sugar 18
+Balushahi||sweet|1 piece|50|maida 18,ghee 11,sugar 20,curd 3
+Imarti|jangiri|sweet|1 piece|50|urad 10,ghee 9,sugar 27
+Soan papdi|patisa|sweet|1 piece|30|besan 5,maida 5,ghee 7,sugar 14
+Kaju katli with silver leaf|kaju pista roll|sweet|1 piece|20|cashew 10,sugar 9
+Petha|agra petha, ash gourd candy|sweet|2 pieces|50|ashgourd 40,sugar 38
+Gajak|til gajak, sesame brittle|sweet|1 piece|30|sesame 15,jaggery 15
+Til ladoo|tilgul, sesame laddu|sweet|1 piece|25|sesame 12,jaggery 12,ghee 1
+Jalebi with rabri||sweet|1 plate|150|maida 24,ghee 14,sugar 42,milk 130
+Shahi tukda|double ka meetha|sweet|1 piece|120|bread 30,ghee 12,milk 130,sugar 24,almond 3
+Chana jor garam||snack|1 cone|40|chana 32,oil 2,onion 6,mas 1,salt 0.8
+Aloo bhujia||snack|1 handful|30|potato 18,besan 11,oil 11,salt 0.6
+Namak pare|nimki, namkeen|snack|1 handful|30|maida 19,oil 9,salt 0.5
+Masala peanuts||snack|1 handful|30|peanut 18,besan 8,oil 4,mas 0.5,salt 0.4
+Masala papad||snack|1 piece|40|papad 13,onion 12,tomato 10,oil 3,salt 0.1
+Boondi raita||side|1 katori|130|curd 110,besan 7,oil 4,mas 0.5,salt 0.7
+Cucumber raita|kheera raita|side|1 katori|130|curd 95,cucumber 40,mas 0.5,salt 0.6
+Mango pickle|aam ka achar|side|1 tbsp|15|rawmango 9,mus 4,mas 1.5,salt 1.6
+Lemon pickle|nimbu achar|side|1 tbsp|15|lemon 11,oil 1,mas 1,salt 1.6
+Chilli pickle|mirch ka achar|side|1 tbsp|15|chilli 9,mus 3.5,mustardseed 1.5,salt 1.4
+@West India
+Dal dhokli|varanfal|main|1 bowl|350|toor 28,atta 45,peanut 6,gr 20,ghee 8,jaggery 7,mas 2,salt 2
+Khaman dhokla|khaman|snack|4 pieces|120|besan 42,oil 7,sugar 7,curd 8,salt 1.2
+Khandvi|patuli, suralichi vadi|snack|6 pieces|110|besan 26,curd 55,oil 7,coconut 4,salt 0.9
+Gujarati kadhi|sweet kadhi|dal|1 katori|200|curd 80,besan 9,sugar 6,ghee 3,salt 1.2
+Gujarati dal|khatti meethi dal|dal|1 katori|200|toor 30,peanut 4,jaggery 7,tomato 20,ghee 4,mas 1.5,salt 1.4
+Sev tameta|sev tamatar nu shaak|veg|1 katori|180|tomato 130,sev 22,onion 25,oil 8,jaggery 4,mas 2,salt 1
+Ringan no olo|gujarati baingan bharta|veg|1 katori|170|baingan 180,onion 30,tomato 25,oil 10,mas 2,salt 1.2
+Bateta nu shaak|gujarati potato curry|veg|1 katori|160|potato 130,tomato 25,oil 8,jaggery 3,mas 2,salt 1.2
+Bhakri|gujarati biscuit roti|bread|1 piece|55|atta 40,ghee 8,salt 0.4
+Bajra no rotlo|bajri bhakri|bread|1 piece|75|bajra 52,salt 0.3
+Khichu|papdi no lot|snack|1 bowl|180|rice 45,oil 7,mas 1,salt 1.3
+Muthia, steamed|methi muthiya, doodhi muthia|snack|6 pieces|150|atta 25,besan 18,lauki 50,methi 12,oil 7,sesame 2,mas 1,salt 1.2
+Patra|alu vadi, patrode|snack|5 pieces|120|taroleaf 40,besan 32,oil 8,jaggery 6,tamarind 3,sesame 2,salt 1.1
+Fafda|fafda jalebi snack|snack|1 plate|60|besan 38,oil 16,salt 1
+Gathiya|gathia, bhavnagari|snack|1 handful|30|besan 19,oil 10,salt 0.5
+Khakhra, methi||snack|2 pieces|30|atta 24,oil 3,methi 3,salt 0.4
+Lilva kachori|green pigeon pea kachori|snack|2 pieces|90|maida 28,greentoor 40,oil 13,mas 1,salt 0.8
+Sabudana khichdi with peanuts|sago khichdi, farali|breakfast|1 plate|200|sabudana 60,potato 35,peanut 18,ghee 11,salt 1.2
+Farali pattice||snack|2 pieces|110|potato 85,peanut 9,coconut 7,oil 11,salt 0.9
+Rajgira puri|amaranth puri, vrat|bread|2 pieces|60|amaranth 30,potato 15,oil 10,salt 0.4
+Kuttu ki puri|buckwheat puri, vrat|bread|2 pieces|65|kuttu 34,potato 15,oil 11,salt 0.4
+Samak rice|vrat ke chawal, barnyard millet, sama|rice|1 cup|180|samai 50,potato 20,peanut 5,ghee 6,salt 0.9
+Basundi||sweet|1 katori|120|milk 300,sugar 16,almond 3
+Mohanthal||sweet|1 piece|40|besan 13,ghee 12,sugar 14,khoya 3
+Ghari|surti ghari|sweet|1 piece|50|maida 8,khoya 15,ghee 14,sugar 13,almond 4
+Sukhdi|gol papdi, gur papdi|sweet|1 piece|35|atta 14,ghee 11,jaggery 11
+Aamras|mango pulp|sweet|1 katori|150|mango 145,sugar 6,ghee 1
+Matho|flavoured shrikhand|sweet|1 katori|100|hungcurd 72,sugar 25,pista 2
+Kanda poha|onion poha, pohe|breakfast|1 plate|200|poha 55,onion 40,peanut 9,oil 8,salt 1.1
+Batata poha|potato poha|breakfast|1 plate|200|poha 50,potato 45,onion 20,peanut 7,oil 8,salt 1.1
+Indori poha|poha jalebi|breakfast|1 plate|180|poha 52,sev 12,onion 20,oil 7,sugar 3,salt 1
+Thalipeeth|multigrain flatbread|breakfast|1 piece|110|jowar 15,bajra 12,besan 12,atta 12,onion 25,oil 8,mas 1,salt 0.9
+Sabudana thalipeeth||breakfast|1 piece|110|sabudana 38,potato 40,peanut 11,oil 8,salt 0.8
+Kothimbir vadi|coriander fritters|snack|4 pieces|100|besan 30,coriander 35,oil 10,peanut 4,sesame 1,mas 1,salt 1
+Batata vada|aloo bonda, potato vada|snack|2 pieces|110|potato 80,besan 22,oil 13,mas 1,salt 1
+Usal pav||main|1 plate|280|mothbean 40,bun 80,gr 50,oil 9,mas 3,salt 2.2
+Matki usal|moth bean curry|dal|1 katori|180|mothbean 40,gr 45,coconut 6,oil 8,mas 3,salt 1.3
+Zunka bhakar|pithla bhakri|main|1 plate|250|besan 40,jowar 60,onion 45,oil 13,mas 2,salt 1.8
+Pithla||dal|1 katori|180|besan 32,onion 30,oil 8,mas 2,salt 1.3
+Varan bhaat|varan bhat with ghee|main|1 plate|350|toor 32,rice 65,ghee 9,mas 0.5,salt 1.8
+Amti|maharashtrian dal|dal|1 katori|200|toor 32,jaggery 5,coconut 4,tamarind 2,oil 5,mas 2,salt 1.3
+Bharli vangi|stuffed baby brinjal|veg|2 pieces|160|baingan 120,peanut 12,coconut 8,onion 20,oil 12,mas 4,jaggery 3,salt 1.3
+Masale bhaat|maharashtrian spiced rice|rice|1 plate|250|rice 62,tindora 25,peas 20,coconut 5,oil 9,cashew 4,mas 3,salt 1.5
+Kolhapuri chicken|tambda rassa chicken|meat|1 katori|220|chicken 120,onion 45,coconutdry 8,oil 13,mas 6,salt 1.8
+Pandhra rassa|white mutton broth|meat|1 bowl|200|mutton 45,coconutmilk 40,cashew 5,ghee 5,mas 1,salt 1.4
+Malvani chicken curry||meat|1 katori|220|chicken 115,coconut 25,onion 40,oil 11,mas 5,salt 1.6
+Saoji mutton|nagpuri mutton|meat|1 katori|220|mutton 125,onion 45,coconutdry 7,oil 16,mas 7,salt 1.8
+Bombil fry|bombay duck fry|meat|3 pieces|120|bombil 180,sooji 14,rice 5,oil 14,mas 2,salt 1.4
+Surmai fry|king fish tawa fry, seer fish|meat|1 slice|120|seerfish 125,sooji 9,oil 10,mas 2,salt 1.2
+Pomfret fry|paplet fry|meat|1 fish|150|pomfret 160,sooji 9,oil 12,mas 3,salt 1.5
+Kombdi vade|malvani chicken with vade|main|1 plate|380|chicken 115,rice 35,urad 6,atta 12,coconut 22,oil 28,onion 40,mas 5,salt 2.6
+Vada usal||snack|1 plate|250|potato 80,besan 20,mothbean 20,oil 17,onion 25,mas 3,salt 2
+Bombay sandwich|vegetable masala toast|snack|1 sandwich|180|bread 70,potato 35,cucumber 20,tomato 25,beet 15,butter 12,chutney 10,salt 0.5
+Masala toast sandwich|toast sandwich mumbai|snack|1 sandwich|170|bread 70,potato 65,capsicum 10,onion 10,butter 11,mas 1,salt 0.8
+Keema pav|kheema pav|main|1 plate|280|muttonm 95,bun 80,gr 60,peas 12,oil 9,mas 3,salt 2
+Ragda pattice|ragda patties|snack|1 plate|280|peasdry 35,potato 110,oil 12,onion 15,sev 6,tamarind 4,sugar 5,mas 3,salt 2
+Sev puri||snack|6 pieces|160|maida 24,potato 45,onion 15,sev 14,oil 7,tamarind 4,sugar 5,mas 1,salt 1.3
+Tawa pulao|mumbai tava pulav|rice|1 plate|280|rice 65,capsicum 25,peas 20,tomato 50,potato 25,butter 13,mas 4,salt 1.7
+Goan fish curry|xitti kodi|meat|1 katori|220|pomfret 110,coconut 35,onion 20,tamarind 4,oil 6,mas 4,salt 1.5
+Prawn balchao|goan prawn pickle curry|meat|1 katori|160|prawn 110,onion 40,tomato 30,oil 14,sugar 4,mas 5,salt 1.7
+Chicken xacuti|shagoti|meat|1 katori|220|chicken 115,coconut 28,onion 35,oil 10,poppy 3,mas 5,salt 1.6
+Chicken cafreal|goan green chicken|meat|1 piece|180|chicken 160,coriander 15,garlic 5,oil 11,mas 2,salt 1.6
+Pork vindaloo|vindalho|meat|1 katori|220|pork 130,onion 50,garlic 8,oil 9,sugar 3,mas 6,salt 1.8
+Sorpotel|goan pork offal curry|meat|1 katori|200|pork 85,porkliver 35,onion 40,oil 9,mas 5,salt 1.7
+Goan sausage pao|chorizo pav|snack|1 pao|150|sausage 60,bun 55,onion 20,potato 15,salt 0.2
+Ros omelette||snack|1 plate|300|egg 100,chicken 25,coconut 20,onion 30,bun 50,oil 11,mas 3,salt 2
+Bebinca|goan layered cake|sweet|1 slice|80|maida 11,coconutmilk 32,egg 14,sugar 24,ghee 13
+Dodol|goan coconut jaggery sweet|sweet|1 piece|50|rice 11,coconutmilk 34,jaggery 24,cashew 2
+Dhansak, mutton|parsi dhansak with dal|main|1 plate|350|mutton 80,toor 20,masoor 14,pumpkin 40,rice 55,gr 40,oil 12,mas 4,salt 2.3
+Patra ni machhi|parsi fish in banana leaf|meat|1 piece|170|pomfret 145,coconut 20,coriander 15,oil 4,mas 1,salt 1.2
+Salli boti|parsi mutton with potato straws|meat|1 katori|220|mutton 115,potato 35,gr 60,oil 15,jaggery 3,mas 3,salt 1.7
+Akuri|parsi scrambled eggs|breakfast|1 plate|150|egg 110,onion 25,tomato 20,butter 9,mas 1,salt 1
+Bun maska|irani bun butter|snack|1 bun|85|bun 65,butter 18
+Berry pulao|irani zereshk pulao|rice|1 plate|320|rice 78,chicken 85,raisin 10,onion 25,ghee 14,mas 2,salt 2
+Mawa cake|parsi khoya cake|sweet|1 piece|50|maida 14,khoya 9,butter 9,sugar 13,egg 9
+Kokum sharbat|amrut kokum|drink|1 glass|250|sugar 22,salt 0.4
+Piyush|shrikhand drink|drink|1 glass|250|hungcurd 60,milk 60,sugar 24
+Sindhi kadhi|besan vegetable kadhi|dal|1 bowl|250|besan 16,potato 30,okra 25,drumstick 15,tomato 35,oil 9,tamarind 4,mas 2,salt 1.6
+Dal pakwan|sindhi breakfast|breakfast|1 plate|250|chanadal 42,maida 42,oil 18,onion 12,tamarind 3,mas 2,salt 1.8
+Sai bhaji|sindhi greens and dal|veg|1 katori|200|spinach 100,chanadal 20,potato 20,tomato 25,oil 8,mas 1,salt 1.3
+Koki, sindhi|sindhi onion flatbread|bread|1 piece|100|atta 60,onion 25,oil 12,salt 0.9
+@South India
+Masala dosa|masale dose, potato dosa|breakfast|1 piece|200|parrice 48,urad 12,potato 75,onion 20,oil 10,mas 1,salt 1.5
+Mysore masala dosa||breakfast|1 piece|210|parrice 48,urad 12,potato 75,onion 20,oil 13,redchilli 2,garlic 2,salt 1.7
+Rava dosa|sooji dosa|breakfast|1 piece|120|sooji 26,rice 20,maida 8,curd 10,oil 11,cashew 2,salt 1.1
+Onion rava dosa||breakfast|1 piece|150|sooji 26,rice 20,maida 8,onion 35,oil 12,salt 1.2
+Ghee roast dosa|nei roast, paper roast|breakfast|1 piece|110|parrice 48,urad 12,ghee 14,salt 0.9
+Onion uttapam||breakfast|1 piece|170|parrice 48,urad 14,onion 40,oil 8,salt 1.1
+Podi dosa|gunpowder dosa|breakfast|1 piece|120|parrice 46,urad 14,chanadal 4,ghee 11,redchilli 1.5,salt 1.2
+Benne dosa|davangere butter dosa|breakfast|1 piece|130|parrice 48,urad 12,butter 18,salt 0.8
+Ragi dosa|finger millet dosa|breakfast|1 piece|100|ragi 30,rice 10,urad 6,onion 10,oil 6,salt 0.8
+Adai|mixed lentil dosa|breakfast|1 piece|120|parrice 24,chanadal 14,toor 12,urad 5,onion 10,oil 7,salt 0.9
+Egg dosa|mutta dosai|breakfast|1 piece|160|parrice 45,urad 11,egg 50,oil 8,salt 1.1
+Podi idli||breakfast|3 pieces|140|parrice 42,urad 16,ghee 8,sesame 2,redchilli 1,salt 1.2
+Kanchipuram idli||breakfast|2 pieces|130|parrice 38,urad 18,ghee 6,cashew 2,mas 0.5,salt 1
+Thatte idli||breakfast|1 piece|120|parrice 36,urad 13,poha 3,salt 0.8
+Idli sambar|idli with sambar bowl|breakfast|2 idlis + sambar|320|parrice 30,urad 11,toor 20,drumstick 15,pumpkin 15,onion 15,tomato 15,tamarind 3,oil 4,mas 2,salt 2.1
+Ven pongal|khara pongal, ghee pongal|breakfast|1 cup|220|rice 42,moong 20,ghee 14,cashew 5,mas 1,salt 1.2
+Sweet pongal|sakkarai pongal, chakkara|sweet|1 katori|150|rice 26,moong 9,jaggery 36,ghee 13,cashew 4,raisin 3
+Rava kichadi|sooji khichadi|breakfast|1 cup|200|sooji 48,carrot 15,peas 15,onion 25,tomato 20,oil 9,salt 1.2
+Semiya upma|vermicelli upma|breakfast|1 cup|200|vermicelli 52,carrot 15,peas 15,onion 20,oil 9,salt 1.2
+Akki roti|rice flour flatbread|breakfast|1 piece|110|rice 48,onion 18,carrot 8,coconut 7,oil 8,salt 0.9
+Ragi mudde|ragi sangati, finger millet ball|main|1 ball|200|ragi 62,salt 0.4
+Ragi roti||bread|1 piece|85|ragi 42,onion 15,oil 6,salt 0.6
+Jolada rotti|jowar roti karnataka|bread|1 piece|65|jowar 48,salt 0.2
+Paniyaram|kuzhi paniyaram, gunta ponganalu, paddu|snack|5 pieces|130|parrice 38,urad 12,onion 15,oil 8,salt 1
+Punugulu||snack|8 pieces|110|parrice 28,urad 12,maida 8,oil 14,onion 8,salt 1
+Sambar vada|vada in sambar|breakfast|2 vadas + sambar|280|urad 38,toor 18,onion 15,tomato 15,oil 16,tamarind 3,mas 2,salt 2
+Masala vada|chana dal vada, paruppu vadai|snack|2 pieces|80|chanadal 38,onion 14,oil 12,salt 0.8
+Mysore bonda|mangalore bajji, goli baje|snack|4 pieces|120|maida 42,curd 28,rice 5,oil 14,coconut 3,salt 1
+Mirapakaya bajji|chilli bajji|snack|2 pieces|110|chilli 45,besan 28,oil 13,onion 8,salt 1
+Raw banana bajji|vazhakkai bajji, plantain fritter|snack|4 pieces|100|plantain 50,besan 28,oil 13,salt 0.9
+Pazham pori|ethakka appam, ripe banana fritter|snack|2 pieces|120|banana 75,maida 24,oil 13,sugar 5
+Lemon sevai|idiyappam upma|breakfast|1 plate|200|rice 58,peanut 6,oil 8,limejuice 8,salt 1.1
+Kerala egg roast|mutta roast|meat|2 eggs + masala|180|egg 100,onion 80,tomato 25,coco 10,mas 4,salt 1.4
+Kerala parotta with beef fry|porotta beef|main|1 plate|280|maida 85,beef 95,onion 30,coconut 8,oil 20,coco 6,mas 5,salt 2.6
+Beef ularthiyathu|kerala beef fry|meat|1 katori|150|beef 140,coconut 12,onion 30,coco 9,mas 5,salt 1.5
+Kerala chicken curry|nadan kozhi curry|meat|1 katori|220|chicken 115,coconutmilk 45,onion 45,coco 8,mas 4,salt 1.6
+Chicken stew, Kerala|ishtu|meat|1 bowl|250|chicken 85,coconutmilk 70,potato 40,carrot 20,onion 20,coco 4,salt 1.5
+Vegetable stew, Kerala|ishtu|veg|1 bowl|230|potato 50,carrot 30,peas 25,beans 25,coconutmilk 70,coco 4,salt 1.4
+Kerala fish curry|meen curry, kottayam|meat|1 katori|200|seerfish 110,coconut 15,onion 15,tamarind 4,coco 7,redchilli 4,mas 2,salt 1.7
+Fish molee|meen moilee|meat|1 katori|220|seerfish 110,coconutmilk 70,onion 25,tomato 15,coco 6,salt 1.5
+Meen pollichathu|karimeen pollichathu|meat|1 fish|200|karimeen 160,onion 50,tomato 20,coco 11,mas 4,salt 1.7
+Karimeen fry|pearl spot fry|meat|1 fish|130|karimeen 145,coco 12,mas 4,salt 1.4
+Sardine fry|mathi varuthathu|meat|3 pieces|110|sardine 120,coco 10,mas 3,salt 1.3
+Avial|aviyal|veg|1 katori|180|drumstick 20,yam 25,plantain 25,ashgourd 25,carrot 20,beans 20,coconut 22,curd 20,coco 5,salt 1.2
+Thoran, cabbage|poriyal, cabbage coconut stir fry|veg|1 katori|130|cabbage 120,coconut 14,coco 5,mustardseed 1,salt 1
+Thoran, beans|beans poriyal|veg|1 katori|130|beans 120,coconut 13,coco 5,urad 1,salt 1
+Beetroot poriyal|beetroot thoran|veg|1 katori|130|beet 120,coconut 11,coco 5,salt 1
+Carrot poriyal||veg|1 katori|130|carrot 120,coconut 11,oil 5,urad 1,salt 1
+Olan|ash gourd in coconut milk|veg|1 katori|180|ashgourd 90,lobia 8,coconutmilk 55,coco 4,salt 1.1
+Kaalan|yam plantain yogurt curry|veg|1 katori|180|plantain 45,yam 45,curd 65,coconut 18,coco 5,salt 1.3
+Erissery|pumpkin beans coconut curry|veg|1 katori|180|pumpkin 90,lobia 14,coconut 22,coco 6,salt 1.2
+Kootu, vegetable|poosanikai kootu|veg|1 katori|190|ashgourd 85,moong 14,chanadal 6,coconut 11,oil 4,salt 1.2
+Kadala curry|kerala black chickpea curry|dal|1 katori|200|chana 42,coconut 14,onion 25,coco 7,mas 4,salt 1.4
+Puttu kadala|puttu with kadala curry|breakfast|1 plate|320|rice 62,coconut 26,chana 38,onion 22,coco 6,mas 4,salt 1.8
+Parippu curry|kerala moong dal|dal|1 katori|180|moong 34,coconut 10,ghee 4,salt 1.2
+Pulissery|moru curry, mor kuzhambu|dal|1 katori|180|curd 85,coconut 12,cucumber 30,coco 4,salt 1.2
+Puli inji|inji curry, ginger pickle|side|1 tbsp|20|ginger 7,tamarind 4,jaggery 7,coco 1,salt 0.5
+Vatha kuzhambu|vathal kulambu|dal|1 katori|180|onion 40,tamarind 11,gingelly 11,toor 3,mas 5,jaggery 3,salt 1.7
+Kara kuzhambu|brinjal kulambu, ennai kathirikai|veg|1 katori|180|baingan 80,onion 35,tomato 25,tamarind 8,gingelly 12,mas 5,salt 1.7
+Keerai masiyal|mashed greens|veg|1 katori|150|amaranthleaf 130,moong 8,oil 4,garlic 3,salt 1.1
+Gutti vankaya|andhra stuffed brinjal|veg|2 pieces|170|baingan 120,peanut 11,sesame 4,coconut 5,tamarind 4,oil 13,mas 4,salt 1.4
+Bagara baingan|hyderabadi baingan|veg|1 katori|180|baingan 110,peanut 11,sesame 6,coconutdry 4,onion 25,tamarind 5,oil 14,mas 3,salt 1.4
+Mirchi ka salan||veg|1 katori|170|chilli 65,peanut 13,sesame 7,coconutdry 5,onion 25,tamarind 5,oil 13,mas 3,salt 1.4
+Pappu, tomato|tomato pappu, andhra dal|dal|1 katori|200|toor 36,tomato 55,oil 6,garlic 2,mas 1,salt 1.3
+Gongura pappu|sorrel dal|dal|1 katori|200|toor 34,gongura 50,oil 7,garlic 3,mas 1,salt 1.4
+Gongura mutton||meat|1 katori|220|mutton 125,gongura 55,onion 35,oil 13,mas 4,salt 1.7
+Andhra chicken curry|kodi kura|meat|1 katori|220|chicken 120,onion 45,coconut 8,poppy 3,oil 13,mas 6,salt 1.7
+Chepala pulusu|andhra fish curry|meat|1 katori|220|rohu 115,onion 35,tomato 30,tamarind 9,oil 12,mas 5,salt 1.8
+Royyala iguru|andhra prawn fry|meat|1 katori|150|prawn 130,onion 45,oil 12,mas 4,salt 1.5
+Gongura pachadi|gongura chutney|side|2 tbsp|30|gongura 32,oil 6,redchilli 2,salt 0.8
+Peanut chutney|palli chutney|side|2 tbsp|35|peanut 12,oil 2,tamarind 1,redchilli 1,salt 0.5
+Tomato chutney|thakkali chutney|side|2 tbsp|35|tomato 45,onion 10,oil 4,redchilli 1,salt 0.5
+Idli podi with oil|milagai podi, gunpowder|side|1 tbsp + oil|15|urad 4,chanadal 3,sesame 2,redchilli 1,gingelly 6,salt 0.4
+Curry leaf rice|karuveppilai sadam|rice|1 plate|220|rice 65,curryleaf 8,urad 4,oil 9,peanut 5,salt 1.2
+Tomato rice|thakkali sadam|rice|1 plate|230|rice 62,tomato 65,onion 25,oil 9,mas 2,salt 1.3
+Vangi bath|brinjal rice|rice|1 plate|240|rice 62,baingan 55,peanut 5,oil 11,mas 4,tamarind 2,salt 1.4
+Chitranna|karnataka lemon rice|rice|1 plate|220|rice 65,peanut 9,chanadal 3,oil 9,limejuice 7,coconut 5,salt 1.2
+Mango rice|mavinakayi chitranna|rice|1 plate|230|rice 65,rawmango 28,peanut 8,oil 9,coconut 6,salt 1.2
+Sambar rice|sambar sadam|rice|1 bowl|300|rice 52,toor 24,drumstick 10,carrot 15,onion 20,tomato 20,ghee 8,tamarind 4,mas 3,salt 1.9
+Rasam rice|rasam sadam|rice|1 bowl|300|rice 62,toor 7,tomato 30,tamarind 3,ghee 5,mas 2,salt 1.6
+Curd rice, tempered|thayir sadam, mosaranna, daddojanam|rice|1 bowl|250|rice 48,curd 110,milk 25,oil 4,pomegranate 8,salt 1.1
+Hyderabadi chicken biryani|dum biryani|rice|1 plate|380|rice 88,chicken 115,curd 28,onion 40,ghee 11,oil 9,mas 4,salt 2.6
+Hyderabadi mutton biryani|kachchi gosht biryani|rice|1 plate|380|rice 88,mutton 115,curd 28,onion 40,ghee 11,oil 8,mas 4,salt 2.6
+Ambur biryani|vaniyambadi biryani|rice|1 plate|350|rice 80,mutton 100,onion 35,tomato 30,curd 12,oil 14,mas 4,salt 2.4
+Dindigul biryani|thalappakatti|rice|1 plate|350|rice 80,mutton 95,onion 40,curd 18,oil 13,ghee 4,mas 5,salt 2.4
+Thalassery biryani|malabar chicken biryani|rice|1 plate|350|rice 80,chicken 105,onion 55,ghee 16,cashew 5,raisin 4,curd 10,mas 3,salt 2.3
+Donne biryani|bangalore green biryani|rice|1 plate|350|rice 80,chicken 105,coriander 15,mint 8,onion 30,curd 12,oil 14,mas 3,salt 2.3
+Haleem|hyderabadi haleem, daleem|meat|1 bowl|300|mutton 100,bulgur 30,chanadal 8,urad 5,ghee 18,onion 25,cashew 4,mas 4,salt 2.2
+Chicken chettinad|chettinadu kozhi|meat|1 katori|220|chicken 120,coconut 13,onion 40,tomato 25,oil 13,poppy 2,mas 6,salt 1.7
+Mutton sukka|mutton chukka|meat|1 katori|150|mutton 140,onion 35,oil 12,mas 6,salt 1.6
+Chicken ghee roast|kundapur ghee roast|meat|1 katori|180|chicken 140,ghee 18,curd 18,redchilli 6,tamarind 3,jaggery 2,mas 3,salt 1.7
+Kori rotti|mangalore chicken with crisp rice roti|main|1 plate|350|chicken 105,coconutmilk 50,rice 55,onion 30,coco 8,mas 6,salt 2.3
+Mangalore fish curry|meen gassi|meat|1 katori|200|mackerel 110,coconut 26,tamarind 5,onion 12,coco 5,redchilli 4,mas 2,salt 1.6
+Pandi curry|coorg pork curry|meat|1 katori|200|pork 145,onion 30,garlic 5,oil 4,mas 6,salt 1.7
+Kadambuttu|coorg rice balls|bread|3 pieces|150|rice 58,ghee 2,salt 0.6
+Neer dosa with chicken curry||main|1 plate|350|rice 55,chicken 95,coconutmilk 40,onion 30,coco 9,mas 4,salt 2.2
+Fish fry, Andhra|chepala vepudu|meat|2 pieces|130|rohu 140,rice 5,oil 13,mas 5,salt 1.5
+Prawn fry, Kerala|chemmeen roast|meat|1 katori|140|prawn 140,coconut 8,onion 25,coco 10,mas 4,salt 1.5
+Prawn moilee|chemmeen moilee|meat|1 katori|220|prawn 110,coconutmilk 70,onion 25,coco 6,salt 1.5
+Crab curry|nandu kuzhambu, njandu curry|meat|1 katori|220|crab 120,coconut 18,onion 35,tomato 25,oil 10,mas 5,salt 1.7
+Squid roast|koonthal roast, kanava|meat|1 katori|150|squid 140,onion 40,coco 11,coconut 7,mas 5,salt 1.5
+Mysore pak||sweet|1 piece|46|besan 10,ghee 17,sugar 16
+Dharwad peda||sweet|1 piece|25|khoya 17,sugar 9
+Holige|obbattu, bobbatlu, puran poli southern|sweet|1 piece|80|maida 22,chanadal 18,jaggery 24,ghee 9,coconut 4
+Payasam, rice|paal payasam, ari payasam|sweet|1 bowl|180|milk 210,rice 14,sugar 20,ghee 4,cashew 3
+Payasam, parippu|moong dal payasam, pradhaman|sweet|1 bowl|180|moong 22,jaggery 36,coconutmilk 65,ghee 6,cashew 4
+Ada pradhaman||sweet|1 bowl|180|rice 18,jaggery 36,coconutmilk 80,ghee 6,cashew 4
+Elaneer payasam|tender coconut payasam|sweet|1 bowl|160|milk 90,condensedmilk 28,coconutmilk 32,sugar 6
+Unniyappam|nei appam|sweet|2 pieces|60|rice 20,jaggery 17,banana 10,coco 9,coconut 3
+Adhirasam|ariselu, kajjaya|sweet|1 piece|45|rice 18,jaggery 17,ghee 9,sesame 1
+Pootharekulu|paper sweet|sweet|1 piece|30|rice 9,ghee 6,sugar 12,cashew 2
+Qubani ka meetha|apricot dessert|sweet|1 katori|140|apricotdry 45,sugar 26,cream 15,almond 3
+Banana sheera|sathyanarayana prasadam|sweet|1 katori|130|sooji 26,ghee 17,sugar 26,banana 22,milk 25,cashew 3
+Kerala banana chips|nenthra chips, upperi|snack|1 handful|30|plantain 55,coco 11,salt 0.4
+Ribbon pakoda|ola pakoda, nada thenkuzhal|snack|1 handful|30|rice 12,besan 9,oil 9,salt 0.6
+Nippattu|chekkalu, thattai|snack|2 pieces|35|rice 17,peanut 5,chanadal 3,oil 9,salt 0.6
+Congress kadalebeeja|masala peanut bangalore|snack|1 handful|30|peanut 28,oil 1.5,mas 0.5,salt 0.5
+Sundal, chickpea|kondai kadalai sundal|snack|1 cup|130|kabuli 45,coconut 9,oil 3,salt 0.9
+Panagam|panakam, jaggery drink|drink|1 glass|250|jaggery 26,limejuice 6
+Neer mor|majjige, sambharam, spiced buttermilk|drink|1 glass|250|curd 65,ginger 1,salt 0.9
+Sukku coffee|dry ginger coffee|drink|1 cup|150|jaggery 9,mas 1,coffee 1
+Jigarthanda|madurai cold drink|drink|1 glass|300|milk 160,sugar 22,icecream 45,cornstarch 3
+Badam halwa||sweet|1 katori|60|almond 21,ghee 13,sugar 21,milk 10
+Tirunelveli halwa|wheat halwa|sweet|1 piece|75|atta 14,ghee 16,sugar 32
+@East India
+Aloo posto|potato poppy seed|veg|1 katori|170|potato 120,poppy 15,mus 11,salt 1.2
+Jhinge posto|ridge gourd poppy seed|veg|1 katori|170|turai 140,poppy 14,mus 10,potato 20,salt 1.2
+Shukto|bengali bitter vegetable stew|veg|1 katori|200|karela 15,plantain 25,potato 30,drumstick 15,baingan 25,milk 35,mus 9,mustardseed 3,sugar 2,salt 1.3
+Cholar dal|bengali chana dal with coconut|dal|1 katori|180|chanadal 38,coconut 7,ghee 6,sugar 5,raisin 3,mas 1,salt 1.2
+Musur dal, bengali|masoor dal|dal|1 katori|200|masoor 34,tomato 20,mus 5,mas 0.5,salt 1.2
+Bhaja moong dal|roasted moong dal|dal|1 katori|200|moong 34,peas 15,ghee 6,sugar 2,mas 1,salt 1.2
+Mochar ghonto|banana flower curry|veg|1 katori|160|bananaflower 110,potato 35,coconut 7,mus 9,sugar 2,mas 2,salt 1.2
+Thor ghonto|banana stem curry|veg|1 katori|150|bananastem 130,moong 8,coconut 7,mus 7,salt 1.1
+Potoler dorma|stuffed pointed gourd|veg|2 pieces|160|parwal 110,paneer 25,onion 20,mus 11,raisin 3,mas 2,salt 1.2
+Aloo potol|pointed gourd potato curry|veg|1 katori|170|parwal 90,potato 60,gr 25,mus 10,mas 2,salt 1.2
+Begun bhaja|fried brinjal slices|veg|2 slices|90|baingan 130,mus 15,mas 1,salt 1
+Beguni|brinjal fritter|snack|2 pieces|90|baingan 45,besan 24,mus 13,salt 0.8
+Labra|bengali mixed vegetable|veg|1 katori|180|pumpkin 45,potato 35,baingan 30,mooli 25,cabbage 25,mus 7,mas 2,salt 1.2
+Chorchori|bengali vegetable medley|veg|1 katori|160|pumpkin 40,potato 35,baingan 30,amaranthleaf 40,mus 8,mustardseed 2,salt 1.2
+Dhokar dalna|lentil cake curry|veg|1 katori|200|chanadal 38,potato 30,gr 40,mus 16,mas 3,salt 1.5
+Chhanar dalna|bengali paneer dumpling curry|veg|1 katori|200|paneer 60,potato 45,maida 5,gr 40,mus 12,mas 2,salt 1.4
+Luchi|bengali puri|bread|3 pieces|75|maida 45,ghee 15,salt 0.4
+Luchi aloor dom|luchi with dum aloo|breakfast|4 luchi + aloo|260|maida 58,potato 110,gr 30,ghee 20,mus 8,mas 2,salt 1.9
+Radhaballavi|bengali urad stuffed puri|bread|2 pieces|90|maida 42,urad 13,oil 16,mas 1,salt 0.7
+Koraishutir kochuri|green peas kachori|bread|2 pieces|100|maida 42,peas 35,oil 16,mas 1,salt 0.7
+Macher jhol|bengali fish curry, rohu|meat|1 katori|230|rohu 110,potato 45,tomato 25,mus 12,mas 3,salt 1.5
+Shorshe ilish|hilsa in mustard|meat|1 piece|180|hilsa 115,mustardseed 9,mus 13,chilli 3,salt 1.4
+Ilish bhapa|steamed hilsa|meat|1 piece|160|hilsa 115,mustardseed 7,curd 12,mus 9,coconut 5,salt 1.3
+Ilish bhaja|fried hilsa|meat|1 piece|90|hilsa 105,mus 8,salt 1
+Doi maach|fish in yogurt|meat|1 katori|220|rohu 115,curd 50,onion 25,mus 11,sugar 2,mas 2,salt 1.5
+Bhetki paturi|fish in banana leaf with mustard|meat|1 piece|140|betki 115,mustardseed 7,coconut 9,mus 9,salt 1.2
+Chingri malai curry|prawn coconut curry|meat|1 katori|220|prawn 115,coconutmilk 65,onion 30,mus 9,sugar 2,mas 2,salt 1.5
+Kosha mangsho|bengali slow cooked mutton|meat|1 katori|220|mutton 135,onion 65,curd 18,mus 15,sugar 2,mas 5,salt 1.7
+Mutton jhol|bengali mutton curry with potato|meat|1 bowl|280|mutton 115,potato 60,onion 40,mus 12,mas 4,salt 1.9
+Chicken rezala|kolkata white chicken curry|meat|1 katori|220|chicken 120,curd 45,cashew 7,poppy 3,ghee 12,onion 25,salt 1.6
+Chicken chaap|kolkata chaap|meat|1 piece|200|chicken 140,curd 28,poppy 4,cashew 5,ghee 17,mas 3,salt 1.7
+Dimer dalna|bengali egg potato curry|meat|2 eggs + potato|240|egg 100,potato 60,gr 45,mus 11,mas 3,salt 1.6
+Kolkata biryani|biryani with potato and egg|rice|1 plate|400|rice 85,mutton 95,potato 55,egg 25,curd 18,ghee 16,onion 18,mas 3,salt 2.5
+Egg roll, Kolkata|dimer roll|snack|1 roll|170|maida 52,egg 50,onion 22,oil 14,salt 1.3
+Chicken roll, Kolkata|kathi roll|snack|1 roll|200|maida 52,chicken 65,onion 22,oil 14,mas 2,salt 1.6
+Mughlai paratha|moglai porota|snack|1 piece|220|maida 60,egg 55,muttonm 32,onion 25,oil 24,mas 2,salt 1.8
+Kolkata chowmein|street chow mein|main|1 plate|300|noodles 75,egg 25,cabbage 30,carrot 20,onion 25,oil 16,soysauce 9,salt 1.2
+Phuchka|bengali golgappa|snack|6 pieces|150|atta 16,potato 60,chana 6,oil 8,tamarind 5,mas 2,salt 1.4
+Jhalmuri|masala muri, spicy puffed rice|snack|1 cone|70|puffrice 28,peanut 7,potato 12,onion 10,mus 5,chana 3,salt 0.7
+Ghugni|yellow peas curry|snack|1 bowl|200|peasdry 45,potato 20,coconut 5,gr 40,mus 8,mas 3,salt 1.5
+Telebhaja aloor chop|bengali potato chop|snack|2 pieces|110|potato 85,besan 16,mus 12,mas 1,salt 1
+Vegetable chop|beetroot chop|snack|2 pieces|110|beet 35,potato 45,peanut 5,maida 8,bread 7,oil 12,salt 0.9
+Khichuri, bengali|bhoger khichuri|main|1 plate|350|rice 48,moong 34,potato 40,gobi 25,peas 15,ghee 12,mas 2,salt 2
+Pakhala bhata|fermented rice, panta bhat|main|1 bowl|350|rice 62,curd 25,salt 1.4
+Dalma|odia dal with vegetables|dal|1 katori|220|toor 32,pumpkin 30,plantain 22,baingan 22,arbi 15,coconut 7,ghee 5,mas 2,salt 1.4
+Santula|odia boiled vegetables|veg|1 katori|180|baingan 35,potato 35,pumpkin 35,papayaraw 25,milk 25,oil 4,salt 1.1
+Chhena poda|odia baked cheesecake|sweet|1 slice|80|paneer 45,sugar 26,sooji 4,ghee 3,cashew 3
+Chhena jhili||sweet|2 pieces|80|paneer 26,maida 6,sugar 38,ghee 9
+Arisa pitha|odia rice jaggery cake|sweet|1 piece|45|rice 18,jaggery 17,oil 8,sesame 1
+Chakuli pitha|odia dosa|breakfast|2 pieces|130|rice 42,urad 16,oil 6,salt 0.9
+Machha besara|odia fish mustard curry|meat|1 katori|200|rohu 115,mustardseed 8,tomato 25,mus 11,salt 1.5
+Chungdi malai|odia prawn curry|meat|1 katori|220|prawn 110,coconutmilk 60,onion 30,oil 9,mas 3,salt 1.5
+Champaran mutton|ahuna, handi mutton|meat|1 bowl|250|mutton 145,onion 75,garlic 10,mus 20,mas 6,salt 2
+Bihari kebab||meat|4 pieces|140|muttonm 140,curd 14,papayaraw 8,mus 11,mas 5,salt 1.6
+Aloo chokha|aloo bharta, mashed potato mustard oil|veg|1 katori|150|potato 140,onion 15,mus 7,salt 1.1
+Baingan chokha||veg|1 katori|150|baingan 180,tomato 25,onion 15,mus 6,garlic 2,salt 1.1
+Sattu sharbat|sattu drink|drink|1 glass|250|sattu 30,onion 5,limejuice 5,salt 1
+Dhuska|jharkhand rice lentil fritter|snack|2 pieces|120|rice 35,chanadal 15,urad 6,oil 14,salt 0.9
+Pua, bihari|malpua style|sweet|1 piece|60|maida 18,milk 20,sugar 14,ghee 10,banana 5
+Thekua|khajuria, chhath prasad|sweet|2 pieces|50|atta 24,jaggery 14,ghee 11,coconutdry 2
+Khaja|silao khaja|sweet|1 piece|44|maida 15,ghee 11,sugar 16
+Tilkut|gaya til sweet|sweet|1 piece|30|sesame 15,sugar 15
+Rajbhog|kesar rasgulla|sweet|1 piece|80|paneer 28,sugar 24,almond 2
+Cham cham|chomchom|sweet|1 piece|60|paneer 22,sugar 22,khoya 4
+Pantua|ledikeni, kala jamun|sweet|1 piece|60|paneer 12,khoya 12,maida 4,sugar 20,ghee 8
+Langcha||sweet|1 piece|60|paneer 12,khoya 11,maida 5,sugar 20,ghee 8
+Patishapta|bengali crepe with coconut|sweet|1 piece|80|rice 9,maida 9,coconut 15,jaggery 13,khoya 7,ghee 4
+Nolen gur payesh|date jaggery rice pudding|sweet|1 bowl|180|milk 240,rice 14,jaggery 24,cashew 3,raisin 3
+Nolen gurer sandesh|date palm jaggery sandesh|sweet|1 piece|30|paneer 20,jaggery 9
+Jol bhora sandesh||sweet|1 piece|45|paneer 28,sugar 14,rosesyrup 3
+Aam pora shorbot|roasted mango drink|drink|1 glass|250|rawmango 60,sugar 22,salt 0.9
+Tomato chutney, bengali|khejur aamsotto chutney|side|2 tbsp|50|tomato 50,sugar 13,datesdry 7,raisin 3,salt 0.3
+@Northeast India
+Masor tenga|assamese sour fish curry|meat|1 katori|230|rohu 115,tomato 60,lauki 30,mus 9,limejuice 4,mas 1,salt 1.4
+Khar|assamese alkaline papaya dish|veg|1 katori|180|papayaraw 130,moong 10,mus 6,salt 1.2
+Aloo pitika|assamese mashed potato|veg|1 katori|150|potato 140,onion 15,mus 6,chilli 2,salt 1.1
+Ou tenga dal|elephant apple dal|dal|1 katori|200|masoor 34,rawmango 25,mus 5,mas 1,salt 1.2
+Duck curry with ash gourd|haah kumura|meat|1 katori|230|duck 115,ashgourd 70,onion 30,mus 8,mas 4,salt 1.6
+Assamese pork with bamboo shoot|gahori khorisa|meat|1 katori|200|pork 130,bamboo 45,onion 20,mus 4,mas 1,salt 1.5
+Luchi, Assamese with aloo||breakfast|3 pieces + aloo|220|maida 45,potato 90,oil 21,mas 1,salt 1.5
+Til pitha|assamese sesame rice roll|sweet|2 pieces|50|rice 24,sesame 11,jaggery 13
+Narikol laru|coconut laddu, nariyal ladoo|sweet|2 pieces|40|coconut 26,sugar 18
+Jolpan|chira doi gur, flattened rice with curd|breakfast|1 bowl|250|poha 45,curd 130,jaggery 22
+Smoked pork with axone|naga pork akhuni|meat|1 katori|200|pork 140,soy 7,chilli 4,garlic 4,salt 1.7
+Naga bamboo shoot pork||meat|1 katori|200|pork 135,bamboo 50,chilli 4,ginger 3,salt 1.6
+Galho|naga rice stew|main|1 bowl|350|rice 48,pork 40,spinach 50,soy 4,ginger 3,salt 1.7
+Eromba|manipuri mashed vegetable with fish|veg|1 katori|180|potato 80,beans 30,dryfish 6,chilli 4,bamboo 15,salt 1.2
+Chamthong|kangshoi, manipuri vegetable stew|veg|1 bowl|250|potato 35,pumpkin 40,peas 20,amaranthleaf 30,onion 20,dryfish 5,salt 1.4
+Singju|manipuri salad|side|1 katori|120|cabbage 55,lotus 25,besan 7,dryfish 4,chilli 2,salt 0.9
+Chak-hao kheer|manipuri black rice pudding|sweet|1 bowl|180|brownrice 26,milk 200,sugar 20,cashew 3
+Jadoh|khasi rice with pork|rice|1 plate|300|rice 72,pork 75,onion 25,ginger 4,oil 6,mas 1,salt 1.8
+Dohneiiong|khasi pork in black sesame|meat|1 katori|200|pork 130,sesame 13,onion 30,ginger 4,mus 4,salt 1.5
+Tungrymbai|fermented soybean khasi|side|2 tbsp|50|soy 14,sesame 4,onion 10,mus 4,salt 0.6
+Bai|mizo vegetable stew|veg|1 bowl|250|pumpkin 40,beans 30,spinach 60,bamboo 25,pork 20,salt 1.3
+Vawksa rep|mizo smoked pork|meat|1 katori|150|pork 140,onion 20,spinach 25,oil 4,salt 1.5
+Mui borok berma|tripuri fermented fish stew|veg|1 katori|200|dryfish 9,potato 40,bamboo 35,baingan 40,chilli 3,salt 1.1
+Thukpa, chicken|noodle soup sikkim tibet|main|1 bowl|450|noodles 60,chicken 55,carrot 20,cabbage 25,spinach 15,oil 7,garlic 3,salt 2.4
+Thukpa, vegetable||main|1 bowl|450|noodles 62,carrot 25,cabbage 30,spinach 20,beans 20,oil 7,garlic 3,salt 2.3
+Thenthuk|hand pulled noodle soup|main|1 bowl|450|maida 60,mutton 45,mooli 30,spinach 25,oil 6,salt 2.3
+Momos, pork (6 pc)|pork dumplings|snack|6 pieces|180|maida 45,pork 65,onion 25,oil 3,salt 1.4
+Momos, fried chicken (6 pc)|fried dumplings|snack|6 pieces|180|maida 45,chicken 60,onion 20,oil 16,salt 1.4
+Phagshapa|sikkimese pork with radish|meat|1 katori|200|pork 130,mooli 60,redchilli 4,salt 1.4
+Gundruk soup|fermented greens soup|veg|1 bowl|250|mustardleaf 55,potato 30,tomato 25,oil 5,soy 4,salt 1.4
+Sel roti|nepali rice doughnut|sweet|1 piece|70|rice 34,ghee 13,sugar 12,milk 8
+Tingmo|tibetan steamed bun|bread|2 pieces|120|maida 68,oil 2,sugar 2,salt 0.7
+Shapta|tibetan stir fried beef|meat|1 katori|160|beef 120,onion 35,capsicum 20,oil 10,soysauce 6,salt 1
+Butter tea|po cha, gur gur chai, ladakh|drink|1 cup|200|butter 9,milk 25,tea 2,salt 0.7
+Skyu|ladakhi pasta stew|main|1 bowl|400|atta 58,potato 45,carrot 30,mooli 25,mutton 35,oil 6,salt 2
+@Pakistan
+Chicken karahi|kadhai, lahori karahi|meat|1 plate|250|chicken 150,tomato 90,oil 18,ginger 4,chilli 5,mas 3,salt 1.8
+Peshawari karahi, mutton|namkeen karahi|meat|1 plate|250|mutton 155,tomato 65,ghee 16,chilli 4,salt 1.8
+Chapli kebab|peshawari kebab|meat|1 piece|120|beefmince 95,onion 18,tomato 14,maize 8,egg 6,oil 10,mas 4,salt 1.3
+Seekh kebab, beef||meat|2 pieces|120|beefmince 125,onion 15,oil 3,mas 4,salt 1.4
+Sindhi biryani||rice|1 plate|380|rice 85,mutton 100,potato 40,tomato 30,curd 22,oil 18,onion 28,mas 5,salt 2.7
+Karachi biryani|student biryani, chicken|rice|1 plate|380|rice 88,chicken 110,potato 35,tomato 25,curd 22,oil 18,mas 5,salt 2.7
+Yakhni pulao|pakistani pulao|rice|1 plate|350|rice 85,mutton 90,onion 28,ghee 14,curd 10,mas 2,salt 2.3
+Kabuli pulao|afghan pulao, qabili|rice|1 plate|380|rice 88,mutton 95,carrot 30,raisin 15,almond 6,oil 15,sugar 4,mas 2,salt 2.2
+Paya|siri paye, trotters|meat|1 bowl|300|mutton 105,onion 25,curd 12,oil 11,mas 4,salt 2.1
+Halwa puri|halwa poori breakfast|breakfast|1 plate|380|maida 70,oil 28,sooji 26,ghee 15,sugar 26,kabuli 25,potato 40,mas 3,salt 2.2
+Aloo gosht|mutton potato curry|meat|1 bowl|280|mutton 105,potato 75,gr 50,oil 13,mas 4,salt 1.9
+Aloo keema||meat|1 katori|220|beefmince 85,potato 65,gr 45,oil 7,mas 3,salt 1.6
+Haleem, Pakistani|daleem|meat|1 bowl|300|beef 80,bulgur 24,chanadal 12,masoor 8,moong 6,rice 5,oil 14,onion 22,mas 4,salt 2.2
+Balochi sajji, chicken|chicken sajji|meat|1/4 chicken|200|chicken 215,oil 5,mas 2,salt 2
+Kata-kat|taka tak|meat|1 plate|220|goatliver 60,mutton 65,gr 60,butter 14,mas 4,salt 1.8
+Chicken handi, boneless|white handi|meat|1 katori|230|chicken 120,cream 26,curd 25,tomato 35,oil 11,mas 3,salt 1.7
+Reshmi kebab, chicken||meat|2 pieces|120|chicken 125,cream 9,egg 6,oil 5,mas 2,salt 1.2
+Bun kebab|anday wala burger|snack|1 bun|190|bun 60,chanadal 14,beefmince 26,egg 30,onion 12,oil 11,chutney 8,mas 1,salt 1.2
+Daal chawal, Karachi||main|1 plate|380|masoor 24,moong 18,rice 70,oil 10,onion 15,mas 2,salt 2.1
+Khichra|bohra khichda|main|1 bowl|300|mutton 75,bulgur 30,chanadal 8,masoor 6,rice 8,ghee 12,onion 18,mas 3,salt 2.1
+Roghni naan||bread|1 piece|130|maida 85,milk 15,curd 10,ghee 7,sesame 2,sugar 3,salt 1.1
+Sheermal|saffron milk bread|bread|1 piece|110|maida 62,milk 25,ghee 13,sugar 9,salt 0.6
+Taftan||bread|1 piece|110|maida 66,milk 20,curd 10,ghee 8,egg 5,sugar 4,salt 0.8
+Peshawari naan|sweet stuffed naan|bread|1 piece|140|maida 65,coconutdry 9,raisin 13,almond 8,butter 8,sugar 6,salt 0.8
+Zarda|sweet yellow rice|sweet|1 katori|160|rice 40,sugar 34,ghee 13,almond 4,raisin 5,coconutdry 2
+Sheer khurma|eid vermicelli|sweet|1 bowl|200|milk 200,vermicelli 14,sugar 15,datesdry 12,almond 5,pista 3,ghee 6
+Gajrela|carrot rice pudding|sweet|1 bowl|180|carrot 70,milk 190,rice 8,sugar 20,almond 3
+Sohan halwa|multani|sweet|1 piece|35|atta 6,ghee 10,sugar 16,almond 4
+Kashmiri chai, Pakistani|gulabi chai|drink|1 cup|200|milk 150,sugar 10,pista 2,tea 2
+Rooh afza milk|dodh rooh afza|drink|1 glass|250|milk 215,rosesyrup 28
+@Afghanistan
+Mantu|afghan dumplings with yogurt|main|8 pieces|280|maida 58,beefmince 70,onion 40,curd 45,masoor 8,oil 6,mas 2,salt 1.8
+Aushak|afghan leek dumplings|main|8 pieces|280|maida 58,onionstalk 60,curd 50,beefmince 28,oil 8,mas 2,salt 1.8
+Bolani|afghan stuffed flatbread|snack|1 piece|160|maida 60,potato 65,onionstalk 15,oil 13,salt 1.3
+Chopan kebab|afghan lamb kebab|meat|1 skewer|150|lamb 175,oil 3,salt 1.6
+Borani banjan|afghan eggplant yogurt|veg|1 katori|180|baingan 130,tomato 35,curd 38,oil 15,garlic 3,salt 1.2
+Afghan naan|noni|bread|1/2 piece|120|atta 45,maida 38,oil 2,sesame 1,salt 0.9
+@Bangladesh
+Kacchi biryani|old dhaka biryani|rice|1 plate|400|rice 90,mutton 120,potato 45,curd 28,ghee 18,milk 15,onion 18,mas 4,salt 2.6
+Tehari, beef|dhaka tehari|rice|1 plate|350|rice 80,beef 90,mus 16,onion 28,curd 14,mas 3,salt 2.2
+Morog polao|chicken pulao|rice|1 plate|370|rice 82,chicken 115,ghee 16,curd 22,onion 28,milk 15,mas 2,salt 2.3
+Bhuna khichuri||main|1 plate|350|rice 55,moong 32,beef 45,ghee 9,mus 6,onion 25,mas 3,salt 2.1
+Bhuna gosht, beef|beef bhuna|meat|1 katori|200|beef 135,onion 55,mus 13,mas 6,salt 1.7
+Kala bhuna|chittagong black beef|meat|1 katori|180|beef 150,onion 50,mus 16,mas 7,salt 1.8
+Mezban beef|mezbani|meat|1 katori|220|beef 140,onion 45,mus 14,poppy 3,mas 7,salt 1.8
+Panta ilish|fermented rice with fried hilsa|main|1 plate|420|rice 70,hilsa 90,mus 8,onion 15,chilli 3,salt 2
+Aloo bhorta|mashed potato bangladeshi|veg|1 katori|150|potato 140,onion 16,mus 7,redchilli 1,salt 1.1
+Begun bhorta|smoky mashed brinjal|veg|1 katori|150|baingan 190,onion 16,mus 7,chilli 2,salt 1.1
+Shutki bhorta|dried fish mash|side|2 tbsp|50|dryfish 17,onion 20,mus 7,garlic 4,redchilli 1.5,salt 0.3
+Dal bhorta|mashed lentil|side|1 katori|120|masoor 32,onion 14,mus 6,chilli 1,salt 0.9
+Chingri bhorta|prawn mash|side|2 tbsp|60|prawn 50,onion 14,mus 6,chilli 1,salt 0.6
+Rui macher kalia|rohu kalia|meat|1 katori|220|rohu 120,onion 40,curd 15,oil 14,mas 4,salt 1.6
+Ilish polao|hilsa pulao|rice|1 plate|350|rice 78,hilsa 95,onion 28,coconutmilk 22,mus 8,salt 2
+Chicken roast, Bangladeshi|biye bari roast|meat|1 piece|220|chicken 150,onion 45,curd 25,ghee 16,poppy 3,cashew 4,sugar 4,mas 2,salt 1.7
+Bakarkhani||bread|1 piece|50|maida 30,ghee 11,salt 0.5
+Chotpoti||snack|1 bowl|220|peasdry 38,potato 45,egg 14,onion 14,tamarind 6,mas 3,salt 1.6
+Haleem, Dhaka||meat|1 bowl|280|beef 65,bulgur 20,masoor 10,moong 8,chanadal 8,oil 12,onion 20,mas 4,salt 2
+Bhapa pitha|steamed rice cake|sweet|1 piece|90|rice 34,jaggery 16,coconut 14
+Chitoi pitha||bread|2 pieces|100|rice 45,salt 0.4
+Bogurar doi|bogra sweet curd, mishti doi|sweet|1 katori|120|milk 200,sugar 16
+Borhani|spiced yogurt drink|drink|1 glass|250|curd 135,mint 5,mustardseed 1,sugar 5,salt 1.1
+@Nepal & Bhutan
+Dal bhat tarkari|nepali thali|main|1 plate|500|rice 85,masoor 32,potato 50,gobi 40,mustardleaf 40,mus 12,gr 25,mas 3,salt 2.8
+Nepali momo, buff (10 pc)|buffalo momo|main|10 pieces|250|maida 62,beef 95,onion 32,oil 8,mas 2,salt 1.9
+Jhol momo|momo in soup|main|10 pieces + jhol|400|maida 60,chicken 90,onion 28,tomato 50,sesame 6,soy 3,oil 7,mas 2,salt 2.4
+C momo|chilli momo|snack|10 pieces|300|maida 60,chicken 85,onion 35,capsicum 25,ketchup 25,oil 16,salt 2.1
+Dhindo|buckwheat or millet mash|main|1 plate|250|kuttu 40,ragi 25,salt 0.3
+Gundruk ko jhol||veg|1 bowl|230|mustardleaf 60,potato 25,tomato 25,mus 6,soy 4,salt 1.4
+Kwati|nine bean soup|dal|1 bowl|300|moongw 9,urad 7,chana 9,peasdry 8,lobia 8,rajma 8,soy 5,oil 8,onion 18,mas 3,salt 1.8
+Chatamari|newari rice crepe|snack|1 piece|160|rice 40,egg 40,beefmince 25,onion 14,oil 7,salt 1.1
+Bara|woh, newari lentil patty|snack|2 pieces|120|urad 45,oil 9,ginger 2,salt 0.8
+Choila|newari spiced grilled meat|meat|1 katori|140|beef 135,mus 12,garlic 4,ginger 3,mas 3,salt 1.5
+Sukuti|nepali dried meat|snack|1 small plate|60|beef 125,mus 5,onion 12,salt 1.2
+Samay baji|newari feast plate|main|1 plate|350|poha 50,beef 70,egg 40,soy 12,potato 45,mus 13,garlic 4,mas 3,salt 2.3
+Aloo tama|potato bamboo shoot bean curry|veg|1 bowl|250|potato 60,bamboo 45,lobia 18,mus 8,tomato 20,mas 2,salt 1.5
+Aloo achar, nepali|sesame potato salad|side|1 katori|150|potato 115,sesame 9,mus 6,limejuice 4,chilli 2,salt 1
+Yomari|newari sweet dumpling|sweet|2 pieces|120|rice 45,jaggery 24,sesame 13
+Juju dhau|king curd, bhaktapur|sweet|1 cup|150|bufmilk 170,sugar 13
+Ema datshi|bhutanese chilli cheese|veg|1 katori|200|chilli 95,feta 50,butter 9,onion 20,tomato 15,garlic 3,salt 0.4
+Kewa datshi|bhutanese potato cheese|veg|1 katori|200|potato 125,feta 45,butter 9,chilli 8,salt 0.4
+Shamu datshi|bhutanese mushroom cheese|veg|1 katori|200|mushroom 115,feta 45,butter 9,chilli 8,salt 0.4
+Phaksha paa|bhutanese pork with chillies|meat|1 katori|200|pork 130,mooli 45,redchilli 5,butter 3,salt 1.5
+Jasha maru|bhutanese spicy chicken stew|meat|1 bowl|250|chicken 125,tomato 40,onion 28,chilli 8,oil 6,ginger 3,salt 1.7
+Red rice, Bhutanese|cooked red rice|rice|1 cup|180|brownrice 62
+@Sri Lanka & Maldives
+Rice and curry, Sri Lankan|bath curry plate|main|1 plate|500|parrice 85,masoor 26,chicken 60,beans 40,baingan 40,coconutmilk 60,coconut 14,coco 9,mas 6,salt 3
+Kottu roti, chicken|kothu parotta|main|1 plate|350|maida 85,chicken 65,egg 35,cabbage 28,carrot 20,onion 28,oil 22,mas 4,salt 2.5
+Hoppers|appa, plain hopper|breakfast|2 pieces|120|rice 45,coconutmilk 28,coco 3,sugar 2,salt 0.6
+Egg hopper|biththara appa|breakfast|1 piece|110|rice 24,coconutmilk 15,egg 48,coco 2,salt 0.6
+String hoppers with kiri hodi|indi appa|breakfast|6 pieces + gravy|300|rice 72,coconutmilk 55,onion 12,coco 2,mas 1,salt 1.6
+Pol roti|coconut flatbread|bread|1 piece|90|maida 42,coconut 24,onion 7,oil 2,salt 0.7
+Pol sambol|coconut relish|side|2 tbsp|40|coconut 26,onion 7,redchilli 1.5,dryfish 1.5,limejuice 3,salt 0.5
+Seeni sambol|caramelised onion relish|side|2 tbsp|40|onion 62,coco 6,sugar 5,tamarind 2,dryfish 2,redchilli 1,salt 0.5
+Parippu, Sri Lankan|dhal curry|dal|1 katori|200|masoor 38,coconutmilk 38,onion 14,coco 4,mas 1,salt 1.3
+Fish ambul thiyal|sour fish curry|meat|1 katori|150|tuna 140,tamarind 9,coco 3,mas 4,salt 1.6
+Jaffna crab curry||meat|1 katori|230|crab 130,coconutmilk 40,onion 28,coco 8,tamarind 4,mas 6,salt 1.8
+Black pork curry, Sri Lankan|kalu pol pork|meat|1 katori|200|pork 135,onion 28,coconutdry 6,tamarind 3,coco 4,mas 7,salt 1.7
+Polos curry|young jackfruit curry|veg|1 katori|200|jackfruitraw 135,coconutmilk 45,onion 18,coco 6,mas 4,salt 1.3
+Wambatu moju|brinjal pickle|side|1 katori|90|baingan 95,oil 15,onion 18,sugar 7,mustardseed 2,salt 0.9
+Gotukola sambol|pennywort salad|side|1 katori|80|coriander 45,coconut 14,onion 11,limejuice 5,salt 0.5
+Kiribath|milk rice|breakfast|2 pieces|200|rice 58,coconutmilk 62,salt 1
+Lamprais|dutch burgher rice parcel|main|1 parcel|450|parrice 88,chicken 55,beef 32,baingan 35,egg 28,plantain 20,coconutmilk 32,oil 22,mas 6,salt 3
+Watalappan|coconut jaggery custard|sweet|1 slice|110|egg 32,jaggery 38,coconutmilk 40,cashew 4
+Kokis|sri lankan crisp cookie|snack|2 pieces|35|rice 17,coconutmilk 9,coco 8,salt 0.2
+Mas huni|maldivian tuna coconut breakfast|breakfast|1 bowl|150|tuna 65,coconut 38,onion 28,limejuice 5,chilli 2,salt 0.7
+Garudhiya|maldivian fish broth|meat|1 bowl|300|tuna 95,onion 12,limejuice 5,chilli 2,salt 1.7
+Roshi|maldivian flatbread|bread|2 pieces|100|maida 68,oil 7,salt 0.7
+Bajiya|maldivian fish samosa|snack|2 pieces|100|maida 36,tuna 38,coconut 9,onion 14,oil 12,salt 0.8

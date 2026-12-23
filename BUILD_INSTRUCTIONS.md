@@ -1,6 +1,6 @@
-# Build Instructions for Tiffin Nutrition Tracker
+# Build Instructions for Thali Nutrition Tracker
 
-This guide covers building Tiffin as a web app, iOS app, or Android app.
+This guide covers building Thali as a web app, iOS app, or Android app.
 
 ## Prerequisites
 

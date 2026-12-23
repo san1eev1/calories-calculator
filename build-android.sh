@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "🤖 Tiffin Android App Builder"
+echo "🤖 Thali Android App Builder"
 echo "============================="
 echo ""
 
