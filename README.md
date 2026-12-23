@@ -1,6 +1,6 @@
 # Thali
 
-A private food diary for the cooking of the Indian subcontinent and beyond. 1,344 foods, 45 nutrients,
+A private food diary for the cooking of the Indian subcontinent and beyond. 1,355 foods and dishes, 8,900 packaged products, 49 nutrients,
 workouts, water, weight and fasting. No account, no server, works offline. (Formerly "Tiffin"; the storage key and app id keep the old name so
 existing diaries and installs carry on.)
 
@@ -25,8 +25,14 @@ second time the app is opened.
 - **Apple Health** can't be read by a web app. An Apple Shortcut copies the day's active energy and the app pastes it.
   It replaces logged workouts for that day, less the movement the activity level already assumes.
 - **Target date** comes from the last five weeks of weigh-ins (4 or more across 14 days), otherwise from the calorie target.
-- **AI food search** calls Gemini or Claude straight from the phone with the user's own key. The key has its own
-  storage slot, outside the diary and its backups. Only the food's name is sent. Answers are range-checked before use.
+- **Energy out** is BMR (Mifflin-St Jeor) + NEAT + TEF + exercise. The activity multipliers include about 10% for TEF, so
+  NEAT is what is left without it, and TEF is then worked out from the day's food (protein 25%, carbs 8%, fat 2%).
+  With 14 logged days and 4 weigh-ins, the app also measures the real figure from intake and weight change.
+- **Sets** with weight, reps and effort (1-10) use time under load plus rest, a MET scaled by effort, and the
+  mechanical work of the lift at 22% efficiency.
+- **AI food search** calls Gemini or Claude straight from the phone with the user's own key, with web search on. "From a
+  label" is shown only if the search returned that page. The key has its own storage slot, outside the diary and its
+  backups. The food's name, or a label photo the user takes, is all that is sent.
 
 ## Layout
 
@@ -35,7 +41,7 @@ second time the app is opened.
 | `shell.html` `app.css` `app.js` | The app: vanilla JS, one file each, no framework |
 | `web/` | Service worker, manifest, icons, font, barcode decoder |
 | `data/` | Food sources: lab tables, recipes, the original 332 foods |
-| `food_db.json` | Generated from `data/`. Don't edit by hand |
+| `food_db.json` `products.json` | Generated. Don't edit by hand |
 | `docs/` | The built app that GitHub Pages serves. Generated |
 | `ios/` `android/` | Capacitor projects wrapping `dist/` |
 
@@ -43,6 +49,7 @@ second time the app is opened.
 
 ```bash
 npm run foods       # data/ -> food_db.json, with sanity checks
+                    # packaged products: see the top of scripts/build_products.mjs
 npm run build       # -> dist/
 npm run build:web   # -> docs/   run this before committing, or the live app won't change
 npm test            # search, data, backups, then every flow in Chromium at five screen sizes
@@ -66,9 +73,13 @@ Every food in the app shows one of these:
 
 - **Lab-measured** (274): raw ingredients from the Indian Food Composition Tables 2017, National Institute of
   Nutrition, Hyderabad, via [`@ifct2017/compositions`](https://www.npmjs.com/package/@ifct2017/compositions) (MIT).
-- **Calculated** (842): dishes summed from a typical recipe, with standard vitamin losses for cooking. Ingredients
+- **Calculated** (944): dishes summed from a typical recipe, with standard vitamin losses for cooking. Ingredients
   the tables lack (sugar, sauces, cheese, pasta and so on) use general reference values.
-- **Estimated** (228): the remaining original foods, mostly packaged products and snacks.
+- **From the label** (8,900 packaged products sold in India): [Open Food Facts](https://world.openfoodfacts.org),
+  Open Database License 1.0, from its published data file. `offFood()` in `app.js` checks each one: the label must be
+  complete, its calories must agree with its protein, carbs and fat, and the total must be plausible for that kind of
+  food. About two thirds of the entries fail, nearly all for having no nutrition typed in. The same checks run on live lookups.
+- **Reference** (126): everyday foods the tables lack.
 
 The tables don't measure B12, choline, iodine or creatine, so those are set per food group and are the least certain.
 

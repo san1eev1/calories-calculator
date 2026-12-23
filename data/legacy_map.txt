@@ -10,15 +10,15 @@ idli|South India|Breakfast|v|parrice 11.5,urad 4.5,salt 0.35|idly, idlee
 rava-idli|South India|Breakfast|v|sooji 14,curd 14,oil 2,cashew 0.7,salt 0.4|
 dosa-plain|South India|Breakfast|v|parrice 27,urad 8,oil 4,salt 0.6|sada dosa, dosai, thosai
 uttapam|South India|Breakfast|v|parrice 28,urad 9,onion 20,oil 4,salt 0.8|oothappam, uthappam
-poha|West India|Breakfast|v||aval, chivda, flattened rice, pohe
-upma|South India|Breakfast|v||uppuma, uppittu
-khichdi|Pan-India|Rice|v||khichri, moong dal khichdi
-vegetable-pulao|North India|Rice|v||veg pulav, pilaf
-chicken-biryani|Pan-India|Rice|n||biriyani, briyani
-vegetable-biryani|Pan-India|Rice|v||veg biriyani
-curd-rice|South India|Rice|v||thayir sadam, dahi chawal
-sabudana-khichdi|West India|Breakfast|v||sago
-bisi-bele-bath|South India|Rice|v||bisibele bhath
+poha|West India|Breakfast|v|poha 45,onion 25,potato 15,peanut 6,oil 7,mas 0.5,salt 1|aval, chivda, flattened rice, pohe
+upma|South India|Breakfast|v|sooji 45,onion 25,carrot 10,peas 10,oil 9,cashew 3,salt 1.3|uppuma, uppittu
+khichdi|Pan-India|Rice|v|rice 35,moong 25,ghee 5,mas 1,salt 1.5|khichri, moong dal khichdi
+vegetable-pulao|North India|Rice|v|rice 55,peas 15,carrot 15,beans 15,onion 15,oil 8,mas 1,salt 1.3|veg pulav, pilaf
+chicken-biryani|Pan-India|Rice|n|rice 70,chicken 110,onion 35,curd 20,oil 9,ghee 4,mas 3,salt 2|biriyani, briyani
+vegetable-biryani|Pan-India|Rice|v|rice 75,potato 30,carrot 25,beans 20,peas 15,onion 35,curd 20,oil 10,ghee 4,mas 3,salt 2|veg biriyani
+curd-rice|South India|Rice|v|rice 35,curd 100,milk 20,oil 3,salt 1|thayir sadam, dahi chawal
+sabudana-khichdi|West India|Breakfast|v|sabudana 45,potato 30,peanut 15,ghee 6,salt 0.8|sago
+bisi-bele-bath|South India|Rice|v|rice 35,toor 20,carrot 15,beans 15,peas 10,ghee 6,oil 2,tamarind 3,mas 4,cashew 3,salt 1.6|bisibele bhath
 dal-tadka-toor|North India|Dals|v|toor 30,gr 25,ghee 5,mas 1.5,salt 1.3|arhar dal, tarka dal, yellow dal, tuvar
 moong-dal|North India|Dals|v|moong 30,gr 20,oil 4.5,mas 1.5,salt 1.3|mung dal, dhuli moong
 dal-makhani|North India|Dals|v|uradw 30,rajma 8,gr 35,butter 9,cream 10,mas 2,salt 1.3|maa ki dal, black dal
@@ -39,45 +39,45 @@ aloo-gobi|North India|Vegetables|v|potato 70,gobi 85,gr 25,oil 8,mas 2,salt 1.2|
 baingan-bharta|North India|Vegetables|v|baingan 180,gr 50,oil 8,mas 2,salt 1.2|roasted eggplant, brinjal bharta
 bhindi-masala|North India|Vegetables|v|okra 130,gr 40,oil 9,mas 2,salt 1.2|okra, ladies finger, bhindi fry
 mixed-vegetable-curry|Pan-India|Vegetables|v|potato 40,carrot 30,beans 30,peas 25,gobi 30,gr 40,oil 8,mas 2,salt 1.3|mix veg sabzi
-samosa|North India|Snacks|v||singara, sambosa
-pakora-mixed-vegetable|North India|Snacks|v||pakoda, bhajiya, bhaji, bajji
-vada-medu|South India|Snacks|v||medu vada, ulundu vadai, garelu, uddina vade
-dhokla|West India|Snacks|v||dokla
-vada-pav|West India|Snacks|v||wada pav, vada pao
-pav-bhaji|West India|Meals|v||pao bhaji
-chole-bhature|North India|Meals|v||chhole bhature, bhatura
-puri|North India|Breads|v||poori
-papad-roasted|Pan-India|Sides|v||appalam, papadum, pappadam
-bhel-puri|West India|Snacks|v||bhelpuri
-pani-puri-6-pieces|Pan-India|Snacks|v||golgappa, gol gappe, puchka
-kachori|North India|Snacks|v||kachauri
-momos-vegetable-6-pc|Northeast India|Snacks|v||dumplings, veg momo
-momos-chicken-6-pc|Northeast India|Snacks|n||dumplings, chicken momo
-gulab-jamun|North India|Sweets|v||gulaab jaman
-jalebi|North India|Sweets|v||jilapi
-rasgulla|East India|Sweets|v||rosogolla, rasagola
-besan-ladoo|North India|Sweets|v||laddu, laddoo
-kaju-barfi|North India|Sweets|v||kaju katli, burfi
-gajar-ka-halwa|North India|Sweets|v||carrot halwa, gajrela
-kheer|Pan-India|Sweets|v||rice pudding, payasam
-shrikhand|West India|Sweets|v||
+samosa|North India|Snacks|v|maida 32,potato 45,peas 8,oil 14,mas 1,salt 0.9|singara, sambosa
+pakora-mixed-vegetable|North India|Snacks|v|besan 32,onion 35,potato 20,oil 16,mas 1,salt 1|pakoda, bhajiya, bhaji, bajji
+vada-medu|South India|Snacks|v|uradw 22,oil 7,onion 4,salt 0.5|medu vada, ulundu vadai, garelu, uddina vade
+dhokla|West India|Snacks|v|besan 28,curd 15,oil 4,sugar 3,mustardseed 0.5,salt 0.9|dokla
+vada-pav|West India|Snacks|v|bun 55,potato 60,besan 14,oil 12,chutney 8,mas 1,salt 1|wada pav, vada pao
+pav-bhaji|West India|Meals|v|bun 90,potato 90,gobi 30,peas 20,tomato 50,onion 25,butter 14,oil 3,mas 3,salt 1.8|pao bhaji
+chole-bhature|North India|Meals|v|maida 80,curd 12,oil 24,kabuli 45,gr 60,mas 4,salt 2.6|chhole bhature, bhatura
+puri|North India|Breads|v|atta 20,oil 5,salt 0.2|poori
+papad-roasted|Pan-India|Sides|v|papad 10|appalam, papadum, pappadam
+bhel-puri|West India|Snacks|v|puffrice 25,sev 15,potato 35,onion 20,tomato 20,chutney 20,peanut 5,salt 0.3|bhelpuri
+pani-puri-6-pieces|Pan-India|Snacks|v|maida 10,sooji 15,oil 8,potato 30,chana 6,chutney 15,salt 0.8|golgappa, gol gappe, puchka
+kachori|North India|Snacks|v|maida 28,moong 10,oil 13,mas 1,salt 0.7|kachauri
+momos-vegetable-6-pc|Northeast India|Snacks|v|maida 45,cabbage 50,carrot 25,onion 15,oil 4,salt 1|dumplings, veg momo
+momos-chicken-6-pc|Northeast India|Snacks|n|maida 42,chicken 70,onion 20,cabbage 15,oil 3,salt 1|dumplings, chicken momo
+gulab-jamun|North India|Sweets|v|khoya 12,maida 4,ghee 4.5,sugar 14|gulaab jaman
+jalebi|North India|Sweets|v|maida 8,ghee 4,sugar 13|jilapi
+rasgulla|East India|Sweets|v|paneer 10,sugar 13|rosogolla, rasagola
+besan-ladoo|North India|Sweets|v|besan 11,ghee 7.5,sugar 10|laddu, laddoo
+kaju-barfi|North India|Sweets|v|cashew 10,sugar 8|kaju katli, burfi
+gajar-ka-halwa|North India|Sweets|v|carrot 110,milk 90,sugar 13,ghee 7,cashew 3,khoya 5|carrot halwa, gajrela
+kheer|Pan-India|Sweets|v|rice 9,milk 150,sugar 15,cashew 2,raisin 3|rice pudding, payasam
+shrikhand|West India|Sweets|v|hungcurd 72,sugar 25|
 curd-dahi-plain|Pan-India|Dairy & eggs|v|curd 100|yogurt, yoghurt, thayir, mosaru, perugu
-buttermilk-chaas|Pan-India|Drinks|v||mattha, moru, majjige, chhachh
+buttermilk-chaas|Pan-India|Drinks|v|curd 65,salt 0.8|mattha, moru, majjige, chhachh
 paneer-raw|Pan-India|Dairy & eggs|v|L003|cottage cheese, chhena
 ghee|Pan-India|Oils & fats|v||clarified butter, neyyi, thuppa
-masala-chai-with-milk-sugar|Pan-India|Drinks|v||tea, chaha
-lassi-sweet|North India|Drinks|v||meethi lassi
-pickle-achar-mixed|Pan-India|Sides|v||oorugai, uppinakayi
+masala-chai-with-milk-sugar|Pan-India|Drinks|v|milk 75,sugar 7,tea 1.5|tea, chaha
+lassi-sweet|North India|Drinks|v|curd 170,sugar 20|meethi lassi
+pickle-achar-mixed|Pan-India|Sides|v|rawmango 9,mus 3,mas 1.5,salt 1.5|oorugai, uppinakayi
 roasted-chana|Pan-India|Snacks|v||bhuna chana, chutney dal
-peanut-chikki|West India|Sweets|v||gud patti, kadalai mittai
-moong-dal-chilla|North India|Breakfast|v||cheela
-besan-chilla|North India|Breakfast|v||cheela, pudla
-raita|Pan-India|Sides|v||
-kachumber-salad|Pan-India|Sides|v||onion tomato salad
-sprouts-salad|Pan-India|Sides|v||ankurit
-chicken-tikka|North India|Meat, fish & egg|n||
-tandoori-chicken|North India|Meat, fish & egg|n||tandoori murgh
-omelette-indian-style-2-eggs|Pan-India|Breakfast|e||omlet, anda
+peanut-chikki|West India|Sweets|v|peanut 14,jaggery 11|gud patti, kadalai mittai
+moong-dal-chilla|North India|Breakfast|v|moong 32,onion 10,oil 3,salt 0.6|cheela
+besan-chilla|North India|Breakfast|v|besan 32,onion 12,tomato 8,oil 4,salt 0.6|cheela, pudla
+raita|Pan-India|Sides|v|curd 75,cucumber 15,onion 8,salt 0.5|
+kachumber-salad|Pan-India|Sides|v|cucumber 35,tomato 35,onion 28,limejuice 3,salt 0.5|onion tomato salad
+sprouts-salad|Pan-India|Sides|v|moongw 28,tomato 15,onion 10,cucumber 10,limejuice 2,salt 0.5|ankurit
+chicken-tikka|North India|Meat, fish & egg|n|chickenbreast 60,chicken 60,hungcurd 12,oil 3,mas 3,salt 1.2|
+tandoori-chicken|North India|Meat, fish & egg|n|chicken 125,curd 12,oil 2,mas 3,salt 1.2|tandoori murgh
+omelette-indian-style-2-eggs|Pan-India|Breakfast|e|egg 100,onion 12,tomato 5,oil 8,salt 0.8|omlet, anda
 chicken-breast-grilled|Everyday drinks & basics|Meat & poultry|n||
 chicken-thigh-cooked|Everyday drinks & basics|Meat & poultry|n||
 salmon-cooked|Everyday drinks & basics|Fish & seafood|n||
@@ -199,27 +199,27 @@ ready-to-eat-dal-makhani-branded-tetra-pack|Packaged|Dals|v||
 ready-to-eat-rajma-branded-tetra-pack|Packaged|Dals|v||
 frozen-paratha-plain-branded-cooked|Packaged|Breads|v||
 frozen-samosa-cooked-branded|Packaged|Snacks|v||
-ragi-flour-porridge-finger-millet|South India|Breakfast|v||ragi malt, ragi java, ambali, koozh
+ragi-flour-porridge-finger-millet|South India|Breakfast|v|ragi 30,milk 60,jaggery 10|ragi malt, ragi java, ambali, koozh
 bajra-roti-pearl-millet|West India|Breads|v|bajra 38|
 jowar-roti-sorghum|West India|Breads|v|jowar 38|bhakri, jowar bhakri
-sprout-vegetable-chaat|Pan-India|Snacks|v||
-dahi-vada|North India|Snacks|v||dahi bhalla, thayir vadai
-undhiyu-mixed-vegetable-gujarati|West India|Vegetables|v||undhiu
-litti-chokha|East India|Meals|v||
-misal-pav|West India|Meals|v||
-idiyappam-string-hoppers|South India|Breakfast|v||nool puttu, sevai, noolappam
-appam-plain|South India|Breakfast|v||palappam, vellayappam
-malabar-parotta|South India|Breads|v||kerala porotta, barotta
-egg-biryani|Pan-India|Rice|e||anda biryani
-fish-fry-indian-style|Pan-India|Meat, fish & egg|n||
-prawn-curry|Pan-India|Meat, fish & egg|n||jhinga curry, chemmeen curry
-mutton-biryani|Pan-India|Rice|n||gosht biryani
-chicken-65|South India|Snacks|n||
-paneer-tikka|North India|Snacks|v||
-rava-upma-with-vegetables|South India|Breakfast|v||
-coconut-chutney|South India|Sides|v||thengai chutney, nariyal chutney
-green-chutney-mint-coriander|Pan-India|Sides|v||hari chutney, pudina chutney
-tamarind-chutney|Pan-India|Sides|v||imli chutney, saunth, meethi chutney
+sprout-vegetable-chaat|Pan-India|Snacks|v|moongw 32,onion 20,tomato 25,cucumber 20,potato 15,chutney 8,salt 0.8|
+dahi-vada|North India|Snacks|v|uradw 24,oil 7,curd 75,chutney 10,sugar 2,salt 1|dahi bhalla, thayir vadai
+undhiyu-mixed-vegetable-gujarati|West India|Vegetables|v|potato 30,yam 25,plantain 20,beans 35,greentoor 20,baingan 20,besan 5,oil 14,coconut 6,mas 2,salt 1.3|undhiu
+litti-chokha|East India|Meals|v|atta 50,sattu 20,ghee 8,baingan 50,potato 40,tomato 20,mus 4,salt 1.5|
+misal-pav|West India|Meals|v|mothbean 40,bun 70,onion 25,tomato 20,oil 10,sev 12,mas 3,salt 1.8|
+idiyappam-string-hoppers|South India|Breakfast|v|rice 45,salt 0.4|nool puttu, sevai, noolappam
+appam-plain|South India|Breakfast|v|rice 26,coconut 5,coconutmilk 8,sugar 1,salt 0.3|palappam, vellayappam
+malabar-parotta|South India|Breads|v|maida 52,oil 13,sugar 1,salt 0.7|kerala porotta, barotta
+egg-biryani|Pan-India|Rice|e|rice 72,egg 100,onion 35,curd 15,oil 12,mas 3,salt 2|anda biryani
+fish-fry-indian-style|Pan-India|Meat, fish & egg|n|rohu 110,sooji 4,oil 9,mas 3,salt 1|
+prawn-curry|Pan-India|Meat, fish & egg|n|prawn 95,gr 40,coconutmilk 25,oil 7,mas 2,salt 1.2|jhinga curry, chemmeen curry
+mutton-biryani|Pan-India|Rice|n|rice 70,muttonm 100,onion 35,curd 20,oil 8,ghee 4,mas 3,salt 2|gosht biryani
+chicken-65|South India|Snacks|n|chicken 95,cornstarch 7,maida 4,egg 4,oil 10,curd 6,mas 3,salt 1.2|
+paneer-tikka|North India|Snacks|v|paneer 68,capsicum 18,onion 15,hungcurd 12,oil 4,mas 2,salt 0.9|
+rava-upma-with-vegetables|South India|Breakfast|v|sooji 45,carrot 15,beans 15,peas 10,onion 15,oil 9,cashew 2,salt 1.3|
+coconut-chutney|South India|Sides|v|coconut 11,chanadal 3,oil 1.5,chilli 1,salt 0.3|thengai chutney, nariyal chutney
+green-chutney-mint-coriander|Pan-India|Sides|v|coriander 18,mint 6,chilli 2,limejuice 2,salt 0.4|hari chutney, pudina chutney
+tamarind-chutney|Pan-India|Sides|v|tamarind 6,jaggery 10,salt 0.3|imli chutney, saunth, meethi chutney
 egg-raw-anda|Ingredients|Dairy & eggs|e|M001|
 egg-yolk-raw-anda-ki-jardi|Ingredients|Dairy & eggs|e|M003|
 chicken-raw-whole-with-skin|Ingredients|Meat & poultry|n||murgh
@@ -275,12 +275,12 @@ lychee-raw-litchi|Ingredients|Fruits|v|E035|
 muskmelon-raw-kharbuja|Ingredients|Fruits|v|E045|
 sweet-lime-raw-mosambi|Ingredients|Fruits|v|E034|
 jamun-java-plum-raw|Ingredients|Fruits|v||black plum
-nimbu-pani-lemonade-sweetened|Pan-India|Drinks|v||shikanjvi
-jaljeera|North India|Drinks|v||
-aam-panna|North India|Drinks|v||kairi panha
-badam-milk-sweetened-almond-milk-drink|South India|Drinks|v||
-filter-coffee-south-indian-with-milk-sugar|South India|Drinks|v||kaapi
-rooh-afza-sharbat|North India|Drinks|v||rose sharbat
+nimbu-pani-lemonade-sweetened|Pan-India|Drinks|v|limejuice 15,sugar 22,salt 0.5|shikanjvi
+jaljeera|North India|Drinks|v|tamarind 3,mint 5,mas 1,sugar 4,limejuice 5,salt 1|
+aam-panna|North India|Drinks|v|rawmango 50,sugar 20,salt 0.8|kairi panha
+badam-milk-sweetened-almond-milk-drink|South India|Drinks|v|milk 180,almond 9,sugar 15|
+filter-coffee-south-indian-with-milk-sugar|South India|Drinks|v|milk 50,sugar 5,coffee 2|kaapi
+rooh-afza-sharbat|North India|Drinks|v|rosesyrup 35,salt 0|rose sharbat
 coconut-water-raw-nariyal-pani|Pan-India|Drinks|v|K002|tender coconut, elaneer, daab
 khoya-mawa|Ingredients|Dairy & eggs|v|L004|khoa
 condensed-milk-sweetened|Ingredients|Dairy & eggs|v||milkmaid
@@ -296,38 +296,38 @@ sugar-white-cheeni|Ingredients|Spices & aromatics|v||chini, shakkar
 jaggery-gur|Ingredients|Spices & aromatics|v|I001|gud, vellam, bella
 sarson-ka-saag|North India|Vegetables|v|mustardleaf 130,spinach 50,maize 5,ghee 9,gr 25,salt 1.3|mustard greens
 makki-di-roti|North India|Breads|v|maize 45,ghee 4,salt 0.4|makki ki roti, corn roti
-handvo-gujarati-savoury-cake|West India|Snacks|v||
-puran-poli|West India|Sweets|v||obbattu
-modak-steamed|West India|Sweets|v||ukadiche modak, kozhukattai
-sandesh-bengali-sweet|East India|Sweets|v||shondesh
-mishti-doi|East India|Sweets|v||sweet curd
-rasmalai|East India|Sweets|v||
-kulfi|North India|Sweets|v||
-falooda|North India|Sweets|v||
-dal-fry|North India|Dals|v||
-egg-bhurji|Pan-India|Breakfast|e||anda bhurji, muttai podimas
-aloo-tikki|North India|Snacks|v||
+handvo-gujarati-savoury-cake|West India|Snacks|v|rice 14,chanadal 8,toor 4,uradw 3,curd 12,lauki 20,oil 6,sesame 2,salt 0.7|
+puran-poli|West India|Sweets|v|atta 22,chanadal 18,jaggery 16,ghee 5|obbattu
+modak-steamed|West India|Sweets|v|rice 12,coconut 9,jaggery 8,ghee 1|ukadiche modak, kozhukattai
+sandesh-bengali-sweet|East India|Sweets|v|paneer 17,sugar 8|shondesh
+mishti-doi|East India|Sweets|v|milk 110,sugar 15|sweet curd
+rasmalai|East India|Sweets|v|paneer 17,milk 45,sugar 10,pista 1|
+kulfi|North India|Sweets|v|milk 90,sugar 8,khoya 4,pista 2|
+falooda|North India|Sweets|v|milk 150,vermicelli 12,rosesyrup 20,icecream 35,sugar 5|
+dal-fry|North India|Dals|v|toor 30,gr 25,oil 5,mas 1,salt 1.1|
+egg-bhurji|Pan-India|Breakfast|e|egg 100,onion 25,tomato 15,oil 8,mas 1,salt 0.9|anda bhurji, muttai podimas
+aloo-tikki|North India|Snacks|v|potato 75,cornstarch 4,oil 6,mas 1,salt 0.7|
 gobi-paratha|North India|Breads|v|atta 50,gobi 45,oil 9,mas 1,salt 1|cauliflower paratha
 paneer-paratha|North India|Breads|v|atta 42,paneer 28,oil 7,mas 1,salt 1|
-chicken-seekh-kebab|North India|Snacks|n||
-fish-tikka|North India|Snacks|n||
-malai-kofta|North India|Vegetables|v||
-navratan-korma|North India|Vegetables|v||
-vegetable-korma|South India|Vegetables|v||kurma, sagu
-pesarattu-moong-dal-dosa|South India|Breakfast|v||green gram dosa
-set-dosa|South India|Breakfast|v||
-neer-dosa|South India|Breakfast|v||
-lemon-rice|South India|Rice|v||nimmakaya pulihora, elumichai sadam
-tamarind-rice-puliyodarai|South India|Rice|v||pulihora, puliyogare
-coconut-rice|South India|Rice|v||thengai sadam
-puttu|South India|Breakfast|v||
-thattai-chakli|South India|Snacks|v||
-murukku|South India|Snacks|v||chakli, chakri
-mathri|North India|Snacks|v||
-shakarpara|North India|Sweets|v||shankarpali
-boondi-sweet|North India|Sweets|v||meethi boondi
-dabeli|West India|Snacks|v||kutchi dabeli
-veg-frankie-kathi-roll|West India|Snacks|v||
-chicken-frankie-kathi-roll|West India|Snacks|n||
-sabudana-vada|West India|Snacks|v||
-sol-kadhi|West India|Drinks|v||
+chicken-seekh-kebab|North India|Snacks|n|chicken 110,onion 10,besan 4,oil 4,mas 3,salt 1.2|
+fish-tikka|North India|Snacks|n|betki 115,hungcurd 12,oil 4,mas 3,salt 1.1|
+malai-kofta|North India|Vegetables|v|paneer 30,potato 30,cornstarch 4,oil 13,cashew 7,cream 15,gr 45,mas 2,salt 1.2|
+navratan-korma|North India|Vegetables|v|paneer 15,carrot 20,beans 20,peas 15,cashew 8,raisin 4,cream 15,curd 15,oil 8,onion 20,mas 2,salt 1.2|
+vegetable-korma|South India|Vegetables|v|potato 30,carrot 25,beans 20,peas 15,coconut 8,cashew 5,curd 15,oil 8,onion 25,mas 2,salt 1.2|kurma, sagu
+pesarattu-moong-dal-dosa|South India|Breakfast|v|moongw 35,rice 4,onion 8,oil 4,salt 0.6|green gram dosa
+set-dosa|South India|Breakfast|v|parrice 42,uradw 8,poha 5,oil 4,salt 0.9|
+neer-dosa|South India|Breakfast|v|rice 34,coconut 3,oil 1.5,salt 0.5|
+lemon-rice|South India|Rice|v|rice 58,oil 8,peanut 6,chanadal 2,limejuice 6,salt 1.2|nimmakaya pulihora, elumichai sadam
+tamarind-rice-puliyodarai|South India|Rice|v|rice 58,oil 9,peanut 6,tamarind 6,chanadal 2,jaggery 2,mas 1,salt 1.3|pulihora, puliyogare
+coconut-rice|South India|Rice|v|rice 55,coconut 18,oil 6,cashew 4,uradw 2,salt 1.1|thengai sadam
+puttu|South India|Breakfast|v|rice 38,coconut 8,salt 0.4|
+thattai-chakli|South India|Snacks|v|rice 17,uradw 3,oil 8.5,salt 0.4|
+murukku|South India|Snacks|v|rice 17,uradw 3,oil 8.5,sesame 0.5,salt 0.4|chakli, chakri
+mathri|North India|Snacks|v|maida 19,oil 8.5,salt 0.5|
+shakarpara|North India|Sweets|v|maida 16,ghee 5.5,sugar 8|shankarpali
+boondi-sweet|North India|Sweets|v|besan 9,ghee 6,sugar 14|meethi boondi
+dabeli|West India|Snacks|v|bun 55,potato 50,butter 4,peanut 6,sev 4,chutney 8,pomegranate 5,mas 1,salt 0.6|kutchi dabeli
+veg-frankie-kathi-roll|West India|Snacks|v|maida 45,potato 40,cabbage 15,onion 15,capsicum 10,oil 11,ketchup 8,salt 1.2|
+chicken-frankie-kathi-roll|West India|Snacks|n|maida 45,chicken 65,onion 20,egg 20,oil 10,ketchup 6,salt 1.3|
+sabudana-vada|West India|Snacks|v|sabudana 24,potato 25,peanut 9,oil 10,salt 0.6|
+sol-kadhi|West India|Drinks|v|coconutmilk 25,garlic 1,salt 0.8|

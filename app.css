@@ -144,6 +144,12 @@ svg{display:block;flex:none}
 .sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .kv select.chip{min-width:150px;max-width:62%;background-color:var(--well);border-color:transparent}
 
+.rpe{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.rpe button{min-height:46px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);text-align:center;font-weight:600;font-size:17px}
+.rpe [aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:var(--leaf-ink)}
+.goalline+.goalline{margin-top:-8px}
+#view a{color:var(--leaf)}
+
 /* calendar */
 .calnav{display:flex;justify-content:space-between;align-items:center}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;text-align:center}

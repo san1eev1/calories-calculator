@@ -17,7 +17,7 @@ D = ROOT / "data"
 KEYS = ('kcal protein carbs fat satFat fiber sugar sodium potassium calcium iron vitA vitC addedSugar mufa pufa '
         'omega3Ala omega3Epa omega3Dha omega6La vitD vitE vitK vitB1 vitB2 vitB3 vitB5 vitB6 vitB7 vitB9 vitB12 '
         'magnesium phosphorus chloride zinc copper manganese selenium iodine chromium molybdenum choline caffeine '
-        'solubleFiber creatine').split()
+        'solubleFiber creatine cholesterol leucine bcaa eaa').split()
 
 ifct = json.loads((D / "ifct2017.json").read_text(encoding="utf-8"))
 COL = {c: i for i, c in enumerate(ifct["columns"])}
@@ -54,7 +54,8 @@ def from_ifct(code):
              vitB1=v('thia')*mg, vitB2=v('ribf')*mg, vitB3=v('nia')*mg, vitB5=v('pantac')*mg, vitB6=v('vitb6c')*mg,
              vitB7=v('biot')*ug, vitB9=v('folsum')*ug, magnesium=v('mg')*mg, phosphorus=v('p')*mg, zinc=v('zn')*mg,
              copper=v('cu')*mg, manganese=v('mn')*mg, selenium=v('se')*ug, molybdenum=v('mo')*ug,
-             solubleFiber=v('fibsol'))
+             solubleFiber=v('fibsol'), cholesterol=v('cholc')*mg if animal else 0, leucine=v('leu'), bcaa=v('bcaa'), eaa=v('eaa'))
+    if g.startswith('Milk'): n['cholesterol'] = n['satFat'] * 4.2   # the tables leave milk cholesterol blank
     n['chloride'] = n['sodium'] * 1.5
     n.update(GROUP.get(g, {}))
     if code in ('N005', 'O008'): n.update(vitB12=17 if code == 'N005' else 60, choline=300)
@@ -71,7 +72,9 @@ def X(row, added=0, **kw):
     n.update(addedSugar=n['sugar'] * added, mufa=fat*.45, pufa=fat*.4, omega6La=fat*.35, vitE=fat*.03,
              vitB1=p*.012, vitB2=p*.012, vitB3=p*.15, vitB5=p*.03, vitB6=p*.012, vitB9=f*6, magnesium=f*6+p*1.5,
              phosphorus=p*13, chloride=n['sodium']*1.5, zinc=p*.08, copper=f*.03, manganese=f*.08, selenium=p*.8,
-             solubleFiber=f*.3, choline=p*2)
+             solubleFiber=f*.3, choline=p*2, leucine=p*.075, bcaa=p*.17, eaa=p*.38)
+    if kw.get('vitB12') and not kw.get('creatine') and 'cholesterol' not in kw: n['cholesterol'] = n['satFat'] * 4.2   # dairy
+    if kw.get('creatine') and 'cholesterol' not in kw: n['cholesterol'] = 75   # meat
     n.update(kw); return n
 DAIRY = dict(vitB12=.5, iodine=15, choline=15, vitB2=.2)
 MEAT = dict(vitB12=1.5, creatine=380, choline=75, zinc=3.5, vitB3=5)
@@ -191,6 +194,10 @@ def cook(ings, where, raw):
 # ---- 1. original foods -------------------------------------------------------
 legacy = json.loads((D / "legacy_foods.json").read_text(encoding="utf-8"))
 LEGACY = {}
+# Labels say otherwise: the original entries had less fat than the product's own name.
+FIX = {'milk-toned-packaged-3-fat': dict(kcal=145, protein=7.8, carbs=11.8, fat=7.5, satFat=4.8, sugar=11.8),
+       'milk-full-cream-packaged-6-fat': dict(kcal=217, protein=8, carbs=12.5, fat=15, satFat=9.7, sugar=12.5),
+       'milk-double-toned-15-fat-packaged': dict(kcal=113, protein=8, carbs=12, fat=3.75, satFat=2.4, sugar=12)}
 for line in (D / "legacy_map.txt").read_text(encoding="utf-8").splitlines():
     if line.strip() and line[0] != '#':
         fid, region, kind, diet, code, aka = (line.split('|') + [''] * 6)[:6]; LEGACY[fid] = (region, kind, diet, code, aka)
@@ -198,6 +205,10 @@ for f in legacy:
     if f['id'] not in LEGACY: errors.append('legacy food not mapped: ' + f['id']); continue
     region, kind, diet, code, aka = LEGACY[f['id']]
     n = {k: float(f.get(k, 0)) for k in KEYS}
+    n.update(FIX.get(f['id'], {}))
+    if not n['leucine']: n.update(leucine=n['protein']*.078, bcaa=n['protein']*.178, eaa=n['protein']*.4)
+    if not n['cholesterol'] and diet != 'v' and kind != 'Sides': n['cholesterol'] = f['servingGrams'] * .75
+    if not n['cholesterol'] and kind == 'Dairy & eggs' and 'plant' not in f['id'] and 'tofu' not in f['id'] and 'almond' not in f['id']: n['cholesterol'] = n['satFat'] * 4.2
     if ' ' in code:
         n, parts = cook(code, f['name'], raw=False)
         add(f['id'], f['name'], aka, region, kind, diet, 'r', f['servingLabel'], f['servingGrams'], n, parts); continue
@@ -238,6 +249,14 @@ for line in (D / "raw_ingredients.txt").read_text(encoding="utf-8").splitlines()
 for f, code in [(f, LEGACY[f['id']][3]) for f in foods if f['id'] in LEGACY]:
     if code and ' ' not in code: f['aka'] = ', '.join(x for x in (f['aka'], local_names(ifct["foods"][code]["l"])) if x)
 
+# ---- 4. products and supplements checked by hand -----------------------------
+for line in (D / "label_products.txt").read_text(encoding="utf-8").splitlines():
+    if not line.strip() or line[0] == '#': continue
+    name, aka, kind, diet, label, grams, vals = line.split('|'); n = dict.fromkeys(KEYS, 0.0)
+    for tok in vals.split(','):
+        k, v = tok.split(); assert k in n, (name, k); n[k] = float(v)
+    add(slug(name), name, aka, 'Packaged', kind, diet, 'l', label, float(grams), n)
+
 # ---- checks ------------------------------------------------------------------
 warn = []
 for f in foods:
@@ -250,6 +269,7 @@ for f in foods:
         if n['kcal'] and abs(atw - n['kcal']) / max(n['kcal'], 30) > .15: warn.append(f"{f['name']}: kcal {n['kcal']:.0f} vs macros {atw:.0f}")
         if n['sodium'] > 1700: warn.append(f"{f['name']}: sodium {n['sodium']:.0f}")
         if f['kind'] not in ('Drinks',) and solids > g * 1.9: warn.append(f"{f['name']}: {solids:.0f} g raw in {g:.0f} g cooked")
+    if f['src'] in 'el' and f['kind'] != 'Supplements' and n['kcal'] > 25 and abs(atw - n['kcal']) / n['kcal'] > .17 and 'beer' not in f['id'] and 'wine' not in f['id']: print(f"check {f['id']}: {n['kcal']:.0f} kcal but macros make {atw:.0f}")
     if per > 910: errors.append(f"{f['name']}: {per:.0f} kcal/100 g")
 if errors: print('\n'.join(errors)); sys.exit(f'{len(errors)} errors')
 if '--report' in sys.argv:
@@ -262,4 +282,4 @@ rows = [[f['id'], f['name'], f['aka'], regions.index(f['region']), kinds.index(f
          int(f['grams']) if f['grams'] == int(f['grams']) else f['grams']] + tidy(f['n']) for f in foods]
 out = dict(cols=cols, regions=regions, kinds=kinds, rows=rows)
 (ROOT / "food_db.json").write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('],[', '],\n['), encoding="utf-8")
-print(len(foods), 'foods;', {s: sum(f['src'] == s for f in foods) for s in 'mre'}, (ROOT / "food_db.json").stat().st_size, 'bytes;', len(regions), 'regions')
+print(len(foods), 'foods;', {s: sum(f['src'] == s for f in foods) for s in 'mrel'}, (ROOT / "food_db.json").stat().st_size, 'bytes;', len(regions), 'regions')

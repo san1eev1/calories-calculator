@@ -1,0 +1,13 @@
+# Packaged products and supplements checked by hand, for the serving shown.
+# name|other names|kind|diet|serving label|grams|values      "-" or a missing key means the label doesn't say.
+Amul Gold milk, pouch (6% fat)|full cream, buffalo milk, gold milk|Dairy & eggs|v|1 glass (250 ml)|250|kcal 217.5,protein 8,carbs 12.5,fat 15,sugar 12.5,satFat 9.7,mufa 3.7,pufa .9,omega6La .55,omega3Ala .35,cholesterol 40,vitA 115,vitB1 .12,vitB2 .42,vitB3 .22,vitB5 .93,vitB6 .09,vitB9 12.7,vitB12 .5,vitD .25,vitE .18,vitK .75,choline 35.7,calcium 300,phosphorus 210,magnesium 25,potassium 330,sodium 105,chloride 250,iron .07,zinc .93,copper .063,manganese .01,selenium 9.3,leucine .78,eaa 3.67,bcaa 1.68
+Amul Gold milk, long-life carton (4.5% fat)|uht, tetra pack|Dairy & eggs|v|1 glass (250 ml)|250|kcal 177.5,protein 7.5,carbs 11.8,fat 11.3,sugar 11.8,satFat 7.3,mufa 2.8,pufa .7,cholesterol 30,vitA 86,vitB2 .42,vitB12 .5,calcium 300,phosphorus 210,magnesium 25,potassium 330,sodium 100,zinc .93,selenium 9.3,leucine .73,eaa 3.44,bcaa 1.58
+Alpino High Protein Oats, dark chocolate (27% protein)|alpino super oats, protein oats|Breakfast|v|1 scoop (40 g)|40|kcal 150.2,protein 10.8,carbs 21.6,fat 3.39,fiber 4.96,satFat .6,mufa 1.06,pufa 1.24,omega6La 1.18,omega3Ala .05,vitB1 .23,vitB2 .04,vitB3 .29,vitB5 .41,vitB6 .034,vitB9 16.6,vitE .126,vitK .6,choline 12,calcium 16,phosphorus 157,magnesium 53,potassium 129,sodium 94.8,iron 1.42,zinc 1.19,copper .19,manganese 1.47,selenium 8.6,leucine .75,eaa 3.89,bcaa 1.78
+Alpino Natural Peanut Butter, smooth|alpino unsweetened peanut butter|Nuts & seeds|v|2 tbsp (32 g)|32|kcal 200,protein 9.6,carbs 5.76,fat 15.7,fiber 1.92,sugar .96,satFat 3.84,mufa 6.86,pufa 5.03,omega6La 5.03,vitB1 .023,vitB2 .032,vitB3 4.19,vitB5 .37,vitB6 .14,vitB9 15.5,vitE 2.91,vitK .1,choline 19.7,calcium 13.7,phosphorus 107,magnesium 54,potassium 179,sodium 8,iron .56,zinc .8,copper .14,manganese .47,selenium 1.31,leucine .61,eaa 3.26,bcaa 1.49
+MuscleMeds Carnivor beef protein|carnivore protein, beef isolate|Supplements|n|1 scoop (36 g)|36|kcal 120,protein 23,carbs 6,fat 0,fiber 1,potassium 220,sodium 350,iron 1
+Isabgol (psyllium husk)|sat isabgol, ispaghula|Supplements|v|1 tbsp (5 g)|5|kcal 20,carbs 4,fiber 4,solubleFiber 2.8
+Creatine monohydrate|creatine|Supplements|v|5 g|5|creatine 5000
+Vitamin D3, 1000 IU|cholecalciferol, d3 tablet|Supplements||1 tablet|1|vitD 25
+Vitamin D3, 60,000 IU sachet|cholecalciferol, weekly d3, uprise, calcirol|Supplements||1 sachet|1|vitD 1500
+Limcee vitamin C|vitamin c tablet, ascorbic acid|Supplements|v|1 tablet|1|vitC 500,sodium 52
+Tata 1mg Calcium + Vitamin D3|calcium tablet, shelcal|Supplements|v|1 tablet|1.5|calcium 500,vitD 6.25
