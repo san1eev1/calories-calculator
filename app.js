@@ -145,7 +145,7 @@ const own = (o,k)=> Object.prototype.hasOwnProperty.call(o,k);
 const finite = v=> typeof v === 'number' && Number.isFinite(v);
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const cleanRef = r=> isObj(r) && ['db','custom','meal','pack'].includes(r.type) && typeof r.id === 'string' ? {type:r.type,id:r.id} : null;
-const cleanItems = a=> Array.isArray(a) ? a.map(e=>{ const ref = isObj(e) && cleanRef(e.ref); return ref && finite(e.qty) && e.qty > 0 ? {ref,qty:e.qty} : null; }).filter(Boolean) : [];
+const cleanItems = a=> Array.isArray(a) ? a.map(e=>{ const ref = isObj(e) && cleanRef(e.ref); return ref && finite(e.qty) && e.qty > 0 ? {ref,qty:e.qty,...(isObj(e.g) && /^[\w-]{1,40}$/.test(e.g.id) && typeof e.g.meal === 'string' ? {g:{id:e.g.id,meal:e.g.meal,name:String(e.g.name||'Meal').slice(0,80)}} : {})} : null; }).filter(Boolean) : [];
 // Copies only keys that exist on `defaults`, so a stored or imported blob can't smuggle in others (e.g. __proto__).
 function mergeKnown(defaults, src){
   const out = {...defaults};
@@ -188,7 +188,7 @@ function sanitize(p){
   if(Array.isArray(p.favs)) s.favs = p.favs.map(cleanRef).filter(Boolean);
   if(Array.isArray(p.locks)) s.locks = LOCKABLE.filter(k=> p.locks.includes(k));
   if(Array.isArray(p.packs)) s.packs = p.packs.filter(f=> isObj(f) && /^\d{4,20}$/.test(f.id)).map(f=>{ const o = {id:f.id,name:String(f.name||'Packet').slice(0,80),brand:String(f.brand||'').slice(0,40),servingLabel:String(f.servingLabel||'100 g').slice(0,30),servingGrams:finite(f.servingGrams) && f.servingGrams > 0 ? f.servingGrams : 100,diet:['v','e','n'].includes(f.diet) ? f.diet : ''}; NUTRIENT_KEYS.forEach(k=> o[k] = finite(f[k]) ? f[k] : 0); return o; });
-  if(Array.isArray(p.customMeals)) s.customMeals = p.customMeals.filter(m=> isObj(m) && typeof m.id === 'string').map(m=>({id:m.id,name:String(m.name||'Recipe'),serves:finite(m.serves) && m.serves > 0 ? m.serves : 1,items:cleanItems(m.items).filter(i=> i.ref.type !== 'meal'),...(m.gone === true ? {gone:true} : {})}));
+  if(Array.isArray(p.customMeals)) s.customMeals = p.customMeals.filter(m=> isObj(m) && typeof m.id === 'string').map(m=>({id:m.id,name:String(m.name||'Recipe'),serves:finite(m.serves) && m.serves > 0 ? m.serves : 1,items:cleanItems(m.items).filter(i=> i.ref.type !== 'meal'),...(m.gone === true ? {gone:true} : {}),...(typeof m.split === 'boolean' ? {split:m.split} : {})})).map(m=>({...m,items:m.items.map(({ref,qty})=>({ref,qty}))}));
   if(isObj(p.barcodeMap)) Object.keys(p.barcodeMap).forEach(c=>{ const r = cleanRef(p.barcodeMap[c]); if(r && /^\w{4,40}$/.test(c) && c !== '__proto__') s.barcodeMap[c] = r; });
   const slots = Array.isArray(p.mealSlots) ? p.mealSlots.filter(m=> isObj(m) && /^[\w-]{1,40}$/.test(m.id) && m.id !== '__proto__').map(m=>({id:m.id,name:String(m.name||'Meal'),emoji:String(m.emoji||'')})) : [];
   if(slots.length) s.mealSlots = slots;
@@ -391,7 +391,7 @@ function recent(limit){
   const seen = new Map();
   for(let i = 0; i < 60; i++){
     const d = STATE.diary[addDays(today(),-i)]; if(!d) continue;
-    STATE.mealSlots.forEach(s=> (d[s.id]||[]).forEach(e=>{ if(isGone(e.ref)) return; const k = e.ref.type+e.ref.id, x = seen.get(k); if(x) x.n++; else seen.set(k,{ref:e.ref,qty:e.qty,n:1,i}); }));
+    STATE.mealSlots.forEach(s=> { const had = new Set(); return (d[s.id]||[]).map(e=>{ if(!e.g || isGone({type:'meal',id:e.g.meal}) || !STATE.customMeals.some(m=> m.id === e.g.meal)) return e; if(had.has(e.g.id)) return null; had.add(e.g.id); return {ref:{type:'meal',id:e.g.meal},qty:1}; }).filter(Boolean).forEach(e=>{ if(isGone(e.ref)) return; const k = e.ref.type+e.ref.id, x = seen.get(k); if(x) x.n++; else seen.set(k,{ref:e.ref,qty:e.qty,n:1,i}); }); });
   }
   return [...seen.values()].sort((a,b)=> (b.n-b.i*.25)-(a.n-a.i*.25)).slice(0,limit).map(x=>{ const b = resolve(x.ref); return b && {...b,lastQty:x.qty}; }).filter(Boolean);
 }
@@ -401,7 +401,8 @@ function find(f){
   const packs = f.region ? [] : [...PACKS.values()].filter(x=> (!f.veg || x.diet === 'v') && (!f.kind || f.kind === 'Packaged')).map(x=>({x,ix:x.ix}));
   const ok = b=> (!f.veg || b.diet === 'v') && (!f.kind || b.kind === f.kind) && (!f.region || b.sub === f.region || b.region === f.region);
   if(f.kind === 'Favourites'){ const l = favourites().filter(b=> (!f.veg || b.diet === 'v') && !(b.ref.type === 'meal' && sheet && sheet.recipe)).map(b=>({b,ix:indexOf(b.name,b.sub)})); return (q.length ? l.map(p=>({p,s:score(p.ix,q,plain,true)})).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s).map(x=> x.p) : l).map(p=> p.b); }
-  let pool = f.region || (f.kind && !/^My /.test(f.kind)) ? [] : myFoods().map(b=>({b,ix:indexOf(b.name,'')}));
+  const noMeals = sheet && sheet.recipe;
+  let pool = f.region || (f.kind && !/^My /.test(f.kind)) ? [] : myFoods().filter(b=> !(noMeals && b.ref.type === 'meal')).map(b=>({b,ix:indexOf(b.name,'')}));
   pool = pool.concat(f.kind === 'Packaged' ? [] : FOODS.map(x=>({f:x,ix:x.ix}))).filter(p=> ok(p.b || p.f)).concat(packs);
   const out = p=> p.b || resolve(p.x ? {type:'pack',id:p.x.code} : {type:'db',id:p.f.id});
   if(!q.length) return pool.filter(p=> f.region || f.kind || (p.x ? false : p.f ? p.f.region !== RAW : true)).slice(0,1500).map(out);
@@ -468,10 +469,21 @@ function thali(t){
     <text class="n num" x="${c}" y="238" text-anchor="middle">${nf(Math.abs(left))}</text><text class="l num" x="${c}" y="263" text-anchor="middle">${over ? 'kcal over' : 'kcal left'}</text><text class="l num" x="${c}" y="284" text-anchor="middle">of ${nf(all)}</text></svg></button>`;
 }
 const macroLine = t=> `<p class="mline num">${MACROS.map(([k,l])=> `<span style="--c:var(--${k})"><i></i>${l} ${nf(t[k])} g</span>`).join('')}</p>`;
+const folded = new Set();   // groups closed by hand; they start open
+function entryRow(m,e,i){
+  const b = resolve(e.ref); if(!b) return ''; const sm = e.ref.type === 'meal' && STATE.customMeals.find(x=> x.id === e.ref.id);
+  return `<div class="row ${e.g ? 'sub' : ''}"><button data-act="entry" data-meal="${esc(m.id)}" data-i="${i}">${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i>${esc(qtyText(b,e.qty))}</i></span><span class="kc num">${nf(b.n.kcal*e.qty)}</span></button>${sm && sm.items.length > 1 ? `<button class="round fold" data-act="split" data-meal="${esc(m.id)}" data-i="${i}" aria-label="Show the foods in ${esc(b.name)}">${ICON.right}</button>` : ''}</div>`;
+}
+function entryRows(m,list){
+  const done = new Set();
+  return list.map((e,i)=>{ if(!e.g) return entryRow(m,e,i); if(done.has(e.g.id)) return ''; done.add(e.g.id);
+    const all = list.map((x,j)=>[x,j]).filter(([x])=> x.g && x.g.id === e.g.id), shut = folded.has(e.g.id);
+    return `<div class="row"><button data-act="fold" data-g="${esc(e.g.id)}" aria-expanded="${!shut}"><span class="fold">${ICON.right}</span><span class="t"><b>${esc(e.g.name)}</b><i>${all.length} food${all.length > 1 ? 's' : ''}</i></span><span class="kc num">${nf(sumEntries(all.map(x=> x[0])).kcal)}</span></button><button class="round" data-act="delgroup" data-meal="${esc(m.id)}" data-g="${esc(e.g.id)}" aria-label="Remove ${esc(e.g.name)}">${ICON.x}</button></div>${shut ? '' : all.map(([x,j])=> entryRow(m,x,j)).join('')}`; }).join('');
+}
 function mealCard(m){
   const list = day(date)[m.id], t = sumEntries(list);
   return `<section class="card meal"><div class="head"><button class="mname" data-act="meal" data-meal="${esc(m.id)}" aria-label="${esc(m.name)}: rename and options"><h3>${esc(m.name)}</h3>${ICON.more}</button>${list.length ? `<span class="num"><b>${nf(t.kcal)}</b> <span class="mute">kcal</span></span>` : ''}<button class="round" data-act="add" data-meal="${esc(m.id)}" aria-label="Add to ${esc(m.name)}">${ICON.plus}</button></div>${list.length ? macroLine(t) : ''}`
-    + list.map((e,i)=>{ const b = resolve(e.ref); return b ? `<div class="row"><button data-act="entry" data-meal="${esc(m.id)}" data-i="${i}">${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i>${esc(qtyText(b,e.qty))}</i></span><span class="kc num">${nf(b.n.kcal*e.qty)}</span></button></div>` : ''; }).join('') + `</section>`;
+    + entryRows(m,list) + `</section>`;
 }
 function activityCard(){
   const d = day(date), b = burn(date), s = d.session, rows = [];
@@ -567,7 +579,7 @@ const searchBox = (f,id)=> `<div class="search">${ICON.search}<input id="${id}" 
 const filters = f=>{ const kinds = f.region === RAW ? RAW_KINDS : DISH_KINDS;
   return `<div class="chips"><button class="chip" data-act="veg" ${pressed(f.veg)}>${mark('v')} Veg</button>
   <select class="chip ${f.region ? 'on' : ''}" data-chg="region" aria-label="Cuisine"><option value="">All cuisines</option>${REGIONS.map(r=> `<option ${f.region === r ? 'selected' : ''} value="${esc(r)}">${r === RAW ? 'Raw ingredients' : esc(r)}</option>`).join('')}</select>
-  ${(favourites().length ? ['Favourites'] : []).concat(STATE.customMeals.some(m=> !m.gone) ? ['My meals'] : []).concat(STATE.customFoods.some(m=> !m.gone) ? ['My foods'] : [],kinds).map(k=> `<button class="chip" data-act="kind" data-k="${esc(k)}" ${pressed(f.kind === k)}>${esc(k)}</button>`).join('')}</div>`; };
+  ${(favourites().length ? ['Favourites'] : []).concat(STATE.customMeals.some(m=> !m.gone) && !(sheet && sheet.recipe) ? ['My meals'] : []).concat(STATE.customFoods.some(m=> !m.gone) ? ['My foods'] : [],kinds).map(k=> `<button class="chip" data-act="kind" data-k="${esc(k)}" ${pressed(f.kind === k)}>${esc(k)}</button>`).join('')}</div>`; };
 const starBtn = (ref,name,cls)=> `<button class="${cls} star" data-act="fav" data-t="${ref.type}" data-id="${esc(ref.id)}" ${pressed(isFav(ref))} aria-label="Favourite: ${esc(name)}">${ICON.star}</button>`;
 function foodRow(b,adding,qty,del){
   const q = qty||1, sub = `${b.sub === RAW ? 'Raw ingredient' : b.sub} · ${qty ? qtyText(b,qty) : b.label}`;
@@ -576,7 +588,7 @@ function foodRow(b,adding,qty,del){
 }
 function results(f,adding){
   if(adding && !f.q && !f.kind && !f.region && !f.veg){
-    const fav = favourites().filter(b=> !(b.ref.type === 'meal' && sheet && sheet.recipe)), r = recent(25).filter(b=> !isFav(b.ref)), used = new Map(recent(200).map(b=> [b.ref.type+b.ref.id,b.lastQty]));
+    const fav = favourites().filter(b=> !(b.ref.type === 'meal' && sheet && sheet.recipe)), r = recent(25).filter(b=> !isFav(b.ref) && !(b.ref.type === 'meal' && sheet && sheet.recipe)), used = new Map(recent(200).map(b=> [b.ref.type+b.ref.id,b.lastQty]));
     const part = (t,l)=> l.length ? `<h3 class="title" style="margin-top:14px">${t}</h3><div class="list" style="margin-top:6px">${l.join('')}</div>` : '';
     if(fav.length || r.length) return part('Favourites',fav.map(b=> foodRow(b,true,used.get(b.ref.type+b.ref.id)||0)))+part('You often eat',r.map(b=> foodRow(b,true,b.lastQty)));
   }
@@ -587,7 +599,7 @@ function results(f,adding){
 }
 function viewFoods(){
   return barHtml('Foods') + searchBox(browse,'q') + filters(browse)
-    + `<div id="res">${results(browse,false)}</div><div class="btns"><button class="btn" style="background:var(--card)" data-act="newfood">New food</button><button class="btn" style="background:var(--card)" data-act="newrecipe">New meal or recipe</button></div><button class="btn wide" style="background:var(--card);margin-top:10px" data-act="plan">Paste a diet plan</button>`;
+    + `<div id="res">${results(browse,false)}</div><div class="btns"><button class="btn" style="background:var(--card)" data-act="newfood">New food</button><button class="btn" style="background:var(--card)" data-act="newrecipe">New meal or recipe</button></div><button class="btn wide" style="background:var(--card);margin-top:10px" data-act="plan">Paste a diet plan</button>${STATE.customMeals.some(m=> !m.gone) ? '<button class="btn wide" style="background:var(--card);margin-top:10px" data-act="sharemeals">Share my meals</button>' : ''}`;
 }
 
 /* ---------- Trends ---------- */
@@ -671,6 +683,7 @@ function viewMe(){
   <button class="link" data-act="slots" style="margin-top:12px">Edit meals</button></section>
   <section class="card"><h2 style="font-size:19px">AI food search</h2><p class="mute" style="margin-top:8px">${aiKey() ? `Ready, using your ${aiKey().startsWith('sk-ant-') ? 'Claude' : 'Gemini'} key.` : 'Looks up foods that aren’t in the app. Needs a free key, once.'}</p><button class="btn wide" style="margin-top:12px" data-act="aikey">${aiKey() ? 'Change key' : 'Set up'}</button></section>
   <section class="card"><h2 style="font-size:19px">Updates</h2><p class="mute num" style="margin-top:8px">Thali ${VERSION.split(' ')[0]}, build ${VERSION.split(' ')[1]}</p><button class="btn main wide" style="margin-top:12px" data-act="update">Update app</button></section>
+  <section class="card"><h2 style="font-size:19px">Share Thali</h2><p class="mute" style="margin-top:8px">Anyone with the link can install it, free. They start with an empty diary, and nobody can see yours.</p><button class="btn wide" style="margin-top:12px" data-act="share">Share the app</button></section>
   <section class="card"><h2 style="font-size:19px">Your data</h2><p class="mute" style="margin-top:8px">Everything stays on this phone: no account, no server. Two features go online when you use them: product lookup sends the barcode or name to Open Food Facts, and AI search sends the food’s name or your label photo to your AI. Deleting the app deletes your diary, so save a backup now and then.</p>${storageOk ? '' : '<p style="color:var(--chilli);margin-top:8px">This browser is blocking storage, so nothing will be kept.</p>'}
   <div class="btns"><button class="btn main" data-act="export">Save backup</button><button class="btn" data-act="import">Restore</button></div><input type="file" id="file" accept=".json,application/json" hidden>
   <button class="link" style="color:var(--chilli);margin-top:10px" data-act="reset">Erase everything</button></section>
@@ -717,15 +730,17 @@ const SHEETS = {
   food(s){
     const b = resolve(s.ref), q = s.unit === 'g' ? s.amt/(b.grams||1) : s.amt, n = scale(b.n, finite(q) ? q : 0), edit = s.edit, mine = s.ref.type === 'custom' || s.ref.type === 'meal', pack = s.ref.type === 'pack';
     return {title:esc(b.name), body:`<p class="facts">${mark(b.diet)}<span>${esc(b.sub === RAW ? 'Raw ingredient' : b.sub)} · ${esc(b.kind)}</span>${starBtn(b.ref,b.name,'round')}</p>
+      ${mine && (!s.pickFor || s.ref.type === 'custom') ? `<button class="btn wide" style="margin-top:10px" data-act="editmine">${ICON.edit} ${s.ref.type === 'meal' ? 'Edit name and foods' : 'Edit name and numbers'}</button>` : ''}
       <div class="card"><div class="amount"><button class="round" data-act="step" data-n="-1" aria-label="Less">${ICON.minus}</button><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="${Math.round(s.amt*100)/100}" aria-label="Amount"><button class="round" data-act="step" data-n="1" aria-label="More">${ICON.plus}</button></div>
         <p class="mute" id="amt-note">${amtNote(s,b)}</p>${byWeight(b) ? '' : `<div style="margin-top:12px">${seg('unit2',[['s',esc(b.label)],['g','Grams']],s.unit)}</div>`}
         <div class="quick">${(s.unit === 'g' ? [50,100,150,200] : [.5,1,1.5,2,3]).map(v=> `<button class="chip num" data-act="amt" data-v="${v}" ${pressed(Math.abs(s.amt-v) < .001)}>${v === .5 ? '½' : v === 1.5 ? '1½' : v}</button>`).join('')}</div></div>
       <div class="card" id="facts">${factsHtml(n)}</div>
+      ${s.ref.type === 'meal' && !s.pickFor ? `<h3 class="title">What’s in it</h3><div class="card" style="margin-top:6px;padding:4px 16px">${(STATE.customMeals.find(m=> m.id === s.ref.id)||{items:[]}).items.map(i=>{ const x = resolve(i.ref); return x ? kv(esc(x.name),`${Math.round(x.grams*i.qty)} g`) : ''; }).join('')}</div>` : ''}
       ${s.pickFor ? '' : mealSelect(s.meal)}
       <details><summary>All nutrients in this amount</summary><div id="allnut">${allNut(n)}</div></details>
       <p class="mute small" style="margin-top:8px">${SRC_TEXT[b.src]}${b.url ? ` (<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.site||'source')}</a>)` : ''}${b.src === 'r' ? '. Home cooking varies most in oil and salt.' : ''}</p>
-      ${mine && !s.pickFor ? `<div class="btns"><button class="btn" data-act="editmine">Edit</button><button class="btn warn" data-act="forget" data-t="${s.ref.type}" data-id="${esc(s.ref.id)}">Delete from my ${s.ref.type === 'meal' ? 'meals' : 'foods'}</button></div>` : pack && !s.pickFor ? '<button class="link" data-act="fixpack">My packet says something different</button>' : ''}`,
-      foot: edit ? `<button class="btn warn" data-act="delentry">Remove</button><button class="btn main" data-act="commit">Save</button>` : `<button class="btn main" data-act="commit">${s.pickFor ? 'Add ingredient' : `Add to ${esc(slotName(s.meal))}`}</button>`};
+      ${s.ref.type === 'meal' && !s.pickFor ? '<button class="btn wide" style="margin-top:14px" data-act="sharemeal">Share this meal</button>' : ''}${mine && !s.pickFor ? `<div class="btns"><button class="btn warn" data-act="forget" data-t="${s.ref.type}" data-id="${esc(s.ref.id)}">Delete from my ${s.ref.type === 'meal' ? 'meals' : 'foods'}</button></div>` : pack && !s.pickFor ? '<button class="link" data-act="fixpack">My packet says something different</button>' : ''}`,
+      foot: edit ? `<button class="btn warn" data-act="delentry">Remove</button><button class="btn main" data-act="commit">Save</button>` : `<button class="btn main" data-act="commit">${s.pickFor ? s.ri != null ? 'Save amount' : 'Add to meal' : `Add to ${esc(slotName(s.meal))}`}</button>`};
   },
   energy(){
     const t = totals(date), g = STATE.goals, d = budget(date)-t.kcal, x = spent(date), m = measured(), gap = x && x.eaten-x.total;
@@ -794,9 +809,10 @@ const SHEETS = {
   },
   recipe(s){
     const n = s.items.reduce((t,i)=>{ const b = resolve(i.ref); return b ? plus(t,scale(b.n,i.qty)) : t; }, zero());
-    return {title: s.id ? 'Edit recipe' : 'New recipe', tall:true, body:`<label class="f"><span>Name</span><input id="rname" type="text" maxlength="80" value="${esc(s.name)}" placeholder="Sunday rajma"></label>
+    return {title: s.id ? 'Edit meal' : 'New meal or recipe', tall:true, body:`<label class="f"><span>Name</span><input id="rname" type="text" maxlength="80" value="${esc(s.name)}" placeholder="Sunday rajma"></label>
       <label class="f"><span>Makes how many servings?</span><input id="rserves" type="number" inputmode="decimal" min="0.5" step="any" value="${s.serves}"></label>
-      <h3 class="title">Ingredients</h3><div class="list" style="margin-top:6px">${s.items.map((it,i)=>{ const b = resolve(it.ref); return b ? `<div class="row"><button data-act="ringr" data-i="${i}">${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i>${Math.round(b.grams*it.qty)} g</i></span><span class="kc num">${nf(b.n.kcal*it.qty)}</span></button><button class="round" data-act="rdel" data-i="${i}" aria-label="Remove ${esc(b.name)}">${ICON.x}</button></div>` : ''; }).join('') || '<p>Add everything that goes in the pot, including the oil.</p>'}<button class="btn" data-act="radd">Add ingredient</button></div>`,
+      <div class="f"><span class="f-l">When I add it to a day</span>${seg('rsplit',[['1','Show each food'],['','Keep as one line']],s.split ? '1' : '')}</div>
+      <h3 class="title">Foods in it. Tap one to change it.</h3><div class="list" style="margin-top:6px">${s.items.map((it,i)=>{ const b = resolve(it.ref); return b ? `<div class="row"><button data-act="ringr" data-i="${i}">${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i>${Math.round(b.grams*it.qty)} g</i></span><span class="kc num">${nf(b.n.kcal*it.qty)}</span></button><button class="round" data-act="rdel" data-i="${i}" aria-label="Remove ${esc(b.name)}">${ICON.x}</button></div>` : ''; }).join('') || '<p>Add everything that goes in the pot, including the oil.</p>'}<button class="btn" data-act="radd">Add a food</button></div>`,
       foot:`<span style="flex:1" id="rsum">${recipeSum(s,n)}</span><button class="btn main" style="flex:none" data-act="rsave">Save</button>`};
   },
   scan(s){
@@ -842,7 +858,11 @@ function refreshAmount(){
   document.querySelectorAll('.quick .chip').forEach(c=> c.setAttribute('aria-pressed', Math.abs(+c.dataset.v-sheet.amt) < .001));
 }
 function afterFirstLog(){ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }
-function addEntry(ref,qty,meal){ keep(ref); const e = {ref:{type:ref.type,id:ref.id},qty}; day(date)[meal].push(e); save(); afterFirstLog(); return e; }
+/* A saved meal goes in as its separate foods, held together as a group, so each can be changed for that day.
+   A recipe that makes several servings stays one line. */
+const splits = m=> m.items.length > 1 && (typeof m.split === 'boolean' ? m.split : (m.serves||1) === 1);
+function unpack(m,qty){ const g = {id:uid(),meal:m.id,name:m.name}; return m.items.filter(i=> resolve(i.ref)).map(i=>({ref:{type:i.ref.type,id:i.ref.id},qty:i.qty*qty/(m.serves||1),g})); }
+function addEntry(ref,qty,meal){ keep(ref); const m = ref.type === 'meal' && STATE.customMeals.find(x=> x.id === ref.id), a = m && splits(m) ? unpack(m,qty) : [{ref:{type:ref.type,id:ref.id},qty}]; day(date)[meal].push(...a); save(); afterFirstLog(); return a; }
 function removeEntry(e,meal){ const l = day(date)[meal], i = l.indexOf(e); if(i >= 0) l.splice(i,1); save(); }
 
 /* ---------- Barcode ---------- */
@@ -968,6 +988,19 @@ async function readPhoto(file){
     openSheet({type:'ai',q:'',photo:c.toDataURL('image/jpeg',.85).split(',')[1],code,state:'load'},!!sheet); runAi(); }catch(e){ toast('That photo couldn’t be opened. Try another.'); }
 }
 
+/* ---------- Sharing ---------- */
+function shareOut(o){
+  const copy = ()=> (navigator.clipboard ? navigator.clipboard.writeText([o.text,o.url].filter(Boolean).join('\n')) : Promise.reject()).then(()=> toast('Copied. Paste it into a message.'),()=> toast('Sharing isn’t available here'));
+  if(navigator.share) navigator.share(o).catch(e=>{ if(!e || e.name !== 'AbortError') copy(); }); else copy();
+}
+/* Meals as text that people can read and "Paste a diet plan" can load. */
+function mealsText(meals){
+  const lines = [['Macros',['kcal','protein','carbs','fat','fiber','sugar']],['Fats',['satFat','mufa','pufa','omega6La','omega3Ala','omega3Epa','omega3Dha','cholesterol']],['Vitamins',['vitA','vitB1','vitB2','vitB3','vitB5','vitB6','vitB7','vitB9','vitB12','vitC','vitD','vitE','vitK','choline']],['Minerals',['calcium','phosphorus','magnesium','potassium','sodium','chloride','iron','zinc','copper','manganese','selenium','iodine']],['Amino',['leucine','eaa','bcaa','creatine']]];
+  const word = {vitK:'K',potassium:'K',fiber:'Fibre'}; Object.keys(PLAN_KEYS).forEach(w=>{ const k = PLAN_KEYS[w]; if(!word[k]) word[k] = w[0].toUpperCase()+w.slice(1); });
+  return 'My meals from Thali. To add them: Foods, Paste a diet plan.\n\n'+meals.map(m=> `== ${m.name.replace(/=/g,'')} ==\n`+m.items.map(i=>{ const b = resolve(i.ref); if(!b) return ''; const q = i.qty/(m.serves||1), n = scale(b.n,q), g = b.grams*q;
+    return `${b.name.replace(/\s+-\s+/g,', ')} - ${+(g >= 10 ? g.toFixed(0) : g.toFixed(1))} g\n`+lines.map(([t,ks])=>{ const v = ks.filter(k=> n[k] > 0 || k === 'kcal').map(k=> `${word[k]} ${+n[k].toPrecision(4)}${UNIT_OF[k]||''}`); return v.length ? ` ${t}: ${v.join(', ')}\n` : ''; }).join(''); }).filter(Boolean).join('\n')).join('\n')+`\n${location.origin+location.pathname}`;
+}
+
 /* ---------- Diet plan ----------
    Reads a pasted plan: "== MEAL ==" headings, "Food - 100 g" lines, then "Kcal 120, Protein 3g, ..." lines. */
 const PLAN_KEYS = {kcal:'kcal',calories:'kcal',protein:'protein',carbs:'carbs',fat:'fat',fibre:'fiber',fiber:'fiber',sugar:'sugar',sat:'satFat',mufa:'mufa',pufa:'pufa','omega-6':'omega6La',ala:'omega3Ala',epa:'omega3Epa',dha:'omega3Dha',chol:'cholesterol',cholesterol:'cholesterol',a:'vitA',b1:'vitB1',b2:'vitB2',b3:'vitB3',b5:'vitB5',b6:'vitB6',b7:'vitB7',folate:'vitB9',b12:'vitB12',c:'vitC',d:'vitD',e:'vitE',choline:'choline',ca:'calcium',calcium:'calcium',p:'phosphorus',mg:'magnesium',na:'sodium',sodium:'sodium',cl:'chloride',iron:'iron',fe:'iron',zinc:'zinc',zn:'zinc',copper:'copper',mn:'manganese',se:'selenium',iodine:'iodine',leucine:'leucine',eaa:'eaa',bcaa:'bcaa',creatine:'creatine'};
@@ -1076,10 +1109,10 @@ const ACT = {
   },
   quick(d,el){
     const s = sheet, ref = {type:d.t,id:d.id}, qty = +d.q;
-    if(s.recipe){ s.recipe.items.push({ref:keep(ref),qty}); el.classList.add('done'); el.innerHTML = ICON.check; $('count').innerHTML = `<b>${s.recipe.items.length} in recipe</b>`; return; }
-    const e = addEntry(ref,qty,s.meal); s.added.push(e); el.classList.add('done'); el.innerHTML = ICON.check; $('count').innerHTML = countText(s);
+    if(s.recipe){ s.recipe.items.push({ref:keep(ref),qty}); el.classList.add('done'); el.innerHTML = ICON.check; $('count').innerHTML = `<b>${s.recipe.items.length} in the meal</b>`; return; }
+    const a = addEntry(ref,qty,s.meal); s.added.push(...a); el.classList.add('done'); el.innerHTML = ICON.check; $('count').innerHTML = countText(s);
     setTimeout(()=>{ if(el.isConnected){ el.classList.remove('done'); el.innerHTML = ICON.plus; } },1100);
-    toast(`${resolve(ref).name} added`,()=>{ removeEntry(e,s.meal); const i = s.added.indexOf(e); if(i >= 0) s.added.splice(i,1); if($('count')) $('count').innerHTML = countText(s); if(!sheet) render(); });
+    toast(`${resolve(ref).name} added`,()=>{ a.forEach(e=> removeEntry(e,s.meal)); s.added = s.added.filter(e=> !a.includes(e)); if($('count')) $('count').innerHTML = countText(s); if(!sheet) render(); });
   },
   entry(d){ const e = day(date)[d.meal][+d.i]; openSheet(foodSheet(e.ref,{amt:e.qty,meal:d.meal,edit:{e,meal:d.meal}})); },
   step(d){ const st = sheet.unit === 'g' ? 10 : .5; sheet.amt = Math.max(st,Math.round((sheet.amt+st*d.n)*100)/100); $('amt').value = sheet.amt; refreshAmount(); },
@@ -1089,11 +1122,16 @@ const ACT = {
     const s = sheet, b = resolve(s.ref), qty = s.unit === 'g' ? s.amt/(b.grams||1) : s.amt;
     if(!(qty > 0)){ toast('Enter an amount first'); return; }
     if(s.pickFor){ const r = s.pickFor; if(s.ri != null) r.items[s.ri].qty = qty; else r.items.push({ref:keep(s.ref),qty}); stack = []; sheet = r; drawSheet(true); return; }
-    if(s.edit){ const {e,meal} = s.edit; e.qty = qty; if(meal !== s.meal){ removeEntry(e,meal); day(date)[s.meal].push(e); } save(); closeSheet(true); return; }
-    const e = addEntry(s.ref,qty,s.meal);
-    if(s.from){ s.from.added.push(e); while(stack.length && stack[stack.length-1] !== s.from) stack.pop(); closeSheet(); } else { closeSheet(true); if(view !== 'today') go('today'); }
+    if(s.edit){ const {e,meal} = s.edit; e.qty = qty; if(meal !== s.meal){ removeEntry(e,meal); delete e.g; day(date)[s.meal].push(e); } save(); closeSheet(true); return; }
+    const a = addEntry(s.ref,qty,s.meal);
+    if(s.from){ s.from.added.push(...a); while(stack.length && stack[stack.length-1] !== s.from) stack.pop(); closeSheet(); } else { closeSheet(true); if(view !== 'today') go('today'); }
     toast(`${b.name} added to ${slotName(s.meal)}`);
   },
+  fold(d){ if(folded.has(d.g)) folded.delete(d.g); else folded.add(d.g); render(); },
+  split(d){ const l = day(date)[d.meal], e = l[+d.i], m = STATE.customMeals.find(x=> x.id === e.ref.id); if(!m) return; l.splice(+d.i,1,...unpack(m,e.qty)); save(); render(); },
+  delgroup(d){ const k = date, was = day(k)[d.meal].slice(), n = was.find(e=> e.g && e.g.id === d.g).g.name; day(k)[d.meal] = was.filter(e=> !(e.g && e.g.id === d.g)); save(); render(); toast(`${n} removed`,()=>{ day(k)[d.meal] = was; save(); render(); }); },
+  share(){ shareOut({title:'Thali',text:'Thali: a free food and workout diary with Indian dishes and packaged foods. Open it in Safari, then Share, Add to Home Screen.',url:location.origin+location.pathname}); },
+  sharemeal(){ shareOut({text:mealsText([STATE.customMeals.find(m=> m.id === sheet.ref.id)])}); }, sharemeals(){ shareOut({text:mealsText(STATE.customMeals.filter(m=> !m.gone))}); },
   delentry(){ const {e,meal} = sheet.edit; const i = day(date)[meal].indexOf(e), k = date; removeEntry(e,meal); closeSheet(true); toast('Removed',()=>{ day(k)[meal].splice(i,0,e); save(); render(); }); },
   copyday(){ const a = STATE.diary[addDays(date,-1)], d = day(date); STATE.mealSlots.forEach(s=> d[s.id] = cleanItems(a[s.id])); save(); render(); toast('Copied',()=>{ STATE.mealSlots.forEach(s=> d[s.id] = []); save(); render(); }); },
   watersheet(){ openSheet({type:'water'}); },
@@ -1138,7 +1176,7 @@ const ACT = {
     if(used) confirmDo(`Delete ${m.name}?`,`This also deletes the ${used} food${used > 1 ? 's' : ''} logged under it.`,'Delete',()=>{ run(); if(back){ stack = []; closeSheet(true); } }); else { run(); if(back) closeSheet(true); else drawSheet(); } },
   yes(){ const fn = sheet.fn; closeSheet(); fn(); if(sheet) drawSheet(); else render(); },
   newfood(){ const f = filterNow(); openSheet({type:'newfood',name:f.q},!!sheet); }, newrecipe(){ openSheet({type:'recipe',name:'',serves:1,items:[]}); },
-  editmine(){ const r = sheet.ref; if(r.type === 'custom') openSheet({type:'newfood',food:STATE.customFoods.find(f=> f.id === r.id)}); else { const m = STATE.customMeals.find(x=> x.id === r.id); openSheet({type:'recipe',id:m.id,name:m.name,serves:m.serves||1,items:m.items.map(i=>({...i}))}); } },
+  editmine(){ const r = sheet.ref; if(r.type === 'custom') openSheet({type:'newfood',food:STATE.customFoods.find(f=> f.id === r.id),within:!!sheet.pickFor},!!sheet.pickFor); else { const m = STATE.customMeals.find(x=> x.id === r.id); openSheet({type:'recipe',id:m.id,name:m.name,serves:m.serves||1,split:splits(m),items:m.items.map(i=>({...i}))}); } },
   forget(d){ const list = d.t === 'meal' ? STATE.customMeals : STATE.customFoods, x = list.find(f=> f.id === d.id); if(!x) return; x.gone = true; save(); if(sheet && sheet.type === 'food') closeSheet(true); else redrawList(); if(!sheet && view === 'foods' && !myFoods().length){ browse.kind = ''; render(); }
     toast(`${x.name} deleted. Days you logged it stay the same.`,()=>{ delete x.gone; save(); redrawList(); }); },
   fav(d,el){ const ref = {type:d.t,id:d.id}, on = !isFav(ref); if(on) STATE.favs.push(keep(ref)); else STATE.favs = STATE.favs.filter(x=> !sameRef(x,ref)); save(); el.setAttribute('aria-pressed',on); toast(on ? 'Added to favourites' : 'Removed from favourites'); if(!sheet && view === 'foods'){ if(!favourites().length && browse.kind === 'Favourites') browse.kind = ''; const c = document.querySelector('#view .chips'), x = c ? c.scrollLeft : 0; render(); const n = document.querySelector('#view .chips'); if(n) n.scrollLeft = x; } },
@@ -1149,13 +1187,14 @@ const ACT = {
     try{ const a = await offSearch(q), good = a.filter(x=> !x.bad && x.code); s.bad = a.length-good.length; s.hits = good.map(addPack); s.state = 'done'; }catch(e){ s.state = 'off'; } if(sheet === s) drawSheet(true); },
   plan(){ openSheet({type:'plan',text:''}); }, planback(){ sheet.p = null; drawSheet(true); }, planread(){ sheet.text = $('plantext').value; sheet.p = readPlan(sheet.text); if(!sheet.p.meals.length){ toast('No foods with numbers found. Check the example above.'); return; } drawSheet(true); },
   plansave(){ const p = sheet.p, was = [STATE.customFoods.slice(),STATE.customMeals.slice()], ids = new Map();
-    p.meals.forEach(m=>{ const items = m.items.map(i=>{ let id = ids.get(i.food); if(!id){ const old = STATE.customFoods.find(f=> f.plan && !f.gone && f.name === i.food.name && ![...ids.values()].includes(f.id)); id = old ? old.id : 'custom-'+uid(); const f = {...i.food,id,diet:'',ai:false,plan:true}; if(old) STATE.customFoods[STATE.customFoods.indexOf(old)] = f; else STATE.customFoods.push(f); ids.set(i.food,id); } return {ref:{type:'custom',id},qty:i.qty}; }), old = STATE.customMeals.find(x=> !x.gone && x.name === m.name); if(old) old.items = items; else STATE.customMeals.push({id:'meal-'+uid(),name:m.name,serves:1,items}); });
+    p.meals.forEach(m=>{ const items = m.items.map(i=>{ let id = ids.get(i.food); if(!id){ const old = STATE.customFoods.find(f=> f.plan && !f.gone && f.name === i.food.name && ![...ids.values()].includes(f.id)); id = old ? old.id : 'custom-'+uid(); const f = {...i.food,id,diet:'',ai:false,plan:true}; if(old) STATE.customFoods[STATE.customFoods.indexOf(old)] = f; else STATE.customFoods.push(f); ids.set(i.food,id); } return {ref:{type:'custom',id},qty:i.qty}; }), old = STATE.customMeals.find(x=> !x.gone && x.name === m.name); if(old){ old.items = items; old.serves = 1; old.split = true; } else STATE.customMeals.push({id:'meal-'+uid(),name:m.name,serves:1,split:true,items}); });
     save(); browse = newFilter(); browse.kind = 'My meals'; closeSheet(true); go('foods'); toast(`${p.meals.length} meals saved`,()=>{ [STATE.customFoods,STATE.customMeals] = was; save(); render(); }); },
-  radd(){ openSheet({type:'add',meal:slotNow(),f:{...newFilter(),region:RAW},added:[],recipe:sheet,focus:true},true); $('count').innerHTML = ''; },
+  radd(){ openSheet({type:'add',meal:slotNow(),f:newFilter(),added:[],recipe:sheet,focus:true},true); $('count').innerHTML = ''; },
   ringr(d){ const it = sheet.items[+d.i]; openSheet(foodSheet(it.ref,{unit:'g',amt:Math.round(resolve(it.ref).grams*it.qty),pickFor:sheet,ri:+d.i}),true); },
   rdel(d){ sheet.items.splice(+d.i,1); drawSheet(); },
-  rsave(){ const s = sheet, name = s.name.trim(); if(!name){ toast('Give the recipe a name'); $('rname').focus(); return; } if(!s.items.length){ toast('Add at least one ingredient'); return; }
-    const m = {id:s.id||'meal-'+uid(),name,serves:s.serves > 0 ? s.serves : 1,items:s.items}, i = STATE.customMeals.findIndex(x=> x.id === m.id); if(i >= 0) STATE.customMeals[i] = m; else STATE.customMeals.push(m); save(); openSheet(foodSheet({type:'meal',id:m.id},{meal:slotNow()})); toast('Recipe saved'); },
+  rsplit(d){ sheet.split = d.v === '1'; drawSheet(); },
+  rsave(){ const s = sheet, name = s.name.trim(); if(!name){ toast('Give the meal a name'); $('rname').focus(); return; } if(!s.items.length){ toast('Add at least one food'); return; }
+    const m = {id:s.id||'meal-'+uid(),name,serves:s.serves > 0 ? s.serves : 1,items:s.items,split:!!s.split}, i = STATE.customMeals.findIndex(x=> x.id === m.id); if(i >= 0) STATE.customMeals[i] = m; else STATE.customMeals.push(m); save(); openSheet(foodSheet({type:'meal',id:m.id},{meal:slotNow()})); toast('Meal saved'); },
   scan(){ openSheet({type:'scan'},!!sheet); startScan(); }, rescan(){ sheet.code = ''; drawSheet(true); startScan(); },
   scanlog(){ openSheet(foodSheet(codeRef(sheet.code),{meal:prevMeal()})); }, scanlink(){ openSheet({type:'add',link:sheet.code,meal:slotNow(),f:newFilter(),added:[],focus:true},true); }, scannew(){ openSheet({type:'newfood',code:sheet.code},true); },
   delcode(d){ delete STATE.barcodeMap[d.c]; save(); drawSheet(); },
@@ -1214,7 +1253,7 @@ const SUBMIT = {
   'f-workout'(fd){ const m = MOVES[+fd.get('move')], name = m ? m[0] : String(fd.get('name')||'').trim(), min = parseInt(fd.get('min'),10), k = parseFloat(fd.get('kcal')); if(!name || !(min > 0)) return; day(date).workouts.push({name,duration:min,kcal:k > 0 ? Math.round(k) : 0}); save(); closeSheet(true); },
   'f-health'(fd){ const v = parseFloat(fd.get('v')), d = day(date); if(v > 0) d.active = Math.min(15000,Math.round(v)); else delete d.active; save(); drawSheet(true); toast(v > 0 ? 'Active energy saved' : 'Active energy removed'); },
   'f-water'(fd){ const v = parseFloat(fd.get('ml')); if(v > 0){ day(date).water += v; save(); } closeSheet(true); },
-  'f-savemeal'(fd){ const name = String(fd.get('name')).trim(); if(!name) return; STATE.customMeals.push({id:'meal-'+uid(),name,serves:1,items:sheet.items}); save(); closeSheet(true); toast(`${name} saved to My meals`); },
+  'f-savemeal'(fd){ const name = String(fd.get('name')).trim(); if(!name) return; STATE.customMeals.push({id:'meal-'+uid(),name,serves:1,split:true,items:sheet.items}); save(); closeSheet(true); toast(`${name} saved to My meals`); },
   'f-metric'(fd){ const k = sheet.k, v = parseFloat(fd.get('v')), d = String(fd.get('date')); if(!finite(v) || !DATE_RE.test(d) || d > today()) return; STATE.metrics = STATE.metrics.filter(m=> !(m.k === k && m.date === d)); STATE.metrics.push({k,date:d,v}); save(); drawSheet(true); toast('Saved'); },
   'f-aikey'(fd){ const q = sheet.q; setAiKey(String(fd.get('key')).trim()); toast('Key saved'); if(q){ sheet = {type:'ai',q,state:'load'}; drawSheet(true); runAi(); } else closeSheet(); },
   'f-aireply'(fd){ try{ const food = readAiFood(fd.get('text')); sheet = {type:'ai',q:sheet.q,state:'done',food}; drawSheet(true); }catch(e){ toast(e.message); } },
@@ -1226,6 +1265,7 @@ const SUBMIT = {
     NUTRIENT_KEYS.forEach(n=>{ const v = parseFloat(fd.get(n)); f[n] = v > 0 ? v*k : 0; });
     if(old) STATE.customFoods[STATE.customFoods.indexOf(old)] = f; else STATE.customFoods.push(f);
     const ref = {type:'custom',id:f.id}; if(code) STATE.barcodeMap[code] = ref; save();
+    if(sheet.within){ closeSheet(); toast('Food saved'); return; }   // back to the meal being edited
     openSheet(foodSheet(ref,{meal:prevMeal()})); toast('Food saved');
   },
 };

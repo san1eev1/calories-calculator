@@ -2,7 +2,7 @@
 import fs from 'fs'; import assert from 'assert';
 const js = fs.readFileSync('app.js','utf8'), db = fs.readFileSync('food_db.json','utf8');
 const cut = js.slice(js.indexOf('/* ---------- Food database'), js.indexOf('/* ---------- View state')), keys = js.slice(js.indexOf('const NUTRIENT_KEYS'), js.indexOf('// [key, label'));
-const {find,FOODS,sanitize,PACKS,packFood,offFood,indexOf,setS} = new Function(`"use strict";const FOOD_DB=${db};const localStorage={getItem(){return null},setItem(){}};const document={};const toast=()=>{};${keys}
+const {find,FOODS,sanitize,PACKS,packFood,offFood,indexOf,setS} = new Function(`"use strict";const FOOD_DB=${db};const localStorage={getItem(){return null},setItem(){}};const document={};const toast=()=>{};let sheet=null;${keys}
 const FIXED_TARGETS={};${js.slice(js.indexOf('const ACTIVITY ='),js.indexOf('/* ---------- Food database'))}${cut};return {find,FOODS,sanitize,PACKS,packFood,offFood,indexOf,setS:s=>{STATE=s}}`)();
 const F = q=> find({q,kind:'',region:'',veg:false,more:60}).map(b=> b.name);
 const cases = {chole:'Chana masala / Chole',chhole:'Chana masala / Chole',daal:'Dal',bindi:'Bhindi masala',poori:'Puri',dosai:'Dosa, plain',idly:'Idli',biriyani:'biryani',chapathi:'Roti / Chapati (whole wheat)',golgappa:'Pani puri',puchka:'Pani puri',rosogolla:'Rasgulla',ilish:'lish',machli:'Fish curry',momo:'omo',hopper:'opper',kothu:'Kottu',lhassi:'Lassi',panner:'aneer',samosaa:'Samosa',thayir:'urd',bhaat:'Rice, cooked (Chawal, white)',seekh:'eekh',maggi:'Instant noodles',doodh:'ilk',pizza:'Pizza',sushi:'Sushi',vendakkai:'Bhindi',murungai:'oringa',kaddu:'addu',jhinga:'rawn','butter chiken':'Butter chicken',nihari:'Nihari',haleem:'aleem','ema datshi':'Ema datshi',coke:'cola'};

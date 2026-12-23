@@ -109,6 +109,9 @@ svg{display:block;flex:none}
 .row .add{color:var(--leaf);margin-right:6px}
 .row .add.done{background:var(--leaf);color:var(--leaf-ink)}
 .row .add:active{background:var(--leaf-soft)}
+/* a saved meal, opened into its foods */
+.row.sub{margin-left:16px;border-top-style:dashed}
+.fold svg{transition:transform .2s;color:var(--ink-2)}[aria-expanded="true"] .fold svg{transform:rotate(90deg)}
 /* the veg / egg / non-veg mark printed on Indian packaging */
 .mark{width:15px;height:15px;border:1.6px solid var(--m);border-radius:3px;display:grid;place-items:center;flex:none}
 .mark::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--m)}

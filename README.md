@@ -24,6 +24,8 @@ second time the app is opened.
   already contains. A set counts as 3 minutes for a compound lift, 2.5 for isolation and 1.5 for core, rest included.
 - **Apple Health** can't be read by a web app. An Apple Shortcut copies the day's active energy and the app pastes it.
   It replaces logged workouts for that day, less the movement the activity level already assumes.
+- **Saved meals** are added to a day as their separate foods, grouped, so one can be changed without touching the saved
+  meal. Recipes for several servings stay one line.
 - **Target date** comes from the last five weeks of weigh-ins (4 or more across 14 days), otherwise from the calorie target.
 - **Energy out** is BMR (Mifflin-St Jeor) + NEAT + TEF + exercise. The activity multipliers include about 10% for TEF, so
   NEAT is what is left without it, and TEF is then worked out from the day's food (protein 25%, carbs 8%, fat 2%).
