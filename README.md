@@ -27,10 +27,11 @@ and keeps everything on your phone: no account, no ads, no server.
 - Calories burned for each set, plus 47 other activities from cricket to surya namaskar
 
 **Progress**
-- Daily targets that adjust to fit each other, with a lock on any number you want to hold
+- Twelve daily targets, from calories to sleep, each with a lock that nothing automatic can override
 - Energy used, split into resting, daily movement, digestion and exercise
 - Weight trend and the date you're likely to reach your goal
-- Water, fasting, body measurements, notes and a calendar
+- Water, steps, sleep, fasting, body measurements, notes and a calendar
+- Separate profiles that never share data, each with its own export and delete
 
 ## Install it on an iPhone
 

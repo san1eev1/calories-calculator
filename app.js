@@ -29,13 +29,13 @@ const NUTRIENT_KEYS = ['kcal','protein','carbs','fat','satFat','fiber','sugar','
 // [key, label, unit, goal key, goal is an upper limit]
 const NUTRIENT_GROUPS = [
   {title:'Main', rows:[['protein','Protein','g','proteinGoal'],['carbs','Carbohydrate','g','carbGoal'],['fat','Fat','g','fatGoal'],['fiber','Fibre','g','fiberGoal'],['sugar','Sugar','g',null],['addedSugar','Added sugar','g','addedSugarLimit',true]]},
-  {title:'Fats', rows:[['satFat','Saturated','g',null],['mufa','Monounsaturated','g',null],['pufa','Polyunsaturated','g',null],['omega3Ala','Omega-3 ALA','g','omega3AlaGoal'],['omega3Epa','Omega-3 EPA','g',null],['omega3Dha','Omega-3 DHA','g',null],['omega6La','Omega-6 LA','g',null],['cholesterol','Cholesterol','mg',null]]},
+  {title:'Fats', rows:[['satFat','Saturated','g','satFatLimit',true],['mufa','Monounsaturated','g',null],['pufa','Polyunsaturated','g',null],['omega3Ala','Omega-3 ALA','g','omega3AlaGoal'],['omega3Epa','Omega-3 EPA','g',null],['omega3Dha','Omega-3 DHA','g',null],['omega6La','Omega-6 LA','g',null],['cholesterol','Cholesterol','mg',null]]},
   {title:'Vitamins', rows:[['vitA','Vitamin A','mcg','vitAGoal'],['vitB1','B1 Thiamine','mg','vitB1Goal'],['vitB2','B2 Riboflavin','mg','vitB2Goal'],['vitB3','B3 Niacin','mg','vitB3Goal'],['vitB5','B5 Pantothenic acid','mg','vitB5Goal'],['vitB6','B6','mg','vitB6Goal'],['vitB7','B7 Biotin','mcg','vitB7Goal'],['vitB9','B9 Folate','mcg','vitB9Goal'],['vitB12','B12','mcg','vitB12Goal'],['vitC','Vitamin C','mg','vitCGoal'],['vitD','Vitamin D','mcg','vitDGoal'],['vitE','Vitamin E','mg','vitEGoal'],['vitK','Vitamin K','mcg','vitKGoal']]},
   {title:'Minerals', rows:[['calcium','Calcium','mg','calciumGoal'],['iron','Iron','mg','ironGoal'],['magnesium','Magnesium','mg','magnesiumGoal'],['potassium','Potassium','mg','potassiumGoal'],['sodium','Sodium','mg','sodiumLimit',true],['zinc','Zinc','mg','zincGoal'],['phosphorus','Phosphorus','mg','phosphorusGoal'],['chloride','Chloride','mg','chlorideGoal'],['copper','Copper','mg','copperGoal'],['manganese','Manganese','mg','manganeseGoal'],['selenium','Selenium','mcg','seleniumGoal'],['iodine','Iodine','mcg','iodineGoal'],['chromium','Chromium','mcg','chromiumGoal'],['molybdenum','Molybdenum','mcg','molybdenumGoal']]},
   {title:'Amino acids', rows:[['leucine','Leucine','g',null],['bcaa','BCAAs','g',null],['eaa','Essential amino acids','g',null]]},
   {title:'Other', rows:[['choline','Choline','mg','cholineGoal'],['caffeine','Caffeine','mg','caffeineLimit',true],['solubleFiber','Soluble fibre','g',null],['creatine','Creatine','mg',null]]},
 ];
-const FIXED_TARGETS = {addedSugarLimit:50,omega3AlaGoal:1.4,vitB1Goal:1.2,vitB2Goal:1.3,vitB3Goal:16,vitB5Goal:5,vitB6Goal:1.7,vitB7Goal:30,vitB9Goal:400,vitB12Goal:2.4,vitDGoal:15,vitEGoal:15,vitKGoal:90,
+const FIXED_TARGETS = {omega3AlaGoal:1.4,vitB1Goal:1.2,vitB2Goal:1.3,vitB3Goal:16,vitB5Goal:5,vitB6Goal:1.7,vitB7Goal:30,vitB9Goal:400,vitB12Goal:2.4,vitDGoal:15,vitEGoal:15,vitKGoal:90,
   magnesiumGoal:400,phosphorusGoal:700,chlorideGoal:2300,zincGoal:11,copperGoal:0.9,manganeseGoal:2.3,seleniumGoal:55,iodineGoal:150,chromiumGoal:35,molybdenumGoal:45,cholineGoal:550,caffeineLimit:400};
 // [multiplier of resting burn, label when workouts are added separately, label when they are not]
 const ACTIVITY = {sedentary:[1.2,'Mostly sitting','Little or no exercise'],light:[1.375,'On my feet part of the day','Exercise 1–3 days a week'],moderate:[1.55,'On my feet most of the day','Exercise 3–5 days a week'],active:[1.725,'Physical job','Exercise 6–7 days a week'],very_active:[1.9,'Very heavy physical job','Hard training or a physical job']};
@@ -47,9 +47,11 @@ const METRICS = {fat:['Body fat','%',2,70],waist:['Waist','cm',30,250],hips:['Hi
 const ACCENTS = [['','Leaf','#17603E'],['#0E6783','Ocean'],['#3D4DB0','Indigo'],['#6D3EA3','Jamun'],['#A02458','Beetroot'],['#B03A20','Chilli'],['#8A5A00','Turmeric'],['#46525A','Slate']];
 const WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const DEFAULT_GOALS = {calorieGoal:2000,proteinGoal:75,carbGoal:270,fatGoal:65,fiberGoal:30,sodiumLimit:2300,potassiumGoal:3500,calciumGoal:1000,ironGoal:18,vitAGoal:900,vitCGoal:90,
-  weightGoalKg:null,startWeightKg:null,unit:'metric',theme:'system',waterGoalMl:2500,accent:'',addBurn:true};
+  weightGoalKg:null,startWeightKg:null,unit:'metric',theme:'system',waterGoalMl:2500,satFatLimit:22,addedSugarLimit:50,stepsGoal:8000,sleepGoal:8,accent:'',addBurn:true};
 const GLASS = 250;
-const LOCKABLE = ['calorieGoal','proteinGoal','carbGoal','fatGoal'];
+// [key, label, lowest, highest, step]. The first four depend on each other; every one can be locked.
+const TARGETS = [['calorieGoal','Calories',800,8000,1],['proteinGoal','Protein (g)',0,500,1],['carbGoal','Carbs (g)',0,1000,1],['fatGoal','Fat (g)',0,500,1],['satFatLimit','Saturated fat, max (g)',0,200,1],['fiberGoal','Fibre (g)',0,200,1],['addedSugarLimit','Added sugar, max (g)',0,300,1],['sodiumLimit','Sodium, max (mg)',0,20000,1],['calciumGoal','Calcium (mg)',0,5000,1],['waterGoalMl','Water (ml)',250,10000,50],['stepsGoal','Steps',0,100000,100],['sleepGoal','Sleep (hours)',0,16,.25]];
+const LOCKABLE = TARGETS.map(t=> t[0]), ENERGY = LOCKABLE.slice(0,4);
 const TEXT_GOALS = ['unit','theme','accent','addBurn'];
 
 /* ---------- Food database ---------- */
@@ -161,6 +163,7 @@ function sanitize(p){
   const s = defaultState();
   s.goals = mergeKnown(DEFAULT_GOALS, p.goals);
   Object.keys(DEFAULT_GOALS).forEach(k=>{ if(!TEXT_GOALS.includes(k) && s.goals[k] !== null && !finite(s.goals[k])) s.goals[k] = DEFAULT_GOALS[k]; });
+  if(!(isObj(p.goals) && finite(p.goals.satFatLimit))) s.goals.satFatLimit = Math.round(s.goals.calorieGoal*.1/9);
   if(!['metric','imperial'].includes(s.goals.unit)) s.goals.unit = 'metric';
   if(!['light','dark','system'].includes(s.goals.theme)) s.goals.theme = 'system';
   if(!/^#[0-9a-f]{6}$/i.test(s.goals.accent)) s.goals.accent = '';
@@ -199,18 +202,35 @@ function sanitize(p){
   return s;
 }
 let storageOk = true;
+/* ---------- Profiles ----------
+   Every profile is its own storage slot, so nothing is shared between people. The first keeps the original slot,
+   which is how diaries from before profiles existed carry on untouched. */
+const PROFILES_KEY = 'thali_profiles';
+const slot = id=> id === 'main' ? STORAGE_KEY : `${STORAGE_KEY}__${id}`;
+function loadProfiles(){
+  let p = null; try{ p = JSON.parse(localStorage.getItem(PROFILES_KEY)); }catch(e){}
+  const seen = new Set(), list = isObj(p) && Array.isArray(p.list) ? p.list.filter(x=> isObj(x) && /^[a-z0-9]{1,20}$/.test(x.id) && !seen.has(x.id) && seen.add(x.id)).map(x=>({id:x.id,name:String(x.name||'').slice(0,60)})) : [];
+  if(!list.length) list.push({id:'main',name:''});
+  return {list,cur:list.some(x=> x.id === (p||{}).cur) ? p.cur : list[0].id};
+}
+const PROFILES = loadProfiles();
+const saveProfiles = ()=>{ try{ localStorage.setItem(PROFILES_KEY,JSON.stringify(PROFILES)); return true; }catch(e){ return false; } };
+const here = ()=> PROFILES.list.find(x=> x.id === PROFILES.cur);
+const profileName = (x,i)=> x.name || (i ? `Profile ${i+1}` : 'Me');
+const nameOf = x=> profileName(x,PROFILES.list.indexOf(x));
 function loadState(){
   let raw = null;
-  try{ raw = localStorage.getItem(STORAGE_KEY); }catch(e){ storageOk = false; }
+  try{ raw = localStorage.getItem(slot(PROFILES.cur)); }catch(e){ storageOk = false; }
   if(!raw) return defaultState();
   try{ return sanitize(JSON.parse(raw)); }
-  catch(e){ try{ localStorage.setItem(STORAGE_KEY+'_unreadable', raw); }catch(_){} return defaultState(); }
+  catch(e){ try{ localStorage.setItem(slot(PROFILES.cur)+'_unreadable', raw); }catch(_){} return defaultState(); }
 }
 function save(){
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); }
+  try{ localStorage.setItem(slot(PROFILES.cur), JSON.stringify(STATE)); }
   catch(e){ if(storageOk) toast('This browser is blocking storage. Your entries will be lost when you close it.'); storageOk = false; }
 }
 let STATE = loadState();
+if(!here().name && STATE.profile.name) here().name = STATE.profile.name;
 
 /* ---------- Helpers ---------- */
 const $ = id=> document.getElementById(id);
@@ -285,9 +305,15 @@ function suggested(){
   // Protein per kg uses at most a BMI-25 weight, otherwise it overshoots for heavier bodies.
   const ref = Math.min(w, 25*Math.pow(p.heightCm/100,2));
   const protein = Math.round(ref*(p.goalType === 'maintain' ? 1.2 : 1.6)), fat = Math.round(kcal*.27/9);
-  return {calorieGoal:kcal,proteinGoal:protein,fatGoal:fat,carbGoal:Math.max(0,Math.round((kcal-protein*4-fat*9)/4)),fiberGoal:Math.round(kcal/1000*14),floored:want < floor};
+  return {calorieGoal:kcal,proteinGoal:protein,fatGoal:fat,carbGoal:Math.max(0,Math.round((kcal-protein*4-fat*9)/4)),fiberGoal:Math.round(kcal/1000*14),satFatLimit:Math.round(kcal*.1/9),addedSugarLimit:Math.min(50,Math.round(kcal*.1/4)),floored:want < floor};
 }
-function applySuggested(){ const s = suggested(); if(!s) return false; ['calorieGoal','proteinGoal','fatGoal','carbGoal','fiberGoal'].forEach(k=> STATE.goals[k] = s[k]); return true; }
+/* The only place the calculator writes targets. Locked ones are put back, and if the rest can't fit around them nothing changes. */
+function applySuggested(){
+  const x = suggested(), g = STATE.goals, was = {...g}; if(!x) return false;
+  Object.keys(x).forEach(k=>{ if(own(g,k)) g[k] = x[k]; }); const want = {...g}; STATE.locks.forEach(k=> g[k] = was[k]);
+  if(STATE.locks.some(k=> ENERGY.includes(k)) && !fitTargets('calorieGoal',want)){ Object.assign(g,was); return false; }
+  return true;
+}
 
 /* ---------- Burn ----------
    Counts only energy above resting (MET - 1), because resting burn is already in the daily target. */
@@ -423,7 +449,7 @@ function toast(msg, undo){
 }
 
 /* ---------- Frame ---------- */
-const TABS = [['workout','Workout','dumb'],['foods','Foods','foods'],['today','Today','today'],['trends','Trends','trends'],['me','Me','me']];
+const TABS = [['workout','Workout','dumb'],['trends','Trends','trends'],['today','Today','today'],['foods','Foods','foods'],['me','Me','me']];
 function renderTabs(){
   const cur = view === 'nutrients' ? 'today' : view;
   $('tabs').innerHTML = TABS.map(([id,label,ic])=> `<button data-act="go" data-v="${id}" class="${id === 'today' ? 'mid' : ''}" ${cur === id ? 'aria-current="page"' : ''}><span class="i">${ICON[ic]}</span>${label}</button>`).join('');
@@ -492,7 +518,8 @@ function waterCard(){
 const hrs = ms=>{ const m = Math.max(0,Math.floor(ms/6e4)); return `${Math.floor(m/60)} h ${pad(m%60)} m`; };
 function moreCard(){
   const d = day(date), f = STATE.fast, last = [...STATE.metrics].filter(m=> m.date === date), row = (act,title,sub)=> `<div class="row"><button data-act="${act}"><span class="t"><b>${title}</b><i>${sub}</i></span><span class="mute">${ICON.right}</span></button></div>`;
-  return `<section class="card meal"><div class="head" style="min-height:46px"><h3>More</h3></div>${row('fast','Fasting',f ? `${hrs(Date.now()-f.start)} of ${f.hours} hours` : 'Not fasting')}${row('metrics','Body measurements',last.length ? `${last.length} logged this day` : 'Waist, body fat, sleep and more')}${row('note','Note for the day',d.note ? esc(d.note.slice(0,60)) : 'How did it go?')}</section>`;
+  const mrow = (k,goal)=>{ const v = (last.find(m=> m.k === k)||{}).v, u = k === 'sleep' ? ' hours' : ''; return `<div class="row"><button data-act="metric" data-k="${k}"><span class="t"><b>${METRICS[k][0]}</b><i>${v != null ? `${k === 'steps' ? nf(v) : r1(v)} of ${nf(goal) === String(goal) || k === 'steps' ? nf(goal) : goal}${u}` : `Not logged. Target ${k === 'steps' ? nf(goal) : goal}${u}`}</i>${v != null && goal ? `<span class="track" style="display:block"><i style="width:${clamp(v/goal,0,1)*100}%"></i></span>` : ''}</span><span class="mute">${ICON.right}</span></button></div>`; };
+  return `<section class="card meal"><div class="head" style="min-height:46px"><h3>More</h3></div>${row('fast','Fasting',f ? `${hrs(Date.now()-f.start)} of ${f.hours} hours` : 'Not fasting')}${mrow('steps',STATE.goals.stepsGoal)}${mrow('sleep',STATE.goals.sleepGoal)}${row('metrics','Body measurements',last.length ? `${last.length} logged this day` : 'Waist, body fat, glucose and more')}${row('note','Note for the day',d.note ? esc(d.note.slice(0,60)) : 'How did it go?')}</section>`;
 }
 function viewToday(){
   const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), f = forecast(), sp = spent(date);
@@ -663,12 +690,13 @@ const startText = ()=>{ const s = suggested(); return s ? `Start with ${nf(s.cal
 function viewMe(){
   const g = STATE.goals;
   return barHtml('Me')
-  + `<section class="card"><h2 style="font-size:19px">About you</h2>${field('Name','type="text" data-bind="profile.name" maxlength="60" autocomplete="given-name" placeholder="Optional"',STATE.profile.name)}${bodyFields()}
+  + `<section class="card meal"><div class="head"><h2 style="font-size:19px">Profiles</h2></div>${PROFILES.list.map(x=>{ const on = x.id === PROFILES.cur; return `<div class="row"><button data-act="${on ? 'pinfo' : 'pgo'}" data-id="${x.id}" ${on ? 'aria-current="true"' : ''}><span class="face ${on ? 'on' : ''}">${esc(nameOf(x).trim().charAt(0).toUpperCase())}</span><span class="t"><b>${esc(nameOf(x))}</b><i>${on ? 'In use now' : 'Tap to switch'}</i></span></button><button class="round" data-act="pinfo" data-id="${x.id}" aria-label="${esc(nameOf(x))}: export or delete">${ICON.more}</button></div>`; }).join('')}<div class="row"><button data-act="padd"><span class="face">${ICON.plus}</span><span class="t"><b>Add a profile</b></span></button></div></section>
+  <section class="card"><h2 style="font-size:19px">About you</h2>${field('Name','type="text" data-bind="profile.name" maxlength="60" autocomplete="given-name" placeholder="Optional"',STATE.profile.name)}${bodyFields()}
   <div id="suggest">${suggestHtml()}</div></section>
-  <section class="card"><h2 style="font-size:19px">Daily targets</h2><div class="two">${[['calorieGoal','Calories',800,8000],['proteinGoal','Protein (g)',0,500],['carbGoal','Carbs (g)',0,1000],['fatGoal','Fat (g)',0,500]].map(([k,l,a,b])=>{ const on = STATE.locks.includes(k), n = l.replace(' (g)',''); return `<div class="lockf">${field(l,numAttr('goals.'+k,a,b),g[k])}<button class="${on ? 'on' : ''}" data-act="lock" data-k="${k}" ${pressed(on)} aria-label="Fix ${n}">${on ? ICON.lock : ICON.unlock}</button></div>`; }).join('')}${field('Fibre (g)',numAttr('goals.fiberGoal',0,200),g.fiberGoal)}${field('Water (ml)',numAttr('goals.waterGoalMl',500,8000,50),g.waterGoalMl)}</div><p class="mute small" style="margin-top:8px">Tap a lock to fix a number. When you enter another, only the unlocked ones change. Fibre stays as recommended.</p>
+  <section class="card"><h2 style="font-size:19px">Daily targets</h2><div class="two">${TARGETS.map(([k,l,a,b,st])=>{ const on = STATE.locks.includes(k); return `<div class="lockf">${field(l,numAttr('goals.'+k,a,b,st),g[k])}<button class="${on ? 'on' : ''}" data-act="lock" data-k="${k}" ${pressed(on)} aria-label="Lock ${l}">${on ? ICON.lock : ICON.unlock}</button></div>`; }).join('')}</div><p class="mute small" style="margin-top:8px">Tap a lock to fix a number. Only you can change a locked one. Entering calories, protein, carbs or fat moves the unlocked ones among those four.</p>
   ${field(`Goal weight (${wUnit()})`,numAttr('goalweight',20,700,.1),g.weightGoalKg != null ? r1(showW(g.weightGoalKg)) : null)}
   <p id="fc" class="mute" style="margin-top:8px">${forecast() ? forecastText(forecast()) : ''}</p>
-  <details><summary>Vitamin and mineral targets</summary><div class="two">${[['sodiumLimit','Sodium, max (mg)'],['potassiumGoal','Potassium (mg)'],['calciumGoal','Calcium (mg)'],['ironGoal','Iron (mg)'],['vitAGoal','Vitamin A (mcg)'],['vitCGoal','Vitamin C (mg)']].map(([k,l])=> field(l,numAttr('goals.'+k,0,20000),g[k])).join('')}</div></details></section>
+  <details><summary>More vitamins and minerals</summary><div class="two">${[['potassiumGoal','Potassium (mg)'],['ironGoal','Iron (mg)'],['vitAGoal','Vitamin A (mcg)'],['vitCGoal','Vitamin C (mg)']].map(([k,l])=> field(l,numAttr('goals.'+k,0,20000),g[k])).join('')}</div></details></section>
   <section class="card"><h2 style="font-size:19px">App</h2><div class="f"><span class="f-l">Appearance</span>${seg('theme',[['system','Automatic'],['light','Light'],['dark','Dark']],g.theme)}</div>
   <div class="f"><span class="f-l">Colour</span><div class="swatches">${ACCENTS.map(([v,l,c])=> `<button data-act="accent" data-v="${v}" style="--c:${c||v}" ${pressed(g.accent === v)} aria-label="${l}">${g.accent === v ? ICON.check : ''}</button>`).join('')}<label class="own" style="--c:${ACCENTS.some(a=> a[0] === g.accent) ? 'transparent' : g.accent}" aria-label="Choose any colour"><input type="color" data-accent value="${g.accent||'#17603E'}">${ACCENTS.some(a=> a[0] === g.accent) ? ICON.plus : ICON.check}</label></div></div>
   <div class="f"><span class="f-l">Weight</span>${seg('unit',[['metric','Kilograms'],['imperial','Pounds']],g.unit)}</div>
@@ -679,7 +707,7 @@ function viewMe(){
   <section class="card"><h2 style="font-size:19px">Share Thali</h2><p class="mute" style="margin-top:8px">Anyone with the link can install it, free. They start with an empty diary, and nobody can see yours.</p><button class="btn wide" style="margin-top:12px" data-act="share">Share the app</button></section>
   <section class="card"><h2 style="font-size:19px">Your data</h2><p class="mute" style="margin-top:8px">Everything stays on this phone: no account, no server. Two features go online when you use them: product lookup sends the barcode or name to Open Food Facts, and AI search sends the food’s name or your label photo to your AI. Deleting the app deletes your diary, so save a backup now and then.</p>${storageOk ? '' : '<p style="color:var(--chilli);margin-top:8px">This browser is blocking storage, so nothing will be kept.</p>'}
   <div class="btns"><button class="btn main" data-act="export">Save backup</button><button class="btn" data-act="import">Restore</button></div><input type="file" id="file" accept=".json,application/json" hidden>
-  <button class="link" style="color:var(--chilli);margin-top:10px" data-act="reset">Erase everything</button></section>
+  <button class="link" style="color:var(--chilli);margin-top:10px" data-act="reset">Delete this profile</button></section>
   <p class="mute small" style="margin:18px 2px">Raw ingredients use lab values from the Indian Food Composition Tables 2017 (National Institute of Nutrition, Hyderabad). Most dishes are calculated from typical recipes; the rest are estimates. Packaged foods come from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> contributors (ODbL). Every food shows which. Thali is not medical advice.</p>`;
 }
 
@@ -822,6 +850,9 @@ const SHEETS = {
   plan(s){ const p = s.p; return p && p.meals.length ? {title:'Your diet plan', body:`<p class="mute">${p.meals.length} meals, <b class="num">${nf(p.meals.reduce((n,m)=> n+m.items.reduce((k,i)=> k+i.food.kcal*i.qty,0),0))} kcal</b> a day. They’ll be saved in My meals, ready to add in one tap.</p>${p.meals.map(m=> `<h3 class="title">${esc(m.name)}</h3><div class="list" style="margin-top:6px">${m.items.map(i=> `<div class="row"><span class="main"><span class="t"><b>${esc(i.food.name)}</b><i>${esc(i.text)}</i></span><span class="kc num">${nf(i.food.kcal*i.qty)}</span></span></div>`).join('')}</div>`).join('')}`, foot:`<button class="btn" data-act="planback">Back</button><button class="btn main" data-act="plansave">Save ${p.meals.length} meals</button>`}
       : {title:'Paste a diet plan', body:`<p>Paste the whole plan. Each food needs a line like <b>Banana - 120 g</b>, with its numbers below: <b>Kcal 105, Protein 1.3g, Carbs 27g, Fat 0.4g</b>. Lines starting with == name the meals.</p><label class="f"><span class="sr">Plan</span><textarea id="plantext" style="height:260px" placeholder="== MEAL 1 ==&#10;Banana - 120 g&#10;Kcal 105, Protein 1.3g, Carbs 27g, Fat 0.4g">${esc(s.text||'')}</textarea></label>`, foot:`<button class="btn main" data-act="planread">Read plan</button>`}; },
   backup(s){ return {title:'Backup', body:`<p>Copy this text and keep it somewhere safe.</p><label class="f"><span class="sr">Backup</span><textarea id="btext" readonly>${esc(s.text)}</textarea></label><button class="btn main wide" style="margin-top:12px" data-act="copy">Copy</button>`}; },
+  restore(x){ const n = Object.keys(x.s.diary).length, who = x.s.profile.name; return {title:'Restore a backup', body:`<p>${who ? `This backup is ${esc(who)}’s. ` : ''}It has ${n} day${n === 1 ? '' : 's'} of diary.</p><button class="btn main wide" style="margin-top:16px" data-act="restorenew">Add as a new profile</button><button class="btn warn wide" style="margin-top:10px" data-act="restorehere">Replace everything in ${esc(nameOf(here()))}</button>`}; },
+  profile(x){ const p = PROFILES.list.find(y=> y.id === x.id), cur = p.id === PROFILES.cur; return {title:esc(nameOf(p)), body:`<label class="f" style="margin-top:4px"><span>Name</span><input id="pname" type="text" maxlength="60" value="${esc(p.name)}" placeholder="${esc(nameOf(p))}"></label>${cur ? '' : `<button class="btn main wide" style="margin-top:16px" data-act="puse">Switch to ${esc(nameOf(p))}</button>`}<div class="btns"><button class="btn" data-act="pexport">Export</button><button class="btn warn" data-act="pdel">Delete</button></div><p class="mute small" style="margin-top:12px">Export saves everything in this profile as one file. Delete removes it from this phone for good.</p>`}; },
+  newprofile(){ return {title:'New profile', focus:'npname', body:`<p class="mute">It starts empty, with its own diary, targets, workouts and settings.</p><form id="f-profile"><label class="f"><span>Name</span><input id="npname" name="name" type="text" maxlength="60" required autocomplete="off"></label><button class="btn main wide" style="margin-top:16px">Create</button></form>`}; },
   welcome(){ return {title:'Welcome to Thali', body:`<p class="mute">A few details give you a sensible daily target. They stay on this phone, and you can change them later.</p>${bodyFields()}`, foot:`<button class="btn" data-act="skip">Skip</button><button class="btn main" id="startbtn" data-act="start">${startText()}</button>`}; },
 };
 const countText = s=>{ const n = s.added.length, k = s.added.reduce((t,e)=> t+entryN(e).kcal, 0); return n ? `<b>${n} added</b>, <span class="num">${nf(k)} kcal</span>` : '<span class="mute">Tap + to add a serving</span>'; };
@@ -1042,9 +1073,28 @@ async function update(btn){
   }catch(e){ done('Couldn’t check. Are you online?'); }
 }
 
+/* ---------- Switching profiles ---------- */
+function enter(id){   // everything on screen, and any Undo still showing, belongs to the profile being left
+  if(sheet) closeSheet(true); stopScan(); $('toasts').replaceChildren();
+  PROFILES.cur = id; saveProfiles(); STATE = loadState(); date = today(); browse = newFilter(); stack = []; chartPick = null; folded.clear(); nutDays = 1; trendDays = 7;
+  applyTheme(); go('today'); if(!STATE.seen.welcome && !STATE.profile.age && !Object.keys(STATE.diary).some(logged)) openSheet({type:'welcome'});
+}
+function addProfile(name,state){
+  const id = 'p'+uid(); save();
+  try{ localStorage.setItem(slot(id),JSON.stringify(state)); }catch(e){ toast('There isn’t enough space on this phone for another profile'); return; }
+  PROFILES.list.push({id,name}); enter(id);
+}
+function dropProfile(id){
+  try{ localStorage.removeItem(slot(id)); localStorage.removeItem(slot(id)+'_unreadable'); }catch(e){}
+  PROFILES.list = PROFILES.list.filter(x=> x.id !== id);
+  if(!PROFILES.list.length){ setAiKey(''); PROFILES.list.push({id:'main',name:''}); STATE = defaultState(); STATE.seen.welcome = STATE.seen.burn = true; PROFILES.cur = 'main'; save(); enter('main'); }
+  else if(id === PROFILES.cur) enter(PROFILES.list[0].id); else { saveProfiles(); closeSheet(true); render(); }
+}
+
 /* ---------- Backup ---------- */
-async function exportData(){
-  const text = JSON.stringify(STATE), name = `thali-backup-${today()}.json`;
+async function exportData(id = PROFILES.cur){
+  const x = PROFILES.list.find(p=> p.id === id); let text = JSON.stringify(STATE); if(id !== PROFILES.cur) try{ text = localStorage.getItem(slot(id))||JSON.stringify(defaultState()); }catch(e){}
+  const who = nameOf(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'profile', name = `thali-${who}-${today()}.json`;
   try{
     const file = new File([text],name,{type:'application/json'});
     if(/iPhone|iPad|Android/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); return; }
@@ -1055,7 +1105,7 @@ async function exportData(){
 function importFile(file){
   file.text().then(t=>{ const s = sanitize(JSON.parse(t));
     if(!Object.keys(s.diary).length && !s.weightLog.length && !s.customFoods.length) throw new Error('empty');
-    confirmDo('Restore this backup?',`It has ${Object.keys(s.diary).length} days of diary. It replaces everything in the app now.`,'Restore',()=>{ STATE = s; save(); applyTheme(); go('today'); toast('Backup restored'); });
+    openSheet({type:'restore',s});
   }).catch(()=> toast('That file isn’t a Thali backup'));
 }
 /* ---------- Colour ---------- */
@@ -1193,11 +1243,14 @@ const ACT = {
   delcode(d){ delete STATE.barcodeMap[d.c]; save(); drawSheet(); },
   sex(d){ STATE.profile.sex = d.v; reform(); }, goal(d){ STATE.profile.goalType = d.v; if(!STATE.profile.weeklyRateKg) STATE.profile.weeklyRateKg = .5; reform(); }, rate(d){ STATE.profile.weeklyRateKg = +d.v; reform(); },
   unit(d){ STATE.goals.unit = d.v; reform(); }, theme(d){ STATE.goals.theme = d.v; applyTheme(); reform(); },
-  usetargets(){ const g = STATE.goals, was = {...g}; applySuggested(); const want = {...g}; STATE.locks.forEach(x=> g[x] = was[x]); if(STATE.locks.length && !fitTargets('calorieGoal',want)){ Object.assign(g,was); toast('The suggestion doesn’t fit the numbers you’ve locked'); return; } save(); render(); toast(STATE.locks.length ? 'Targets updated, locked ones kept' : 'Targets updated'); },
+  usetargets(){ if(!applySuggested()){ toast('The suggestion doesn’t fit the numbers you’ve locked'); return; } save(); render(); toast(STATE.locks.length ? 'Targets updated, locked ones kept' : 'Targets updated'); },
   start(){ applySuggested(); STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); }, skip(){ STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); },
+  pinfo(d){ openSheet({type:'profile',id:d.id}); }, padd(){ openSheet({type:'newprofile'}); }, pgo(d){ save(); enter(d.id); toast(`Switched to ${nameOf(here())}`); }, puse(){ const id = sheet.id; save(); enter(id); toast(`Switched to ${nameOf(here())}`); },
+  pexport(){ exportData(sheet.id); }, pdel(){ const x = PROFILES.list.find(p=> p.id === sheet.id), n = nameOf(x); confirmDo(`Delete ${n}?`,'Its diary, workouts, weights, meals and settings will be deleted from this phone. This cannot be undone, so export it first if you might want it.','Delete',()=> dropProfile(x.id)); },
+  restorenew(){ const s = sheet.s; s.seen.welcome = true; addProfile(s.profile.name||'Restored',s); toast('Backup added as a new profile'); }, restorehere(){ const s = sheet.s; closeSheet(true); $('toasts').replaceChildren(); STATE = s; if(s.profile.name){ here().name = s.profile.name; saveProfiles(); } save(); applyTheme(); go('today'); toast('Backup restored'); },
   export(){ exportData(); }, import(){ $('file').click(); },
   copy(){ const t = $('btext'); t.select(); const ok = ()=> toast('Copied'); if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok,()=>{ if(document.execCommand('copy')) ok(); }); else if(document.execCommand('copy')) ok(); },
-  reset(){ confirmDo('Erase everything?','Your diary, workouts, weights, recipes and settings will be deleted from this phone. This cannot be undone.','Erase',()=>{ STATE = defaultState(); STATE.seen.welcome = STATE.seen.burn = true; setAiKey(''); save(); applyTheme(); go('today'); }); },
+  reset(){ sheet || openSheet({type:'profile',id:PROFILES.cur}); ACT.pdel(); },
 };
 const moveNow = (i,min)=> MOVES[i] && min > 0 ? Math.round(moveKcal(MOVES[i][1],min,bodyKg())) : 0;
 const $res = ()=> (sheet && sheet.type === 'add' ? $('sheet') : $('view')).querySelector('#res');
@@ -1218,10 +1271,10 @@ function fitTargets(k,was){
   const sum = kcal(g,macros); if(sum < 800 || sum > 8000) return false; g.calorieGoal = sum; return true;
 }
 function balance(k,was){
-  const g = STATE.goals, ok = fitTargets(k,was); if(!ok) LOCKABLE.forEach(x=> g[x] = was[x]);
+  const g = STATE.goals, ok = fitTargets(k,was); if(!ok) ENERGY.forEach(x=> g[x] = was[x]);
   const names = {calorieGoal:['Calories','kcal'],proteinGoal:['protein','g'],carbGoal:['carbs','g'],fatGoal:['fat','g']}, all = Object.keys(names), moved = all.filter(x=> x !== k && g[x] !== was[x]);
   const show = ()=> all.forEach(x=>{ const e = document.querySelector(`[data-bind="goals.${x}"]`); if(e) e.value = e.defaultValue = g[x]; }); show();
-  if(!ok){ toast(STATE.locks.some(x=> x !== k) ? 'That can’t add up with the numbers you’ve locked. Unlock one first.' : 'That doesn’t add up to a sensible day'); return; }
+  if(!ok){ toast(STATE.locks.some(x=> x !== k && ENERGY.includes(x)) ? 'That can’t add up with the numbers you’ve locked. Unlock one first.' : 'That doesn’t add up to a sensible day'); return; }
   if(moved.length){ const t = moved.map(x=> `${names[x][0]} ${nf(g[x])} ${names[x][1]}`).join(', '); toast(t[0].toUpperCase()+t.slice(1),()=>{ all.forEach(x=> g[x] = was[x]); save(); show(); const fe = $('fc'), fo = forecast(); if(fe && fo) fe.textContent = forecastText(fo); }); }
 }
 /* Settings save as you type them; there is no Save button to forget. */
@@ -1234,7 +1287,7 @@ function bind(el){
   else if(b === 'ft' || b === 'in'){ const q = n=>{ const e = document.querySelector(`[data-bind="${n}"]`); return parseFloat(e && e.value)||0; }; const t = q('ft')*12+q('in'); p.heightCm = t >= 36 ? Math.round(t*2.54) : null; const c = document.querySelector('[data-bind="profile.heightCm"]'); c.value = c.defaultValue = p.heightCm||''; }
   else { const [o,k] = b.split('.'); if(o === 'goals' && val == null) STATE.goals[k] = DEFAULT_GOALS[k]; else STATE[o][k] = val;
     if(k === 'heightCm'){ const inch = val ? Math.round(val/2.54) : 0; [['ft',inch ? Math.floor(inch/12) : ''],['in',inch ? inch%12 : '']].forEach(([n,x])=>{ const e = document.querySelector(`[data-bind="${n}"]`); if(e) e.value = e.defaultValue = x; }); }
-    if(k === 'activityLevel') STATE.seen.burn = true; }
+    if(k === 'activityLevel') STATE.seen.burn = true; if(b === 'profile.name'){ here().name = val.trim(); saveProfiles(); } }
   if(/^goals\.(calorie|protein|carb|fat)Goal$/.test(b)) balance(b.slice(6),before);
   el.defaultValue = el.value; save();
   // Update only what depends on this field: a full redraw here would destroy the control being tapped next.
@@ -1251,6 +1304,7 @@ const SUBMIT = {
   'f-aikey'(fd){ const q = sheet.q; setAiKey(String(fd.get('key')).trim()); toast('Key saved'); if(q){ sheet = {type:'ai',q,state:'load'}; drawSheet(true); runAi(); } else closeSheet(); },
   'f-aireply'(fd){ try{ const food = readAiFood(fd.get('text')); sheet = {type:'ai',q:sheet.q,state:'done',food}; drawSheet(true); }catch(e){ toast(e.message); } },
   'f-weight'(fd){ const w = parseFloat(fd.get('w')), d = String(fd.get('date')); if(!(w > 0) || !DATE_RE.test(d) || d > today()){ toast('Check the weight and date'); return; } setWeight(d,readW(w)); save(); closeSheet(true); toast('Weight saved'); },
+  'f-profile'(fd){ const name = String(fd.get('name')).trim(); if(!name) return; const s = defaultState(); s.profile.name = name; s.goals.theme = STATE.goals.theme; addProfile(name,s); },
   'f-code'(fd){ foundCode(String(fd.get('code')).replace(/\D/g,'')); },
   'f-food'(fd){
     const name = String(fd.get('name')).trim(), g = parseFloat(fd.get('servingGrams')); if(!name || !(g > 0)){ toast('Add a name and a serving weight'); return; }
@@ -1269,6 +1323,7 @@ document.addEventListener('input', e=>{ const el = e.target;
   if(el.id === 'q'){ const f = filterNow(); f.q = el.value; f.more = 60; $res().innerHTML = results(f, !!sheet && !sheet.link); }
   else if(el.id === 'amt'){ const v = parseFloat(el.value); sheet.amt = v > 0 ? Math.min(v,100000) : 0; refreshAmount(); }
   else if(el.id === 'rname') sheet.name = el.value;
+  else if(el.id === 'pname'){ const x = PROFILES.list.find(p=> p.id === sheet.id); x.name = el.value.trim(); saveProfiles(); if(x.id === PROFILES.cur){ STATE.profile.name = x.name; save(); } }
   else if(el.id === 'rtname') sheet.name = el.value;
   else if(el.id === 'rttext'){ sheet.text = el.value; $('rtsum').textContent = el.value.trim() ? planText(parseRoutine(el.value)) : 'You can paste a list.'; }
   else if(el.dataset.set){ const v = parseFloat(el.value); sheet[el.dataset.set] = v >= 0 ? v : null; }
