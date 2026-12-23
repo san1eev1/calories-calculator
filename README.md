@@ -1,7 +1,7 @@
 # Thali
 
 A private food diary for the cooking of the Indian subcontinent and beyond. 1,344 foods, 45 nutrients,
-no account, no server, works offline. (Formerly "Tiffin"; the storage key and app id keep the old name so
+workouts, water, weight and fasting. No account, no server, works offline. (Formerly "Tiffin"; the storage key and app id keep the old name so
 existing diaries and installs carry on.)
 
 ## Put it on an iPhone (free, no App Store, no Developer Mode)
@@ -12,6 +12,21 @@ existing diaries and installs carry on.)
 3. Open Thali from the home screen. The installed app has its own diary, separate from the Safari tab.
 
 Data lives only on the phone. Deleting the app deletes the diary, so use **Me → Save backup** now and then.
+
+## Updating the phone
+
+Pushing a new `docs/` publishes it. On the phone, **Me → Update app** fetches it, or it arrives by itself the
+second time the app is opened.
+
+## How a few things are worked out
+
+- **Calories burned** use Compendium of Physical Activities MET values, minus 1 for the resting burn the daily target
+  already contains. A set counts as 3 minutes for a compound lift, 2.5 for isolation and 1.5 for core, rest included.
+- **Apple Health** can't be read by a web app. An Apple Shortcut copies the day's active energy and the app pastes it.
+  It replaces logged workouts for that day, less the movement the activity level already assumes.
+- **Target date** comes from the last five weeks of weigh-ins (4 or more across 14 days), otherwise from the calorie target.
+- **AI food search** calls Gemini or Claude straight from the phone with the user's own key. The key has its own
+  storage slot, outside the diary and its backups. Only the food's name is sent. Answers are range-checked before use.
 
 ## Layout
 

@@ -10,7 +10,7 @@ sha256, so the hashes must be computed from exactly the text between the tags.
     python3 build.py             -> dist/  (used by the iOS and Android projects)
     python3 build.py -o docs     -> docs/  (committed; GitHub Pages serves this folder)
 """
-import argparse, base64, hashlib, pathlib, shutil
+import argparse, base64, hashlib, json, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent
 WEB = ["manifest.webmanifest", "zxing.js", "zxing.LICENSE.txt", "anek-latin.LICENSE.txt", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"]
@@ -26,12 +26,17 @@ def build(out_dir):
     font = base64.b64encode((ROOT / "web/anek-latin.woff2").read_bytes()).decode("ascii")
     hashes = " ".join(f"'sha256-{digest(b)}'" for b in ("\nconst FOOD_DB = " + foods + ";\n", "\n" + js + "\n"))
     # No unsafe-inline for scripts: even if an unescaped string reached the markup it could
-    # not run. 'strict-dynamic' lets app.js load zxing.js. Nothing may contact another host.
+    # not run. 'strict-dynamic' lets app.js load zxing.js. The only outside
+    # hosts allowed are the two AI services, used when someone looks up a food with their own key.
     csp = "; ".join(["default-src 'none'", f"script-src {hashes} 'strict-dynamic'", "style-src 'unsafe-inline'", "font-src data:",
-                     "img-src 'self'", "media-src 'self' blob:", "connect-src 'self'", "manifest-src 'self'", "worker-src 'self'",
+                     "img-src 'self'", "media-src 'self' blob:", "connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com", "manifest-src 'self'", "worker-src 'self'",
                      "object-src 'none'", "base-uri 'none'", "form-action 'none'"])
     html = read("shell.html")
-    for mark, text in (("__CSP__", csp), ("/*__CSS__*/", css.replace("__FONT__", "data:font/woff2;base64," + font)),
+    # One id for this build, in the page and in the service worker, so the app can tell whether it is current.
+    sources = [read("shell.html"), css, js, foods, csp, read("web/sw.js")]
+    version = hashlib.sha256("".join(sources).encode() + b"".join((ROOT / "web" / n).read_bytes() for n in WEB)).hexdigest()[:12]
+    release = json.loads(read("package.json"))["version"]
+    for mark, text in (("__CSP__", csp), ("__VERSION__", f"{release} {version}"), ("/*__CSS__*/", css.replace("__FONT__", "data:font/woff2;base64," + font)),
                        ("/*__FOODDB__*/", foods), ("/*__APPJS__*/", js)):
         assert html.count(mark) == 1, mark
         html = html.replace(mark, text)
@@ -40,7 +45,6 @@ def build(out_dir):
     out.mkdir(parents=True)
     (out / "index.html").write_text(html, encoding="utf-8")
     for name in WEB: shutil.copy(ROOT / "web" / name, out / name)
-    version = hashlib.sha256(b"".join(p.read_bytes() for p in sorted(out.iterdir()))).hexdigest()[:12]
     (out / "sw.js").write_text(read("web/sw.js").replace("__VERSION__", version), encoding="utf-8")
     (out / ".nojekyll").touch()
     print(f"Built {out}/ version {version}, index.html {len(html.encode()):,} bytes")
