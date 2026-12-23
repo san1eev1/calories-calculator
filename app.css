@@ -230,6 +230,12 @@ summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-
 details[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
 details>div{padding-bottom:14px}
 
+.lockf{position:relative}.lockf input{padding-right:46px!important}
+.lockf button{position:absolute;right:2px;bottom:2px;width:44px;height:44px;display:grid;place-items:center;color:var(--ink-2)}
+.lockf .on{color:var(--leaf)}.lockf:has(.on) input{border-color:var(--leaf)!important}
+.star{color:var(--ink-2)}.star[aria-pressed="true"]{color:var(--carbs)}.star[aria-pressed="true"] svg{fill:currentColor}
+.facts .star{margin:-8px -8px -8px auto}
+
 /* nutrient bars */
 .nut{padding:9px 0}
 .nut div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:15.5px}

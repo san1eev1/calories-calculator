@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6nO22qHEBwPagJtfUYYErDIlr+1D/9veHceRWqnvzkE=' 'sha256-NdqPaN/SyyNP6Gg/6pm2wvqshvooZllC34u46z+C9js=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6nO22qHEBwPagJtfUYYErDIlr+1D/9veHceRWqnvzkE=' 'sha256-hIdpJMLILnZJNA2jvXV8KxH39l3FU/+tFlpKJ0HKBmY=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="2.2.0 6a1005911bac">
+<meta name="version" content="2.3.0 664c711305e0">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -248,6 +248,12 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);margin-right:6px}
 details[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
 details>div{padding-bottom:14px}
+
+.lockf{position:relative}.lockf input{padding-right:46px!important}
+.lockf button{position:absolute;right:2px;bottom:2px;width:44px;height:44px;display:grid;place-items:center;color:var(--ink-2)}
+.lockf .on{color:var(--leaf)}.lockf:has(.on) input{border-color:var(--leaf)!important}
+.star{color:var(--ink-2)}.star[aria-pressed="true"]{color:var(--carbs)}.star[aria-pressed="true"] svg{fill:currentColor}
+.facts .star{margin:-8px -8px -8px auto}
 
 /* nutrient bars */
 .nut{padding:9px 0}
@@ -1674,6 +1680,7 @@ const ICON = {
   search: svg('<circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.7-4.7"/>'),
   scan: svg('<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M12 8.5v7M16 8.5v7"/>'),
   dumb: svg('<path d="M3 12h1.6M19.4 12H21M7 7.2v9.6M4.8 9.2v5.6M17 7.2v9.6M19.2 9.2v5.6M7 12h10"/>',2.1), more: svg('<circle cx="5" cy="12" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="19" cy="12" r=".6"/>',3),
+  star: svg('<path d="m12 4 2.5 5.1 5.6.8-4.1 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.8Z"/>',1.7), lock: svg('<rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',1.8), unlock: svg('<rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 6.8-1.2"/>',1.8),
   bin: svg('<path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7M10.3 10.5v5M13.7 10.5v5"/>',1.7), cam: svg('<path d="M4 8.5h3.2L8.7 6h6.6l1.5 2.5H20V18H4Z"/><circle cx="12" cy="13" r="3.2"/>'),
   check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>',2.4), edit: svg('<path d="M4 20h3.6L19 8.6 15.4 5 4 16.4V20Z"/>'),
 };
@@ -1713,6 +1720,7 @@ Machine ab crunches 3 sets`;
 const DEFAULT_GOALS = {calorieGoal:2000,proteinGoal:75,carbGoal:270,fatGoal:65,fiberGoal:30,sodiumLimit:2300,potassiumGoal:3500,calciumGoal:1000,ironGoal:18,vitAGoal:900,vitCGoal:90,
   weightGoalKg:null,startWeightKg:null,unit:'metric',theme:'system',waterGoalMl:2500,accent:'',addBurn:true};
 const GLASS = 250;
+const LOCKABLE = ['calorieGoal','proteinGoal','carbGoal','fatGoal'];
 const TEXT_GOALS = ['unit','theme','accent','addBurn'];
 
 /* ---------- Food database ---------- */
@@ -1783,7 +1791,7 @@ const defaultMealSlots = ()=> [['meal-1','Breakfast'],['meal-2','Lunch'],['meal-
 const defaultProfile = ()=>({name:'',sex:null,age:null,heightCm:null,heightUnit:'cm',activityLevel:'moderate',goalType:'maintain',weeklyRateKg:0.5});
 const clamp = (v,a,b)=> Math.max(a, Math.min(b, v));
 const defaultState = ()=>({goals:{...DEFAULT_GOALS},profile:defaultProfile(),diary:{},weightLog:[],customFoods:[],customMeals:[],barcodeMap:{},mealSlots:defaultMealSlots(),seen:{},
-  routines:[{id:'routine-1',name:'Chest + Triceps',ex:parseRoutine(FIRST_ROUTINE)}],week:{},metrics:[],fast:null,fasts:[],packs:[]});
+  routines:[{id:'routine-1',name:'Chest + Triceps',ex:parseRoutine(FIRST_ROUTINE)}],week:{},metrics:[],fast:null,fasts:[],packs:[],favs:[],locks:[]});
 /* A routine is typed or pasted as plain lines: "1. Bench press 3 sets", "Plank 3x", "Treadmill 20 min". */
 function parseRoutine(text){
   return String(text).split('\n').map(l=> l.replace(/^\s*(?:\d+\s*[.)]|[-*•])\s*/,'').trim()).filter(Boolean).slice(0,40).map(l=>{
@@ -1841,6 +1849,8 @@ function sanitize(p){
   if(Array.isArray(p.customFoods)) s.customFoods = p.customFoods.filter(f=> isObj(f) && typeof f.id === 'string').map(f=>{
     const o = {id:f.id,name:String(f.name||'Food'),servingLabel:String(f.servingLabel||'1 serving'),servingGrams:finite(f.servingGrams) && f.servingGrams > 0 ? f.servingGrams : 100};
     NUTRIENT_KEYS.forEach(k=> o[k] = finite(f[k]) ? f[k] : 0); o.diet = ['v','e','n'].includes(f.diet) ? f.diet : ''; o.ai = f.ai === true; if(f.gone === true) o.gone = true; if(f.plan === true) o.plan = true; if(f.photo === true) o.photo = true; if(typeof f.url === 'string' && /^https:\/\/[^\s"'<>]{3,1000}$/.test(f.url)) o.url = f.url; if(typeof f.site === 'string') o.site = f.site.slice(0,80); return o; });
+  if(Array.isArray(p.favs)) s.favs = p.favs.map(cleanRef).filter(Boolean);
+  if(Array.isArray(p.locks)) s.locks = LOCKABLE.filter(k=> p.locks.includes(k));
   if(Array.isArray(p.packs)) s.packs = p.packs.filter(f=> isObj(f) && /^\d{4,20}$/.test(f.id)).map(f=>{ const o = {id:f.id,name:String(f.name||'Packet').slice(0,80),brand:String(f.brand||'').slice(0,40),servingLabel:String(f.servingLabel||'100 g').slice(0,30),servingGrams:finite(f.servingGrams) && f.servingGrams > 0 ? f.servingGrams : 100,diet:['v','e','n'].includes(f.diet) ? f.diet : ''}; NUTRIENT_KEYS.forEach(k=> o[k] = finite(f[k]) ? f[k] : 0); return o; });
   if(Array.isArray(p.customMeals)) s.customMeals = p.customMeals.filter(m=> isObj(m) && typeof m.id === 'string').map(m=>({id:m.id,name:String(m.name||'Recipe'),serves:finite(m.serves) && m.serves > 0 ? m.serves : 1,items:cleanItems(m.items).filter(i=> i.ref.type !== 'meal'),...(m.gone === true ? {gone:true} : {})}));
   if(isObj(p.barcodeMap)) Object.keys(p.barcodeMap).forEach(c=>{ const r = cleanRef(p.barcodeMap[c]); if(r && /^\w{4,40}$/.test(c) && c !== '__proto__') s.barcodeMap[c] = r; });
@@ -2039,6 +2049,8 @@ function myFoods(){
   return STATE.customFoods.filter(f=> !f.gone).map(f=>({type:'custom',id:f.id})).concat(STATE.customMeals.filter(m=> !m.gone).map(m=>({type:'meal',id:m.id}))).map(resolve).filter(Boolean);
 }
 const isGone = ref=>{ const x = ref.type === 'custom' ? STATE.customFoods.find(f=> f.id === ref.id) : ref.type === 'meal' ? STATE.customMeals.find(m=> m.id === ref.id) : null; return !!x && x.gone === true; };
+const isFav = ref=> STATE.favs.some(x=> sameRef(x,ref));
+const favourites = ()=> STATE.favs.filter(x=> !isGone(x)).map(resolve).filter(Boolean).sort((a,b)=> a.name.localeCompare(b.name));
 function recent(limit){
   const seen = new Map();
   for(let i = 0; i < 60; i++){
@@ -2052,11 +2064,13 @@ function find(f){
   const wantRaw = f.region === RAW, q = foldAll(f.q), plain = words(f.q).join(' ');
   const packs = f.region ? [] : [...PACKS.values()].filter(x=> (!f.veg || x.diet === 'v') && (!f.kind || f.kind === 'Packaged')).map(x=>({x,ix:x.ix}));
   const ok = b=> (!f.veg || b.diet === 'v') && (!f.kind || b.kind === f.kind) && (!f.region || b.sub === f.region || b.region === f.region);
+  if(f.kind === 'Favourites'){ const l = favourites().filter(b=> (!f.veg || b.diet === 'v') && !(b.ref.type === 'meal' && sheet && sheet.recipe)).map(b=>({b,ix:indexOf(b.name,b.sub)})); return (q.length ? l.map(p=>({p,s:score(p.ix,q,plain,true)})).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s).map(x=> x.p) : l).map(p=> p.b); }
   let pool = f.region || (f.kind && !/^My /.test(f.kind)) ? [] : myFoods().map(b=>({b,ix:indexOf(b.name,'')}));
   pool = pool.concat(f.kind === 'Packaged' ? [] : FOODS.map(x=>({f:x,ix:x.ix}))).filter(p=> ok(p.b || p.f)).concat(packs);
   const out = p=> p.b || resolve(p.x ? {type:'pack',id:p.x.code} : {type:'db',id:p.f.id});
   if(!q.length) return pool.filter(p=> f.region || f.kind || (p.x ? false : p.f ? p.f.region !== RAW : true)).slice(0,1500).map(out);
-  const run = fz=> pool.map(p=>{ let s = score(p.ix,q,plain,fz); if(s > 0){ if(p.b) s += 3; if(p.x) s -= .3; if(p.f && p.f.region === 'Pan-India') s += .6; if(p.f && !wantRaw && p.f.region === RAW) s -= .8; } return {p,s}; }).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s);
+  const loved = new Set(STATE.favs.map(x=> x.type+x.id));
+  const run = fz=> pool.map(p=>{ let s = score(p.ix,q,plain,fz); if(s > 0){ if(p.b) s += 3; if(p.x) s -= .3; if(loved.has(p.b ? p.b.ref.type+p.b.ref.id : p.x ? 'pack'+p.x.code : 'db'+p.f.id)) s += 3; if(p.f && p.f.region === 'Pan-India') s += .6; if(p.f && !wantRaw && p.f.region === RAW) s -= .8; } return {p,s}; }).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s);
   let hits = run(false); if(hits.length < 3) { const had = new Set(hits.map(h=> h.p)); hits = hits.concat(run(true).filter(x=> !had.has(x.p))); }
   return hits.map(x=> out(x.p));
 }
@@ -2217,16 +2231,18 @@ const searchBox = (f,id)=> `<div class="search">${ICON.search}<input id="${id}" 
 const filters = f=>{ const kinds = f.region === RAW ? RAW_KINDS : DISH_KINDS;
   return `<div class="chips"><button class="chip" data-act="veg" ${pressed(f.veg)}>${mark('v')} Veg</button>
   <select class="chip ${f.region ? 'on' : ''}" data-chg="region" aria-label="Cuisine"><option value="">All cuisines</option>${REGIONS.map(r=> `<option ${f.region === r ? 'selected' : ''} value="${esc(r)}">${r === RAW ? 'Raw ingredients' : esc(r)}</option>`).join('')}</select>
-  ${(STATE.customMeals.some(m=> !m.gone) ? ['My meals'] : []).concat(STATE.customFoods.some(m=> !m.gone) ? ['My foods'] : [],kinds).map(k=> `<button class="chip" data-act="kind" data-k="${esc(k)}" ${pressed(f.kind === k)}>${esc(k)}</button>`).join('')}</div>`; };
+  ${(favourites().length ? ['Favourites'] : []).concat(STATE.customMeals.some(m=> !m.gone) ? ['My meals'] : []).concat(STATE.customFoods.some(m=> !m.gone) ? ['My foods'] : [],kinds).map(k=> `<button class="chip" data-act="kind" data-k="${esc(k)}" ${pressed(f.kind === k)}>${esc(k)}</button>`).join('')}</div>`; };
+const starBtn = (ref,name,cls)=> `<button class="${cls} star" data-act="fav" data-t="${ref.type}" data-id="${esc(ref.id)}" ${pressed(isFav(ref))} aria-label="Favourite: ${esc(name)}">${ICON.star}</button>`;
 function foodRow(b,adding,qty,del){
   const q = qty||1, sub = `${b.sub === RAW ? 'Raw ingredient' : b.sub} · ${qty ? qtyText(b,qty) : b.label}`;
   return `<div class="row"><button data-act="food" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" ${qty ? `data-q="${qty}"` : ''}>${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i>${esc(sub)}</i></span><span class="kc num">${nf(b.n.kcal*q)}</span></button>
-  ${adding ? `<button class="round add" data-act="quick" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" data-q="${q}" aria-label="Add ${esc(b.name)}">${ICON.plus}</button>` : ''}${del ? `<button class="round" data-act="forget" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" aria-label="Delete ${esc(b.name)}">${ICON.bin}</button>` : ''}</div>`;
+  ${adding ? `<button class="round add" data-act="quick" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" data-q="${q}" aria-label="Add ${esc(b.name)}">${ICON.plus}</button>` : sheet && (sheet.link || sheet.recipe) ? '' : starBtn(b.ref,b.name,'round')}${del ? `<button class="round" data-act="forget" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" aria-label="Delete ${esc(b.name)}">${ICON.bin}</button>` : ''}</div>`;
 }
 function results(f,adding){
   if(adding && !f.q && !f.kind && !f.region && !f.veg){
-    const r = recent(25);
-    if(r.length) return `<h3 class="title" style="margin-top:14px">You often eat</h3><div class="list" style="margin-top:6px">${r.map(b=> foodRow(b,true,b.lastQty)).join('')}</div>`;
+    const fav = favourites().filter(b=> !(b.ref.type === 'meal' && sheet && sheet.recipe)), r = recent(25).filter(b=> !isFav(b.ref)), used = new Map(recent(200).map(b=> [b.ref.type+b.ref.id,b.lastQty]));
+    const part = (t,l)=> l.length ? `<h3 class="title" style="margin-top:14px">${t}</h3><div class="list" style="margin-top:6px">${l.join('')}</div>` : '';
+    if(fav.length || r.length) return part('Favourites',fav.map(b=> foodRow(b,true,used.get(b.ref.type+b.ref.id)||0)))+part('You often eat',r.map(b=> foodRow(b,true,b.lastQty)));
   }
   const hits = find(f), q = f.q.trim(), mine = /^My /.test(f.kind), link = sheet && sheet.link;
   const more = q.length > 1 && !(sheet && (sheet.recipe || link)) ? `<button class="btn" data-act="online">Search more packaged foods</button><button class="btn" data-act="ai">Ask AI about “${esc(q)}”</button><button class="btn" data-act="label">${ICON.cam} Photograph the label</button>` : '';
@@ -2308,7 +2324,7 @@ function viewMe(){
   return barHtml('Me')
   + `<section class="card"><h2 style="font-size:19px">About you</h2>${field('Name','type="text" data-bind="profile.name" maxlength="60" autocomplete="given-name" placeholder="Optional"',STATE.profile.name)}${bodyFields()}
   <div id="suggest">${suggestHtml()}</div></section>
-  <section class="card"><h2 style="font-size:19px">Daily targets</h2><div class="two">${field('Calories',numAttr('goals.calorieGoal',800,8000),g.calorieGoal)}${field('Protein (g)',numAttr('goals.proteinGoal',0,500),g.proteinGoal)}${field('Carbs (g)',numAttr('goals.carbGoal',0,1000),g.carbGoal)}${field('Fat (g)',numAttr('goals.fatGoal',0,500),g.fatGoal)}${field('Fibre (g)',numAttr('goals.fiberGoal',0,200),g.fiberGoal)}${field('Water (ml)',numAttr('goals.waterGoalMl',500,8000,50),g.waterGoalMl)}</div><p class="mute small" style="margin-top:8px">Enter one, and calories, protein, carbs and fat all move with it. Fibre stays as recommended.</p>
+  <section class="card"><h2 style="font-size:19px">Daily targets</h2><div class="two">${[['calorieGoal','Calories',800,8000],['proteinGoal','Protein (g)',0,500],['carbGoal','Carbs (g)',0,1000],['fatGoal','Fat (g)',0,500]].map(([k,l,a,b])=>{ const on = STATE.locks.includes(k), n = l.replace(' (g)',''); return `<div class="lockf">${field(l,numAttr('goals.'+k,a,b),g[k])}<button class="${on ? 'on' : ''}" data-act="lock" data-k="${k}" ${pressed(on)} aria-label="Fix ${n}">${on ? ICON.lock : ICON.unlock}</button></div>`; }).join('')}${field('Fibre (g)',numAttr('goals.fiberGoal',0,200),g.fiberGoal)}${field('Water (ml)',numAttr('goals.waterGoalMl',500,8000,50),g.waterGoalMl)}</div><p class="mute small" style="margin-top:8px">Tap a lock to fix a number. When you enter another, only the unlocked ones change. Fibre stays as recommended.</p>
   ${field(`Goal weight (${wUnit()})`,numAttr('goalweight',20,700,.1),g.weightGoalKg != null ? r1(showW(g.weightGoalKg)) : null)}
   <p id="fc" class="mute" style="margin-top:8px">${forecast() ? forecastText(forecast()) : ''}</p>
   <details><summary>Vitamin and mineral targets</summary><div class="two">${[['sodiumLimit','Sodium, max (mg)'],['potassiumGoal','Potassium (mg)'],['calciumGoal','Calcium (mg)'],['ironGoal','Iron (mg)'],['vitAGoal','Vitamin A (mcg)'],['vitCGoal','Vitamin C (mg)']].map(([k,l])=> field(l,numAttr('goals.'+k,0,20000),g[k])).join('')}</div></details></section>
@@ -2364,7 +2380,7 @@ const SHEETS = {
   },
   food(s){
     const b = resolve(s.ref), q = s.unit === 'g' ? s.amt/(b.grams||1) : s.amt, n = scale(b.n, finite(q) ? q : 0), edit = s.edit, mine = s.ref.type === 'custom' || s.ref.type === 'meal', pack = s.ref.type === 'pack';
-    return {title:esc(b.name), body:`<p class="facts">${mark(b.diet)}<span>${esc(b.sub === RAW ? 'Raw ingredient' : b.sub)} · ${esc(b.kind)}</span></p>
+    return {title:esc(b.name), body:`<p class="facts">${mark(b.diet)}<span>${esc(b.sub === RAW ? 'Raw ingredient' : b.sub)} · ${esc(b.kind)}</span>${starBtn(b.ref,b.name,'round')}</p>
       <div class="card"><div class="amount"><button class="round" data-act="step" data-n="-1" aria-label="Less">${ICON.minus}</button><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="${Math.round(s.amt*100)/100}" aria-label="Amount"><button class="round" data-act="step" data-n="1" aria-label="More">${ICON.plus}</button></div>
         <p class="mute" id="amt-note">${amtNote(s,b)}</p>${byWeight(b) ? '' : `<div style="margin-top:12px">${seg('unit2',[['s',esc(b.label)],['g','Grams']],s.unit)}</div>`}
         <div class="quick">${(s.unit === 'g' ? [50,100,150,200] : [.5,1,1.5,2,3]).map(v=> `<button class="chip num" data-act="amt" data-v="${v}" ${pressed(Math.abs(s.amt-v) < .001)}>${v === .5 ? '½' : v === 1.5 ? '1½' : v}</button>`).join('')}</div></div>
@@ -2789,6 +2805,8 @@ const ACT = {
   editmine(){ const r = sheet.ref; if(r.type === 'custom') openSheet({type:'newfood',food:STATE.customFoods.find(f=> f.id === r.id)}); else { const m = STATE.customMeals.find(x=> x.id === r.id); openSheet({type:'recipe',id:m.id,name:m.name,serves:m.serves||1,items:m.items.map(i=>({...i}))}); } },
   forget(d){ const list = d.t === 'meal' ? STATE.customMeals : STATE.customFoods, x = list.find(f=> f.id === d.id); if(!x) return; x.gone = true; save(); if(sheet && sheet.type === 'food') closeSheet(true); else redrawList(); if(!sheet && view === 'foods' && !myFoods().length){ browse.kind = ''; render(); }
     toast(`${x.name} deleted. Days you logged it stay the same.`,()=>{ delete x.gone; save(); redrawList(); }); },
+  fav(d,el){ const ref = {type:d.t,id:d.id}, on = !isFav(ref); if(on) STATE.favs.push(keep(ref)); else STATE.favs = STATE.favs.filter(x=> !sameRef(x,ref)); save(); el.setAttribute('aria-pressed',on); toast(on ? 'Added to favourites' : 'Removed from favourites'); if(!sheet && view === 'foods'){ if(!favourites().length && browse.kind === 'Favourites') browse.kind = ''; const c = document.querySelector('#view .chips'), x = c ? c.scrollLeft : 0; render(); const n = document.querySelector('#view .chips'); if(n) n.scrollLeft = x; } },
+  lock(d){ const k = d.k, on = !STATE.locks.includes(k); STATE.locks = on ? STATE.locks.concat(k) : STATE.locks.filter(x=> x !== k); save(); render(); },
   fixpack(){ const id = sheet.ref.id, f = packNow(id), k = 100/f.servingGrams, o = {...f,name:f.brand && !f.name.toLowerCase().includes(f.brand.toLowerCase()) ? `${f.brand} ${f.name}` : f.name}; openSheet({type:'newfood',draft:o,code:id},true); },
   label(){ if(!aiKey()){ openSheet({type:'aikey'},!!sheet); toast('Add a free AI key first, then photograph the label'); return; } $('photo').click(); },
   async online(){ const q = (sheet && sheet.type === 'online' ? sheet.q : filterNow().q).trim(), s = {type:'online',q,state:'load',hits:[]}; if(sheet && sheet.type === 'online'){ sheet = s; drawSheet(true); } else openSheet(s,!!sheet);
@@ -2807,7 +2825,7 @@ const ACT = {
   delcode(d){ delete STATE.barcodeMap[d.c]; save(); drawSheet(); },
   sex(d){ STATE.profile.sex = d.v; reform(); }, goal(d){ STATE.profile.goalType = d.v; if(!STATE.profile.weeklyRateKg) STATE.profile.weeklyRateKg = .5; reform(); }, rate(d){ STATE.profile.weeklyRateKg = +d.v; reform(); },
   unit(d){ STATE.goals.unit = d.v; reform(); }, theme(d){ STATE.goals.theme = d.v; applyTheme(); reform(); },
-  usetargets(){ applySuggested(); save(); render(); toast('Targets updated'); },
+  usetargets(){ const g = STATE.goals, was = {...g}; applySuggested(); const want = {...g}; STATE.locks.forEach(x=> g[x] = was[x]); if(STATE.locks.length && !fitTargets('calorieGoal',want)){ Object.assign(g,was); toast('The suggestion doesn’t fit the numbers you’ve locked'); return; } save(); render(); toast(STATE.locks.length ? 'Targets updated, locked ones kept' : 'Targets updated'); },
   start(){ applySuggested(); STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); }, skip(){ STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); },
   export(){ exportData(); }, import(){ $('file').click(); },
   copy(){ const t = $('btext'); t.select(); const ok = ()=> toast('Copied'); if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok,()=>{ if(document.execCommand('copy')) ok(); }); else if(document.execCommand('copy')) ok(); },
@@ -2817,15 +2835,25 @@ const moveNow = (i,min)=> MOVES[i] && min > 0 ? Math.round(moveKcal(MOVES[i][1],
 const $res = ()=> (sheet && sheet.type === 'add' ? $('sheet') : $('view')).querySelector('#res');
 const prevMeal = ()=>{ const a = stack.find(s=> s.type === 'add'); return a ? a.meal : slotNow(); };
 
-/* Entering one target moves the others with it, in the same proportions, so that calories = 4P + 4C + 9F.
-   Fibre is a recommendation of its own and never moves. If scaling would give an absurd day (or start from
-   nothing), the other macros stay and only the calories are added up again. */
+/* Entering one target moves the unlocked others in proportion, so that calories = 4P + 4C + 9F. Locked numbers and
+   fibre never move. Returns false when the locked numbers leave no way to make it add up. */
+function fitTargets(k,was){
+  const g = STATE.goals, per = {proteinGoal:4,carbGoal:4,fatGoal:9}, macros = Object.keys(per), held = x=> x === k || STATE.locks.includes(x), kcal = (o,l)=> l.reduce((n,x)=> n+o[x]*per[x],0);
+  const free = macros.filter(x=> !held(x)), fixed = kcal(g,macros.filter(held)), base = kcal(was,free);
+  if(held('calorieGoal')){
+    const left = g.calorieGoal-fixed; if(left < -9 || !free.length && left > 9) return false;
+    free.forEach(x=>{ g[x] = Math.max(0,Math.round(base ? was[x]*left/base : left/free.length/per[x])); });
+    return true;
+  }
+  const f = was[k] > 0 ? g[k]/was[k] : 0, all = fixed+base*f;
+  if(all >= 1000 && all <= 6000) free.forEach(x=>{ g[x] = Math.round(was[x]*f); });   // otherwise only the calories are added up again
+  const sum = kcal(g,macros); if(sum < 800 || sum > 8000) return false; g.calorieGoal = sum; return true;
+}
 function balance(k,was){
-  const g = STATE.goals, macros = ['proteinGoal','carbGoal','fatGoal'], sum = ()=> g.proteinGoal*4+g.carbGoal*4+g.fatGoal*9;
-  if(k === 'calorieGoal'){ const f = g.calorieGoal/(sum()||1); if(sum()) macros.forEach(x=> g[x] = Math.round(g[x]*f)); }
-  else { const f = was[k] > 0 ? g[k]/was[k] : 0, kcal = f*(was.proteinGoal*4+was.carbGoal*4+was.fatGoal*9); if(kcal >= 1000 && kcal <= 6000) macros.forEach(x=>{ if(x !== k) g[x] = Math.round(was[x]*f); }); g.calorieGoal = clamp(sum(),800,8000); }
+  const g = STATE.goals, ok = fitTargets(k,was); if(!ok) LOCKABLE.forEach(x=> g[x] = was[x]);
   const names = {calorieGoal:['Calories','kcal'],proteinGoal:['protein','g'],carbGoal:['carbs','g'],fatGoal:['fat','g']}, all = Object.keys(names), moved = all.filter(x=> x !== k && g[x] !== was[x]);
   const show = ()=> all.forEach(x=>{ const e = document.querySelector(`[data-bind="goals.${x}"]`); if(e) e.value = e.defaultValue = g[x]; }); show();
+  if(!ok){ toast(STATE.locks.some(x=> x !== k) ? 'That can’t add up with the numbers you’ve locked. Unlock one first.' : 'That doesn’t add up to a sensible day'); return; }
   if(moved.length){ const t = moved.map(x=> `${names[x][0]} ${nf(g[x])} ${names[x][1]}`).join(', '); toast(t[0].toUpperCase()+t.slice(1),()=>{ all.forEach(x=> g[x] = was[x]); save(); show(); const fe = $('fc'), fo = forecast(); if(fe && fo) fe.textContent = forecastText(fo); }); }
 }
 /* Settings save as you type them; there is no Save button to forget. */
