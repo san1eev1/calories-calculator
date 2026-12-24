@@ -316,3 +316,12 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .wide-pg{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px;border-radius:10px;border:1px solid var(--line)}.wide-pg canvas{display:block;width:210%;height:auto}
 .reps .row>button:first-child{align-items:flex-start}.reps .val{flex:none;max-width:42%;text-align:right;font-size:18px}.reps .val small{display:block;font-size:13px;font-weight:450;color:var(--ink-2)}.reps .tick{margin-right:12px;align-self:center}.warn{color:var(--amber)!important}
 .offer{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.offer:first-of-type{margin-top:10px}.offer p{flex:1;min-width:0}.offer i{display:block;font-style:normal;font-size:14px;color:var(--ink-2)}.offer .btn{flex:none;width:auto;min-height:44px;padding:0 13px;font-size:15px}
+
+/* plan */
+.plan{border-left:5px solid var(--leaf)}.adv{padding:12px 0;border-top:1px solid var(--line)}.adv:first-child{border:0;padding-top:2px}.adv a,.adv .link{display:block;min-height:0;margin-top:5px;font-size:14px;line-height:1.35;color:var(--leaf);font-weight:550;text-align:left;padding:3px 0}
+.pf .round{flex:none;width:44px;height:44px}.pf .round:last-child{margin-right:10px}
+.incl{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:12px;font-weight:600}
+.outs>div{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0;font-size:14px}.outs span{flex:1;min-width:0;overflow-wrap:anywhere}.outs .link{flex:none}
+/* trends at a glance */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.tile{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:13px 14px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.tile>span{display:block;color:var(--ink-2);font-size:14.5px}.tile b{display:block;font-size:27px;line-height:1.15;margin-top:3px}.tile small{font-size:14px;font-weight:450;color:var(--ink-2)}.tile i{display:block;font-style:normal;font-size:13.5px;color:var(--ink-2);margin-top:5px}.tile .spark{margin-top:6px}
+.row .spark{margin-right:2px;align-self:center}

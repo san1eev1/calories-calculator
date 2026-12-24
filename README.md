@@ -33,13 +33,16 @@ and keeps everything on your phone: no account, no ads, no server.
 
 **Health**
 - Add a condition or allergy and every food is checked against it, with the reason, a source and a swap that suits you
-- Read a lab report from a photo or PDF with your own free AI key, or by pasting a reply from an AI app. Names can be
-  blacked out on the phone first, and nothing is saved until each value is ticked
+- An AI plan: tell it about your day, and it drafts meals and workouts from your targets, conditions and results, citing
+  studies from PubMed. You can ask for changes, and nothing is saved until you approve it
+- Read a lab report from a photo or PDF. The phone turns it into text and takes out names, numbers and addresses, and only
+  that text goes to your own free AI key or an AI app. Nothing is saved until each value is ticked
 - Or type results in. Fixed rules mark each one in range, fix yourself, start then retest, or doctor needed
 - Trends, retest reminders, and short guides written from published guidelines
 - A "No lifting until cleared" switch
 
 **Progress**
+- Your last two weeks at a glance, with a small trend line for each number
 - A weekly check-in on food, weight, training, cardio and sleep, which can adjust your calories in small steps
 - Twelve daily targets, from calories to sleep, each with a lock that nothing automatic can override
 - Energy used, split into resting, daily movement, digestion and exercise
@@ -81,9 +84,13 @@ The tables don't measure B12, choline, iodine or creatine, so those are set per 
   It replaces logged workouts for that day, less the movement the activity level already assumes.
 - **Saved meals** are added to a day as their separate foods, grouped, so one can be changed without touching the saved
   meal. Recipes for several servings stay one line.
-- **Lab reports**: the AI only copies text off the page. `report.js` works out the test, unit and range, checks that the
-  value is possible, and compares it with the PDF's own text. Pages are drawn with [pdf.js](https://mozilla.github.io/pdf.js/)
-  (Apache 2.0) on the phone and are never stored.
+- **Lab reports** are turned into text on the phone: PDFs with [pdf.js](https://mozilla.github.io/pdf.js/), photos with
+  [Tesseract](https://github.com/naptha/tesseract.js) (both Apache 2.0). `cleanReport()` keeps lines that look like results
+  and drops everything else. The AI only copies values out of that text; `report.js` decides the test, unit and range, and
+  flags any value that isn't in the text. Files are never stored.
+- **The AI plan** can only use foods that already pass your food rules, and cite sources it was given. `plan.js` adds up the
+  nutrition from the app's own data, fits portions to your targets, drops anything about medicines or a diagnosis, and keeps
+  lifting off while the switch is on. Only a topic such as "hypertension" is sent to PubMed.
 - **Health rules** live in `health.js`, in plain code that no AI can change. Each limit links to its source, and
   `tests/health.test.mjs` checks it on both sides. A test with no confirmed general limit uses the range printed on the
   report, and anything abnormal without a rule becomes "Doctor needed". Foods are never called safe for an allergy, or
@@ -108,7 +115,8 @@ Thali gives estimates, not medical advice.
 |---|---|
 | `shell.html` `app.css` `app.js` | The app: vanilla JS, one file each, no framework |
 | `health.js` | Test limits, food rules, guides and their sources |
-| `report.js` | Matches what the AI copied to tests, units and ranges; anything uncertain keeps the lab's own range |
+| `report.js` | Takes personal details out of a report, then matches results to tests, units and ranges; anything uncertain keeps the lab's own range |
+| `plan.js` | What an AI plan may contain, and fitting it to your targets |
 | `train.js` | Training rules: what to lift next, muscles, ready-made plans, pace, and their sources |
 | `web/` | Service worker, manifest, icons, font, barcode decoder |
 | `data/` | Food sources: lab tables, recipes, the original 332 foods |
