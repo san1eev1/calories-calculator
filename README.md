@@ -37,7 +37,8 @@ and keeps everything on your phone: no account, no ads, no server.
   50+ and sore joints that changes with what you tick
 - A way to look up every exercise's form on YouTube
 - Healthy recipes with steps in English and Hindi, scaled to the servings you need
-- Active energy, steps, weight and heart rate pasted from Apple Health, or steps typed in on Android
+- Two years of steps, sleep, weight, heart numbers and more from an Apple Health or Android Health Connect export, read on the phone
+- Today’s numbers pasted from Apple Health with a shortcut, or steps typed in on Android
 - A 50+ plan built from what someone can do, for how long, and how last week felt
 - Rehab plans for everyday aches, with warning signs first and pain setting the pace
 - Updates itself when opened, and says what's new

@@ -1,6 +1,8 @@
 /* ---------- Hindi ----------
    English on the left, Hindi on the right. # stands for any number, kept in order; {2} puts the second number there instead.
    Text is swapped as it appears on screen, so anything not listed here simply stays in English. */
+/* How to make the export file, whole sentences because the word order differs. Apple first, then Android. */
+const HI_EXPORT = ['<li><b>Health</b> ऐप खोलें और ऊपर दाईं ओर अपनी फ़ोटो दबाएँ।</li><li>नीचे जाकर <b>Export All Health Data</b> दबाएँ। कुछ मिनट लग सकते हैं।</li><li><b>Save to Files</b> दबाएँ।</li><li>वापस आकर <b>export.zip</b> चुनें।</li>','<li>फ़ोन की <b>Settings</b> खोलें और <b>Health Connect</b> खोजें।</li><li><b>Manage data</b>, फिर <b>Backup and restore</b>, फिर <b>Scheduled export</b> दबाएँ।</li><li>इसे चालू करें, <b>Daily</b> चुनें और <b>Google Drive</b> में सेव करें।</li><li>पहली फ़ाइल बन जाए तो वापस आकर <b>Health Connect.zip</b> चुनें।</li>'];
 const HI_TEXT = `Today|आज
 Workouts now add to your daily calories.|अब व्यायाम की कैलोरी आपके रोज़ के लक्ष्य में जुड़ती है।
 In Profile, set Activity to describe your day without workouts, so exercise isn't counted twice.|“प्रोफ़ाइल” में गतिविधि ऐसे चुनें जैसे व्यायाम के बिना दिन होता है, ताकि व्यायाम दो बार न गिना जाए।
@@ -337,7 +339,6 @@ High blood pressure, a heart problem, or a stroke|हाई बीपी, दि
 Pregnancy or a recent birth|गर्भावस्था या हाल में प्रसव
 Vertigo, a recent head injury, a slipped disc or thin bones|चक्कर की बीमारी, सिर की हाल की चोट, स्लिप डिस्क या कमज़ोर हड्डियाँ
 On Android, type in your steps and Thali works out the calories|एंड्रॉइड पर अपने कदम लिखें, थाली कैलोरी निकाल देगी
-Type in what your phone counted|फ़ोन ने जितने गिने, यहाँ लिखें
 # steps|# कदम
 Steps so far today|आज अब तक के कदम
 Steps that day|उस दिन के कदम
@@ -353,7 +354,7 @@ Extra burned|अलग से खर्च
 An estimate from your height and weight, kept on the low side.|आपकी लंबाई और वज़न से लगाया अंदाज़ा, थोड़ा कम ही रखा गया है।
 Where to find your steps|कदम कहाँ दिखेंगे
 Most Android phones count steps by themselves. To see the number, use the phone’s own health app if it has one, or install Google Fit or Google Health, which are free. Allow “Physical activity” when it asks, and keep the phone in your pocket when you walk.|ज़्यादातर एंड्रॉइड फ़ोन खुद कदम गिनते हैं। देखने के लिए फ़ोन का अपना हेल्थ ऐप खोलें, या मुफ़्त Google Fit या Google Health लगाएँ। “शारीरिक गतिविधि” की इजाज़त दें, और चलते समय फ़ोन जेब में रखें।
-Android doesn’t let a web app like Thali read the count, so type it in at the end of the day.|एंड्रॉइड थाली जैसे वेब ऐप को यह गिनती पढ़ने नहीं देता, इसलिए दिन के आख़िर में यहाँ लिख दें।
+Android doesn’t let a web app like Thali read the count, so type it in at the end of the day, or bring in the Health Connect file.|एंड्रॉइड थाली जैसे वेब ऐप को यह गिनती पढ़ने नहीं देता, इसलिए दिन के अंत में खुद लिखें या Health Connect की फ़ाइल लाएँ।
 Paste steps, weight, heart rate and active energy from Apple Health in one go|ऐपल हेल्थ से कदम, वज़न, धड़कन और सक्रिय ऊर्जा एक बार में लाएँ
 Paste from Health|हेल्थ से पेस्ट करें
 From Apple Health|ऐपल हेल्थ से
@@ -365,6 +366,66 @@ Sanju’s workout routine now has all three days|संजू के वर्�
 Add to my workouts|मेरे व्यायाम में जोड़ें
 Added to your workouts|आपके व्यायाम में जुड़ गया
 Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं
+Bring in everything from a file|फ़ाइल से सब कुछ लाएँ
+Bring in everything from Health Connect|Health Connect से सब कुछ लाएँ
+Everything from Health Connect|Health Connect से सब कुछ
+Everything from Apple Health|Apple Health से सब कुछ
+From Health Connect|Health Connect से
+Bring in the steps, sleep, weight and heart numbers your phone has recorded.|फ़ोन में दर्ज कदम, नींद, वज़न और दिल के आँकड़े यहाँ लाएँ।
+Bring in from a file|फ़ाइल से लाएँ
+Choose the file|फ़ाइल चुनें
+Health Connect is where Android keeps what your phone, watch and health apps record. It can save all of it as one file, and Thali reads that file here on your phone.|आपका फ़ोन, घड़ी और सेहत वाले ऐप जो दर्ज करते हैं, एंड्रॉइड उसे Health Connect में रखता है। वह सब एक फ़ाइल में सेव हो सकता है, और थाली उसे यहीं आपके फ़ोन पर पढ़ती है।
+Your iPhone can save all your Health data as one file, and Thali reads that file here on your phone.|आपका आईफ़ोन सेहत का सारा डेटा एक फ़ाइल में सेव कर सकता है, और थाली उसे यहीं आपके फ़ोन पर पढ़ती है।
+Brings in steps, active energy, distance, weight, body fat, waist, sleep, resting heart rate, blood pressure and a few more, one number a day. Workouts, ECGs, glucose and medical records are left out. The file never leaves your phone.|कदम, खर्च हुई कैलोरी, दूरी, वज़न, शरीर की चर्बी, कमर, नींद, आराम की धड़कन, बीपी और कुछ और आँकड़े आते हैं, हर दिन का एक। व्यायाम, ईसीजी, शुगर और मेडिकल रिकॉर्ड नहीं आते। फ़ाइल आपके फ़ोन से बाहर नहीं जाती।
+No Backup and restore there? Update your phone, or type your steps in. If Health Connect is empty, open your watch’s app and let it share with Health Connect.|Backup and restore नहीं दिख रहा? फ़ोन अपडेट करें, या कदम खुद लिखें। Health Connect खाली हो तो अपनी घड़ी का ऐप खोलें और उसे Health Connect से जोड़ें।
+Reading your file…|फ़ाइल पढ़ी जा रही है…
+Reading your file… #%|फ़ाइल पढ़ी जा रही है… #%
+A few years of data can take a minute or two. Keep Thali open.|कई साल का डेटा हो तो एक-दो मिनट लग सकते हैं। थाली खुली रखें।
+How far back|कितने पुराने तक
+30 days|30 दिन
+90 days|90 दिन
+1 year|1 साल
+2 years|2 साल
+# days, latest|# दिन, सबसे नया
+# day, latest|# दिन, सबसे नया
+Nothing in this time|इस समय में कुछ नहीं
+Bring these in|ये लाएँ
+# days brought in|# दिन का डेटा आ गया
+# day brought in|# दिन का डेटा आ गया
+Walking distance|चलने की दूरी
+Heart rate variability|धड़कन का उतार-चढ़ाव
+Cardio fitness (VO₂ max)|दिल की फ़िटनेस (VO₂ max)
+Blood oxygen|खून में ऑक्सीजन
+Breathing rate|साँस की गति
+That isn’t a health export. Choose the zip file your phone made.|यह सेहत के डेटा की फ़ाइल नहीं है। फ़ोन की बनाई ज़िप फ़ाइल चुनें।
+That file is empty. Make the export again, then try once more.|यह फ़ाइल खाली है। दोबारा एक्सपोर्ट करके फिर कोशिश करें।
+There’s nothing Thali can use from the last 2 years in that file.|इस फ़ाइल में पिछले 2 साल का कोई काम का डेटा नहीं है।
+That file couldn’t be read. Make the export again, then try once more.|यह फ़ाइल पढ़ी नहीं जा सकी। दोबारा एक्सपोर्ट करके फिर कोशिश करें।
+Your phone’s browser is too old to open this file. Update your phone and try again.|फ़ोन का ब्राउज़र इस फ़ाइल के लिए पुराना है। फ़ोन अपडेट करके फिर कोशिश करें।
+That file is too big for this phone to open.|यह फ़ाइल इस फ़ोन के लिए बहुत बड़ी है।
+There isn’t room for that much. Choose a shorter time.|इतने डेटा की जगह नहीं है। कम समय चुनें।
+Numbers you already logged stay. For steps, distance and active energy, the higher number is kept.|जो आपने पहले लिखा है वह रहेगा। कदम, दूरी और खर्च हुई कैलोरी में बड़ा आँकड़ा रखा जाएगा।
+Bring in everything your phone has recorded, from one file: Apple Health on iPhone, Health Connect on Android|फ़ोन में दर्ज सारा डेटा एक फ़ाइल से लाएँ: आईफ़ोन पर Apple Health, एंड्रॉइड पर Health Connect
+Active energy|खर्च हुई कैलोरी
+Blood pressure|बीपी
+# hours|# घंटे
+# km|# किमी
+Health data|सेहत का डेटा
+From Apple Health, a watch or Fitbit|ऐपल हेल्थ, घड़ी या फ़िटबिट से
+Type them in, or bring in your health data|खुद लिखें, या सेहत का डेटा लाएँ
+Paste from Apple Health|Apple Health से पेस्ट करें
+Workouts you logged|आपके लिखे व्यायाम
+Using a Fitbit?|फ़िटबिट है?
+In the Google Health app (it used to be called Fitbit), let it share with Health Connect first.|पहले Google Health ऐप (जो पहले फ़िटबिट था) में Health Connect के साथ शेयर चालू करें।
+In the Google Health app (it used to be called Fitbit), let it share with Apple Health first.|पहले Google Health ऐप (जो पहले फ़िटबिट था) में ऐपल हेल्थ के साथ शेयर चालू करें।
+The calories in it are always added to your day|इसकी कैलोरी हमेशा आपके दिन में जुड़ती है
+I wear a smartwatch or Fitbit|मैं स्मार्टवॉच या फ़िटबिट पहनता/पहनती हूँ
+Then workout calories come only from your watch.|तब व्यायाम की कैलोरी सिर्फ़ घड़ी से आएगी।
+Calories come only from your watch.|कैलोरी सिर्फ़ आपकी घड़ी से आ रही है।
+No watch data for this day yet, so Thali estimates your workouts.|इस दिन का घड़ी का डेटा नहीं है, इसलिए थाली व्यायाम का अंदाज़ा लगाती है।
+Calories come only from your watch. Workouts you log in Thali still save your sets and weights.|कैलोरी सिर्फ़ आपकी घड़ी से आती है। थाली में लिखे व्यायाम के सेट और वज़न सेव रहते हैं।
+If your watch or Fitbit already records your workouts, tick “I wear a smartwatch or Fitbit” in Activity, so their calories don’t count twice.|अगर घड़ी या फ़िटबिट आपके व्यायाम दर्ज करती है, तो गतिविधि में “स्मार्टवॉच या फ़िटबिट” पर टिक करें, ताकि कैलोरी दो बार न जुड़े।
+Tick “I wear a smartwatch or Fitbit” in Activity and workout calories come only from your watch|गतिविधि में “स्मार्टवॉच या फ़िटबिट” पर टिक करें और व्यायाम की कैलोरी सिर्फ़ घड़ी से आएगी
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -814,9 +875,6 @@ Dark|गहरा
 Colour|रंग
 Kilograms|किलो
 Pounds|पाउंड
-Calories burned in workouts|व्यायाम में खर्च कैलोरी
-Add to my target|लक्ष्य में जोड़ें
-Just show them|सिर्फ़ दिखाएँ
 Edit meals|भोजन के समय बदलें
 Updates|अपडेट
 Update app|ऐप अपडेट करें
