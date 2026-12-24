@@ -346,7 +346,10 @@ Working, short sentences only.|मेहनत, छोटे वाक्य ह
 Light, like a warm-up.|हल्का, वार्म-अप जैसा।
 Several reps left in you.|अभी कई बार और कर सकते हैं।
 A plan made for you|आपके लिए बना प्लान
-Tell the AI about your day. It drafts meals and workouts from your targets, conditions and reports, with studies behind the advice. You approve it before anything is saved.|AI को अपने दिन के बारे में बताएँ। वह आपके लक्ष्य, बीमारी और रिपोर्ट देखकर खाना और व्यायाम सुझाएगा। आपकी मंज़ूरी के बिना कुछ सेव नहीं होता।
+The AI drafts meals and workouts from your targets, conditions and reports. Nothing is saved until you approve it.|AI आपके लक्ष्य, बीमारी और रिपोर्ट देखकर खाना और व्यायाम सुझाता है। आपकी मंज़ूरी के बिना कुछ सेव नहीं होता।
+Left of #|# में से बाकी
+Body uses|शरीर का खर्च
+Theme|थीम
 Make my plan|मेरा प्लान बनाएँ
 Speak and make a simple plan|बोलकर आसान प्लान बनाएँ
 Speak and make a plan|बोलकर प्लान बनाएँ

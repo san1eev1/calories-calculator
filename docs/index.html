@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-EMeVHXujvO74wewRDOoe7tHKPf8wAN85Y7Iq3m4Sb7k=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-d20kWwHWlMEGttmO20NilsW9+YLUu06ZJHkLuuQW7Ws=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="5.5.0 e01aa15264a6">
+<meta name="version" content="5.6.0 1ae03c62e745">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -24,7 +24,7 @@
   --ink:#16231C; --ink-2:#52635A;
   --good:#17603E; --good-soft:#DCEBE2; --leaf:#17603E; --leaf-ink:#FFFFFF; --leaf-soft:#DCEBE2;
   --chilli:#BF3A22; --chilli-soft:#F8E3DE; --amber:#7D5200; --amber-soft:#FBEBCB;
-  --protein:#B0305C; --carbs:#C9820A; --fat:#2F6DB0; --fiber:#2C9462;
+  --protein:#B0305C; --carbs:#C9820A; --fat:#2F6DB0; --fiber:#2C9462; --water:#2F6DB0;
   --steel-1:#FDFEFE; --steel-2:#D9E0DD; --steel-3:#B4BFBA; --steel-4:#EFF3F1;
   --shadow:0 1px 2px rgba(22,35,28,.05),0 6px 20px -8px rgba(22,35,28,.14);
   --r:20px; --r-s:12px;
@@ -34,13 +34,13 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --ground:#0E1512; --card:#18211C; --well:#212C26; --line:#2E3B34; --ink:#EAF1EC; --ink-2:#9FB0A7;
   --good:#6CC596; --good-soft:#1F3A2C; --leaf:#6CC596; --leaf-ink:#0B1A12; --leaf-soft:#1F3A2C; --chilli:#F07F66; --chilli-soft:#3B211B; --amber:#EDB95A; --amber-soft:#3A2D12;
-  --protein:#DB5F86; --carbs:#C08416; --fat:#5890DC; --fiber:#2F9E68;
+  --protein:#DB5F86; --carbs:#C08416; --fat:#5890DC; --fiber:#2F9E68; --water:#5890DC;
   --steel-1:#3A4640; --steel-2:#252F2A; --steel-3:#56645D; --steel-4:#2B3630;
   --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;}}
 :root[data-theme="dark"]{
   --ground:#0E1512; --card:#18211C; --well:#212C26; --line:#2E3B34; --ink:#EAF1EC; --ink-2:#9FB0A7;
   --good:#6CC596; --good-soft:#1F3A2C; --leaf:#6CC596; --leaf-ink:#0B1A12; --leaf-soft:#1F3A2C; --chilli:#F07F66; --chilli-soft:#3B211B; --amber:#EDB95A; --amber-soft:#3A2D12;
-  --protein:#DB5F86; --carbs:#C08416; --fat:#5890DC; --fiber:#2F9E68;
+  --protein:#DB5F86; --carbs:#C08416; --fat:#5890DC; --fiber:#2F9E68; --water:#5890DC;
   --steel-1:#3A4640; --steel-2:#252F2A; --steel-3:#56645D; --steel-4:#2B3630;
   --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;}
 
@@ -98,11 +98,10 @@ svg{display:block;flex:none}
 .btns{display:flex;gap:10px;margin-top:16px}.btns>*{flex:1}
 
 /* thali */
-.thali{display:block;width:100%;max-width:272px;margin:0 auto;border-radius:50%}
+.thali{display:block;width:min(47%,176px);flex:none;border-radius:50%}
 .thali svg{width:100%;height:auto;overflow:visible}
-.thali .n{font:650 60px "Anek";font-stretch:82%;fill:var(--ink)}
-.thali .l{font:500 18px "Anek";fill:var(--ink-2)}
-.thali .k{font:650 22px "Anek";font-stretch:88%;fill:var(--ink)}
+.thali .n{font:650 76px "Anek";font-stretch:82%;fill:var(--ink)}
+.thali .l{font:500 26px "Anek";fill:var(--ink-2)}
 .thali .fill{transition:r .5s cubic-bezier(.2,.7,.3,1)}
 .thali .rim{transition:stroke-dasharray .5s cubic-bezier(.2,.7,.3,1)}
 .macros{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;text-align:center}
@@ -134,7 +133,7 @@ svg{display:block;flex:none}
 /* the veg / egg / non-veg mark printed on Indian packaging */
 .mark{width:15px;height:15px;border:1.6px solid var(--m);border-radius:3px;display:grid;place-items:center;flex:none}
 .mark::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--m)}
-.mark.v{--m:var(--fiber)}.mark.e{--m:var(--carbs)}.mark.n{--m:var(--chilli)}
+.mark.v{--m:#24965A}.mark.e{--m:#C9820A}.mark.n{--m:var(--chilli)}
 .mark.n::after{width:0;height:0;border-radius:0;background:none;border:4px solid transparent;border-top:0;border-bottom:7px solid var(--m)}
 
 .meal .head:has(.chev){padding-left:4px;gap:4px}.meal .head .chev{background:none;color:var(--ink-2);margin:0}.chev svg{transition:transform .2s}.chev[aria-expanded="true"] svg{transform:rotate(90deg)}
@@ -142,15 +141,13 @@ svg{display:block;flex:none}
 
 /* water */
 .water{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 16px}
-.wtext{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;align-items:baseline;min-height:44px}
+.wtext{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 8px;min-height:44px}
 .wtext h3{font-size:calc(19px*var(--fs))}.wtext .track{grid-column:1/3}
 .water .round{background:var(--leaf-soft);color:var(--leaf);width:42px;height:42px}
 .mname{flex:1;min-width:0;display:flex;align-items:center;gap:6px;min-height:44px}
 .mname h3{flex:0 1 auto!important}.mname .ico{color:var(--ink-2);width:20px}
 .mline{display:flex;flex-wrap:wrap;gap:2px 9px;padding:0 16px 11px;font-size:calc(13.5px*var(--fs));color:var(--ink-2)}
 .mline i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:4px}
-.goalline{display:block;width:100%;text-align:center;min-height:40px;margin-top:4px;font-size:calc(15px*var(--fs));color:var(--ink-2)}
-.goalline b{color:var(--ink);font-weight:600}
 
 /* workout */
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
@@ -172,14 +169,13 @@ svg{display:block;flex:none}
 .rpe{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 .rpe button{min-height:46px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);text-align:center;font-weight:600;font-size:calc(17px*var(--fs))}
 .rpe [aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:var(--leaf-ink)}
-.goalline+.goalline{margin-top:-8px}
 #view a{color:var(--leaf)}
 
 .bar .me{border:0;width:38px;height:38px;margin-right:2px}.bar .me .ico{width:20px;height:20px}
 .tabs button{position:relative}.dot{position:absolute;top:9px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:var(--chilli)}
 .tag{display:inline-block;font-style:normal;font-size:calc(12.5px*var(--fs));font-weight:650;line-height:1.3;padding:2px 7px;border-radius:7px;margin-right:6px;background:var(--well);color:var(--ink-2)}
 .tag.ok{background:var(--good-soft);color:var(--good)}.tag.low,.tag.mid{background:var(--amber-soft);color:var(--amber)}.tag.high{background:var(--chilli-soft);color:var(--chilli)}
-.fit{border-left:5px solid var(--line)}.fit.ok{border-color:var(--good)}.fit.mid{border-color:var(--carbs)}.fit.high{border-color:var(--chilli)}
+.fit{border-left:5px solid var(--line)}.fit.ok{border-color:var(--good)}.fit.mid{border-color:#C9820A}.fit.high{border-color:var(--chilli)}
 .fit h3{font-size:calc(19px*var(--fs))}.fit h3 span{font-weight:450;color:var(--ink-2)}.fit h4{margin:14px 0 2px;font-size:calc(15px*var(--fs));font-weight:600;color:var(--ink-2)}.fit p{margin-top:7px;font-size:calc(15px*var(--fs))}.fit a,.rule a{color:var(--leaf);font-weight:600;white-space:nowrap}
 .alt{display:flex;width:100%;align-items:center;gap:10px;min-height:54px;padding:7px 0;border-top:1px solid var(--line)}.alt .t{flex:1;min-width:0}.alt b{display:block;font-weight:550;line-height:1.2}.alt i{display:block;font-style:normal;font-size:calc(14px*var(--fs));color:var(--ink-2)}
 .row .t i.wrap{white-space:normal}
@@ -287,7 +283,7 @@ details>div{padding-bottom:14px}
 .track{height:7px;border-radius:4px;background:var(--well);margin-top:6px;overflow:hidden}
 .track i{display:block;height:100%;border-radius:4px;background:var(--leaf)}
 .track i.over{background:var(--chilli)}
-.nut .track i:not(.over){background:var(--fiber)}
+.nut .track i:not(.over){background:var(--good)}
 button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650;margin-left:7px;font-size:calc(13.5px*var(--fs))}
 .gauge{position:relative;height:14px;border-radius:7px;background:var(--well);margin:18px 0 6px}.gauge i{display:block;height:100%;border-radius:7px;background:var(--fiber);min-width:3px}.gauge i.over{background:var(--chilli)}
 .gauge em{position:absolute;top:-4px;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}.gauge em.max{background:var(--chilli)}
@@ -317,7 +313,7 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .toasts{position:fixed;z-index:40;left:0;right:0;bottom:calc(var(--tabs) + var(--bot) + 14px);display:grid;justify-items:center;gap:8px;pointer-events:none;padding:0 16px}
 .toast{pointer-events:auto;background:var(--ink);color:var(--ground);border-radius:14px;padding:4px 6px 4px 16px;min-height:46px;display:flex;align-items:center;gap:6px;font-weight:500;animation:rise .2s;max-width:100%}
 .toast span{padding-right:10px}
-.toast button{min-height:40px;padding:0 12px;font-weight:650;color:var(--carbs);filter:brightness(1.35)}
+.toast button{min-height:40px;padding:0 12px;font-weight:650;color:#C9820A;filter:brightness(1.35)}
 .has-sheet .toasts{bottom:auto;top:calc(var(--top) + 12px)}
 @media (max-width:350px){:root{--pad:12px}.macros b{font-size:calc(14px*var(--fs))}.macros b::before{width:7px;height:7px;margin-right:3px}.bar h1{font-size:calc(25px*var(--fs))}.btn{padding:0 12px}.f>span{font-size:calc(13.5px*var(--fs))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -337,7 +333,7 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .offer{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.offer:first-of-type{margin-top:10px}.offer p{flex:1;min-width:0}.offer i{display:block;font-style:normal;font-size:calc(14px*var(--fs));color:var(--ink-2)}.offer .btn{flex:none;width:auto;min-height:44px;padding:0 13px;font-size:calc(15px*var(--fs))}
 
 /* plan */
-.plan{border-left:5px solid var(--leaf)}.adv{padding:12px 0;border-top:1px solid var(--line)}.adv:first-child{border:0;padding-top:2px}.adv a,.adv .link{display:block;min-height:0;margin-top:5px;font-size:calc(14px*var(--fs));line-height:1.35;color:var(--leaf);font-weight:550;text-align:left;padding:3px 0}
+.adv{padding:12px 0;border-top:1px solid var(--line)}.adv:first-child{border:0;padding-top:2px}.adv a,.adv .link{display:block;min-height:0;margin-top:5px;font-size:calc(14px*var(--fs));line-height:1.35;color:var(--leaf);font-weight:550;text-align:left;padding:3px 0}
 .pf .round{flex:none;width:44px;height:44px}.pf .round:last-child{margin-right:10px}
 .incl{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:12px;font-weight:600}
 .outs>div{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0;font-size:calc(14px*var(--fs))}.outs span{flex:1;min-width:0;overflow-wrap:anywhere}.outs .link{flex:none}
@@ -360,11 +356,17 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 /* rings and bars */
 :root[data-tone=orange]{--ink:#22263A;--ink-2:#5A6075;--protein:#2F9E5B;--carbs:#2E7FC4;--fat:#D8483B;--fiber:#8A5BC4}
 :root[data-tone=orange][data-dark]{--ink:#F1F2F7;--ink-2:#A5ABBF;--protein:#4CBF7C;--carbs:#55A0E3;--fat:#EC6A5C;--fiber:#A985DC}
-.rings{display:block;width:100%;text-align:center}.rgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.rg{position:relative;display:block;min-width:0}.rg svg{width:100%;max-width:120px;height:auto;margin:0 auto}
-.rg b{position:absolute;left:0;right:0;top:0;aspect-ratio:1;max-height:120px;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5.6vw,24px);font-weight:650;padding-bottom:12px}
-.rg small{position:absolute;left:0;right:0;top:min(50cqw,60px);font-size:calc(12px*var(--fs));color:var(--ink-2)}.rg{container-type:inline-size}
-.rg i{display:block;font-style:normal;font-weight:600;font-size:calc(15px*var(--fs));margin-top:6px}
+.plate{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;margin-top:4px}.plate .mbs{flex:1;min-width:0}
+.mbs{display:grid;gap:9px}.mbs.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;text-align:left}
+.mb{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 6px;font-size:calc(14px*var(--fs));line-height:1.25}
+.mb b{font-weight:600}.mb .num{text-align:right;color:var(--ink-2);font-size:calc(13px*var(--fs));white-space:nowrap}
+.mb .track{grid-column:1/-1;display:block;height:5px;margin-top:3px}.mb .track i{background:var(--c)}
+.four .mb{display:block}.four .mb b,.four .mb .num{display:block;text-align:left}.four .mb .num{font-size:calc(12.5px*var(--fs))}
+.rings{display:block;width:100%;padding:12px 14px;margin-top:4px}.rgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.rc{position:relative;display:block;width:74px;margin:0 auto}.rc svg{width:100%;height:auto}.rc b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:650;font-stretch:88%}
+.rg i{display:block;font-style:normal;font-weight:550;font-size:calc(13.5px*var(--fs));margin-top:3px}
+.trio{flex-wrap:wrap;gap:8px;margin-top:10px}.trio .btn{flex:1 0 auto;padding:0 12px;gap:6px}.trio .btn:not(.main){background:var(--card)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-top:4px}.facts:empty{display:none}.facts button{min-height:40px;font-size:calc(14px*var(--fs));color:var(--ink-2)}.facts b{color:var(--ink);font-weight:600}
 
 .upbar{position:fixed;z-index:39;top:calc(var(--top) + 10px);left:12px;right:12px;max-width:520px;margin:0 auto;background:var(--ink);color:var(--ground);border-radius:16px;padding:6px 6px 6px 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:550;box-shadow:var(--shadow);animation:rise .25s}
 .upbar button{min-height:42px;padding:0 16px;border-radius:12px;background:var(--leaf);color:var(--leaf-ink);font-weight:650;flex:none}
@@ -372,6 +374,7 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 
 .pic{width:44px;height:44px;border-radius:11px;flex:none;background:var(--well) url(foods.webp) calc(var(--x)*-44px) calc(var(--y)*-44px)/440px auto no-repeat}
 .pic.none{background:var(--well);display:grid;place-items:center;color:var(--ink-2)}.pic.none .ico{width:20px;height:20px;opacity:.55}
+@media (max-width:350px){.trio{gap:6px}.trio .btn{padding:0 8px;gap:4px;font-size:calc(15px*var(--fs))}.trio .ico{width:18px;height:18px}.plate{gap:12px;padding-right:12px}}
 
 </style>
 </head>
@@ -3047,7 +3050,10 @@ Working, short sentences only.|मेहनत, छोटे वाक्य ह
 Light, like a warm-up.|हल्का, वार्म-अप जैसा।
 Several reps left in you.|अभी कई बार और कर सकते हैं।
 A plan made for you|आपके लिए बना प्लान
-Tell the AI about your day. It drafts meals and workouts from your targets, conditions and reports, with studies behind the advice. You approve it before anything is saved.|AI को अपने दिन के बारे में बताएँ। वह आपके लक्ष्य, बीमारी और रिपोर्ट देखकर खाना और व्यायाम सुझाएगा। आपकी मंज़ूरी के बिना कुछ सेव नहीं होता।
+The AI drafts meals and workouts from your targets, conditions and reports. Nothing is saved until you approve it.|AI आपके लक्ष्य, बीमारी और रिपोर्ट देखकर खाना और व्यायाम सुझाता है। आपकी मंज़ूरी के बिना कुछ सेव नहीं होता।
+Left of #|# में से बाकी
+Body uses|शरीर का खर्च
+Theme|थीम
 Make my plan|मेरा प्लान बनाएँ
 Speak and make a simple plan|बोलकर आसान प्लान बनाएँ
 Speak and make a plan|बोलकर प्लान बनाएँ
@@ -3904,7 +3910,7 @@ function thali(t){
   const R = 162, C = 2*Math.PI*R, over = left < 0, c = 172;
   const katoris = MACROS.map(([k,,goal],i)=>{
     const a = (-162+i*48)*Math.PI/180, x = c+98*Math.cos(a), y = c+98*Math.sin(a), p = g[goal] > 0 ? clamp(t[k]/g[goal],0,1) : 0;
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="37" fill="url(#rimg)"/><circle r="32" fill="var(--steel-4)"/><circle class="fill" r="${(p ? 6+26*Math.sqrt(p)*.999 : 0).toFixed(1)}" fill="var(--${k})" opacity=".42"/><circle r="32" fill="none" stroke="var(--steel-3)" stroke-width="1"/><text class="k num" y="6.5" text-anchor="middle">${nf(t[k])}</text></g>`; }).join('');
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="37" fill="url(#rimg)"/><circle r="32" fill="var(--steel-4)"/><circle class="fill" r="${(p ? 6+26*Math.sqrt(p)*.999 : 0).toFixed(1)}" fill="var(--${k})" opacity=".42"/><circle r="32" fill="none" stroke="var(--steel-3)" stroke-width="1"/></g>`; }).join('');
   return `<button class="thali" data-act="energy" aria-label="${over ? nf(-left)+' calories over' : nf(left)+' of '+nf(all)+' calories left'}. ${MACROS.map(([k,l,gk])=> `${l} ${nf(t[k])} of ${g[gk]} grams`).join(', ')}. Show the breakdown.">
   <svg viewBox="0 0 344 344" aria-hidden="true"><defs>
     <radialGradient id="plate" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="var(--steel-1)"/><stop offset=".72" stop-color="var(--steel-2)"/><stop offset="1" stop-color="var(--steel-3)"/></radialGradient>
@@ -3913,16 +3919,15 @@ function thali(t){
     ${pct > 0 ? `<circle class="rim" cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--${over ? 'chilli' : 'leaf'})" stroke-width="13" stroke-linecap="round" stroke-dasharray="${(C*clamp(pct,.004,1)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/>` : ''}
     <circle cx="${c}" cy="${c}" r="151" fill="url(#rimg)"/><circle cx="${c}" cy="${c}" r="146" fill="url(#plate)"/><circle cx="${c}" cy="${c}" r="139" fill="none" stroke="var(--steel-1)" stroke-opacity=".7" stroke-width="1.5"/>
     ${katoris}
-    <text class="n num" x="${c}" y="238" text-anchor="middle">${nf(Math.abs(left))}</text><text class="l num" x="${c}" y="263" text-anchor="middle">${over ? 'kcal over' : 'kcal left'}</text><text class="l num" x="${c}" y="284" text-anchor="middle">of ${nf(all)}</text></svg></button>`;
+    <text class="n num" x="${c}" y="226" text-anchor="middle">${nf(Math.abs(left))}</text><text class="l num" x="${c}" y="258" text-anchor="middle">${over ? 'kcal over' : 'kcal left'}</text><text class="l num" x="${c}" y="287" text-anchor="middle">of ${nf(all)}</text></svg></button>`;
 }
-/* The other style: three rings for energy, then a bar for each target. */
+/* The other style: three small rings for energy, with a bar for each macro under them. */
 function ringsHtml(t,sp){
   const g = STATE.goals, all = budget(date), left = Math.round(all-t.kcal), over = left < 0, out = sp ? sp.total : burn(date).total, C = 2*Math.PI*42;
-  const ring = (v,share,label,c)=> `<span class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="8"/>${share > 0 ? `<circle cx="50" cy="50" r="42" fill="none" stroke="var(--${c})" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*clamp(share,.004,1)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>` : ''}</svg><b class="num">${nf(v)}</b><small>kcal</small><i>${label}</i></span>`;
-  const bar = (l,v,goal,u,c)=> `<div class="nut"><div><span><b>${l}</b></span><span class="num">${nf(v)} / ${nf(goal)} ${u}</span></div><div class="track"><i style="width:${goal > 0 ? clamp(v/goal,0,1)*100 : 0}%;background:var(--${c})"></i></div></div>`;
-  return `<button class="card rings" data-act="energy" aria-label="${nf(t.kcal)} calories eaten, ${nf(out)} burned, ${nf(Math.abs(left))} ${over ? 'over' : 'left'}. Show the breakdown."><span class="rgs">${ring(t.kcal,all > 0 ? t.kcal/all : 0,'Eaten','leaf')}${ring(out,out > 0 ? 1 : 0,'Burned','carbs')}${ring(Math.abs(left),over ? 1 : all > 0 ? left/all : 0,over ? 'Over' : 'Left',over ? 'chilli' : 'good')}</span></button>
-  <section class="card">${bar('Calories',t.kcal,all,'kcal',over ? 'chilli' : 'leaf')}${MACROS.map(([k,l,gk])=> bar(l,t[k],g[gk],'g',k)).join('')}</section>`;
+  const ring = (v,share,label,c)=> `<span class="rg"><span class="rc"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/>${share > 0 ? `<circle cx="50" cy="50" r="42" fill="none" stroke="var(--${c})" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*clamp(share,.004,1)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>` : ''}</svg><b class="num">${nf(v)}</b></span><i>${label}</i></span>`;
+  return `<button class="card rings" data-act="energy" aria-label="${nf(t.kcal)} calories eaten, ${nf(out)} burned, ${nf(Math.abs(left))} ${over ? 'over' : 'left'} of ${nf(all)}. Show the breakdown."><span class="rgs">${ring(t.kcal,all > 0 ? t.kcal/all : 0,'Eaten','leaf')}${ring(out,out > 0 ? 1 : 0,'Burned','water')}${ring(Math.abs(left),over ? 1 : all > 0 ? left/all : 0,over ? 'Over' : `Left of ${nf(all)}`,over ? 'chilli' : 'good')}</span><span class="mbs four">${macroBars(t,false)}</span></button>`;
 }
+const macroBars = (t,unit)=> MACROS.map(([k,l,gk])=>{ const goal = STATE.goals[gk]; return `<span class="mb" style="--c:var(--${k})"><b>${l}</b><span class="num">${nf(t[k])} / ${nf(goal)}${unit ? ' g' : ''}</span><span class="track"><i style="width:${goal > 0 ? clamp(t[k]/goal,0,1)*100 : 0}%"></i></span></span>`; }).join('');
 const macroLine = t=> `<p class="mline num">${MACROS.map(([k,l])=> `<span style="--c:var(--${k})"><i></i>${l} ${nf(t[k])} g</span>`).join('')}</p>`;
 /* ---------- Meal times ---------- */
 const minutesOf = t=> { const [h,m] = t.split(':').map(Number); return h*60+m; }, minuteNow = ()=>{ const d = new Date(); return d.getHours()*60+d.getMinutes(); };
@@ -3971,7 +3976,7 @@ function activityCard(){
 }
 function waterCard(){
   const w = day(date).water, goal = STATE.goals.waterGoalMl;
-  return `<section class="card water"><button class="wtext" data-act="watersheet" aria-label="Water: ${w} of ${goal} millilitres. Add another amount."><h3>Water</h3><span class="mute num">${nf(w)} / ${nf(goal)} ml</span><span class="track"><i style="width:${clamp(w/goal,0,1)*100}%;background:var(--fat)"></i></span></button><button class="round" data-act="water" data-n="-${GLASS}" ${w ? '' : 'disabled'} aria-label="Remove a glass">${ICON.minus}</button><button class="round" data-act="water" data-n="${GLASS}" aria-label="Add a glass, ${GLASS} ml">${ICON.plus}</button></section>`;
+  return `<section class="card water"><button class="wtext" data-act="watersheet" aria-label="Water: ${w} of ${goal} millilitres. Add another amount."><h3>Water</h3><span class="mute num">${nf(w)} / ${nf(goal)} ml</span><span class="track"><i style="width:${clamp(w/goal,0,1)*100}%;background:var(--water)"></i></span></button><button class="round" data-act="water" data-n="-${GLASS}" ${w ? '' : 'disabled'} aria-label="Remove a glass">${ICON.minus}</button><button class="round" data-act="water" data-n="${GLASS}" aria-label="Add a glass, ${GLASS} ml">${ICON.plus}</button></section>`;
 }
 const hrs = ms=>{ const m = Math.max(0,Math.floor(ms/6e4)); return `${Math.floor(m/60)} h ${pad(m%60)} m`; };
 function moreCard(){
@@ -3981,11 +3986,9 @@ function moreCard(){
 }
 function viewToday(){
   const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), f = forecast(), sp = spent(date);
-  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + (g.look === 'rings' ? ringsHtml(t,sp) : thali(t)
-  + `<div class="macros">${MACROS.map(([k,l,gk])=> `<div style="--c:var(--${k})"><b>${l}</b><span class="num">${nf(t[k])} / ${nf(g[gk])} g</span></div>`).join('')}</div>`) + `
-  ${f && f.date && date === today() ? `<button class="goalline" data-act="go" data-v="trends">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}
-  ${sp ? `<button class="goalline" data-act="energy">Your body uses about <b class="num">${nf(sp.total)} kcal</b> ${date === today() ? 'today' : 'this day'}</button>` : ''}
-  <div class="btns" style="margin-top:8px"><button class="btn main" data-act="add">${ICON.plus} Add food</button><button class="btn" style="background:var(--card)" data-act="speak">${ICON.mic} Speak</button></div><button class="btn wide" style="background:var(--card);margin-top:10px" data-act="go" data-v="nutrients">Nutrients</button>`
+  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + (g.look === 'rings' ? ringsHtml(t,sp) : `<section class="card plate">${thali(t)}<div class="mbs">${macroBars(t,true)}</div></section>`) + `
+  <div class="btns trio"><button class="btn main" data-act="add">${ICON.plus} Add food</button><button class="btn" data-act="speak">${ICON.mic} Speak</button><button class="btn" data-act="go" data-v="nutrients">Nutrients</button></div>
+  <div class="facts">${f && f.date && date === today() ? `<button data-act="go" data-v="trends">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}${sp && g.look !== 'rings' ? `<button data-act="energy">Body uses <b class="num">${nf(sp.total)} kcal</b></button>` : ''}</div>`
   + waterCard() + activityCard() + STATE.mealSlots.map(mealCard).join('')
   + `<div class="btns" style="margin-top:12px"><button class="btn" style="background:none;color:var(--leaf)" data-act="slotnew">${ICON.plus} Add a meal</button>${!logged(date) && logged(addDays(date,-1)) ? `<button class="btn" style="background:none;color:var(--leaf)" data-act="copyday">Copy yesterday</button>` : ''}</div>` + moreCard();
 }
@@ -4276,8 +4279,12 @@ function condSuggest(){ // a result outside its range offers the matching food r
   const seen = new Set(); return latestTests().map(t=>{ const c = t.k !== 'x' && TEST[t.k].c, st = testStatus(t,whoAmI()).st, v = c && toBase(TEST[t.k],t.v,t.unit); if(!c || st === 'in' || st === 'none' || seen.has(c) || STATE.conds.includes(c) || STATE.condNo.includes(c) || c === 'sugar' && STATE.conds.includes('diabetes') || t.k === 'ferritin' && v >= 15 || t.k === 'hb' && v > 16 || t.k === 'vitd' && v >= 20 || t.k === 'tsh' && v < 1 || (t.k === 'fpg' || t.k === 'ogtt') && v < 100 || t.k === 'creat' && v < .9 || t.k === 'uric' && v < 5) return null; seen.add(c); return {t,c}; }).filter(Boolean);
 }
 const guideList = keys=> `<div class="list" style="margin-top:6px">${keys.map(k=> `<div class="row"><button data-act="guide" data-k="${k}"><span class="t"><b>${GUIDES[k][0]}</b></span><span class="mute">${ICON.right}</span></button></div>`).join('')}</div>`;
+/* Language, colours and text size: in Me, and at the foot of Health. */
+function lookFields(){ const g = STATE.goals; return `<div class="f"><span class="f-l">Language / भाषा</span>${seg('lang',[['en','English'],['hi','हिंदी']],g.lang)}</div><div class="f"><span class="f-l">Appearance</span>${seg('theme',[['system','Automatic'],['light','Light'],['dark','Dark']],g.theme)}</div><div class="f"><span class="f-l">Style</span>${seg('look',[['','Thali plate'],['rings','Rings and bars']],g.look)}</div><div class="f"><span class="f-l">Text size</span>${seg('textsize',[['xs','XS'],['s','S'],['m','M'],['l','L']],g.size)}</div>
+  <div class="f"><span class="f-l">Colour</span><div class="swatches">${ACCENTS.map(([v,l,c])=> `<button data-act="accent" data-v="${v}" style="--c:${c||v}" ${pressed(g.accent === v)} aria-label="${l}">${g.accent === v ? ICON.check : ''}</button>`).join('')}<label class="own" style="--c:${ACCENTS.some(a=> a[0] === g.accent) ? 'transparent' : g.accent}" aria-label="Choose any colour"><input type="color" data-accent value="${g.accent||'#17603E'}">${ACCENTS.some(a=> a[0] === g.accent) ? ICON.plus : ICON.check}</label></div></div>`; }
 /* Looking after the app itself: at the foot of Health. */
 const appCards = ()=> `<h2 class="title">Thali app</h2>
+  <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Theme</h2>${lookFields()}</section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Updates</h2><p class="mute num" style="margin-top:8px">Thali ${VERSION.split(' ')[0]}, build ${VERSION.split(' ')[1]}</p><button class="btn main wide" style="margin-top:12px" data-act="update">Update app</button></section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Share Thali</h2><p class="mute" style="margin-top:8px">Anyone with the link can install it, free. They start with an empty diary, and nobody can see yours.</p><button class="btn wide" style="margin-top:12px" data-act="share">Share the app</button>${PHOTOS.length ? '<button class="link" style="margin-top:6px" data-act="credits">Photo credits</button>' : ''}</section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Your data</h2><p class="mute" style="margin-top:8px">Everything stays on this phone: no account, no server. Some things go online when you use them: product lookup sends the barcode or name to Open Food Facts, AI features send what you approve to your AI, and speaking is turned into words by your phone’s speech service. Deleting the app deletes your diary, so save a backup now and then.</p>${storageOk ? '' : '<p style="color:var(--chilli);margin-top:8px">This browser is blocking storage, so nothing will be kept.</p>'}
@@ -4332,8 +4339,7 @@ function viewMe(){
   ${field(`Goal weight (${wUnit()})`,numAttr('goalweight',20,700,.1),g.weightGoalKg != null ? r1(showW(g.weightGoalKg)) : null)}
   <p id="fc" class="mute" style="margin-top:8px">${forecast() ? forecastText(forecast()) : ''}</p>
   <details><summary>More vitamins and minerals</summary><div class="two">${[['potassiumGoal','Potassium (mg)'],['ironGoal','Iron (mg)'],['vitAGoal','Vitamin A (mcg)'],['vitCGoal','Vitamin C (mg)']].map(([k,l])=> field(l,numAttr('goals.'+k,0,20000),g[k])).join('')}</div></details></section>
-  <section class="card"><h2 style="font-size:calc(19px*var(--fs))">App</h2><div class="f"><span class="f-l">Language / भाषा</span>${seg('lang',[['en','English'],['hi','हिंदी']],g.lang)}</div><div class="f"><span class="f-l">Appearance</span>${seg('theme',[['system','Automatic'],['light','Light'],['dark','Dark']],g.theme)}</div><div class="f"><span class="f-l">Style</span>${seg('look',[['','Thali plate'],['rings','Rings and bars']],g.look)}</div><div class="f"><span class="f-l">Text size</span>${seg('textsize',[['xs','XS'],['s','S'],['m','M'],['l','L']],g.size)}</div>
-  <div class="f"><span class="f-l">Colour</span><div class="swatches">${ACCENTS.map(([v,l,c])=> `<button data-act="accent" data-v="${v}" style="--c:${c||v}" ${pressed(g.accent === v)} aria-label="${l}">${g.accent === v ? ICON.check : ''}</button>`).join('')}<label class="own" style="--c:${ACCENTS.some(a=> a[0] === g.accent) ? 'transparent' : g.accent}" aria-label="Choose any colour"><input type="color" data-accent value="${g.accent||'#17603E'}">${ACCENTS.some(a=> a[0] === g.accent) ? ICON.plus : ICON.check}</label></div></div>
+  <section class="card"><h2 style="font-size:calc(19px*var(--fs))">App</h2>${lookFields()}
   <div class="f"><span class="f-l">Weight</span>${seg('unit',[['metric','Kilograms'],['imperial','Pounds']],g.unit)}</div>
   <div class="f"><span class="f-l">Calories burned in workouts</span>${seg('addburn',[['1','Add to my target'],['','Just show them']],g.addBurn ? '1' : '')}</div>
   <button class="link" data-act="slots" style="margin-top:12px">Edit meals</button></section>
@@ -4907,7 +4913,7 @@ function coachCard(){
   const c = coach, pl = STATE.plan, live = c && ['load','review'].includes(c.stage);
   return `<section class="card plan"><h2>${pl && !live ? 'Your plan' : 'A plan made for you'}</h2>${live ? `<p style="margin:8px 0 12px">${c.stage === 'load' ? 'Your plan is being written.' : 'Your plan is ready. Nothing is saved until you approve it.'}</p><button class="btn main wide" data-act="coach">${c.stage === 'load' ? 'See progress' : 'Look at it'}</button>`
     : pl ? `<p class="mute small" style="margin-top:4px">Approved on ${shortDate(pl.date)}. Meals are in My meals and workouts in your week.</p>${pl.meals.some(d=> d.length) ? `<div class="btns" style="margin-top:12px">${pl.meals.map((d,i)=> d.length ? `<button class="btn" data-act="planday" data-i="${i}">Add day ${i+1} to ${date === today() ? 'today' : shortDate(date)}</button>` : '').join('')}</div>` : ''}${pl.advice.length ? `<details><summary>Advice and sources</summary><div>${adviceHtml(pl.advice)}</div></details>` : ''}${pl.ask.length ? `<details><summary>Ask your doctor</summary><ul class="dots">${pl.ask.map(t=> `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}${STATE.prog && STATE.prog.k === 'j50' ? `<details><summary>Everyday advice</summary><div>${careHtml(STATE.prog.o.t,aim() === 'cut')}</div></details>` : ''}<button class="btn wide" style="margin-top:12px" data-act="coach">Make a new plan</button>`
-    : '<p style="margin:8px 0 12px">Tell the AI about your day. It drafts meals and workouts from your targets, conditions and reports, with studies behind the advice. You approve it before anything is saved.</p><button class="btn main wide" data-act="coach">Make my plan</button>'}${live ? '' : `<button class="btn wide" style="margin-top:10px" data-act="easy">${ICON.mic} Speak and make a simple plan</button>`}</section>`;
+    : '<p style="margin:8px 0 12px">The AI drafts meals and workouts from your targets, conditions and reports. Nothing is saved until you approve it.</p><button class="btn main wide" data-act="coach">Make my plan</button>'}${live ? '' : `<button class="btn wide" style="margin-top:10px" data-act="easy">${ICON.mic} Speak and make a simple plan</button>`}</section>`;
 }
 const painPills = s=> hearTrouble(s.pain||'').map(t=> `<span>${JOINT_TICKS.find(z=> z[0] === t)[1]}</span>`).join('') || ((s.pain||'').trim() ? '<i class="mute small">Nothing recognised yet. Try “knee pain” or “घुटने में दर्द”.</i>' : '');
 const likePills = s=>{ const h = hear(s.like||''); return [...new Set(h.items.map(i=> i.id))].filter(i=> i !== 'water').map(i=> `<span>${esc(FOOD_BY_ID.get(i).name)}</span>`).join('')+h.unknown.map(u=> `<span class="un">${esc(u)}</span>`).join(''); };
