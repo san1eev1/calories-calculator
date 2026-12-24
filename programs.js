@@ -1,0 +1,58 @@
+/* ---------- Programs that build week by week ----------
+   Pure functions: options in, one week of sessions out. Days are 0 (Sunday) to 6. Nothing here touches storage. */
+const PROG_SOURCES = {
+  spike:['British Journal of Sports Medicine 2025, longest run and injury','https://pmc.ncbi.nlm.nih.gov/articles/PMC12421110'],
+  c25k:['NHS, Couch to 5K','https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan'],
+  taper:['Tapering in strength sports, review of studies','https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/'],
+  joints:['American Family Physician 2021, arthritis guideline summary','https://www.aafp.org/pubs/afp/issues/2021/0115/p120.html'],
+  pain:['NHS Lanarkshire, knee arthritis','https://www.nhslanarkshire.scot.nhs.uk/?p=23563'],
+  older:['World Health Organization, physical activity 2020','https://www.who.int/europe/publications/i/item/9789240014886'],
+  glucose:['Mayo Clinic, diabetes and exercise','https://www.mayoclinic.org/diseases-conditions/diabetes/in-depth/diabetes-and-exercise/art-20045697'],
+  bones:['Physiopedia, activity with age-related conditions','https://www.physio-pedia.com/Physical_Activity_in_Older_Adults_with_Age_Related_Conditions'],
+};
+const PROGS = {
+  r5:{n:'Start running: 0 to 5 km',weeks:9,g:'run',w:'Never run before, or not for years. Three days a week, mixing running and walking.',next:'r10',s:['c25k']},
+  r10:{n:'5 to 10 km',weeks:12,g:'run',w:'You can run 5 km, or for 30 minutes, without stopping.',next:'r21',s:['spike']},
+  r21:{n:'Half marathon',weeks:12,g:'run',w:'You can run 10 km.',next:'r42',s:['spike']},
+  r42:{n:'Marathon',weeks:18,g:'run',w:'You’ve been running at least 25 km a week, with a longest run of 14 km or more.',s:['spike']},
+  pl:{n:'Powerlifting, 12 weeks',weeks:12,g:'power',w:'You already squat, bench and deadlift with good form, and want your heaviest single lift to go up.',s:['taper']},
+  j50:{n:'50+ and sore joints, 12 weeks',weeks:12,g:'joint',w:'Gentle on knees and joints, at home or in the gym. Tick what applies to you and the exercises change to suit.',s:['joints','pain','older']},
+};
+const LONG_RUN = {r10:[5,5.5,6,5,6.5,7,7.5,6,8.2,9,6,10],r21:[10,11,12,9,13,14,15,11,16.5,18,12,21.1],r42:[14,15,16.5,13,18,19.5,21,16,23,25,20,27,29,22,31,21,13,42.2]};
+const RUN_WALK = [[1,1.5,8],[1.5,2,6],[2,2,6],[3,2,5],[5,2.5,4],[8,3,3],[10,2,3],[15,2,2],[30,0,1]];
+const half5 = v=> Math.round(v*2)/2, cardio = (name,min)=>({name,kind:'cardio',sets:1,min:clamp(Math.round(min),1,600)}), lift = (name,kind,sets,lo,hi,at)=>({name,kind,sets,min:null,lo,hi,...(at ? {at} : {})});
+const RUN_STRENGTH = w=> [lift('Sit to stand or squat','compound',w < 3 ? 2 : 3,10,15),lift('Glute bridge','isolation',w < 3 ? 2 : 3,10,15),lift('Calf raise','isolation',3,12,15),lift('Side leg raise','isolation',2,10,15),{name:'Plank',kind:'core',sets:2,min:null}];
+function runWeek(k,w,o){
+  const pace = o.pace||7.5, last = w === PROGS[k].weeks-1, run = (kind,km,p = 1)=> cardio(`${kind} ${km} km`,km*pace*p), d = {};
+  if(k === 'r5'){ const [r,wk,n] = RUN_WALK[w], mt = v=> v%1 ? `${Math.floor(v)}½` : v, name = n > 1 ? `Run ${mt(r)} min, walk ${mt(wk)} min, ${n} times` : 'Run 30 min without stopping', s = {name:last ? 'Your 30-minute run' : 'Run and walk',ex:[cardio('Warm-up walk',5),cardio(name,(r+wk)*n),cardio('Cool-down walk',5)],note:last ? 'Go slowly enough to talk. By the third run, see how close to 5 km you get.' : 'Run slowly enough to talk in sentences. If it’s too much, repeat the week.'}; return {2:s,4:s,6:s}; }
+  const long = LONG_RUN[k][w], easy = last ? 4 : clamp(half5(long*.45),3,10), mid = last ? 5 : clamp(half5(long*.55),3,14), quiet = LONG_RUN[k][w] < (LONG_RUN[k][w-1]||0);
+  d[2] = {name:'Easy run',ex:[run('Easy run',easy)],note:'Slow enough to talk the whole way. Most of your running should feel like this.'};
+  d[4] = !last && !quiet && w%2 ? {name:'Steady run',ex:[run('Easy run',half5(mid*.3)),run('Steady run',half5(mid*.4),.9),run('Easy run',half5(mid*.3))],note:'The middle part is comfortably hard: a few words at a time, not sentences.'} : {name:'Easy run',ex:[run('Easy run',mid)],note:quiet ? 'A lighter week, so your body can catch up. Don’t add extra.' : 'Same easy effort. Try a hilly route if you like.'};
+  if(!last) d[3] = {name:'Strength for runners',ex:RUN_STRENGTH(w),note:'Short, and it helps your legs cope with the distance. Skip it if you already lift.'};
+  if(k === 'r42' && !last) d[6] = {name:'Short run',ex:[run('Easy run',clamp(half5(long*.25),3,7))],note:'Just to loosen up before the long run.'};
+  d[0] = last ? {name:k === 'r42' ? 'Marathon day' : k === 'r21' ? 'Half marathon day' : 'Your 10 km',ex:[run('Run',long)],note:'Start slower than you want to. Eat and drink only what you’ve practised.'} : {name:'Long run',ex:[run('Long run',long,1.05)],note:long >= 15 ? 'Slow and steady, with walk breaks if you need them. Past 90 minutes, take water with some salt, and 30 to 60 g of carbs an hour.' : 'Slow and steady. Distance matters today, not speed.'};
+  return d;
+}
+/* [sets, reps, share of your best single lift]. Heavier every week, with a light week every fourth, then a taper. */
+const POWER = [[5,5,.7],[5,5,.725],[5,5,.75],[3,5,.6],[5,4,.775],[5,3,.8],[5,3,.825],[3,3,.65],[4,3,.85],[4,2,.875],[3,1,.925],[3,1,.9]];
+function powerWeek(w,o){
+  const st = o.step||2.5, [n,r,p] = POWER[w], at = (k,q)=> Math.max(st,Math.round((o[k]||0)*q/st)*st), main = (name,k,s = n)=> lift(name,'compound',s,r,r,at(k,p)), light = (name,k)=> lift(name,'compound',3,5,5,at(k,Math.max(.55,p-.15))), a = (x,s,lo,hi,kind = 'isolation')=> lift(x,kind,p < .7 ? 2 : s,lo,hi), easy = p < .7;
+  if(w === 11) return {1:{name:'Light practice',ex:[lift('Squat','compound',2,3,3,at('sq',.6)),lift('Bench press','compound',2,3,3,at('bp',.6)),lift('Deadlift','compound',2,2,2,at('dl',.55))],note:'Crisp and easy. Save your strength for Saturday.'},6:{name:'Test day',ex:[lift('Squat','compound',3,1,1,at('sq',.9)),lift('Bench press','compound',3,1,1,at('bp',.9)),lift('Deadlift','compound',3,1,1,at('dl',.9))],note:'Three tries on each lift: the weight shown, then about 97% of your old best, then 101 to 103% if the last one moved well. Use safety bars and a spotter.'}};
+  const tip = easy ? 'A light week. It should feel too easy; that’s the point.' : p >= .85 ? 'Heavy. Rest 3 to 5 minutes, use a spotter, and stop if your form breaks down.' : 'Leave 1 to 3 reps in reserve. If you miss a rep, take 5% off for the next set.';
+  return {1:{name:'Squat day',ex:[main('Squat','sq'),light('Bench press','bp'),a('Leg curl',3,8,12),a('Plank',3,1,1,'core')].map(e=> e.name === 'Plank' ? {name:'Plank',kind:'core',sets:3,min:null} : e),note:tip},2:{name:'Bench day',ex:[main('Bench press','bp'),a('Barbell row',4,6,10,'compound'),a('Triceps pushdown',3,8,12),a('Face pull',3,12,15)],note:tip},
+    4:{name:'Deadlift day',ex:[main('Deadlift','dl',Math.max(2,n-2)),light('Squat','sq'),a('Lat pulldown',3,8,12,'compound'),a('Hanging leg raise',3,8,12,'core')],note:tip},5:{name:'Second bench day',ex:[light('Bench press','bp'),a('Overhead press',3,6,10,'compound'),a('DB row',3,8,12,'compound'),a('DB curl',3,10,15)],note:'Lighter bench for practice, then the muscles that support it.'}};
+}
+/* What people can tick. [key, label, group, safety note shown while it's ticked, source] */
+const JOINT_TICKS = [['knee','Knee pain','Where it hurts'],['hip','Hip pain','Where it hurts'],['back','Back pain','Where it hurts'],['shoulder','Shoulder pain','Where it hurts'],['foot','Foot or ankle pain','Where it hurts'],
+  ['heavy','Well above a healthy weight','Your health'],['sugar','Diabetes or high sugar','Your health','Carry something sweet, and check your feet for blisters after walking.','glucose'],['insulin','I take insulin, or tablets such as glimepiride or gliclazide','Your health','These can drop your sugar during exercise. Check it first: below 90 mg/dL, eat 15 to 30 g of carbs and wait. If it’s very high and you feel unwell, or have ketones, don’t exercise.','glucose'],['thyroid','Thyroid problem','Your health','If you’re often exhausted, stay with the first weeks for longer. If your heart races at rest, see your doctor before you start.'],
+  ['bp','High blood pressure','Your health','Breathe out as you push, and never hold your breath. Don’t exercise if your resting reading is above 180/110; call your doctor.'],['heart','Heart problem','Your health','Ask your doctor which effort is safe for you before week 1.'],['bones','Thin bones (osteoporosis)','Your health','Don’t bend forward or twist your back under load. Bend at the hips.','bones'],['unsteady','Unsteady, or had a fall','Your health','Keep a counter or heavy chair within reach for every standing exercise.']];
+function jointWeek(w,o){
+  const h = k=> (o.t||[]).includes(k), gym = o.place === 'gym', lv = +o.level||0, low = h('knee') || h('hip') || h('foot') || h('heavy'), sets = w < 2 ? lv ? 2 : 1 : w < 6 || !lv ? 2 : 3, sore = low || h('back') || h('shoulder'), lo = sore ? 10 : 8, hi = sore ? 15 : 12, mins = Math.round(Math.min(lv === 2 ? 45 : 35,[8,15,22][lv]+w*2.5)), L = (n,kind = 'isolation',s = sets)=> lift(n,kind,s,lo,hi), hold = n=>({name:n,kind:'core',sets:Math.max(2,sets),min:null});
+  const move = i=> cardio(gym ? low ? i%2 && !h('foot') && !h('heavy') && !h('unsteady') ? 'Treadmill, flat walk' : 'Exercise bike' : i%2 ? 'Treadmill, slight incline walk' : 'Elliptical or bike' : h('unsteady') && lv === 0 ? 'Seated marching' : low && mins > 12 ? 'Flat walk, split in two if sore' : 'Flat walk',mins);
+  const legs = gym ? h('knee') || h('hip') ? 'Leg press, short range' : 'Leg press' : low ? 'Sit to stand, high chair' : 'Sit to stand', core = hold(h('knee') || h('unsteady') ? 'Dead bug' : 'Bird dog'), bal = hold(h('unsteady') ? 'Balance: feet together, holding a counter' : w < 4 ? 'Balance: one leg, holding a chair' : 'Balance: heel-to-toe walk');
+  const A = [cardio(gym ? 'Warm-up: easy marching or bike' : 'Warm-up: easy marching',5),L(legs,'compound'),L(gym ? 'Seated cable row' : 'Band row','compound'),L(h('knee') ? 'Straight leg raise' : gym ? 'Seated leg curl' : 'Glute bridge'),L(h('shoulder') ? gym ? 'Chest press machine, light' : 'Wall push-up, small range' : gym ? 'Chest press machine' : 'Wall push-up','compound'),L(h('foot') ? 'Seated calf raise' : 'Calf raise, holding a chair'),bal];
+  const B = [cardio(gym ? 'Warm-up: easy marching or bike' : 'Warm-up: easy marching',5),L(h('back') || h('bones') || low || !gym ? 'Glute bridge' : 'Hip hinge with light dumbbells','compound'),L(gym ? h('shoulder') ? 'Seated cable row, light' : 'Lat pulldown' : 'Band pull-apart','compound'),L('Side leg raise, holding a chair'),L(gym && h('knee') ? 'Seated leg curl' : low || h('unsteady') || !gym ? legs : 'Step-up, low step',legs === 'Sit to stand' ? 'compound' : 'isolation'),core,bal];
+  const note = h('knee') || h('hip') || h('back') || h('shoulder') || h('foot') ? 'Some discomfort is fine, up to about 5 out of 10, if it settles within 24 hours. More than that: fewer reps or a smaller movement next time.' : 'Finish feeling you could do a little more.', S = (x,name)=>({name,ex:x,note}), C = i=>({name:i%2 ? 'Move and balance' : 'Move',ex:i%2 ? [move(i),bal] : [move(i)],note:'You should be able to talk while you move. Pool walking or swimming is a great swap for any of these days.'});
+  const n = o.days||4; return n === 3 ? {1:S(A,'Strength A'),3:C(1),5:S(B,'Strength B')} : n === 5 ? {1:S(A,'Strength A'),2:C(0),3:C(1),5:S(B,'Strength B'),6:C(0)} : {1:S(A,'Strength A'),2:C(0),4:S(B,'Strength B'),6:C(1)};
+}
+const progWeek = (k,w,o)=> k === 'pl' ? powerWeek(w,o) : k === 'j50' ? jointWeek(w,o) : runWeek(k,w,o);

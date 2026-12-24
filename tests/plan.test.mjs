@@ -1,6 +1,6 @@
 // What an AI plan may and may not do.  node tests/plan.test.mjs
 import fs from 'fs'; import assert from 'assert';
-const lib = ['health.js','train.js','report.js','plan.js'].map(f=> fs.readFileSync(f,'utf8')).join('\n'), js = fs.readFileSync('app.js','utf8').replace('/*__HEALTH__*/',()=> lib), db = fs.readFileSync('food_db.json','utf8');
+const lib = ['health.js','train.js','programs.js','report.js','plan.js'].map(f=> fs.readFileSync(f,'utf8')).join('\n'), js = fs.readFileSync('app.js','utf8').replace('/*__HEALTH__*/',()=> lib), db = fs.readFileSync('food_db.json','utf8');
 const L = new Function(`"use strict";const FOOD_DB=${db};const localStorage={getItem(){return null},setItem(){}};const document={};const toast=()=>{};let sheet=null,date='2026-01-01';${js.slice(js.indexOf('const STORAGE_KEY'),js.indexOf('/* ---------- View state'))};return {readCoach,fitDay,dayTotal,notAllowed,coachPrompt,evidenceTopics,pubmedQuery,resolve,fit,STATE,FOODS,LEVELS,EVIDENCE,COND,sanitize,COACH_SCHEMA}`)();
 Object.keys(L.EVIDENCE).forEach(k=> assert(L.COND[k],k)); assert.deepEqual(L.evidenceTopics(['bp','a-egg'],'cut').length,2); assert(!/[&?#]/.test(L.pubmedQuery('hypertension')));
 // medicines, doses, diagnoses and cures are refused; ordinary advice isn't

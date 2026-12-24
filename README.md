@@ -31,6 +31,8 @@ and keeps everything on your phone: no account, no ads, no server.
 - Personal bests and a strength chart for every exercise
 - Weekly sets for each muscle, done and planned, against the 10 to 20 that research supports
 - Four ready-made plans, from three days at home to six days in the gym
+- Programs that build week by week: running from zero to a marathon, powerlifting from your own best lifts, and one for
+  50+ and sore joints that changes with what you tick
 - Calories burned for each set, plus 47 other activities from cricket to surya namaskar
 
 **Health**
@@ -121,6 +123,7 @@ Thali gives estimates, not medical advice.
 |---|---|
 | `shell.html` `app.css` `app.js` | The app: vanilla JS, one file each, no framework |
 | `health.js` | Test limits, food rules, guides and their sources |
+| `programs.js` | Running, powerlifting and 50+ programs, worked out one week at a time |
 | `report.js` | Takes personal details out of a report, then matches results to tests, units and ranges; anything uncertain keeps the lab's own range |
 | `plan.js` | What an AI plan may contain, and fitting it to your targets |
 | `train.js` | Training rules: what to lift next, muscles, ready-made plans, pace, and their sources |
