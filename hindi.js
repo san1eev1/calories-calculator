@@ -348,6 +348,7 @@ Several reps left in you.|अभी कई बार और कर सकते 
 A plan made for you|आपके लिए बना प्लान
 The AI drafts meals and workouts from your targets, conditions and reports. Nothing is saved until you approve it.|AI आपके लक्ष्य, बीमारी और रिपोर्ट देखकर खाना और व्यायाम सुझाता है। आपकी मंज़ूरी के बिना कुछ सेव नहीं होता।
 Left of #|# में से बाकी
+All nutrients|सभी पोषक तत्व
 Body uses|शरीर का खर्च
 Theme|थीम
 Make my plan|मेरा प्लान बनाएँ
