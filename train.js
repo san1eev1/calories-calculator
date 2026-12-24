@@ -12,6 +12,9 @@ const TRAIN_SOURCES = {
 const MUSCLES = ['Chest','Back','Shoulders','Biceps','Triceps','Quads','Hamstrings','Glutes','Calves','Abs'], BIG_MUSCLES = ['Chest','Back','Shoulders','Quads','Hamstrings'];
 /* First match wins. A muscle that only helps counts as half a set. */
 const WORKS = [
+  [/pelvic floor/i,{}],
+  [/heel drop/i,{Calves:1}],
+  [/small jump|stamping/i,{Quads:.5,Calves:.5}],
   [/shrug/i,{Back:1}],
   [/wrist|forearm|farmer|\bcarry\b|chin tuck|footwork/i,{}],
   [/handstand|wall walk/i,{Shoulders:1,Triceps:.5}],

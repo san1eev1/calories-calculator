@@ -430,6 +430,43 @@ There’s no number to paste. Copy your steps first.|पेस्ट करन�
 Bring in everything your iPhone has recorded, from one Apple Health file|आईफ़ोन में दर्ज सारा डेटा ऐपल हेल्थ की एक फ़ाइल से लाएँ
 On Android, copy your steps from Google Health and paste them in|एंड्रॉइड पर गूगल हेल्थ से कदम कॉपी करके पेस्ट करें
 Weight and blood pressure are in Body measurements too|वज़न और बीपी अब शरीर का नाप में भी हैं
+For women|महिलाओं के लिए
+First weeks in the gym, # weeks|जिम के पहले हफ़्ते, # हफ़्ते
+New to the gym? Mostly machines, the same few exercises, and no guessing.|जिम में नई हैं? ज़्यादातर मशीनें, वही थोड़े-से व्यायाम, और कोई उलझन नहीं।
+Full body for women, # weeks|महिलाओं के लिए पूरा शरीर, # हफ़्ते
+The most from the fewest days. Every session trains everything, with extra for glutes and back.|कम दिनों में ज़्यादा फ़ायदा। हर बार पूरे शरीर का व्यायाम, कूल्हों और पीठ पर ज़्यादा ध्यान।
+Upper and lower for women, # weeks|महिलाओं के लिए ऊपर और नीचे का शरीर, # हफ़्ते
+Four days: two for legs and glutes, two for back, shoulders, chest and arms.|चार दिन: दो पैरों और कूल्हों के, दो पीठ, कंधों, छाती और बाँहों के।
+Push, pull, legs for women, # weeks|महिलाओं के लिए पुश, पुल, लेग्स, # हफ़्ते
+Three days, or six if you recover well. The leg days put glutes first.|तीन दिन, या शरीर साथ दे तो छह। पैरों के दिन कूल्हों से शुरू होते हैं।
+Glute builder, # weeks|कूल्हों की मज़बूती, # हफ़्ते
+Four gym days: three for glutes from different angles, one for the upper body.|जिम के चार दिन: तीन कूल्हों के, एक ऊपरी शरीर का।
+Powerlifting for women, # weeks|महिलाओं के लिए पावरलिफ़्टिंग, # हफ़्ते
+Squat, bench press and deadlift, heavier every week. No need to know your best lifts first.|स्क्वॉट, बेंच प्रेस और डेडलिफ़्ट, हर हफ़्ते थोड़ा भारी। पहले से अपना सबसे भारी वज़न जानना ज़रूरी नहीं।
+Core and pelvic floor, # weeks|पेट और पेल्विक फ़्लोर, # हफ़्ते
+Deep tummy and pelvic floor strength, at home. Also a gentle way back after having a baby, once you’ve been checked.|घर पर पेट और पेल्विक फ़्लोर की मज़बूती। बच्चा होने के बाद, डॉक्टर की जाँच हो जाने पर, धीरे-धीरे लौटने का भी अच्छा तरीका।
+Strong bones, # and over, # weeks|मज़बूत हड्डियाँ, # और उससे ऊपर, # हफ़्ते
+For the years around menopause, when bone and muscle are lost faster. Lifting, balance and a little impact.|मेनोपॉज़ के आसपास के सालों के लिए, जब हड्डी और मांसपेशी तेज़ी से घटती हैं। वज़न उठाना, संतुलन और हल्का उछाल।
+PCOS / PCOD plan, # weeks|पीसीओएस / पीसीओडी प्लान, # हफ़्ते
+Strength and brisk cardio through the week, to help your body use insulin better. For the gym or home.|हफ़्ते भर ताकत के व्यायाम और तेज़ चाल, ताकि शरीर इंसुलिन का बेहतर इस्तेमाल करे। जिम या घर के लिए।
+PCOS / PCOD|पीसीओएस / पीसीओडी
+What to eat with PCOS / PCOD|पीसीओएस / पीसीओडी में क्या खाएँ
+There’s no special PCOS diet. No single way of eating has been shown to work best, so choose a balanced one you can keep up.|पीसीओएस के लिए कोई खास डाइट नहीं है। किसी एक तरीके को सबसे अच्छा साबित नहीं किया गया है, इसलिए ऐसा संतुलित खाना चुनें जिसे आप निभा सकें।
+Build meals on dal, vegetables, curd, paneer, eggs or fish, with whole grains such as jowar, bajra, ragi, oats and roti. Protein and fibre keep you full and your blood sugar steadier.|खाने में दाल, सब्ज़ी, दही, पनीर, अंडा या मछली रखें, साथ में ज्वार, बाजरा, रागी, ओट्स या रोटी। प्रोटीन और फ़ाइबर से पेट भरा रहता है और शुगर कम ऊपर-नीचे होती है।
+Regular meals. Skipping them often ends in snacking later.|समय पर खाना खाएँ। खाना छोड़ने से बाद में ज़्यादा नाश्ता हो जाता है।
+Sweet drinks, sweets, biscuits and maida, and very large portions of white rice.|मीठे पेय, मिठाई, बिस्कुट, मैदा और बहुत ज़्यादा सफ़ेद चावल।
+Crash diets. If you’re overweight, losing even about 5% of your weight, slowly, can ease symptoms.|क्रैश डाइट। वज़न ज़्यादा हो तो धीरे-धीरे 5% घटाने से भी लक्षणों में आराम मिल सकता है।
+Powders and teas sold as a PCOS cure. There isn’t one, but the symptoms can be treated.|पीसीओएस ठीक करने के नाम पर बिकने वाले पाउडर और चाय। इसका पक्का इलाज नहीं है, पर लक्षणों का इलाज होता है।
+Any exercise you enjoy helps, even without weight loss. Aim for at least 150 minutes a week, with strength work on 2 days.|जो व्यायाम पसंद हो वह फ़ायदा करता है, वज़न न घटे तब भी। हफ़्ते में कम से कम 150 मिनट, और 2 दिन ताकत के व्यायाम करें।
+The PCOS / PCOD plan is in Workout, under Ready-made plans.|पीसीओएस / पीसीओडी प्लान व्यायाम वाले पेज पर बने-बनाए प्लान में है।
+No period for 3 months or more, when you’re not pregnant.|गर्भवती न हों और 3 महीने या उससे ज़्यादा से पीरियड न आया हो।
+Very heavy bleeding, or new acne, face hair or hair thinning.|बहुत ज़्यादा खून आना, या नए मुँहासे, चेहरे पर बाल या बाल झड़ना।
+You’re planning a baby, or low mood that doesn’t lift.|आप बच्चे की योजना बना रही हों, या उदासी जाती न हो।
+Ask how often to check your blood sugar, blood pressure and cholesterol, because PCOS raises the risk of all three.|पूछें कि शुगर, बीपी और कोलेस्ट्रॉल कितने समय पर जाँचना है, क्योंकि पीसीओएस में तीनों का खतरा बढ़ता है।
+You don’t need to change your training to match your cycle. On a day you feel drained or sore, lift lighter or rest, and carry on the next day.|पीरियड के हिसाब से व्यायाम बदलना ज़रूरी नहीं है। जिस दिन थकान या दर्द हो, हल्का वज़न उठाएँ या आराम करें, और अगले दिन से जारी रखें।
+No one kind of exercise is best for PCOS, so choose what you’ll keep doing. It helps even if your weight doesn’t change. A 10-minute walk after meals is a good habit too. This doesn’t replace treatment from your doctor.|पीसीओएस के लिए कोई एक व्यायाम सबसे अच्छा नहीं है, इसलिए वही चुनें जो आप निभा सकें। वज़न न बदले तब भी फ़ायदा होता है। खाने के बाद 10 मिनट टहलना भी अच्छी आदत है। यह डॉक्टर के इलाज की जगह नहीं है।
+For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan|महिलाओं के लिए बने-बनाए प्लान: हर स्तर के जिम प्रोग्राम, कूल्हे, पावरलिफ़्टिंग, पेट और पेल्विक फ़्लोर, मज़बूत हड्डियाँ और पीसीओएस / पीसीओडी प्लान
+PCOS / PCOD in Conditions, with what to eat and food checks|बीमारियों में पीसीओएस / पीसीओडी, क्या खाएँ और खाने की जाँच के साथ
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
