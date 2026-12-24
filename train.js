@@ -24,7 +24,7 @@ const WORKS = [
   [/grip squeeze|forearm|towel scrunch/i,{}],
   [/hip extension|pelvic tilt|side steps/i,{Glutes:1}],
   [/quad set|knee extension|heel slide/i,{Quads:1}],
-  [/knee lift/i,{Abs:1}],
+  [/knee lift|shape changes/i,{Abs:1}],
   [/hamstring slide/i,{Hamstrings:1,Glutes:.5}],
   [/face ?pull|rear delt|rear fly|reverse (fly|pec|cable)/i,{Shoulders:1,Back:.5}],
   [/leg curl|hamstring|nordic/i,{Hamstrings:1}],

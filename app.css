@@ -367,3 +367,4 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .quick.wrap .chip{flex:0 1 auto;padding:0 14px}
 .steps.rx{margin-top:8px}.steps.rx li{padding:7px 0 7px 4px}
 .watch{display:inline-grid;place-items:center;width:40px;height:40px;margin:-10px 0;vertical-align:middle;color:var(--leaf);flex:none}.exh .watch{margin:0}.wn{display:inline}
+.row .t i.lv{color:var(--leaf);font-weight:550}

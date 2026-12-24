@@ -329,8 +329,8 @@ Add to my day|आज में जोड़ें
 Watch how to do it|वीडियो में देखें
 Aerial yoga for beginners|एरियल योगा की शुरुआत
 Tap the play sign beside an exercise to see it on YouTube|व्यायाम के पास प्ले निशान दबाकर उसे YouTube पर देखें
-Aerial yoga for beginners, # weeks|एरियल योगा की शुरुआत, # हफ़्ते
-Gentle yoga held by a hammock. Upside-down poses come only in the last weeks, with a teacher.|झूले के सहारे हल्का योग। उल्टे आसन सिर्फ़ आख़िरी हफ़्तों में, शिक्षक के साथ।
+Aerial yoga, # weeks|एरियल योगा, # हफ़्ते
+Yoga held by a hammock, from gentle sitting poses to flowing upside-down ones.|झूले के सहारे योग, आसान बैठने वाले आसनों से उल्टे आसनों तक।
 Take your first classes with a teacher. At home, use a hammock made for aerial yoga, fixed to a beam by someone qualified, never to a door frame or plasterboard. Keep a thick mat below, check it before every use, and don’t practise alone. No rings, belts or a full stomach.|पहली क्लास शिक्षक के साथ करें। घर पर एरियल योगा वाला झूला ही लें, जिसे जानकार व्यक्ति ने बीम में लगाया हो, दरवाज़े की चौखट में कभी नहीं। नीचे मोटी मैट रखें, हर बार जाँचें, और अकेले न करें।
 Glaucoma, or eye surgery in the last few months|ग्लूकोमा (काला मोतिया), या हाल में आँख का ऑपरेशन
 High blood pressure, a heart problem, or a stroke|हाई बीपी, दिल की तकलीफ़, या स्ट्रोक
@@ -361,8 +361,8 @@ To gain weight, choose a target above what you weigh now.|वज़न बढ़
 That’s below a healthy weight for your height. Aim for at least # kg.|यह आपकी लंबाई के हिसाब से स्वस्थ वज़न से कम है। कम से कम # किलो रखें।
 Bodyweight skills|बिना वज़न के व्यायाम
 Hyrox and sport|हाइरॉक्स और खेल
-Beginner barbell strength, # weeks|बारबेल से ताकत, शुरुआत, # हफ़्ते
-New to the barbell, with a rack at your gym. Three days a week, five main lifts.|बारबेल नया है और जिम में रैक है। हफ़्ते में तीन दिन, पाँच मुख्य व्यायाम।
+Barbell strength, # weeks|बारबेल से ताकत, # हफ़्ते
+From your first squat to heavy sets of three. You need a rack.|पहले स्क्वॉट से भारी सेट तक। रैक चाहिए।
 Dumbbells only, # weeks|सिर्फ़ डंबल, # हफ़्ते
 One pair of dumbbells, at home or in a small gym. Heavier or adjustable ones last longer.|डंबल की एक जोड़ी, घर पर या छोटे जिम में।
 Resistance bands only, # weeks|सिर्फ़ रेज़िस्टेंस बैंड, # हफ़्ते
@@ -371,14 +371,14 @@ Glutes and legs, # weeks|कूल्हे और पैर, # हफ़्त�
 Three lower-body days, with a little upper body so nothing is left out.|तीन दिन पैरों और कूल्हों के, साथ में थोड़ा ऊपरी शरीर।
 Calisthenics, # weeks|कैलिस्थेनिक्स, # हफ़्ते
 Strength with your own body, from the first push-up to pistols and archer pull-ups. You need a bar.|अपने शरीर के वज़न से ताकत, पहले पुश-अप से मुश्किल व्यायाम तक। एक बार (डंडा) चाहिए।
-First pull-up, # weeks|पहला पुल-अप, # हफ़्ते
-You can’t do one yet, or only one. Three short sessions a week with a bar and a band.|अभी एक भी नहीं होता, या सिर्फ़ एक। हफ़्ते में तीन छोटे सत्र, बार और बैंड के साथ।
+Pull-ups, # weeks|पुल-अप, # हफ़्ते
+Your first one, then sets of ten, then with weight. You need a bar.|पहला पुल-अप, फिर दस, फिर वज़न के साथ। बार चाहिए।
 Push-ups, up to #|पुश-अप, # तक
 Three short sessions a week, built from what you can do now. Repeat a week whenever you need to.|हफ़्ते में तीन छोटे सत्र, अभी जितना होता है उसी से शुरू। ज़रूरत हो तो हफ़्ता दोहराएँ।
 Handstand or muscle-up, # weeks|हैंडस्टैंड या मसल-अप, # हफ़्ते
 Faster # km, # weeks|तेज़ # किमी, # हफ़्ते
 Hyrox, # weeks|हाइरॉक्स, # हफ़्ते
-Swimming for beginners, # weeks|तैराकी की शुरुआत, # हफ़्ते
+Swimming, # weeks|तैराकी, # हफ़्ते
 Football, cricket or badminton, # weeks|फ़ुटबॉल, क्रिकेट या बैडमिंटन, # हफ़्ते
 Speed, strength and fewer injuries, on top of playing. Leave a day between these and a match.|खेल के साथ रफ़्तार, ताकत और कम चोट। मैच से एक दिन का फ़ासला रखें।
 Home workouts, # to # minutes|घर पर व्यायाम, # से # मिनट
@@ -386,7 +386,7 @@ No equipment. Pick how long you have, and how hard.|कोई सामान �
 Fat-loss circuits, no jumping|चर्बी घटाने के व्यायाम, बिना कूदे
 Gets you out of breath without a single jump, so it’s kind to knees and neighbours. No equipment.|बिना कूदे साँस तेज़ होती है, इसलिए घुटनों के लिए आसान। कोई सामान नहीं चाहिए।
 Stretching and posture for desk days|स्ट्रेचिंग और सही बैठना
-Stretch what sitting tightens, and strengthen the neck and upper back.|बैठने से जो अकड़ता है उसे खोलें, और गर्दन व ऊपरी पीठ मज़बूत करें।
+Stretch what sitting tightens, and strengthen the neck and upper back. From chair stretches to deep ones.|बैठने से जो अकड़ता है उसे खोलें, और गर्दन व ऊपरी पीठ मज़बूत करें।
 How long?|कितनी देर?
 How hard?|कितना कठिन?
 Easy|आसान
@@ -394,7 +394,14 @@ Medium|मध्यम
 Hard|कठिन
 Your level|आपका स्तर
 Beginner|शुरुआत
-Middle|बीच का
+Moderate|मध्यम स्तर
+Beginner, moderate, advanced|शुरुआत, मध्यम, आगे का
+New to this, or back after a long break.|नए हैं, या लंबे समय बाद शुरू कर रहे हैं।
+You’ve done this for a few months and the basics feel easy.|कुछ महीनों से कर रहे हैं और आसान लगने लगा है।
+A year or more of steady practice, with good form.|एक साल या ज़्यादा से नियमित, सही तरीके से।
+Beginner, moderate and advanced levels in most workout plans|ज़्यादातर व्यायाम प्लान में तीन स्तर
+All ready-made plans in one list you can scroll|सभी प्लान एक ही सूची में
+# seconds on, # off. Keep going gently rather than stopping.|# सेकंड करें, # सेकंड आराम। रुकने के बजाय धीरे-धीरे करते रहें।
 Advanced|आगे का
 Normal gym|आम जिम
 Hyrox equipment|हाइरॉक्स का सामान
