@@ -154,6 +154,13 @@ At or under your calorie target.|लक्ष्य जितनी या उ�
 Over it. Today is coloured once it’s over.|लक्ष्य से ज़्यादा। आज का रंग दिन पूरा होने पर दिखेगा।
 Past days are compared with the targets you have now. In each box: the date, calories eaten, then how far over (+) or under (−) your target. “very low” means under # calories: log what’s missing, or eat more. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। “बहुत कम” यानी # से कम कैलोरी: जो छूटा है लिखें, या ज़्यादा खाएँ। बिंदु व्यायाम वाला दिन दिखाता है।
 Not sure what this is. Tap to find it|यह समझ नहीं आया। खोजने के लिए दबाएँ
+A new version of Thali is ready|थाली का नया अपडेट आ गया है
+Update|अपडेट करें
+Update available|नया अपडेट
+A new version of Thali is ready. Your diary stays as it is.|थाली का नया अपडेट आ गया है। आपकी डायरी वैसी ही रहेगी।
+Update now|अभी अपडेट करें
+Checking…|देख रहे हैं…
+Updating…|अपडेट हो रहा है…
 Text size|अक्षरों का आकार
 Photo credits|फ़ोटो किसने खींचे
 Style|ढंग

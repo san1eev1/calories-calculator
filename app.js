@@ -543,7 +543,7 @@ function toast(msg, undo){
 const TABS = [['workout','Workout','dumb'],['trends','Trends','trends'],['today','Today','today'],['foods','Foods','foods'],['health','Health','heart']];
 function renderTabs(){
   const cur = view === 'nutrients' ? 'today' : view;
-  $('tabs').innerHTML = TABS.map(([id,label,ic])=> `<button data-act="go" data-v="${id}" class="${id === 'today' ? 'mid' : ''}" ${cur === id ? 'aria-current="page"' : ''}><span class="i">${ICON[ic]}</span>${label}${id === 'health' && dueTests().length ? '<em class="dot" aria-label="retest due"></em>' : ''}</button>`).join('');
+  $('tabs').innerHTML = TABS.map(([id,label,ic])=> `<button data-act="go" data-v="${id}" class="${id === 'today' ? 'mid' : ''}" ${cur === id ? 'aria-current="page"' : ''}><span class="i">${ICON[ic]}</span>${label}${id === 'health' && (newer || dueTests().length) ? `<em class="dot" aria-label="${newer ? 'update available' : 'retest due'}"></em>` : ''}</button>`).join('');
 }
 function render(enter){
   const el = $('view');
@@ -941,7 +941,7 @@ function viewHealth(){
   const conds = STATE.conds, due = dueTests(), sug = condSuggest(), late = latestTests().map(t=>({t,s:testStatus(t,whoAmI())})).sort((a,b)=> (b.s.now-a.s.now) || ['doctor','retest','self','none','in'].indexOf(a.s.st)-['doctor','retest','self','none','in'].indexOf(b.s.st) || (a.t.name < b.t.name ? -1 : 1));
   const flagged = conds.length ? STATE.mealSlots.flatMap(m=> day(date)[m.id].map((e,i)=>{ const b = resolve(e.ref); return {m,i,b,v:fit(b,e.qty)}; })).filter(z=> z.v && LEVELS[z.v.level] >= LEVELS.watch).sort((a,b)=> LEVELS[b.v.level]-LEVELS[a.v.level]) : [];
   const mine = [...new Set(conds.map(c=> GUIDE_FOR[c]||c).filter(c=> GUIDES[c]))], rest = Object.keys(GUIDES).filter(k=> !mine.includes(k)), eaten = STATE.mealSlots.some(m=> day(date)[m.id].length);
-  return barHtml('Health') + liftNote() + coachCard()
+  return barHtml('Health') + updateCard() + liftNote() + coachCard()
   + late.filter(z=> z.s.now).map(z=> `<div class="note stop"><p><b>${esc(z.t.name)} ${esc(valueText(z.t))}:</b> ${z.s.why}</p></div>`).join('')
   + (repToCheck() ? `<div class="note"><p><b>${repToCheck()} result${repToCheck() > 1 ? 's' : ''} to check</b> from your report. Nothing is saved until you do.</p><button class="link" data-act="report" style="min-height:0">Check</button></div>` : '')
   + (due.length === 1 ? due.map(t=> `<div class="note"><p><b>${dueText(t)}.</b> ${esc(t.name)}, last ${esc(valueText(t))} on ${shortDate(t.date)}.</p><button class="link" data-act="testadd" data-k="${t.k}" data-name="${esc(t.name)}" style="min-height:0">Add result</button></div>`).join('') : due.length ? `<div class="note"><p><b>${due.length} retests are due:</b> ${due.map(t=> `${esc(t.name)} (${shortDate(t.due)})`).join(', ')}.</p></div>` : '')
@@ -1694,6 +1694,16 @@ function readPlan(text){
 
 /* ---------- Updates ---------- */
 const VERSION = document.querySelector('meta[name=version]').content;
+/* A newer version is out: a bar for ten seconds, then a card in Health and a dot on its tab until it's installed. */
+let newer = false, lookedAt = 0;
+async function lookForUpdate(){
+  if(newer || Date.now()-lookedAt < 9e5 || !navigator.onLine || !('serviceWorker' in navigator) || window.Capacitor) return; lookedAt = Date.now();
+  try{ if(!await navigator.serviceWorker.getRegistration()) return; const res = await fetch('sw.js',{cache:'no-store'}), m = res.ok && /thali-([0-9a-f]{12})/.exec(await res.text()); if(!m || m[1] === VERSION.split(' ').pop() || newer) return; newer = true; renderTabs(); if(view === 'health' && !sheet) render(); updateBar(); }catch(e){ lookedAt = 0; }
+}
+function updateBar(){
+  if(sheet){ setTimeout(updateBar,2000); return; } const el = document.createElement('div'); el.className = 'upbar'; el.setAttribute('role','status'); el.innerHTML = `<span>A new version of Thali is ready</span><button data-act="update">Update</button>`; document.body.append(el); setTimeout(()=>{ if(!el.querySelector('[disabled]')) el.remove(); else setTimeout(()=> el.remove(),40000); },10000);
+}
+const updateCard = ()=> newer ? `<section class="card upcard"><h2 style="font-size:calc(19px*var(--fs))">Update available</h2><p style="margin:6px 0 12px">A new version of Thali is ready. Your diary stays as it is.</p><button class="btn main wide" data-act="update">Update now</button></section>` : '';
 async function update(btn){
   const label = btn.textContent; btn.disabled = true; btn.textContent = 'Checking…';
   const done = m=>{ btn.disabled = false; btn.textContent = label; if(m) toast(m); };
@@ -2091,4 +2101,5 @@ setInterval(()=>{ if(!STATE.fast || document.visibilityState !== 'visible') retu
 applyTheme(); render(true); setTimeout(loadPacks,400);
 if(!STATE.seen.welcome && !Object.keys(STATE.diary).some(logged) && !STATE.profile.age && !installNote()) openSheet({type:'welcome'});
 if('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor || /^(localhost|127\.)/.test(location.hostname) && 'serviceWorker' in navigator && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(()=>{});
+setTimeout(lookForUpdate,2500); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) lookForUpdate(); }); addEventListener('online',lookForUpdate); setInterval(()=>{ if(!document.hidden) lookForUpdate(); },18e5);
 })();

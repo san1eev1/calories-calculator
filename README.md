@@ -24,6 +24,7 @@ and keeps everything on your phone: no account, no ads, no server.
   five non-vegetarian sources, the recommended amount and the safe upper limit
 - A calendar with a green or red box for each day: calories eaten, and how far over or under target. When losing weight, green means at or under
 - Two styles for Today, a choice of colours, and four text sizes
+- Tells you when a new version is ready
 - Paste a whole diet plan and get it back as ready-made meals
 - Optional AI lookup for foods that aren't listed, and for reading a photo of a label
 

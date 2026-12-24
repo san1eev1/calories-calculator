@@ -346,3 +346,7 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .rg b{position:absolute;left:0;right:0;top:0;aspect-ratio:1;max-height:120px;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5.6vw,24px);font-weight:650;padding-bottom:12px}
 .rg small{position:absolute;left:0;right:0;top:min(50cqw,60px);font-size:calc(12px*var(--fs));color:var(--ink-2)}.rg{container-type:inline-size}
 .rg i{display:block;font-style:normal;font-weight:600;font-size:calc(15px*var(--fs));margin-top:6px}
+
+.upbar{position:fixed;z-index:39;top:calc(var(--top) + 10px);left:12px;right:12px;max-width:520px;margin:0 auto;background:var(--ink);color:var(--ground);border-radius:16px;padding:6px 6px 6px 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:550;box-shadow:var(--shadow);animation:rise .25s}
+.upbar button{min-height:42px;padding:0 16px;border-radius:12px;background:var(--leaf);color:var(--leaf-ink);font-weight:650;flex:none}
+.upcard{border:2px solid var(--leaf)}
