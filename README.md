@@ -91,6 +91,10 @@ The tables don't measure B12, choline, iodine or creatine, so those are set per 
 - **The AI plan** can only use foods that already pass your food rules, and cite sources it was given. `plan.js` adds up the
   nutrition from the app's own data, fits portions to your targets, drops anything about medicines or a diagnosis, and keeps
   lifting off while the switch is on. Only a topic such as "hypertension" is sent to PubMed.
+  From 14 to 17 it needs a parent or guardian, never plans well below what the body is estimated to use, and leaves out supplements, caffeine and heavy low-rep lifting. It uses the parent's AI app, not a key.
+- **Under 18**, resting calories use Schofield's equations for ages 10 to 18, and losing weight
+  is only offered above an approximate overweight line for age and sex (`TEEN_BMI`, not yet checked against the published
+  table), at most 200 kcal a day below estimated use. This part is experimental.
 - **Health rules** live in `health.js`, in plain code that no AI can change. Each limit links to its source, and
   `tests/health.test.mjs` checks it on both sides. A test with no confirmed general limit uses the range printed on the
   report, and anything abnormal without a rule becomes "Doctor needed". Foods are never called safe for an allergy, or
