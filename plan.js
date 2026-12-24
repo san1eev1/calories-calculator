@@ -14,12 +14,12 @@ const studyRef = s=> [`${s.title} (${[s.journal,s.year].filter(Boolean).join(', 
 
 function coachPrompt(c){
   const lines = c.foods.map(f=> `${f.code} | ${f.name} | ${f.label} | ${Math.round(f.kcal)} kcal | P${Math.round(f.protein)} C${Math.round(f.carbs)} F${Math.round(f.fat)} fibre ${Math.round(f.fiber)}`).join('\n');
-  return `You are helping one ${c.teen ? 'family' : 'adult'} plan food and exercise. Everything you suggest is checked by fixed rules and approved by the person before it is saved.
+  return `You are helping one ${c.teen ? 'teenager' : 'adult'} plan food and exercise. Everything you suggest is checked by fixed rules and approved by the person before it is saved.
 
 ABOUT THEM
 ${c.about.join('\n')}
 ${c.teen ? `
-THIS PERSON IS A TEENAGER WHO IS STILL GROWING. A parent or guardian is using this with them.
+THIS PERSON IS A TEENAGER WHO IS STILL GROWING.
 - Never suggest losing weight, dieting, fasting, skipping meals, counting calories or weighing themselves, and never comment on their body or looks.
 - No supplements, protein powder, creatine, energy drinks or caffeine.
 - Lifting: simple movements taught by a trained adult, 8 to 15 reps, never a heaviest single lift. Include sport or play they enjoy.
