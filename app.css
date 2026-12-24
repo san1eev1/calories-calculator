@@ -371,3 +371,7 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 /* One rhythm: the first thing under a page title, and anything after a note, sits the same distance away. */
 .bar+*{margin-top:4px}.note+.card,.note+.rings,.note+.plate{margin-top:12px}.seg+.search{margin-top:10px}
 #view>.seg{background:color-mix(in srgb,var(--line) 75%,var(--ground))}.incl .mute{font-weight:450}
+
+/* "Calories consumed" takes two lines beside the plate, so the rows sit a little closer. */
+.plate .mbs{gap:5px}.plate .mb .cc{line-height:1.12}.rg i{font-stretch:82%}
+@media (max-width:350px){.plate .mb .cc{font-stretch:78%}.plate .mb:first-child{gap:0 4px}.plate .mb:first-child .num{font-size:calc(12px*var(--fs));font-stretch:88%}}

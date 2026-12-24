@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-ELQVEEQQkpoVyzlSOik6JB/M7UyRbNb68oMp4TQQ4Ms=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-lWhO3yeAWvFB6B1iHZpalENI5znbJxri0Jx+C0hNrJw=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="7.0.0 f7ba6cde8d6d">
+<meta name="version" content="7.1.0 671775eddf84">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -390,6 +390,10 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 /* One rhythm: the first thing under a page title, and anything after a note, sits the same distance away. */
 .bar+*{margin-top:4px}.note+.card,.note+.rings,.note+.plate{margin-top:12px}.seg+.search{margin-top:10px}
 #view>.seg{background:color-mix(in srgb,var(--line) 75%,var(--ground))}.incl .mute{font-weight:450}
+
+/* "Calories consumed" takes two lines beside the plate, so the rows sit a little closer. */
+.plate .mbs{gap:5px}.plate .mb .cc{line-height:1.12}.rg i{font-stretch:82%}
+@media (max-width:350px){.plate .mb .cc{font-stretch:78%}.plate .mb:first-child{gap:0 4px}.plate .mb:first-child .num{font-size:calc(12px*var(--fs));font-stretch:88%}}
 
 </style>
 </head>
@@ -3169,13 +3173,15 @@ Removed|हटा दिया
 Calories|कैलोरी
 Target|लक्ष्य
 Target #|लक्ष्य #
-Eaten|खाया
+Calories consumed|कैलोरी ली
+Photos beside common foods when you search|खोजने पर आम खानों के साथ उनकी फ़ोटो
+“Eaten” is now “Calories consumed”|“खाया” की जगह अब “कैलोरी ली” लिखा है
 Burned|खर्च
 low P|प्रो. कम
 very low|बहुत कम
 At or under your calorie target.|लक्ष्य जितनी या उससे कम कैलोरी।
 Over it. Today is coloured once it’s over.|लक्ष्य से ज़्यादा। आज का रंग दिन पूरा होने पर दिखेगा।
-Past days are compared with the targets you have now. In each box: the date, calories eaten, then how far over (+) or under (−) your target. “very low” means under # calories: log what’s missing, or eat more. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। “बहुत कम” यानी # से कम कैलोरी: जो छूटा है लिखें, या ज़्यादा खाएँ। बिंदु व्यायाम वाला दिन दिखाता है।
+Past days are compared with the targets you have now. In each box: the date, calories consumed, then how far over (+) or under (−) your target. “very low” means under # calories: log what’s missing, or eat more. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। “बहुत कम” यानी # से कम कैलोरी: जो छूटा है लिखें, या ज़्यादा खाएँ। बिंदु व्यायाम वाला दिन दिखाता है।
 Not sure what this is. Tap to find it|यह समझ नहीं आया। खोजने के लिए दबाएँ
 A new version of Thali is ready|थाली का नया अपडेट आ गया है
 Update|अपडेट करें
@@ -3539,8 +3545,8 @@ Photo credits|फ़ोटो किसने खींचे
 Style|ढंग
 Thali plate|थाली
 Rings and bars|गोले और पट्टियाँ
-Past days are compared with the targets you have now. In each box: the date, calories eaten, then how far over (+) or under (−) your target. “low P” means calories were fine but protein was short. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। “प्रो. कम” यानी कैलोरी ठीक थी पर प्रोटीन कम था। बिंदु व्यायाम वाला दिन दिखाता है।
-Past days are compared with the targets you have now. In each box: the date, calories eaten, then how far over (+) or under (−) your target. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। बिंदु व्यायाम वाला दिन दिखाता है।
+Past days are compared with the targets you have now. In each box: the date, calories consumed, then how far over (+) or under (−) your target. “low P” means calories were fine but protein was short. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। “प्रो. कम” यानी कैलोरी ठीक थी पर प्रोटीन कम था। बिंदु व्यायाम वाला दिन दिखाता है।
+Past days are compared with the targets you have now. In each box: the date, calories consumed, then how far over (+) or under (−) your target. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। बिंदु व्यायाम वाला दिन दिखाता है।
 Left|बाकी
 Over|ज़्यादा
 Added by exercise|व्यायाम से जुड़ी
@@ -4063,7 +4069,39 @@ function toHindi(text,food){
 
 /* Food photos, in the order they sit in web/foods.webp (ten to a row): food id, page on Wikimedia Commons, who took it, licence.
    While this is empty the app shows no pictures at all. */
-const PHOTOS = [];
+const PHOTOS = [
+  ["aloo-paratha", "https://commons.wikimedia.org/wiki/File:Aloo_Paratha_2.jpg", "Affaf Ali", "CC BY-SA 4.0"],
+  ["baingan-bharta", "https://commons.wikimedia.org/wiki/File:Baigan_Bharta.jpg", "Richa1808", "CC BY-SA 4.0"],
+  ["banana", "https://commons.wikimedia.org/wiki/File:27_cm_banana.JPG", "BrokenSphere", "CC BY-SA 3.0"],
+  ["besan-ladoo", "https://commons.wikimedia.org/wiki/File:Besan_Laddu_cropped.jpg", "Tinkesh ; cropped by Off-shell", "CC BY-SA 4.0"],
+  ["buttermilk-chaas", "https://commons.wikimedia.org/wiki/File:Buttermilk_glass.jpg", "Dr. Satish Upalkar", "CC BY-SA 4.0"],
+  ["chana-masala-chole", "https://commons.wikimedia.org/wiki/File:Chanamasala.jpg", "Monali.mishra", "CC BY-SA 4.0"],
+  ["chole-bhature", "https://commons.wikimedia.org/wiki/File:Bikaner_chole_bhature.jpg", "Aleemk72", "CC BY-SA 4.0"],
+  ["coffee-black", "https://commons.wikimedia.org/wiki/File:Black_coffee(hot)_offered_in_Dezhou_city,_China.jpg", "Suginami", "CC BY-SA 4.0"],
+  ["dhokla", "https://commons.wikimedia.org/wiki/File:Dhokla_5.jpg", "Yakshitha", "CC BY-SA 4.0"],
+  ["egg-boiled", "https://commons.wikimedia.org/wiki/File:Boiled_Chicken_Eggs_-_Kolkata_2011-03-28_2077.JPG", "Biswarup Ganguly", "CC BY 3.0"],
+  ["egg-curry", "https://commons.wikimedia.org/wiki/File:Egg_curry_pic.jpg", "Ekabhishek", "CC BY-SA 4.0"],
+  ["fish-curry", "https://commons.wikimedia.org/wiki/File:Fish_Curry.JPG", "Miansari66", "Public domain"],
+  ["gajar-ka-halwa", "https://commons.wikimedia.org/wiki/File:Gajar_halwa.JPG", "Manish Ricku", "CC BY-SA 4.0"],
+  ["grapes", "https://commons.wikimedia.org/wiki/File:A_bunch_of_grapes_a.jpg", "Vijay Kumar Soren", "CC BY-SA 4.0"],
+  ["marie-biscuits-branded-4-pc", "https://commons.wikimedia.org/wiki/File:Morinaga_marie_biscuit_2014-2.jpg", "Kentin", "CC BY-SA 4.0"],
+  ["masala-chai-with-milk-sugar", "https://commons.wikimedia.org/wiki/File:Masala_Chai.jpg", "Ganesh Mohan T", "CC BY-SA 4.0"],
+  ["matar-paneer", "https://commons.wikimedia.org/wiki/File:Matar-Paneer.JPG", "Mdsmds0", "CC BY-SA 4.0"],
+  ["oatmeal-cooked", "https://commons.wikimedia.org/wiki/File:Fruit_and_Honey_French_Oatmeal_2.jpg", "Bajinra", "CC0"],
+  ["paneer-raw", "https://commons.wikimedia.org/wiki/File:Surati_Paneer.jpg", "RonalLee", "CC0"],
+  ["raita", "https://commons.wikimedia.org/wiki/File:Aloo_Ka_Raita.JPG", "Miansari66", "CC0"],
+  ["rajma", "https://commons.wikimedia.org/wiki/File:Rajma_dal.JPG", "Nithyasrm", "CC BY-SA 4.0"],
+  ["uttapam", "https://commons.wikimedia.org/wiki/File:Mixed_Uttapam.jpg", "Sudiptorana", "CC BY-SA 4.0"],
+  ["vegetable-biryani", "https://commons.wikimedia.org/wiki/File:Achari_Biryani.JPG", "Miansari66", "CC0"],
+  ["dosa-plain", "https://commons.wikimedia.org/wiki/File:A_Crispy_Dosa.jpg", "Smart Specky", "CC BY-SA 4.0"],
+  ["kadhi", "https://commons.wikimedia.org/wiki/File:Andhra_Kadhi_-_Its_a_buttermilk_based_stew_which_is_a_Telugu_people_food._Vegetables_are_cooked_in_it..jpg", "Srivatsava Sabniveesu", "CC BY-SA 4.0"],
+  ["omelette-indian-style-2-eggs", "https://commons.wikimedia.org/wiki/File:06211jfPulilan_Calumpit_Bulacan_Roadfvf_01.JPG", "Judgefloro", "Public domain"],
+  ["paratha-plain", "https://commons.wikimedia.org/wiki/File:An_aestheticTandoori_Parata.jpg", "Thamizhpparithi Maari", "CC BY-SA 4.0"],
+  ["poha", "https://commons.wikimedia.org/wiki/File:Aloo_Poha_with_Sing.jpg", "Kumawat10", "CC BY-SA 4.0"],
+  ["puri", "https://commons.wikimedia.org/wiki/File:A_set_of_puries.jpg", "Thamizhpparithi Maari", "CC BY-SA 4.0"],
+  ["rice-cooked-white", "https://commons.wikimedia.org/wiki/File:09703jfCuisine_Foods_Fruits_Philippines_Baliuag_Bulacanfvf_30.jpg", "Judgefloro", "CC0"],
+  ["roti-chapati-whole-wheat", "https://commons.wikimedia.org/wiki/File:2020-05-08_19_39_03_Chapati_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg", "Famartin", "CC BY-SA 4.0"],
+];
 
 /* ---------- Recipes ----------
    food id | minutes | grams for one serving | steps in English | steps in Hindi. The grams are the ones the food's nutrition is
@@ -4786,7 +4824,7 @@ function thali(t){
 function ringsHtml(t,sp){
   const g = STATE.goals, all = budget(date), left = Math.round(all-t.kcal), over = left < 0, out = sp ? sp.total : burn(date).total, C = 2*Math.PI*42;
   const ring = (v,share,label,c)=> `<span class="rg"><span class="rc"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/>${share > 0 ? `<circle cx="50" cy="50" r="42" fill="none" stroke="var(--${c})" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*clamp(share,.004,1)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>` : ''}</svg><b class="num">${nf(v)}</b></span><i>${label}</i></span>`;
-  return `<section class="card rings"><button class="rgb" data-act="energy" aria-label="${nf(t.kcal)} calories eaten, ${nf(out)} burned, ${nf(Math.abs(left))} ${over ? 'over' : 'left'} of ${nf(all)}. Show the breakdown."><span class="rgs">${ring(t.kcal,all > 0 ? t.kcal/all : 0,'Eaten','leaf')}${ring(out,out > 0 ? 1 : 0,'Burned','water')}${ring(Math.abs(left),over ? 1 : all > 0 ? left/all : 0,over ? 'Over' : `Left of ${nf(all)}`,over ? 'chilli' : 'good')}</span></button><button class="mbs four" data-act="go" data-v="nutrients" aria-label="${macroSay(t)}. Show all nutrients.">${macroBars(t,false)}</button></section>`;
+  return `<section class="card rings"><button class="rgb" data-act="energy" aria-label="${nf(t.kcal)} calories consumed, ${nf(out)} burned, ${nf(Math.abs(left))} ${over ? 'over' : 'left'} of ${nf(all)}. Show the breakdown."><span class="rgs">${ring(t.kcal,all > 0 ? t.kcal/all : 0,'Calories consumed','leaf')}${ring(out,out > 0 ? 1 : 0,'Burned','water')}${ring(Math.abs(left),over ? 1 : all > 0 ? left/all : 0,over ? 'Over' : `Left of ${nf(all)}`,over ? 'chilli' : 'good')}</span></button><button class="mbs four" data-act="go" data-v="nutrients" aria-label="${macroSay(t)}. Show all nutrients.">${macroBars(t,false)}</button></section>`;
 }
 const macroSay = t=> MACROS.map(([k,l,gk])=> `${l} ${nf(t[k])} of ${nf(STATE.goals[gk])} grams`).join(', ');
 const macroBars = (t,unit)=> MACROS.map(([k,l,gk])=>{ const goal = STATE.goals[gk]; return `<span class="mb" style="--c:var(--${k})"><b>${l}</b><span class="num">${nf(t[k])} / ${nf(goal)}${unit ? ' g' : ''}</span><span class="track"><i style="width:${goal > 0 ? clamp(t[k]/goal,0,1)*100 : 0}%"></i></span></span>`; }).join('');
@@ -4849,7 +4887,7 @@ function moreCard(){
 }
 function viewToday(){
   const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), f = forecast(), sp = spent(date);
-  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + backupNote() + (g.look === 'rings' ? ringsHtml(t,sp) : `<section class="card plate">${thali(t)}<button class="mbs" data-act="go" data-v="nutrients" aria-label="Eaten ${nf(t.kcal)} of ${nf(budget(date))} calories, ${macroSay(t)}. Show all nutrients."><span class="mb" style="--c:var(--leaf)"><b>Eaten</b><span class="num">${nf(t.kcal)} / ${nf(budget(date))}</span><span class="track"><i style="width:${budget(date) > 0 ? clamp(t.kcal/budget(date),0,1)*100 : 0}%"></i></span></span>${macroBars(t,true)}</button></section>`) + `
+  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + backupNote() + (g.look === 'rings' ? ringsHtml(t,sp) : `<section class="card plate">${thali(t)}<button class="mbs" data-act="go" data-v="nutrients" aria-label="Calories consumed: ${nf(t.kcal)} of ${nf(budget(date))}, ${macroSay(t)}. Show all nutrients."><span class="mb" style="--c:var(--leaf)"><b class="cc">Calories consumed</b><span class="num">${nf(t.kcal)} / ${nf(budget(date))}</span><span class="track"><i style="width:${budget(date) > 0 ? clamp(t.kcal/budget(date),0,1)*100 : 0}%"></i></span></span>${macroBars(t,true)}</button></section>`) + `
   <div class="btns trio"><button class="btn main" data-act="add">${ICON.plus} Add food</button><button class="btn" data-act="speak">${ICON.mic} Speak</button><button class="btn" data-act="go" data-v="nutrients">Nutrients</button></div>
   <div class="facts">${f && f.date && date === today() ? `<button data-act="go" data-v="trends">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}${sp ? `<button data-act="energy">Body uses <b class="num">${nf(sp.total)} kcal</b></button>` : ''}</div>`
   + waterCard() + activityCard() + STATE.mealSlots.map(mealCard).join('')
@@ -5057,7 +5095,7 @@ const lowest = t=> targetRows().map(x=>({...x,p:t[x.k]/x.goal,v:t[x.k]})).filter
 /* Target, eaten and left, then what the body used: on its own sheet and inside Nutrients. */
 function energyHtml(page){
   const t = totals(date), g = STATE.goals, d = budget(date)-t.kcal, x = spent(date), m = measured(), gap = x && x.eaten-x.total;
-    return `<div class="card">${kv('Target',nf(g.calorieGoal)+' kcal')}${kv('Added by exercise',nf(burn(date).total)+' kcal')}${kv('Eaten',nf(t.kcal)+' kcal')}${kv(d < 0 ? 'Over' : 'Left',nf(Math.abs(d))+' kcal')}</div>
+    return `<div class="card">${kv('Target',nf(g.calorieGoal)+' kcal')}${kv('Added by exercise',nf(burn(date).total)+' kcal')}${kv('Calories consumed',nf(t.kcal)+' kcal')}${kv(d < 0 ? 'Over' : 'Left',nf(Math.abs(d))+' kcal')}</div>
       <h3 class="title">What your body uses</h3><div class="card" style="margin-top:6px">${x ? kv('At rest (BMR)',nf(x.bmr)+' kcal')+kv('Daily movement (NEAT)',nf(x.neat)+' kcal')+kv('Digesting food (TEF)',nf(x.tef)+' kcal')+kv(x.active ? 'Workouts and extra activity' : 'Workouts and exercise',nf(x.ex)+' kcal')+kv('Total for the day',nf(x.total)+' kcal')+(t.kcal ? kv(gap < 0 ? 'Deficit' : 'Surplus',nf(Math.abs(gap))+' kcal') : '')+`<p class="mute small">${date === today() ? 'This is for the full day, so the deficit shrinks as you eat. ' : ''}Digestion is worked out from what you ate: protein costs about 25% of its calories, carbs 8% and fat 2%.</p>` : '<p>Add your age, height and weight to see how much you burn.</p><button class="btn main wide" style="margin-top:12px" data-act="tome">Add my details</button>'}</div>
       ${m ? `<div class="card">${kv('Measured from your own data',nf(m.kcal)+' kcal')}<p class="mute small">What your body really uses, from ${m.days} days of food and your change in weight. Trust this over any formula, as long as you log everything.</p></div>` : x ? '<p class="mute small" style="margin:10px 2px">After two weeks of logging food and four weigh-ins, Thali can measure this from your own data.</p>' : ''}
       ${page ? '' : `<h3 class="title">Where they came from</h3><div class="card" style="margin-top:6px">${[['protein','Protein',4],['carbs','Carbs',4],['fat','Fat',9]].map(([k,l,m])=>{ const tot = t.protein*4+t.carbs*4+t.fat*9; return `<div class="nut"><div><span>${l}</span><span class="num">${nf(t[k])} g, ${tot ? Math.round(t[k]*m/tot*100) : 0}%</span></div><div class="track"><i style="width:${tot ? t[k]*m/tot*100 : 0}%;background:var(--${k})"></i></div></div>`; }).join('')}</div>`}`;
@@ -5154,7 +5192,7 @@ function viewTrends(){
   const diff = cur != null && start != null ? showW(cur)-showW(start) : 0;
   return barHtml('Trends') + glance() + checkCard().replace('<section class="card"','<section id="t-check" class="card"') + strengthCard()
   + `<section class="card" id="t-cal"><div class="head"><h2>Calories</h2><span class="mute">Last 7 days</span></div><div class="big num" style="margin-top:12px">${ds.length ? nf(avg) : '—'}<small>${ds.length ? `kcal average, ${ds.length} full day${ds.length > 1 ? 's' : ''}` : 'needs one full day'}</small></div>${calorieChart()}</section>
-  <section class="card" id="t-avg"><h2 style="font-size:calc(19px*var(--fs));margin-bottom:10px">Averages</h2>${seg('trenddays',[['7','7 days'],['30','30 days'],['90','90 days']],String(trendDays))}<div style="margin-top:6px">${av.n ? kv('Eaten',nf(av.t.kcal)+' kcal')+kv('Used by your body',av.out ? nf(av.out)+' kcal' : 'Add your details in Profile')+kv('Exercise in that',nf(av.burn)+' kcal')+(av.out ? kv(av.t.kcal > av.out ? 'Surplus' : 'Deficit',nf(Math.abs(av.out-av.t.kcal))+' kcal') : '')+kv(av.t.kcal > av.budget ? 'Over target' : 'Under target',nf(Math.abs(av.budget-av.t.kcal))+' kcal')+MACROS.map(([k,l,gk])=> kv(l,`${nf(av.t[k])} of ${nf(STATE.goals[gk])} g`)).join('') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>${low.length ? `<h3 style="font-size:calc(16px*var(--fs));margin-top:12px">Running low</h3>${low.map(x=> barRow(x.label,x.v,x.goal,x.unit,false,x.k)).join('')}` : ''}</section>
+  <section class="card" id="t-avg"><h2 style="font-size:calc(19px*var(--fs));margin-bottom:10px">Averages</h2>${seg('trenddays',[['7','7 days'],['30','30 days'],['90','90 days']],String(trendDays))}<div style="margin-top:6px">${av.n ? kv('Calories consumed',nf(av.t.kcal)+' kcal')+kv('Used by your body',av.out ? nf(av.out)+' kcal' : 'Add your details in Profile')+kv('Exercise in that',nf(av.burn)+' kcal')+(av.out ? kv(av.t.kcal > av.out ? 'Surplus' : 'Deficit',nf(Math.abs(av.out-av.t.kcal))+' kcal') : '')+kv(av.t.kcal > av.budget ? 'Over target' : 'Under target',nf(Math.abs(av.budget-av.t.kcal))+' kcal')+MACROS.map(([k,l,gk])=> kv(l,`${nf(av.t[k])} of ${nf(STATE.goals[gk])} g`)).join('') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>${low.length ? `<h3 style="font-size:calc(16px*var(--fs));margin-top:12px">Running low</h3>${low.map(x=> barRow(x.label,x.v,x.goal,x.unit,false,x.k)).join('')}` : ''}</section>
   <section class="card" id="t-weight"><div class="head"><h2>Weight</h2><button class="link" data-act="weigh" style="min-height:0">Log weight</button></div>
     <div class="big num" style="margin-top:12px">${cur != null ? r1(showW(cur)) : '—'}<small>${wUnit()}${Math.abs(diff) >= .1 ? `, ${r1(Math.abs(diff))} ${diff < 0 ? 'down' : 'up'} since you started` : ''}</small></div>${weightChart()}
     ${goal && fc ? `<p style="margin-top:10px">${forecastText(fc)}</p>` : `<button class="link" data-act="go" data-v="me">Set a goal weight</button>`}
@@ -5372,7 +5410,7 @@ const SHEETS = {
       <details ${d.active ? '' : 'open'}><summary>Set up the shortcut, once</summary><div><p>iPhones don’t let web apps read Health, so a shortcut you make once copies the numbers for you.</p><ol class="steps"><li>Open Apple’s <b>Shortcuts</b> app and tap <b>+</b>.</li><li>Add <b>Find Health Samples</b>. Type: <b>Active Energy</b>. Start Date: <b>is today</b>.</li><li>Add <b>Calculate Statistics</b> and choose <b>Sum</b>.</li><li>Do steps 2 and 3 again with the type <b>Steps</b>.</li><li>Add <b>Find Health Samples</b> with the type <b>Weight</b>, Start Date <b>is today</b>, limited to <b>1</b>, so an old weigh-in isn’t saved as today’s. Do the same for <b>Resting Heart Rate</b> if you wear a Watch.</li><li>Add <b>Text</b>. Write one line for each, and put the matching result after it:<br><b>Active:</b> first Sum<br><b>Steps:</b> second Sum<br><b>Weight:</b> weight sample<br><b>Heart:</b> heart sample</li><li>Add <b>Copy to Clipboard</b> with that text.</li><li>Name it <b>Thali</b> and add it to your home screen.</li></ol><p>Each day: tap the shortcut, open Thali, and tap <b>Paste from Health</b>. Leave out any line you don’t want. The first time, allow Shortcuts to read Health.</p></div></details>`}; },
   cal(s){ const cutting = aim() === 'cut' && !minor(), mark_ = (k,l)=>{ if(!l || k >= today()) return ''; return (cutting ? Math.round(totals(k).kcal-budget(k)) <= 0 : onDiet(k)) ? 'good' : 'bad'; }; const [y,m] = s.ym.split('-').map(Number), first = new Date(y,m-1,1), lead = (first.getDay()+6)%7, n = new Date(y,m,0).getDate(), t = today();
     return {title:first.toLocaleDateString(LOC(),{month:'long',year:'numeric'}), body:`<div class="calnav"><button class="round" data-act="calmove" data-n="-1" aria-label="Previous month">${ICON.left}</button><button class="btn" data-act="setday" data-d="${t}">Today</button><button class="round" data-act="calmove" data-n="1" ${s.ym >= t.slice(0,7) ? 'disabled' : ''} aria-label="Next month">${ICON.right}</button></div>
-      <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=> `<span>${x}</span>`).join('')}${'<i></i>'.repeat(lead)}${Array.from({length:n},(_,i)=>{ const k = `${s.ym}-${pad(i+1)}`, l = logged(k), kc = l ? totals(k).kcal : 0, gap = l ? Math.round(kc-budget(k)) : 0, sign = `${gap > 0 ? '+' : gap < 0 ? '−' : ''}${nf(Math.abs(gap))}`; const q = mark_(k,l), tiny = q === 'good' && cutting && kc < 800, low = q === 'bad' && !cutting && Math.abs(kc-budget(k)) <= budget(k)*.1; return `<button class="${q}" data-act="setday" data-d="${k}" ${k > t ? 'disabled' : ''} ${k === date ? 'aria-current="date"' : ''} aria-label="${longDate(k)}${l ? `, ${nf(kc)} calories, ${gap ? `${nf(Math.abs(gap))} ${gap > 0 ? 'over' : 'under'} target` : 'on target'}` : ''}${q ? q === 'good' ? cutting ? tiny ? ', within your target, but very low' : ', within your target' : ', close to your plan' : low ? ', protein was low' : ', off your plan' : ''}${trained(k) ? ', trained' : ''}"><b class="num">${i+1}</b><small class="num">${l ? nf(kc) : ''}</small>${l ? `<i class="num">${sign}</i>${low ? '<i class="lp">low P</i>' : tiny ? '<i class="lp">very low</i>' : ''}` : ''}<em class="${trained(k) ? 'on' : ''}"></em></button>`; }).join('')}</div><p class="mute small" style="margin-top:12px">${cutting ? '<span class="key good"></span>At or under your calorie target. <span class="key bad"></span>Over it. Today is coloured once it’s over.' : `<span class="key good"></span>Close to your plan: calories within 10% of your target${STATE.conds.includes('kidney') ? '' : ' and at least 90% of your protein'}. <span class="key bad"></span>Other days you logged food. Today is coloured once it’s over.`}</p><p class="mute small" style="margin-top:6px">Past days are compared with the targets you have now. In each box: the date, calories eaten, then how far over (+) or under (−) your target. ${cutting ? '“very low” means under 800 calories: log what’s missing, or eat more. ' : STATE.conds.includes('kidney') ? '' : '“low P” means calories were fine but protein was short. '}A dot marks a day you trained.</p>`}; },
+      <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=> `<span>${x}</span>`).join('')}${'<i></i>'.repeat(lead)}${Array.from({length:n},(_,i)=>{ const k = `${s.ym}-${pad(i+1)}`, l = logged(k), kc = l ? totals(k).kcal : 0, gap = l ? Math.round(kc-budget(k)) : 0, sign = `${gap > 0 ? '+' : gap < 0 ? '−' : ''}${nf(Math.abs(gap))}`; const q = mark_(k,l), tiny = q === 'good' && cutting && kc < 800, low = q === 'bad' && !cutting && Math.abs(kc-budget(k)) <= budget(k)*.1; return `<button class="${q}" data-act="setday" data-d="${k}" ${k > t ? 'disabled' : ''} ${k === date ? 'aria-current="date"' : ''} aria-label="${longDate(k)}${l ? `, ${nf(kc)} calories, ${gap ? `${nf(Math.abs(gap))} ${gap > 0 ? 'over' : 'under'} target` : 'on target'}` : ''}${q ? q === 'good' ? cutting ? tiny ? ', within your target, but very low' : ', within your target' : ', close to your plan' : low ? ', protein was low' : ', off your plan' : ''}${trained(k) ? ', trained' : ''}"><b class="num">${i+1}</b><small class="num">${l ? nf(kc) : ''}</small>${l ? `<i class="num">${sign}</i>${low ? '<i class="lp">low P</i>' : tiny ? '<i class="lp">very low</i>' : ''}` : ''}<em class="${trained(k) ? 'on' : ''}"></em></button>`; }).join('')}</div><p class="mute small" style="margin-top:12px">${cutting ? '<span class="key good"></span>At or under your calorie target. <span class="key bad"></span>Over it. Today is coloured once it’s over.' : `<span class="key good"></span>Close to your plan: calories within 10% of your target${STATE.conds.includes('kidney') ? '' : ' and at least 90% of your protein'}. <span class="key bad"></span>Other days you logged food. Today is coloured once it’s over.`}</p><p class="mute small" style="margin-top:6px">Past days are compared with the targets you have now. In each box: the date, calories consumed, then how far over (+) or under (−) your target. ${cutting ? '“very low” means under 800 calories: log what’s missing, or eat more. ' : STATE.conds.includes('kidney') ? '' : '“low P” means calories were fine but protein was short. '}A dot marks a day you trained.</p>`}; },
   meal(s){ const m = STATE.mealSlots.find(x=> x.id === s.id), list = day(date)[s.id], y = STATE.diary[addDays(date,-1)], i = STATE.mealSlots.indexOf(m);
     return {title:esc(m.name), focus:s.fresh ? 'mname' : '', body:`<label class="f" style="margin-top:4px"><span>Meal name</span><input id="mname" type="text" data-slot="${esc(m.id)}" value="${esc(m.name)}" maxlength="30"></label><div class="quick" style="margin-top:10px">${MEAL_NAMES.map(n=> `<button class="chip" data-act="mealname" data-id="${esc(m.id)}" data-v="${n}" ${pressed(m.name === n)}>${n}</button>`).join('')}</div><div class="f"><label class="f-l" for="mtime">Meal time</label><div class="hrow"><input id="mtime" type="time" data-mtime="${esc(m.id)}" value="${m.time||''}">${m.time ? '<button class="btn" data-act="notime">Clear</button>' : ''}</div></div>
       ${m.time ? `<button class="btn wide" style="margin-top:10px" data-act="tocal">Add alerts to my Calendar</button><p class="mute small" style="margin-top:8px">Your phone’s Calendar can alert you when Thali is closed. This adds a daily event for each meal with a time (${STATE.mealSlots.filter(z=> z.time).length}). If you change a time later, delete the old event in Calendar and add it again.</p>` : '<p class="mute small" style="margin-top:8px">Set a time for a countdown on Today, a reminder when Thali is open, and a daily alert through your Calendar.</p>'}<div class="list" style="margin-top:16px">
@@ -5987,6 +6025,7 @@ function updateBar(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
+  ['7.1',['Photos beside common foods when you search','“Eaten” is now “Calories consumed”']],
   ['7.0',['For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan','PCOS / PCOD in Conditions, with what to eat and food checks']],
   ['6.9',['A safety check of the whole app: backup files are checked more strictly before they open','Cleaner, more consistent screens, and one name for bringing in health data everywhere','On Android, copy your steps from Google Health and paste them in','Weight and blood pressure are in Body measurements too']],
   ['6.8',['Bring in everything your iPhone has recorded, from one Apple Health file','Tick “I wear a smartwatch or Fitbit” in Activity and workout calories come only from your watch','Choose iPhone or Android, and Thali shows only the steps for your phone']],
