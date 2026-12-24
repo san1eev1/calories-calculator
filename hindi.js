@@ -365,6 +365,9 @@ Sanju’s workout routine now has all three days|संजू के वर्�
 Add to my workouts|मेरे व्यायाम में जोड़ें
 Added to your workouts|आपके व्यायाम में जुड़ गया
 Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं
+Sanju’s workout routine has more days now.|संजू के वर्कआउट रूटीन में अब और दिन हैं।
+Back + Biceps and Leg + Shoulder are ready to add.|पीठ + बाइसेप्स और पैर + कंधे जोड़ने के लिए तैयार हैं।
+Add the other days|बाकी दिन जोड़ें
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
