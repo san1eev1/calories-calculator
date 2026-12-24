@@ -1,6 +1,6 @@
 // What the app hears in Hindi, English and a mix.  node tests/voice.test.mjs
 import fs from 'fs'; import assert from 'assert';
-const lib = ['health.js','train.js','programs.js','report.js','plan.js','voice.js','hindi.js'].map(f=> fs.readFileSync(f,'utf8')).join('\n'), js = fs.readFileSync('app.js','utf8').replace('/*__HEALTH__*/',()=> lib), db = fs.readFileSync('food_db.json','utf8');
+const lib = ['health.js','train.js','programs.js','report.js','plan.js','voice.js','hindi.js','photos.js'].map(f=> fs.readFileSync(f,'utf8')).join('\n'), js = fs.readFileSync('app.js','utf8').replace('/*__HEALTH__*/',()=> lib), db = fs.readFileSync('food_db.json','utf8');
 const L = new Function(`"use strict";const FOOD_DB=${db};const localStorage={getItem(){return null},setItem(){}};const document={};const toast=()=>{};let sheet=null,date='2026-01-01';${js.slice(js.indexOf('const STORAGE_KEY'),js.indexOf('/* ---------- View state'))};return {hear,hearTrouble,toLatin,SAID,FOOD_BY_ID,spokenQty,ear,likedDays,toHindi,HI_TEXT,JOINT_TICKS,progWeek,careTips}`)();
 L.SAID.forEach(z=> assert(L.FOOD_BY_ID.has(z.id),z.id+' is not a food')); assert.equal(new Set(L.SAID.map(z=> z.id)).size,L.SAID.length);
 for(const [h,l] of [['चावल','chaaval'],['इडली','idli'],['नमकीन','namkin'],['समोसा','samosaa'],['कटोरी','katori'],['दाल','daal'],['२','2']]) assert.equal(L.toLatin(h),l);

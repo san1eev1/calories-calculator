@@ -13,7 +13,7 @@ sha256, so the hashes must be computed from exactly the text between the tags.
 import argparse, base64, hashlib, json, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent
-WEB = ["manifest.webmanifest", "zxing.js", "zxing.LICENSE.txt", "pdf.js", "pdf.worker.js", "pdf.LICENSE.txt", "ocr.js", "ocr.worker.js", "ocr.core.js", "eng.traineddata.gz", "ocr.LICENSE.txt", "anek-latin.LICENSE.txt", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"]
+WEB = ["manifest.webmanifest", "zxing.js", "zxing.LICENSE.txt", "pdf.js", "pdf.worker.js", "pdf.LICENSE.txt", "ocr.js", "ocr.worker.js", "ocr.core.js", "eng.traineddata.gz", "ocr.LICENSE.txt", "anek-latin.LICENSE.txt", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "foods.webp"]
 
 def read(name):
     return (ROOT / name).read_text(encoding="utf-8")
@@ -22,7 +22,7 @@ def digest(text):
     return base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii")
 
 def build(out_dir):
-    css, js, foods = read("app.css"), read("app.js").replace("/*__HEALTH__*/", read("health.js") + "\n" + read("train.js") + "\n" + read("programs.js") + "\n" + read("report.js") + "\n" + read("plan.js") + "\n" + read("voice.js") + "\n" + read("hindi.js")), read("food_db.json").replace("</", "<\\/")
+    css, js, foods = read("app.css"), read("app.js").replace("/*__HEALTH__*/", read("health.js") + "\n" + read("train.js") + "\n" + read("programs.js") + "\n" + read("report.js") + "\n" + read("plan.js") + "\n" + read("voice.js") + "\n" + read("hindi.js") + "\n" + read("photos.js")), read("food_db.json").replace("</", "<\\/")
     font = base64.b64encode((ROOT / "web/anek-latin.woff2").read_bytes()).decode("ascii")
     hashes = " ".join(f"'sha256-{digest(b)}'" for b in ("\nconst FOOD_DB = " + foods + ";\n", "\n" + js + "\n"))
     # No unsafe-inline for scripts: even if an unescaped string reached the markup it could
