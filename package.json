@@ -1,6 +1,6 @@
 {
   "name": "thali",
-  "version": "2.8.0",
+  "version": "3.0.0",
   "description": "A private food diary for the cooking of the Indian subcontinent and beyond.",
   "main": "app.js",
   "scripts": {
@@ -8,7 +8,7 @@
     "build:android": "npm run build && npx cap sync android && npx cap open android",
     "build:ios": "npm run build && npx cap sync ios && npx cap open ios",
     "build:web": "python3 build.py -o docs",
-    "test": "node tests/foods.test.mjs && node tests/health.test.mjs && node tests/train.test.mjs && python3 build.py && NODE_PATH=$(npm root -g) node tests/e2e.test.mjs",
+    "test": "node tests/foods.test.mjs && node tests/health.test.mjs && node tests/train.test.mjs && node tests/report.test.mjs && python3 build.py && NODE_PATH=$(npm root -g) node tests/e2e.test.mjs",
     "foods": "python3 scripts/build_foods.py"
   },
   "repository": {

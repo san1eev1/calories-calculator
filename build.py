@@ -13,7 +13,7 @@ sha256, so the hashes must be computed from exactly the text between the tags.
 import argparse, base64, hashlib, json, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent
-WEB = ["manifest.webmanifest", "zxing.js", "zxing.LICENSE.txt", "anek-latin.LICENSE.txt", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"]
+WEB = ["manifest.webmanifest", "zxing.js", "zxing.LICENSE.txt", "pdf.js", "pdf.worker.js", "pdf.LICENSE.txt", "anek-latin.LICENSE.txt", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"]
 
 def read(name):
     return (ROOT / name).read_text(encoding="utf-8")
@@ -22,11 +22,11 @@ def digest(text):
     return base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii")
 
 def build(out_dir):
-    css, js, foods = read("app.css"), read("app.js").replace("/*__HEALTH__*/", read("health.js") + "\n" + read("train.js")), read("food_db.json").replace("</", "<\\/")
+    css, js, foods = read("app.css"), read("app.js").replace("/*__HEALTH__*/", read("health.js") + "\n" + read("train.js") + "\n" + read("report.js")), read("food_db.json").replace("</", "<\\/")
     font = base64.b64encode((ROOT / "web/anek-latin.woff2").read_bytes()).decode("ascii")
     hashes = " ".join(f"'sha256-{digest(b)}'" for b in ("\nconst FOOD_DB = " + foods + ";\n", "\n" + js + "\n"))
     # No unsafe-inline for scripts: even if an unescaped string reached the markup it could
-    # not run. 'strict-dynamic' lets app.js load zxing.js. The only outside
+    # not run. 'strict-dynamic' lets app.js load zxing.js and pdf.js. The only outside
     # hosts allowed are the two AI services (with the person's own key) and Open Food Facts (labels by barcode or name).
     csp = "; ".join(["default-src 'none'", f"script-src {hashes} 'strict-dynamic'", "style-src 'unsafe-inline'", "font-src data:",
                      "img-src 'self'", "media-src 'self' blob:", "connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org", "manifest-src 'self'", "worker-src 'self'",

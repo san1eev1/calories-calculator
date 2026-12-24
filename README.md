@@ -33,7 +33,9 @@ and keeps everything on your phone: no account, no ads, no server.
 
 **Health**
 - Add a condition or allergy and every food is checked against it, with the reason, a source and a swap that suits you
-- Type in lab results: fixed rules mark each one in range, fix yourself, start then retest, or doctor needed
+- Read a lab report from a photo or PDF with your own free AI key, or by pasting a reply from an AI app. Names can be
+  blacked out on the phone first, and nothing is saved until each value is ticked
+- Or type results in. Fixed rules mark each one in range, fix yourself, start then retest, or doctor needed
 - Trends, retest reminders, and short guides written from published guidelines
 - A "No lifting until cleared" switch
 
@@ -75,9 +77,13 @@ The tables don't measure B12, choline, iodine or creatine, so those are set per 
 - **Calories burned** use Compendium of Physical Activities MET values, minus 1 for the resting burn the daily target
   already contains. A set counts as 3 minutes for a compound lift, 2.5 for isolation and 1.5 for core, rest included.
 - **Apple Health** can't be read by a web app. An Apple Shortcut copies the day's active energy and the app pastes it.
+  It is added to the day's calories, and workouts are added on top only when they are logged.
   It replaces logged workouts for that day, less the movement the activity level already assumes.
 - **Saved meals** are added to a day as their separate foods, grouped, so one can be changed without touching the saved
   meal. Recipes for several servings stay one line.
+- **Lab reports**: the AI only copies text off the page. `report.js` works out the test, unit and range, checks that the
+  value is possible, and compares it with the PDF's own text. Pages are drawn with [pdf.js](https://mozilla.github.io/pdf.js/)
+  (Apache 2.0) on the phone and are never stored.
 - **Health rules** live in `health.js`, in plain code that no AI can change. Each limit links to its source, and
   `tests/health.test.mjs` checks it on both sides. A test with no confirmed general limit uses the range printed on the
   report, and anything abnormal without a rule becomes "Doctor needed". Foods are never called safe for an allergy, or
@@ -102,6 +108,7 @@ Thali gives estimates, not medical advice.
 |---|---|
 | `shell.html` `app.css` `app.js` | The app: vanilla JS, one file each, no framework |
 | `health.js` | Test limits, food rules, guides and their sources |
+| `report.js` | Matches what the AI copied to tests, units and ranges; anything uncertain keeps the lab's own range |
 | `train.js` | Training rules: what to lift next, muscles, ready-made plans, pace, and their sources |
 | `web/` | Service worker, manifest, icons, font, barcode decoder |
 | `data/` | Food sources: lab tables, recipes, the original 332 foods |
