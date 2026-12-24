@@ -2,7 +2,7 @@
    English on the left, Hindi on the right. # stands for any number, kept in order; {2} puts the second number there instead.
    Text is swapped as it appears on screen, so anything not listed here simply stays in English. */
 /* How to make the export file, whole sentences because the word order differs. Apple first, then Android. */
-const HI_EXPORT = ['<li><b>Health</b> ऐप खोलें और ऊपर दाईं ओर अपनी फ़ोटो दबाएँ।</li><li>नीचे जाकर <b>Export All Health Data</b> दबाएँ। कुछ मिनट लग सकते हैं।</li><li><b>Save to Files</b> दबाएँ।</li><li>वापस आकर <b>export.zip</b> चुनें।</li>','<li>फ़ोन की <b>Settings</b> खोलें और <b>Health Connect</b> खोजें।</li><li><b>Manage data</b>, फिर <b>Backup and restore</b>, फिर <b>Scheduled export</b> दबाएँ।</li><li>इसे चालू करें, <b>Daily</b> चुनें और <b>Google Drive</b> में सेव करें।</li><li>पहली फ़ाइल बन जाए तो वापस आकर <b>Health Connect.zip</b> चुनें।</li>'];
+const HI_EXPORT = ['<li><b>Health</b> ऐप खोलें और ऊपर दाईं ओर अपनी फ़ोटो दबाएँ।</li><li>नीचे जाकर <b>Export All Health Data</b> दबाएँ। कुछ मिनट लग सकते हैं।</li><li><b>Save to Files</b> दबाएँ।</li><li>वापस आकर <b>export.zip</b> चुनें।</li>','<li><b>Google Health</b> (जो पहले Fitbit था) या अपनी घड़ी का ऐप खोलें और उसे <b>Health Connect</b> के साथ शेयर करने दें।</li><li>फ़ोन की <b>Settings</b> खोलें और <b>Health Connect</b> खोजें।</li><li><b>Manage data</b>, फिर <b>Backup and restore</b>, फिर <b>Scheduled export</b> दबाएँ।</li><li>इसे चालू करें, <b>Daily</b> चुनें और <b>Google Drive</b> में सेव करें।</li><li>पहली फ़ाइल बन जाए तो वापस आकर <b>Health Connect.zip</b> चुनें।</li>'];
 const HI_TEXT = `Today|आज
 Workouts now add to your daily calories.|अब व्यायाम की कैलोरी आपके रोज़ के लक्ष्य में जुड़ती है।
 In Profile, set Activity to describe your day without workouts, so exercise isn't counted twice.|“प्रोफ़ाइल” में गतिविधि ऐसे चुनें जैसे व्यायाम के बिना दिन होता है, ताकि व्यायाम दो बार न गिना जाए।
@@ -367,7 +367,6 @@ Add to my workouts|मेरे व्यायाम में जोड़े�
 Added to your workouts|आपके व्यायाम में जुड़ गया
 Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं
 Bring in everything from a file|फ़ाइल से सब कुछ लाएँ
-Bring in everything from Health Connect|Health Connect से सब कुछ लाएँ
 Everything from Health Connect|Health Connect से सब कुछ
 Everything from Apple Health|Apple Health से सब कुछ
 From Health Connect|Health Connect से
@@ -377,7 +376,6 @@ Choose the file|फ़ाइल चुनें
 Health Connect is where Android keeps what your phone, watch and health apps record. It can save all of it as one file, and Thali reads that file here on your phone.|आपका फ़ोन, घड़ी और सेहत वाले ऐप जो दर्ज करते हैं, एंड्रॉइड उसे Health Connect में रखता है। वह सब एक फ़ाइल में सेव हो सकता है, और थाली उसे यहीं आपके फ़ोन पर पढ़ती है।
 Your iPhone can save all your Health data as one file, and Thali reads that file here on your phone.|आपका आईफ़ोन सेहत का सारा डेटा एक फ़ाइल में सेव कर सकता है, और थाली उसे यहीं आपके फ़ोन पर पढ़ती है।
 Brings in steps, active energy, distance, weight, body fat, waist, sleep, resting heart rate, blood pressure and a few more, one number a day. Workouts, ECGs, glucose and medical records are left out. The file never leaves your phone.|कदम, खर्च हुई कैलोरी, दूरी, वज़न, शरीर की चर्बी, कमर, नींद, आराम की धड़कन, बीपी और कुछ और आँकड़े आते हैं, हर दिन का एक। व्यायाम, ईसीजी, शुगर और मेडिकल रिकॉर्ड नहीं आते। फ़ाइल आपके फ़ोन से बाहर नहीं जाती।
-No Backup and restore there? Update your phone, or type your steps in. If Health Connect is empty, open your watch’s app and let it share with Health Connect.|Backup and restore नहीं दिख रहा? फ़ोन अपडेट करें, या कदम खुद लिखें। Health Connect खाली हो तो अपनी घड़ी का ऐप खोलें और उसे Health Connect से जोड़ें।
 Reading your file…|फ़ाइल पढ़ी जा रही है…
 Reading your file… #%|फ़ाइल पढ़ी जा रही है… #%
 A few years of data can take a minute or two. Keep Thali open.|कई साल का डेटा हो तो एक-दो मिनट लग सकते हैं। थाली खुली रखें।
@@ -416,7 +414,6 @@ Type them in, or bring in your health data|खुद लिखें, या स
 Paste from Apple Health|Apple Health से पेस्ट करें
 Workouts you logged|आपके लिखे व्यायाम
 Using a Fitbit?|फ़िटबिट है?
-In the Google Health app (it used to be called Fitbit), let it share with Health Connect first.|पहले Google Health ऐप (जो पहले फ़िटबिट था) में Health Connect के साथ शेयर चालू करें।
 In the Google Health app (it used to be called Fitbit), let it share with Apple Health first.|पहले Google Health ऐप (जो पहले फ़िटबिट था) में ऐपल हेल्थ के साथ शेयर चालू करें।
 The calories in it are always added to your day|इसकी कैलोरी हमेशा आपके दिन में जुड़ती है
 I wear a smartwatch or Fitbit|मैं स्मार्टवॉच या फ़िटबिट पहनता/पहनती हूँ
@@ -426,6 +423,12 @@ No watch data for this day yet, so Thali estimates your workouts.|इस दि�
 Calories come only from your watch. Workouts you log in Thali still save your sets and weights.|कैलोरी सिर्फ़ आपकी घड़ी से आती है। थाली में लिखे व्यायाम के सेट और वज़न सेव रहते हैं।
 If your watch or Fitbit already records your workouts, tick “I wear a smartwatch or Fitbit” in Activity, so their calories don’t count twice.|अगर घड़ी या फ़िटबिट आपके व्यायाम दर्ज करती है, तो गतिविधि में “स्मार्टवॉच या फ़िटबिट” पर टिक करें, ताकि कैलोरी दो बार न जुड़े।
 Tick “I wear a smartwatch or Fitbit” in Activity and workout calories come only from your watch|गतिविधि में “स्मार्टवॉच या फ़िटबिट” पर टिक करें और व्यायाम की कैलोरी सिर्फ़ घड़ी से आएगी
+Your phone|आपका फ़ोन
+iPhone|आईफ़ोन
+Android|एंड्रॉइड
+Bring in from Google Health or a watch|गूगल हेल्थ या घड़ी से लाएँ
+No Backup and restore there? Update your phone, or type your steps in.|Backup and restore नहीं दिख रहा? फ़ोन अपडेट करें, या कदम खुद लिखें।
+Choose iPhone or Android, and Thali shows only the steps for your phone|आईफ़ोन या एंड्रॉइड चुनें, और थाली सिर्फ़ आपके फ़ोन के तरीके दिखाएगी
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
