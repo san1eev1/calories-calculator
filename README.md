@@ -18,6 +18,7 @@ and keeps everything on your phone: no account, no ads, no server.
 - 1,355 dishes and ingredients from across the subcontinent and beyond, and about 8,900 packaged products sold in India
 - Search that forgives spelling: *bhindi* or *bindi*, *chole* or *chhole*, *daal* or *dal*
 - Meals you can rename, minimise and give a time, with a daily alert through your phone's calendar
+- Say what you ate, in Hindi, English or a mix, and confirm it before it's saved
 - Barcode scanning, favourites, your own foods and recipes, and saved meals you can add in one tap
 - 49 nutrients, each with a page on what it does, the signs and causes of too little and too much, five vegetarian and
   five non-vegetarian sources, the recommended amount and the safe upper limit
@@ -37,6 +38,7 @@ and keeps everything on your phone: no account, no ads, no server.
 
 **Health**
 - Add a condition or allergy and every food is checked against it, with the reason, a source and a swap that suits you
+- A spoken plan, without AI: say what hurts and what you like to eat, and get two days of meals and a home program
 - An AI plan: tell it about your day, and it drafts meals and workouts from your targets, conditions and results, citing
   studies from PubMed. You can ask for changes, and nothing is saved until you approve it
 - Read a lab report from a photo or PDF. The phone turns it into text and takes out names, numbers and addresses, and only
@@ -99,6 +101,8 @@ The tables don't measure B12, choline, iodine or creatine, so those are set per 
 - **Under 18**, resting calories use Schofield's equations for ages 10 to 18, and losing weight
   is only offered above an approximate overweight line for age and sex (`TEEN_BMI`, not yet checked against the published
   table), at most 200 kcal a day below estimated use. This part is experimental.
+- **Speaking**: the phone's own speech service (Google's or Apple's) writes down the words. `voice.js` turns them into foods
+  and amounts on the phone. **Hindi** covers everyday screens; longer articles and lab reports are still in English.
 - **Health rules** live in `health.js`, in plain code that no AI can change. Each limit links to its source, and
   `tests/health.test.mjs` checks it on both sides. A test with no confirmed general limit uses the range printed on the
   report, and anything abnormal without a rule becomes "Doctor needed". Foods are never called safe for an allergy, or
@@ -124,6 +128,8 @@ Thali gives estimates, not medical advice.
 | `shell.html` `app.css` `app.js` | The app: vanilla JS, one file each, no framework |
 | `health.js` | Test limits, food rules, guides and their sources |
 | `programs.js` | Running, powerlifting and 50+ programs, worked out one week at a time |
+| `voice.js` | Understands spoken food and health problems in Hindi and English |
+| `hindi.js` | The Hindi text |
 | `report.js` | Takes personal details out of a report, then matches results to tests, units and ranges; anything uncertain keeps the lab's own range |
 | `plan.js` | What an AI plan may contain, and fitting it to your targets |
 | `train.js` | Training rules: what to lift next, muscles, ready-made plans, pace, and their sources |

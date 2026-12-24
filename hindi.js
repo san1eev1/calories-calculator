@@ -1,0 +1,633 @@
+/* ---------- Hindi ----------
+   English on the left, Hindi on the right. # stands for any number, kept in order; {2} puts the second number there instead.
+   Text is swapped as it appears on screen, so anything not listed here simply stays in English. */
+const HI_TEXT = `Today|आज
+Workouts now add to your daily calories.|अब व्यायाम की कैलोरी आपके रोज़ के लक्ष्य में जुड़ती है।
+In Me, set Activity to describe your day without workouts, so exercise isn't counted twice.|“मेरी जानकारी” में गतिविधि ऐसे चुनें जैसे व्यायाम के बिना दिन होता है, ताकि व्यायाम दो बार न गिना जाए।
+Apple Health|ऐपल हेल्थ
+Yesterday|कल
+Tomorrow|आने वाला कल
+today|आज
+Workout|व्यायाम
+Trends|प्रगति
+Foods|खाना
+Health|सेहत
+Me|मेरी जानकारी
+kcal left|कैलोरी बाकी
+kcal over|कैलोरी ज़्यादा
+of #|# में से
+Protein|प्रोटीन
+Carbs|कार्ब्स
+Fat|फैट
+Fibre|फाइबर
+Protein # g|प्रोटीन # ग्राम
+Carbs # g|कार्ब्स # ग्राम
+Fat # g|फैट # ग्राम
+Fibre # g|फाइबर # ग्राम
+kcal|कैलोरी
+# kcal|# कैलोरी
+# g|# ग्राम
+# kg around|# किलो, लगभग
+Your body uses about|आपका शरीर खर्च करता है लगभग
+this day|इस दिन
+Add food|खाना जोड़ें
+Speak|बोलकर जोड़ें
+Nutrients|पोषक तत्व
+Water|पानी
+Activity|गतिविधि
+kcal added|कैलोरी जुड़ी
+kcal burned|कैलोरी खर्च
+# minutes|# मिनट
+# min|# मिनट
+# ml|# मिली
+# / # ml|# / # मिली
+Bring in your active energy|अपनी सक्रिय ऊर्जा यहाँ लाएँ
+Breakfast|नाश्ता
+Lunch|दोपहर का खाना
+Snacks|शाम का नाश्ता
+Dinner|रात का खाना
+Add a meal|एक और समय जोड़ें
+Copy yesterday|कल जैसा ही जोड़ें
+Copy from yesterday|कल जैसा ही जोड़ें
+More|और
+Fasting|उपवास
+Not fasting|उपवास नहीं चल रहा
+Steps|कदम
+Not logged. Target #|नहीं लिखा। लक्ष्य #
+Not logged. Target # hours|नहीं लिखा। लक्ष्य # घंटे
+Sleep|नींद
+Body measurements|शरीर का नाप
+Waist, body fat, glucose and more|कमर, बॉडी फैट, शुगर और बाकी
+Note for the day|आज की बात
+How did it go?|दिन कैसा रहा?
+Close to your plan: calories within #% of your target and at least #% of your protein.|लक्ष्य के करीब: कैलोरी लक्ष्य से #% के अंदर और कम से कम #% प्रोटीन।
+Other days you logged food. Today is coloured once it’s over.|बाकी दिन जब आपने खाना लिखा। आज का रंग दिन पूरा होने पर दिखेगा।
+Past days are compared with the targets you have now. Numbers are calories eaten, and a dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। अंक खाई हुई कैलोरी हैं, और बिंदु व्यायाम वाला दिन दिखाता है।
+Add to Breakfast|नाश्ते में जोड़ें
+Add to Lunch|दोपहर के खाने में जोड़ें
+Add to Snacks|शाम के नाश्ते में जोड़ें
+Add to Dinner|रात के खाने में जोड़ें
+Veg|शाकाहारी
+All cuisines|हर तरह का खाना
+Favourites|पसंदीदा
+My meals|मेरे भोजन
+My foods|मेरा खाना
+Breads|रोटी-पराठे
+Rice|चावल
+Dals|दालें
+Vegetables|सब्ज़ियाँ
+Meat, fish & egg|मांस, मछली, अंडा
+Meals|पूरा भोजन
+Sweets|मिठाई
+Drinks|पीने की चीज़ें
+Sides|साथ की चीज़ें
+Dairy & eggs|दूध और अंडे
+Fruits|फल
+Nuts & seeds|मेवे और बीज
+Pulses|दालें (कच्ची)
+Grains|अनाज
+Leafy greens|हरी पत्तियाँ
+Oils & fats|तेल और घी
+Packaged|पैकेट वाला
+Raw ingredient|कच्ची चीज़
+Raw ingredients|कच्ची चीज़ें
+Pan-India|पूरे भारत
+North India|उत्तर भारत
+South India|दक्षिण भारत
+West India|पश्चिम भारत
+East India|पूर्व भारत
+Northeast India|पूर्वोत्तर भारत
+You often eat|आप अक्सर खाते हैं
+Tap + to add a serving|जोड़ने के लिए + दबाएँ
+Done|हो गया
+Search # foods|# खाने की चीज़ें खोजें
+Good fit|आपके लिए ठीक
+Okay now and then|कभी-कभी ठीक है
+Watch|ध्यान से
+Watch the portion|मात्रा का ध्यान रखें
+Limit|कम खाएँ
+Avoid|न खाएँ
+Ask your doctor|डॉक्टर से पूछें
+Not enough information|पूरी जानकारी नहीं
+for you|आपके लिए
+Try instead|इसकी जगह यह लें
+Source|स्रोत
+Nothing in it goes against your food rules at this amount.|इतनी मात्रा में यह आपकी सेहत के नियमों के खिलाफ़ नहीं है।
+Grams|ग्राम
+Meal|भोजन
+Add|जोड़ें
+Add anyway|फिर भी जोड़ें
+Save|सेव करें
+Delete|हटाएँ
+Cancel|रहने दें
+Close|बंद करें
+Back|पीछे
+Undo|वापस लें
+All nutrients in this amount|इस मात्रा के सभी पोषक तत्व
+Say what you ate|बोलिए, आपने क्या खाया
+Tap and speak|दबाएँ और बोलें
+Listening… tap to stop|सुन रहा है… रोकने के लिए दबाएँ
+What was heard. You can fix it here.|यह सुना गया। गलती हो तो यहीं ठीक करें।
+Say the food and how much, such as “two rotis and one bowl of dal”. Add “in the morning” or “for lunch” to choose the meal.|खाने का नाम और मात्रा बोलिए, जैसे “दो रोटी और एक कटोरी दाल”। समय बताने के लिए “सुबह” या “दोपहर में” भी बोल सकते हैं।
+Add these|ये जोड़ें
+Wrong food? Tap its name to change it.|गलत चीज़ आ गई? बदलने के लिए नाम पर दबाएँ।
+Add water|पानी जोड़ें
+Another amount (ml)|दूसरी मात्रा (मिली)
+Tap the box and use the mic on your keyboard instead|खाने वाली जगह पर दबाएँ और कीबोर्ड के माइक से बोलें
+Speaking needs the internet. You can type instead.|बोलने के लिए इंटरनेट चाहिए। आप लिख भी सकते हैं।
+Nothing was heard. Try again, a little closer.|कुछ सुनाई नहीं दिया। फ़ोन थोड़ा पास लाकर फिर बोलिए।
+Nothing was heard. Tap the box and use the mic on your keyboard instead.|कुछ सुनाई नहीं दिया। लिखने वाली जगह पर दबाएँ और कीबोर्ड के माइक से बोलें।
+The microphone isn’t allowed. Tap the box and use the mic on your keyboard instead.|माइक की इजाज़त नहीं है। लिखने वाली जगह पर दबाएँ और कीबोर्ड के माइक से बोलें।
+That didn’t work. Tap the box and use the mic on your keyboard instead.|यह नहीं हो पाया। लिखने वाली जगह पर दबाएँ और कीबोर्ड के माइक से बोलें।
+# food added|# चीज़ जुड़ गई
+# foods added|# चीज़ें जुड़ गईं
+Water added|पानी जुड़ गया
+Removed|हटा दिया
+Calories|कैलोरी
+Target|लक्ष्य
+Target #|लक्ष्य #
+Eaten|खाया
+Left|बाकी
+Over|ज़्यादा
+Added by exercise|व्यायाम से जुड़ी
+What your body uses|आपका शरीर कितना खर्च करता है
+At rest (BMR)|आराम में (BMR)
+Daily movement (NEAT)|रोज़ का चलना-फिरना (NEAT)
+Digesting food (TEF)|खाना पचाने में (TEF)
+Workouts and exercise|व्यायाम
+Total for the day|दिन का कुल
+Deficit|कमी
+Surplus|ज़्यादा
+Where they came from|कहाँ से आईं
+How many hours?|कितने घंटे?
+Body fat|बॉडी फैट
+Not logged yet|अभी नहीं लिखा
+Waist|कमर
+Hips|कूल्हे
+Chest|छाती
+Upper arm|बाज़ू
+Thigh|जाँघ
+Resting heart rate|आराम में धड़कन
+Fasting glucose|खाली पेट शुगर
+Add activity|गतिविधि जोड़ें
+Log another activity|दूसरी गतिविधि लिखें
+Walking, easy|धीरे चलना
+Walking, brisk|तेज़ चलना
+Evening walk|शाम की सैर
+Yoga|योग
+Surya namaskar|सूर्य नमस्कार
+Housework|घर का काम
+Gardening|बाग़वानी
+Stretching|स्ट्रेचिंग
+Exercise bike|व्यायाम वाली साइकिल
+Something else|कुछ और
+Minutes|मिनट
+Meal name|भोजन का नाम
+Meal time|भोजन का समय
+Clear|मिटाएँ
+Set a time for a countdown on Today, a reminder when Thali is open, and a daily alert through your Calendar.|समय चुनें, तो आज वाले पेज पर याद दिलाया जाएगा और कैलेंडर से रोज़ अलर्ट लग सकता है।
+Add alerts to my Calendar|कैलेंडर में रोज़ का अलर्ट लगाएँ
+Save these foods as my meal|इसे मेरे भोजन में सेव करें
+Move up|ऊपर करें
+Delete this meal|यह भोजन हटाएँ
+Choose a workout|व्यायाम चुनें
+Rest day|आराम का दिन
+Add your exercises once, then tick off each set as you train.|एक बार व्यायाम जोड़ें, फिर करते समय हर सेट पर निशान लगाएँ।
+Choose a ready-made plan|बना-बनाया प्लान चुनें
+Create my own|अपना बनाएँ
+Your workouts|आपके व्यायाम
+New workout|नया व्यायाम
+Ready-made plans|बने-बनाए प्लान
+Weekly plan|हफ़्ते का प्लान
+Not planned|तय नहीं
+Rest|आराम
+rest|आराम
+Start|शुरू करें
+Strength and muscle|ताकत और मांसपेशियाँ
+Running|दौड़ना
+Powerlifting|पावरलिफ्टिंग
+#+ and joint pain|#+ उम्र और जोड़ों का दर्द
+#+ and sore joints, # weeks|#+ उम्र और जोड़ों का दर्द, # हफ़्ते
+Gentle on knees and joints, at home or in the gym. Tick what applies to you and the exercises change to suit.|घुटनों और जोड़ों के लिए आसान, घर पर या जिम में। जो तकलीफ़ है उस पर निशान लगाएँ, व्यायाम उसी हिसाब से बदलेंगे।
+Where it hurts|दर्द कहाँ है
+Knee pain|घुटने का दर्द
+Hip pain|कूल्हे का दर्द
+Back pain|कमर दर्द
+Shoulder pain|कंधे का दर्द
+Foot or ankle pain|पैर या टखने का दर्द
+Your health|आपकी सेहत
+Well above a healthy weight|वज़न काफ़ी ज़्यादा है
+Diabetes or high sugar|डायबिटीज़ या ज़्यादा शुगर
+I take insulin, or tablets such as glimepiride or gliclazide|इंसुलिन या ग्लिमेपिराइड, ग्लिक्लाज़ाइड जैसी गोली लेते हैं
+Thyroid problem|थायराइड की तकलीफ़
+High blood pressure|हाई ब्लड प्रेशर
+Heart problem|दिल की तकलीफ़
+Thin bones (osteoporosis)|कमज़ोर हड्डियाँ (ऑस्टियोपोरोसिस)
+Unsteady, or had a fall|चलने में डगमगाना, या गिर चुके हैं
+If you’re often exhausted, stay with the first weeks for longer. If your heart races at rest, see your doctor before you start.|अगर अक्सर बहुत थकान रहती है, तो शुरू के हफ़्ते दोहराएँ। अगर बैठे-बैठे दिल तेज़ धड़कता है, तो शुरू करने से पहले डॉक्टर को दिखाएँ।
+Carry something sweet, and check your feet for blisters after walking.|साथ में कुछ मीठा रखें, और चलने के बाद पैरों में छाले देख लें।
+These can drop your sugar during exercise. Check it first: below # mg/dL, eat # to # g of carbs and wait. If it’s very high and you feel unwell, or have ketones, don’t exercise.|इनसे व्यायाम के समय शुगर गिर सकती है। पहले जाँच लें: # mg/dL से कम हो तो # से # ग्राम कार्ब्स खाएँ और रुकें। शुगर बहुत ज़्यादा हो और तबीयत ठीक न लगे, या कीटोन आए हों, तो व्यायाम न करें।
+Breathe out as you push, and never hold your breath. Don’t exercise if your resting reading is above #/#; call your doctor.|ज़ोर लगाते समय साँस छोड़ें, साँस कभी न रोकें। आराम में बीपी #/# से ऊपर हो तो व्यायाम न करें, डॉक्टर को फ़ोन करें।
+Ask your doctor which effort is safe for you before week #.|पहला हफ़्ता (#) शुरू करने से पहले डॉक्टर से पूछें कि कितनी मेहनत आपके लिए सुरक्षित है।
+Don’t bend forward or twist your back under load. Bend at the hips.|वज़न उठाते समय आगे न झुकें और कमर न मोड़ें। कूल्हों से झुकें।
+Keep a counter or heavy chair within reach for every standing exercise.|खड़े होकर करने वाले हर व्यायाम में पास में मज़बूत कुर्सी या स्लैब रखें।
+Where will you train?|कहाँ करेंगे?
+Where will you exercise?|व्यायाम कहाँ करेंगे?
+At home|घर पर
+Gym|जिम
+Home|घर
+How active are you now?|अभी आप कितना चलते-फिरते हैं?
+Hardly|बहुत कम
+I walk a bit|थोड़ा चलते हैं
+Active|काफ़ी
+Days a week|हफ़्ते में कितने दिन
+For your weight|आपके वज़न के लिए
+Losing even #% of your weight noticeably eases knee and hip pain. This program burns some calories, but food does most of the work, so set a gentle target too.|वज़न का #% कम होने से भी घुटने और कूल्हे का दर्द काफ़ी घटता है। व्यायाम से कुछ कैलोरी घटती है, पर ज़्यादा असर खाने से होता है, इसलिए एक आसान लक्ष्य भी रखें।
+Set my target|मेरा लक्ष्य रखें
+At home you need a sturdy chair and a resistance band. If getting down to the floor is hard, do those exercises on a firm bed. Stop and get help for chest pain, fainting, or a joint that’s hot and swollen.|घर पर एक मज़बूत कुर्सी और एक रेज़िस्टेंस बैंड चाहिए। ज़मीन पर बैठना मुश्किल हो तो वे व्यायाम सख़्त पलंग पर करें। सीने में दर्द, बेहोशी, या जोड़ गरम और सूजा हुआ हो तो रुकें और मदद लें।
+This week|इस हफ़्ते
+Next Monday|अगले सोमवार
+Your first week|आपका पहला हफ़्ता
+See all # weeks|सभी # हफ़्ते देखें
+See every week|हर हफ़्ता देखें
+Every week|हर हफ़्ता
+Based on|किस पर आधारित है
+Put together from this guidance. It hasn’t been checked by a coach or physiotherapist.|यह इन सलाहों से बनाया गया है। किसी कोच या फ़िज़ियोथेरेपिस्ट ने इसे जाँचा नहीं है।
+Start this program|यह प्रोग्राम शुरू करें
+Program started|प्रोग्राम शुरू हो गया
+Program stopped|प्रोग्राम बंद हो गया
+Strength A|ताकत A
+Strength B|ताकत B
+Move|चलना-फिरना
+Move and balance|चलना और संतुलन
+Strength A is planned|आज ताकत A है
+Strength B is planned|आज ताकत B है
+Move is planned|आज चलना-फिरना है
+Move and balance is planned|आज चलना और संतुलन है
+Warm-up: easy marching|वार्म-अप: खड़े-खड़े धीरे कदमताल
+Warm-up: easy marching or bike|वार्म-अप: धीरे कदमताल या साइकिल
+Sit to stand|कुर्सी से उठना-बैठना
+Sit to stand, high chair|ऊँची कुर्सी से उठना-बैठना
+Band row|बैंड को अपनी ओर खींचना
+Glute bridge|लेटकर कूल्हे ऊपर उठाना (ब्रिज)
+Wall push-up|दीवार पर पुश-अप
+Wall push-up, small range|दीवार पर छोटा पुश-अप
+Calf raise, holding a chair|कुर्सी पकड़कर एड़ियाँ उठाना
+Seated calf raise|बैठकर एड़ियाँ उठाना
+Straight leg raise|लेटकर सीधा पैर उठाना
+Side leg raise, holding a chair|कुर्सी पकड़कर पैर बगल में उठाना
+Band pull-apart|बैंड को दोनों ओर खींचना
+Bird dog|घुटनों-हाथों पर, उल्टा हाथ-पैर सीधा करना (बर्ड डॉग)
+Dead bug|पीठ के बल, उल्टा हाथ-पैर नीचे लाना (डेड बग)
+Balance: one leg, holding a chair|संतुलन: कुर्सी पकड़कर एक पैर पर खड़े होना
+Balance: heel-to-toe walk|संतुलन: एड़ी से पंजा मिलाकर चलना
+Balance: feet together, holding a counter|संतुलन: सहारा लेकर पैर मिलाकर खड़े होना
+Seated marching|बैठकर कदमताल
+Flat walk|समतल जगह पर चलना
+Flat walk, split in two if sore|समतल जगह पर चलना, दर्द हो तो दो बार में
+Leg press|लेग प्रेस
+Leg press, short range|लेग प्रेस, थोड़ा ही मोड़ें
+Seated cable row|बैठकर केबल खींचना
+Chest press machine|चेस्ट प्रेस मशीन
+Seated leg curl|बैठकर लेग कर्ल
+Lat pulldown|लैट पुलडाउन
+Some discomfort is fine, up to about # out of #, if it settles within # hours. More than that: fewer reps or a smaller movement next time.|थोड़ी तकलीफ़ ठीक है, {2} में से {1} तक, अगर {3} घंटे में ठीक हो जाए। इससे ज़्यादा हो तो अगली बार कम बार करें या कम मोड़ें।
+Finish feeling you could do a little more.|इतना ही करें कि लगे, थोड़ा और कर सकते थे।
+You should be able to talk while you move. Pool walking or swimming is a great swap for any of these days.|चलते समय बात कर पाना चाहिए। चाहें तो किसी भी दिन इसकी जगह पानी में चलना या तैरना कर सकते हैं।
+Week #|हफ़्ता #
+Week #, this week|हफ़्ता #, यही हफ़्ता
+Week # of #|{2} में से हफ़्ता {1}
+# sets|# सेट
+# set|# सेट
+# exercises, # sets, about # kcal|# व्यायाम, # सेट, लगभग # कैलोरी
+# exercise, # set, about # kcal|# व्यायाम, # सेट, लगभग # कैलोरी
+# of # done this week. Missed a lot, or too sore? Repeat the week instead of catching up.|इस हफ़्ते {2} में से {1} पूरे। कई छूट गए या दर्द ज़्यादा है? सब एक साथ करने के बजाय हफ़्ता दोहराएँ।
+Repeat week|हफ़्ता दोहराएँ
+Stop this program|यह प्रोग्राम बंद करें
+This week starts again|यह हफ़्ता फिर से शुरू
+Your own weekly plan is paused while a program is running.|प्रोग्राम चलने तक आपका अपना हफ़्ते का प्लान रुका है।
+Reset today|आज का मिटाएँ
+Change workout|व्यायाम बदलें
+How hard did you push?|कितनी मेहनत लगी?
+# is no effort, # is everything you had.|# यानी कोई मेहनत नहीं, # यानी पूरी ताकत।
+Tick without details|बस निशान लगाएँ
+Clear this set|यह सेट मिटाएँ
+Save set|सेट सेव करें
+Reps|कितनी बार
+Progress|प्रगति
+Enter the reps|कितनी बार किया, लिखें
+Enter the minutes|मिनट लिखें
+Choose how hard it was, # to #|मेहनत # से # के बीच चुनें
+Rest over. Next set.|आराम पूरा। अगला सेट।
+Easy, could chat.|आसान, बात कर सकते हैं।
+Working, short sentences only.|मेहनत, छोटे वाक्य ही बोल पाएँ।
+Light, like a warm-up.|हल्का, वार्म-अप जैसा।
+Several reps left in you.|अभी कई बार और कर सकते हैं।
+A plan made for you|आपके लिए बना प्लान
+Tell the AI about your day. It drafts meals and workouts from your targets, conditions and reports, with studies behind the advice. You approve it before anything is saved.|AI को अपने दिन के बारे में बताएँ। वह आपके लक्ष्य, बीमारी और रिपोर्ट देखकर खाना और व्यायाम सुझाएगा। आपकी मंज़ूरी के बिना कुछ सेव नहीं होता।
+Make my plan|मेरा प्लान बनाएँ
+Speak and make a simple plan|बोलकर आसान प्लान बनाएँ
+Speak and make a plan|बोलकर प्लान बनाएँ
+#. What troubles you?|#. आपको क्या तकलीफ़ है?
+Pain or illness, such as knee pain, ankle pain, thyroid or sugar.|दर्द या बीमारी, जैसे घुटने का दर्द, टखने का दर्द, थायराइड या शुगर।
+#. What do you like to eat?|#. आपको क्या खाना पसंद है?
+Name as many foods as you like. The plan is built from them.|जितनी चाहें उतनी चीज़ों के नाम बोलिए। प्लान उन्हीं से बनेगा।
+Nothing recognised yet. Try “knee pain” or “घुटने में दर्द”.|अभी कुछ समझ नहीं आया। जैसे “घुटने में दर्द” बोलकर देखें।
+What do you eat?|आप क्या खाते हैं?
+Veg + egg|शाकाहारी + अंडा
+All|सब कुछ
+Vegan|वीगन
+Made on this phone, without AI. If you take medicine for sugar, thyroid, blood pressure or the heart, show the plan to your doctor before you start.|यह इसी फ़ोन पर बनता है, बिना AI के। अगर आप शुगर, थायराइड, बीपी या दिल की दवा लेते हैं, तो शुरू करने से पहले प्लान डॉक्टर को दिखाएँ।
+Choose what you eat|पहले चुनें कि आप क्या खाते हैं
+Name a few foods you like first|पहले कुछ पसंद की चीज़ों के नाम बोलिए
+Look at your plan|अपना प्लान देखें
+Show this to your doctor before you start.|शुरू करने से पहले यह डॉक्टर को दिखाएँ।
+You have a condition or a result that a doctor should weigh in on.|आपकी बीमारी या रिपोर्ट पर डॉक्टर की राय ज़रूरी है।
+Food|खाना
+Exercise|व्यायाम
+Workouts|व्यायाम
+Advice|सलाह
+Day #|दिन #
+# / # g|# / # ग्राम
+# / # kcal|# / # कैलोरी
+Worked out from Thali’s own food data. Portions were adjusted to fit slow, steady weight loss.|मात्रा इस तरह रखी गई है कि वज़न धीरे-धीरे और ठीक से घटे।
+Worked out from Thali’s own food data. Portions were adjusted to fit your weight, which is already healthy.|आपका वज़न ठीक है, इसलिए मात्रा उसी को बनाए रखने के हिसाब से है।
+This day is # g short of your protein. Raise a protein food below, or ask for more of them.|इस दिन प्रोटीन # ग्राम कम है। नीचे दाल, पनीर, दही जैसी चीज़ बढ़ाएँ।
+Save these meals|ये भोजन सेव करें
+Change what I said|जो बोला था उसे बदलें
+Throw this plan away|यह प्लान हटा दें
+Approve and save|मंज़ूर है, सेव करें
+Start this exercise program|यह व्यायाम प्रोग्राम शुरू करें
+Your plan|आपका प्लान
+Plan saved|प्लान सेव हो गया
+Plan thrown away|प्लान हटा दिया
+Add day # to today|दिन # आज में जोड़ें
+Day # added|दिन # जुड़ गया
+Make a new plan|नया प्लान बनाएँ
+Conditions|बीमारियाँ
+Conditions and allergies|बीमारी और एलर्जी
+Change|बदलें
+Today’s food|आज का खाना
+No warnings so far.|अभी तक कोई चेतावनी नहीं।
+Add a medical condition or allergy, and every food is checked against it, with a swap when it doesn’t suit you.|कोई बीमारी या एलर्जी जोड़ें। फिर हर खाना उसके हिसाब से जाँचा जाएगा, और ठीक न हो तो दूसरा सुझाया जाएगा।
+Diabetes|डायबिटीज़
+High blood sugar or prediabetes|ज़्यादा शुगर या प्रीडायबिटीज़
+High cholesterol|हाई कोलेस्ट्रॉल
+High triglycerides|हाई ट्राइग्लिसराइड
+Heart disease|दिल की बीमारी
+Fatty liver|फैटी लिवर
+Gout or high uric acid|गठिया या ज़्यादा यूरिक एसिड
+Kidney disease|किडनी की बीमारी
+Kidney stones|किडनी की पथरी
+Underactive thyroid|थायराइड कम काम करना
+Low iron or anaemia|आयरन या ख़ून की कमी
+Low vitamin B#|विटामिन B# की कमी
+Low vitamin D|विटामिन D की कमी
+Acid reflux or acidity|एसिडिटी
+Food reactions|खाने से तकलीफ़
+Lactose intolerance|दूध न पचना
+Peanut allergy|मूंगफली से एलर्जी
+Milk allergy|दूध से एलर्जी
+Egg allergy|अंडे से एलर्जी
+Wheat allergy|गेहूँ से एलर्जी
+Search or type your own|खोजें या खुद लिखें
+Reports|रिपोर्ट
+Read a report|रिपोर्ट पढ़ें
+Type a result|नतीजा लिखें
+No lifting until cleared|डॉक्टर की मंज़ूरी तक वज़न न उठाएँ
+Switch this on after surgery, an injury or a doctor’s advice. Weight training can’t be started while it’s on.|ऑपरेशन, चोट या डॉक्टर की सलाह के बाद इसे चालू करें। चालू रहने तक वज़न वाला व्यायाम शुरू नहीं होगा।
+On|चालू
+Off|बंद
+Guides|जानकारी
+All guides|सारी जानकारी
+See every rule and source|सभी नियम और स्रोत देखें
+In range|ठीक सीमा में
+Fix yourself|खुद सुधार सकते हैं
+Start, then retest|शुरू करें, फिर दोबारा जाँच
+Doctor needed|डॉक्टर को दिखाएँ
+Show more (#)|और देखें (#)
+New food|नया खाना
+New meal or recipe|नया भोजन या रेसिपी
+Calories a day|रोज़ की कैलोरी
+Protein a day|रोज़ का प्रोटीन
+Sleep a night|रात की नींद
+Weight|वज़न
+Weight (kg)|वज़न (किलो)
+Goal weight (kg)|लक्ष्य वज़न (किलो)
+kg|किलो
+in # days|# दिन में
+# in the # before|उससे पहले के {2} दिन में {1}
++# on last week|पिछले हफ़्ते से +#
+−# on last week|पिछले हफ़्ते से −#
+Same as last week|पिछले हफ़्ते जितना
+−# in # days|{2} दिन में −{1}
++# in # days|{2} दिन में +{1}
+Weekly check-in|हफ़्ते की जाँच
+# of # on track|{2} में से {1} ठीक
+Good|अच्छा
+Work on|ध्यान दें
+No data|जानकारी नहीं
+On target.|लक्ष्य पर।
+Last # days|पिछले # दिन
+Last # weeks|पिछले # हफ़्ते
+Averages|औसत
+# days|# दिन
+Log weight|वज़न लिखें
+Log your weight|अपना वज़न लिखें
+All weigh-ins|सभी वज़न
+Consistency|नियमितता
+Date|तारीख
+Profiles|प्रोफ़ाइल
+In use now|अभी चालू
+Tap to switch|बदलने के लिए दबाएँ
+Add a profile|प्रोफ़ाइल जोड़ें
+About you|आपके बारे में
+Name|नाम
+Optional|ज़रूरी नहीं
+Sex, used for the energy formula|लिंग (कैलोरी के हिसाब के लिए)
+Female|महिला
+Male|पुरुष
+Age|उम्र
+Height|लंबाई
+cm|सेमी
+feet|फ़ुट
+Activity, not counting workouts|दिन भर का काम (व्यायाम छोड़कर)
+Mostly sitting|ज़्यादातर बैठे रहना
+On my feet part of the day|दिन में कुछ देर खड़े रहना
+On my feet most of the day|दिन में ज़्यादातर खड़े रहना
+Physical job|मेहनत का काम
+Very heavy physical job|बहुत भारी मेहनत का काम
+Goal|लक्ष्य
+Lose|घटाना
+Maintain|बनाए रखना
+Gain|बढ़ाना
+How fast, per week|हफ़्ते में कितना
+¼ kg|¼ किलो
+½ kg|½ किलो
+¾ kg|¾ किलो
+# kg|# किलो
+Suggested for you:|आपके लिए सुझाव:
+with # g protein, # g carbs, # g fat.|# ग्राम प्रोटीन, # ग्राम कार्ब्स, # ग्राम फैट के साथ।
+Use these targets|ये लक्ष्य रखें
+These are your current targets.|यही आपके अभी के लक्ष्य हैं।
+Daily targets|रोज़ के लक्ष्य
+Protein (g)|प्रोटीन (ग्राम)
+Carbs (g)|कार्ब्स (ग्राम)
+Fat (g)|फैट (ग्राम)
+Saturated fat, max (g)|सैचुरेटेड फैट, ज़्यादा से ज़्यादा (ग्राम)
+Fibre (g)|फाइबर (ग्राम)
+Added sugar, max (g)|ऊपर से चीनी, ज़्यादा से ज़्यादा (ग्राम)
+Sodium, max (mg)|सोडियम, ज़्यादा से ज़्यादा (मिग्रा)
+Calcium (mg)|कैल्शियम (मिग्रा)
+Water (ml)|पानी (मिली)
+Sleep (hours)|नींद (घंटे)
+Tap a lock to fix a number. Only you can change a locked one. Entering calories, protein, carbs or fat moves the unlocked ones among those four.|किसी अंक को पक्का करने के लिए ताला दबाएँ। पक्का किया हुआ अंक सिर्फ़ आप बदल सकते हैं।
+App|ऐप
+Appearance|रंग-रूप
+Automatic|अपने आप
+Light|हल्का
+Dark|गहरा
+Colour|रंग
+Kilograms|किलो
+Pounds|पाउंड
+Calories burned in workouts|व्यायाम में खर्च कैलोरी
+Add to my target|लक्ष्य में जोड़ें
+Just show them|सिर्फ़ दिखाएँ
+Edit meals|भोजन के समय बदलें
+Updates|अपडेट
+Update app|ऐप अपडेट करें
+Share Thali|थाली शेयर करें
+Share the app|ऐप शेयर करें
+Your data|आपकी जानकारी
+Save backup|बैकअप सेव करें
+Restore|वापस लाएँ
+Delete this profile|यह प्रोफ़ाइल हटाएँ
+Welcome to Thali|थाली में आपका स्वागत है
+A few details give you a sensible daily target. They stay on this phone, and you can change them later.|थोड़ी सी जानकारी से रोज़ का सही लक्ष्य बनेगा। यह इसी फ़ोन पर रहती है, और बाद में बदली जा सकती है।
+Skip|छोड़ें
+Add your age, sex, height and weight first. The plan is built around them.|पहले अपनी उम्र, लिंग, लंबाई और वज़न भरें। प्लान उन्हीं से बनता है।
+Add my details|मेरी जानकारी भरें
+What it does|यह क्या करता है
+Too little|कमी
+Too much|ज़्यादा होना
+What happens|क्या होता है
+How it happens|क्यों होता है
+Who should take care|किसे ध्यान रखना चाहिए
+Where to get it|कहाँ से मिलेगा
+Vegetarian|शाकाहारी
+Non-vegetarian and egg|मांसाहारी और अंडा
+Calcium|कैल्शियम
+Iron|आयरन
+Sodium|सोडियम
+Potassium|पोटैशियम
+Zinc|ज़िंक
+Magnesium|मैग्नीशियम
+Vitamin A|विटामिन A
+Vitamin C|विटामिन C
+Vitamin D|विटामिन D
+Sugar|चीनी
+Saturated|सैचुरेटेड फैट
+Everyday drinks & basics|रोज़ की चीज़ें
+American|अमेरिकी
+French & European|फ़्रेंच और यूरोपीय
+Italian|इटैलियन
+Mexican & Latin American|मेक्सिकन
+Middle Eastern & Mediterranean|मध्य-पूर्वी
+Pakistan|पाकिस्तान
+Afghanistan|अफ़ग़ानिस्तान
+Bangladesh|बांग्लादेश
+Nepal & Bhutan|नेपाल और भूटान
+Sri Lanka & Maldives|श्रीलंका और मालदीव
+Chinese|चाइनीज़
+Japanese|जापानी
+Korean|कोरियन
+Thai & Southeast Asian|थाई
+This is for the full day, so the deficit shrinks as you eat. Digestion is worked out from what you ate: protein costs about #% of its calories, carbs #% and fat #%.|यह पूरे दिन का हिसाब है, इसलिए खाने के साथ कमी घटती जाती है। पचाने का खर्च आपके खाने से निकाला जाता है: प्रोटीन की लगभग #%, कार्ब्स की #% और फैट की #% कैलोरी।
+Measured from your own data|आपकी अपनी जानकारी से नापा
+What your body really uses, from # days of food and your change in weight. Trust this over any formula, as long as you log everything.|आपका शरीर असल में कितना खर्च करता है, # दिन के खाने और वज़न के बदलाव से। सब कुछ लिखते हों, तो किसी भी फ़ॉर्मूले से ज़्यादा इस पर भरोसा करें।
+Add results from a photo, a PDF or by hand. Fixed rules show what’s in range, what you can work on, and what needs a doctor.|फ़ोटो, PDF या हाथ से नतीजे जोड़ें। तय नियम बताते हैं कि क्या ठीक है, क्या आप सुधार सकते हैं, और किसके लिए डॉक्टर चाहिए।
+Building muscle|मांसपेशियाँ बनाना
+Losing fat, keeping muscle|चर्बी घटाना, मांसपेशियाँ बचाना
+Supplements worth knowing|सप्लीमेंट की जानकारी
+A healthy plate|सेहतमंद थाली
+Reading a food label|पैकेट का लेबल पढ़ना
+Where calories go|कैलोरी कहाँ जाती है
+High blood sugar and diabetes|ज़्यादा शुगर और डायबिटीज़
+High cholesterol and heart health|कोलेस्ट्रॉल और दिल की सेहत
+Gout and high uric acid|गठिया और यूरिक एसिड
+Low iron and anaemia|आयरन और ख़ून की कमी
+Acid reflux|एसिडिटी
+Coeliac disease|सीलिएक रोग (गेहूँ न पचना)
+Pregnancy|गर्भावस्था
+Taking warfarin|वारफ़रिन दवा लेना
+General guidance from published sources, checked December #. It isn’t a diagnosis and doesn’t replace your doctor. Never change a medicine because of this app.|यह प्रकाशित स्रोतों से ली गई आम सलाह है, दिसंबर # में जाँची गई। यह बीमारी की जाँच नहीं है और डॉक्टर की जगह नहीं ले सकती। इस ऐप के कहने पर कोई दवा न बदलें।
+Meals are in My meals and workouts in your week.|भोजन “मेरे भोजन” में हैं और व्यायाम आपके हफ़्ते में।
+Calories are estimated from your weight and the kind of exercise, about # for a set of a big lift and # for a smaller one, including rest between sets. Entering the weight, reps and effort makes that more exact. Only the energy above resting is counted.|कैलोरी का अंदाज़ा आपके वज़न और व्यायाम से लगता है: बड़े व्यायाम के एक सेट में लगभग # और छोटे में #। सिर्फ़ आराम से ऊपर की कैलोरी गिनी जाती है।
+More vitamins and minerals|और विटामिन व खनिज
+Potassium (mg)|पोटैशियम (मिग्रा)
+Iron (mg)|आयरन (मिग्रा)
+Vitamin A (mcg)|विटामिन A (माइक्रोग्राम)
+Vitamin C (mg)|विटामिन C (मिग्रा)
+AI food search|AI से खाना खोजना
+Looks up foods that aren’t in the app. Needs a free key, once.|जो खाना ऐप में नहीं है उसे खोजता है। एक बार मुफ़्त key चाहिए।
+Set up|चालू करें
+Anyone with the link can install it, free. They start with an empty diary, and nobody can see yours.|लिंक से कोई भी इसे मुफ़्त में लगा सकता है। उनकी डायरी खाली शुरू होती है, और आपकी कोई नहीं देख सकता।
+Everything stays on this phone: no account, no server. Some things go online when you use them: product lookup sends the barcode or name to Open Food Facts, AI features send what you approve to your AI, and speaking is turned into words by your phone’s speech service. Deleting the app deletes your diary, so save a backup now and then.|सब कुछ इसी फ़ोन पर रहता है: कोई खाता नहीं, कोई सर्वर नहीं। कुछ चीज़ें इस्तेमाल करने पर ही इंटरनेट पर जाती हैं: पैकेट खोजने पर बारकोड या नाम, AI में आपकी मंज़ूर की हुई बात, और बोलने पर आपकी आवाज़ फ़ोन की बोली पहचानने वाली सेवा को। ऐप हटाने पर डायरी मिट जाती है, इसलिए बीच-बीच में बैकअप सेव करें।
+# of # a day|रोज़ {2} में से {1}
+# over on a usual day.|आम दिन में # ज़्यादा।
+# short on a usual day.|आम दिन में # कम।
+# of # g a day|रोज़ {2} में से {1} ग्राम
+Add about # g a day: dal, curd, paneer, eggs, chicken, fish or whey.|रोज़ लगभग # ग्राम और लें: दाल, दही, पनीर, अंडा, चिकन या मछली।
+Enough to build and keep muscle.|मांसपेशियाँ बनाए रखने के लिए काफ़ी।
+Good for digestion and your heart.|पाचन और दिल के लिए अच्छा।
+Add fruit, vegetables, pulses or whole grains.|फल, सब्ज़ी, दाल या साबुत अनाज बढ़ाएँ।
+# of # days logged|{2} में से {1} दिन लिखे
+Log at least # full days to check calories and protein.|कैलोरी और प्रोटीन जाँचने के लिए कम से कम # दिन पूरा खाना लिखें।
+−# kg a week|हफ़्ते में −# किलो
++# kg a week|हफ़्ते में +# किलो
+A good pace for your goal.|आपके लक्ष्य के लिए अच्छी रफ़्तार।
+Losing fat and keeping muscle usually means −# to −# kg a week.|चर्बी घटाने के लिए आम तौर पर हफ़्ते में −# से −# किलो ठीक रहता है।
+Losing fat and keeping muscle usually means −# to −# kg a week. Hit your calorie target for a week before changing it.|चर्बी घटाने के लिए आम तौर पर हफ़्ते में −# से −# किलो ठीक रहता है। बदलने से पहले एक हफ़्ता कैलोरी लक्ष्य पर रहें।
+Not enough weigh-ins|वज़न कम बार लिखा है
+Weigh in a few mornings a week. After two weeks, this checks your pace.|हफ़्ते में कुछ दिन सुबह वज़न लिखें। दो हफ़्ते बाद रफ़्तार दिखेगी।
+# of # planned|{2} में से {1} पूरे
+You showed up.|आपने किया, बहुत अच्छे।
+If this keeps happening, a plan with fewer days works better than missed ones.|ऐसा बार-बार हो तो कम दिनों वाला प्लान बेहतर रहेगा।
+Muscles|मांसपेशियाँ
+Heart and lungs|दिल और फेफड़े
+# of # minutes|{2} में से {1} मिनट
+Meets the weekly guideline.|हफ़्ते के लिए काफ़ी।
+Brisk walks count. Hard minutes such as running count double.|तेज़ चलना भी गिना जाता है। दौड़ने जैसे कठिन मिनट दुगने गिने जाते हैं।
+Log # nights|# रातें लिखें
+Muscle is built while you rest.|शरीर आराम में ही बनता है।
+Enough to recover.|आराम के लिए काफ़ी।
+kcal average, # full days|कैलोरी औसत, # पूरे दिन
+Used by your body|शरीर ने खर्च की
+Exercise in that|उसमें व्यायाम
+Over target|लक्ष्य से ज़्यादा
+Under target|लक्ष्य से कम
+Running low|इनकी कमी है
+Choline|कोलीन
+kg, # up since you started|किलो, शुरू से # ज़्यादा
+kg, # down since you started|किलो, शुरू से # कम
+Goal #|लक्ष्य #
+Each column is a week, Monday at the top. Filled squares are days you logged food.|हर खड़ी कतार एक हफ़्ता है, सबसे ऊपर सोमवार। भरे हुए खाने वे दिन हैं जब आपने खाना लिखा।
+Log two days to see it|दो दिन लिखने पर दिखेगा
+Raw ingredients use lab values from the Indian Food Composition Tables # (National Institute of Nutrition, Hyderabad). Most dishes are calculated from typical recipes; the rest are estimates. Packaged foods come from|कच्ची चीज़ों के आँकड़े भारतीय खाद्य संरचना तालिका # (राष्ट्रीय पोषण संस्थान, हैदराबाद) से हैं। ज़्यादातर पकवान आम रेसिपी से निकाले गए हैं; बाकी अंदाज़ा हैं। पैकेट वाले खाने की जानकारी यहाँ से है:
+contributors (ODbL). Every food shows which. Thali is not medical advice.|(ODbL)। हर खाने पर स्रोत लिखा है। थाली डॉक्टरी सलाह नहीं है।`;
+const HI_WORDS = {cubed:'टुकड़े',sliced:'कटा',small:'छोटा',tiny:'छोटा',big:'बड़ा',piece:'पीस',pieces:'पीस',bowl:'बड़ी कटोरी',cup:'कप',plate:'प्लेट',katori:'कटोरी',medium:'मध्यम',large:'बड़ा',glass:'गिलास',slice:'स्लाइस',slices:'स्लाइस',serving:'हिस्सा',handful:'मुट्ठी',tbsp:'बड़ा चम्मच',tsp:'छोटा चम्मच',egg:'अंडा',eggs:'अंडे',g:'ग्राम',kcal:'कैलोरी',ml:'मिली',kg:'किलो',mg:'मिग्रा',mcg:'माइक्रोग्राम',is:'=',foods:'चीज़ें'};
+const HI_DAYS = {Monday:'सोमवार',Tuesday:'मंगलवार',Wednesday:'बुधवार',Thursday:'गुरुवार',Friday:'शुक्रवार',Saturday:'शनिवार',Sunday:'रविवार',Mon:'सोम',Tue:'मंगल',Wed:'बुध',Thu:'गुरु',Fri:'शुक्र',Sat:'शनि',Sun:'रवि'};
+/* Beginnings of messages that end with something changeable, such as a food's name. */
+const HI_START = [['Not understood: ','समझ नहीं आया: '],['Left out, as they don’t suit your health or weight goal: ','ये छोड़ दिए, क्योंकि आपकी सेहत या वज़न के लिए ठीक नहीं: '],['Left out because they break your food rules: ','ये छोड़ दिए, क्योंकि आपकी सेहत के नियमों में नहीं आते: '],['Starts on ','शुरू होगा: '],['Approved on ','मंज़ूर किया: ']];
+/* Sentences with a date or amount inside. */
+const HI_FORMS = [[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
+let hiMap = null; const NUMRE = /\d+(?:,\d+)*(?:\.\d+)?/g;
+/* food(name) gives a food's Hindi name, or nothing. */
+function toHindi(text,food){
+  if(!hiMap){ hiMap = new Map(HI_TEXT.split('\n').map(l=>{ const i = l.indexOf('|'); return [l.slice(0,i),l.slice(i+1)]; })); Object.entries(HI_DAYS).forEach(([k,v])=> hiMap.set(k,v)); }
+  const t = text.replace(/\s+/g,' ').trim(); if(!t || !/[A-Za-z]/.test(t)) return null; const one = x=>{
+    const nums = x.match(NUMRE)||[], hit = hiMap.get(x) || hiMap.get(x.replace(NUMRE,'#')); if(hit){ let i = 0; return hit.replace(/\{(\d)\}/g,(_,n)=> nums[n-1]||'').replace(/#/g,()=> nums[i++]||''); }
+    const f = food && food(x); if(f) return f; const w = x.match(/[A-Za-z]+/g)||[]; if(w.length && w.every(q=> own_(HI_WORDS,q))) return x.replace(/[A-Za-z]+/g,q=> HI_WORDS[q]); return null; };
+  const whole = one(t); if(whole) return whole; for(const [re,go] of HI_FORMS){ const m = re.exec(t); if(m) return go(m,x=> toHindi(x,food)||x); } const s = HI_START.find(z=> t.startsWith(z[0])); if(s) return s[1]+t.slice(s[0].length).split(', ').map(q=> one(q.replace(/\.$/,'')) || q).join(', ');
+  for(const sep of [' · ',': ',', ']){ if(!t.includes(sep)) continue; const p = t.split(sep), r = p.map(q=> one(q) || (sep !== ', ' && q.includes(', ') ? toHindi(q,food) : null)); if(sep === ' · ' || t.length < 90 ? r.some(Boolean) : r.every(Boolean)) return p.map((q,i)=> r[i]||q).join(sep); } return null;
+}

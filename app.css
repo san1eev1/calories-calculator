@@ -331,3 +331,8 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .key{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-1px;margin-right:6px}.key.good{background:var(--leaf)}.key.bad{background:var(--chilli)}
 .cal button.good[aria-current],.cal button.bad[aria-current]{box-shadow:inset 0 0 0 2.5px var(--ink)}.cal button.good[aria-current] small,.cal button.bad[aria-current] small{color:var(--ink)}.cal button.good[aria-current] em.on,.cal button.bad[aria-current] em.on{background:var(--leaf)}
 .tip2{background:var(--amber-soft);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:15px;margin:0 0 8px 38px}
+
+/* speaking */
+.mic{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;border-radius:18px;background:var(--leaf);color:var(--leaf-ink);font-weight:650;font-size:18px;margin-top:12px}.mic .ico{width:28px;height:28px}.mic.on{background:var(--chilli);color:#fff;animation:hear 1.2s ease-in-out infinite}
+@keyframes hear{50%{opacity:.72}}@media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
+.saybox{width:100%;height:84px;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:10px 13px}.btn .ico{vertical-align:-5px}
