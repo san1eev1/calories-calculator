@@ -360,7 +360,8 @@ From Apple Health|ऐपल हेल्थ से
 Add these numbers|ये जोड़ें
 Sanju’s workout routine|संजू का वर्कआउट रूटीन
 Sanju’s workout routine in Ready-made plans|बने-बनाए प्लान में संजू का वर्कआउट रूटीन
-Chest and triceps day, from the person who made Thali.|छाती और ट्राइसेप्स का दिन, थाली बनाने वाले की ओर से।
+Three days: chest and triceps, back and biceps, legs and shoulders. From the person who made Thali.|तीन दिन: छाती और ट्राइसेप्स, पीठ और बाइसेप्स, पैर और कंधे। थाली बनाने वाले की ओर से।
+Sanju’s workout routine now has all three days|संजू के वर्कआउट रूटीन में अब तीनों दिन हैं
 Add to my workouts|मेरे व्यायाम में जोड़ें
 Added to your workouts|आपके व्यायाम में जुड़ गया
 Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं

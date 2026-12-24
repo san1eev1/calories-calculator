@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-IVCToWNpY4WAwhUV07HRYn8tCWnPf9YAxDoXIzRNBgM=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-o0PIydeEYstH3rygLhm17sj9rwcmBQiUYR63CZIQ5tQ=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="6.7.0 847e318a42bd">
+<meta name="version" content="6.7.1 cefa182ee799">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2190,6 +2190,7 @@ const TRAIN_SOURCES = {
 const MUSCLES = ['Chest','Back','Shoulders','Biceps','Triceps','Quads','Hamstrings','Glutes','Calves','Abs'], BIG_MUSCLES = ['Chest','Back','Shoulders','Quads','Hamstrings'];
 /* First match wins. A muscle that only helps counts as half a set. */
 const WORKS = [
+  [/shrug/i,{Back:1}],
   [/wrist|forearm|farmer|\bcarry\b|chin tuck|footwork/i,{}],
   [/handstand|wall walk/i,{Shoulders:1,Triceps:.5}],
   [/muscle-?\s?up/i,{Back:1,Chest:.5,Triceps:.5}],
@@ -2260,7 +2261,7 @@ function plates(total,bar,sizes){ let left = (total-bar)/2; if(left < 0) return 
 /* Ready-made weeks. Every one trains each big muscle at least twice, which is easier to recover from than one long day. */
 const PLANS = [
   /* Single workouts to add to your own. They don't fill a week, so they never replace one. */
-  {id:'sanju',solo:true,n:'Sanju’s workout routine',w:'Chest and triceps day, from the person who made Thali.',days:{},r:{A:['Chest + Triceps','Incline DB press 3 sets\nBench press 3 sets\nWeighted dips 2 sets\nCable fly 2 sets\nOverhead triceps extension / lying skull crushers + close grip bench press 3 sets\nTriceps pushdown 3 sets\nMachine ab crunches 3 sets']}},
+  {id:'sanju',solo:true,n:'Sanju’s workout routine',w:'Three days: chest and triceps, back and biceps, legs and shoulders. From the person who made Thali.',days:{},r:{A:['Chest + Triceps','Incline DB press 3 sets\nBench press 3 sets\nWeighted dips 2 sets\nCable fly 2 sets\nOverhead triceps extension / lying skull crushers + close grip bench press 3 sets\nTriceps pushdown 3 sets\nMachine abs crunches 3 sets'],B:['Back + Biceps','Weighted pull ups 3 sets\nWide / neutral grip lat pulldown 3 sets\nBB rows 3 sets\nV-bar rowing 2 sets\nBarbell shrugs / farmer’s walk 3 sets\nSeated preacher curls 3 sets\nIncline DB curls 3 sets\nHammer curls 3 sets\nWrist curls + reverse wrist curls 2 sets\nLying leg raises 3 sets'],C:['Leg + Shoulder','BB / hack squats 3 sets\nRomanian deadlift 3 sets\nHamstring curls 2 sets\nLeg extension / Bulgarian split squats 3 sets\nLeg press calf raises, then seated calf raises 2 sets\nDB shoulder press 2 sets\nDB side lateral raises, 2 heavy and 2 light 4 sets\nFace pull 2 sets\nReverse pec dec fly 2 sets\nCable twist 3 sets']}},
   {id:'full',n:'Full body, 3 days',w:'Best if you’re new, coming back, or short of time.',days:{1:'A',3:'B',5:'C'},r:{A:['Full body A','Squat 4 x 6-10\nBench press 4 x 6-10\nBarbell row 3 x 6-10\nLeg curl 3 x 10-15\nLateral raise 3 x 10-15\nPlank 3 sets'],B:['Full body B','Romanian deadlift 3 x 6-10\nOverhead press 3 x 6-10\nLat pulldown 3 x 8-12\nLeg press 3 x 8-12\nIncline DB press 3 x 8-12\nDB curl 3 x 10-15'],C:['Full body C','Leg press 3 x 8-12\nDB bench press 3 x 8-12\nCable row 3 x 8-12\nLeg curl 4 x 10-15\nFace pull 3 x 12-15\nTriceps pushdown 3 x 10-15\nCalf raise 3 x 10-15']}},
   {id:'ul',n:'Upper and lower, 4 days',w:'A good balance once you’ve trained for a few months.',days:{1:'A',2:'B',4:'C',5:'D'},r:{A:['Upper A','Bench press 4 x 6-10\nBarbell row 4 x 6-10\nOverhead press 3 x 6-10\nLat pulldown 3 x 8-12\nDB curl 3 x 10-15\nTriceps pushdown 3 x 10-15'],B:['Lower A','Squat 4 x 6-10\nRomanian deadlift 3 x 6-10\nLeg extension 3 x 10-15\nLeg curl 3 x 10-15\nCalf raise 4 x 10-15\nHanging leg raise 3 x 10-15'],C:['Upper B','Incline DB press 4 x 8-12\nPull-ups 4 x 6-10\nCable fly 3 x 10-15\nCable row 3 x 8-12\nLateral raise 4 x 12-15\nHammer curl 3 x 10-15\nOverhead extension 3 x 10-15'],D:['Lower B','Leg press 4 x 8-12\nHip thrust 3 x 8-12\nWalking lunge 3 x 8-12\nLeg curl 4 x 10-15\nCalf raise 4 x 10-15\nCable crunch 3 x 10-15']}},
   {id:'ppl',n:'Push, pull, legs, 6 days',w:'For experienced lifters who sleep and eat enough to recover.',days:{1:'A',2:'B',3:'C',4:'D',5:'E',6:'F'},r:{A:['Push A','Bench press 4 x 6-10\nOverhead press 3 x 6-10\nCable fly 3 x 10-15\nLateral raise 3 x 12-15\nTriceps pushdown 3 x 10-15'],B:['Pull A','Barbell row 4 x 6-10\nLat pulldown 3 x 8-12\nFace pull 3 x 12-15\nDB curl 3 x 10-15'],C:['Legs A','Squat 4 x 6-10\nRomanian deadlift 3 x 6-10\nLeg extension 3 x 10-15\nLeg curl 3 x 10-15\nCalf raise 4 x 10-15'],D:['Push B','Incline DB press 4 x 8-12\nDB shoulder press 3 x 8-12\nLateral raise 3 x 12-15\nOverhead extension 3 x 10-15'],E:['Pull B','Pull-ups 4 x 6-10\nCable row 3 x 8-12\nHammer curl 3 x 10-15\nHanging leg raise 3 x 10-15'],F:['Legs B','Leg press 4 x 8-12\nHip thrust 3 x 8-12\nLeg curl 4 x 10-15\nCalf raise 4 x 10-15\nCable crunch 3 x 10-15']}},
@@ -3288,7 +3289,8 @@ From Apple Health|ऐपल हेल्थ से
 Add these numbers|ये जोड़ें
 Sanju’s workout routine|संजू का वर्कआउट रूटीन
 Sanju’s workout routine in Ready-made plans|बने-बनाए प्लान में संजू का वर्कआउट रूटीन
-Chest and triceps day, from the person who made Thali.|छाती और ट्राइसेप्स का दिन, थाली बनाने वाले की ओर से।
+Three days: chest and triceps, back and biceps, legs and shoulders. From the person who made Thali.|तीन दिन: छाती और ट्राइसेप्स, पीठ और बाइसेप्स, पैर और कंधे। थाली बनाने वाले की ओर से।
+Sanju’s workout routine now has all three days|संजू के वर्कआउट रूटीन में अब तीनों दिन हैं
 Add to my workouts|मेरे व्यायाम में जोड़ें
 Added to your workouts|आपके व्यायाम में जुड़ गया
 Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं
@@ -4058,7 +4060,7 @@ function parseRoutine(text){
   return String(text).split('\n').map(l=> l.replace(/^\s*(?:\d+\s*[.)]|[-*•])\s*/,'').trim()).filter(Boolean).slice(0,40).map(l=>{
     const m = /(\d+)\s*min(?:ute)?s?\b/i.exec(l), n = /(\d+)\s*(?:sets?\b(?:\s*(?:of|x|×)\s*\d+(?:\s*[-–]\s*\d+)?(?:\s*reps?\b)?)?|[x×](?:\s*\d+(?:\s*[-–]\s*\d+)?)?(?:\s*reps?\b)?(?=\s|$))/i.exec(l);
     const name = l.replace(m ? m[0] : n ? n[0] : '\u0000','').replace(/\s{2,}/g,' ').replace(/[\s,:–-]+$/,'').trim().slice(0,140) || l.slice(0,140);
-    const kind = m || !/lunge|carry/i.test(name) && /\b(run|running|treadmill|cycling|bike|elliptical|skipping|rope jump|jump rope|walk)/i.test(name) ? 'cardio' : /\babs?\b|crunch|plank|sit-?up|leg raise|\bcore\b|russian twist/i.test(name) ? 'core'
+    const kind = m || !/lunge|carry|farmer/i.test(name) && /\b(run|running|treadmill|cycling|bike|elliptical|skipping|rope jump|jump rope|walk)/i.test(name) ? 'cardio' : /\babs?\b|crunch|plank|sit-?up|leg raise|\bcore\b|russian twist/i.test(name) ? 'core'
       : /bench press|squat|deadlift|pull-?\s?up|chin-?\s?up|\bdips?\b|lunge|thrust|push-?\s?up|\bclean\b|snatch/i.test(name) ? 'compound' : /extension|fly|flye|curl|raise|push-?down|kick-?back|skull|shrug/i.test(name) ? 'isolation' : /press|row|pull-?down/i.test(name) ? 'compound' : 'isolation';
     const r = kind !== 'cardio' && n && !/^\s*(s|secs?|seconds?)\b/i.test(l.slice(n.index+n[0].length)) && /(?:of|x|×)\s*(\d+)(?:\s*[-–]\s*(\d+))?/i.exec(n[0]), lo = r ? +r[1] : 0, hi = r ? +(r[2]||r[1]) : 0;
     return {name,kind,...(lo >= 1 && hi >= lo && hi <= 100 ? {lo,hi} : {}),sets:kind === 'cardio' ? 1 : clamp(n ? +n[1] : 3,1,20),min:kind === 'cardio' ? clamp(m ? +m[1] : 20,1,600) : null};
@@ -5098,7 +5100,7 @@ const SHEETS = {
   planview(s){ const p = PLANS.find(x=> x.id === s.id), ms = muscleSets((p.solo ? Object.keys(p.r) : Object.values(p.days)).flatMap(d=> parseRoutine(p.r[d][1]).map(e=>({e,n:e.sets})))).m, taken = Object.values(STATE.week).length;
     return {title:p.n, body:`<p>${p.w}</p>${Object.keys(p.r).map(k=> `<div class="card"><h3 style="font-size:calc(17px*var(--fs))">${p.r[k][0]}</h3><p class="mute small">${Object.keys(p.days).filter(d=> p.days[d] === k).map(d=> WEEKDAYS[d]).join(' and ')}</p>${p.r[k][1].split('\n').map(l=>{ const e = parseRoutine(l)[0]; return exLine(e); }).join('')}</div>`).join('')}
       <div class="card"><h3 style="font-size:calc(17px*var(--fs))">${p.solo ? 'Sets for each muscle' : 'Sets a week'}</h3>${MUSCLES.filter(m=> ms[m]).map(m=> kv(m,r1(ms[m]))).join('')}</div>
-      <div class="card"><p><b>Starting out:</b> pick a weight you could lift 2 or 3 more times than the plan asks. Learn each movement with light weights first. Thali tells you when to add more.</p><p style="margin-top:8px"><b>Stop</b> if you feel sharp pain, chest pain or dizziness. If you have a heart, joint or blood pressure problem, or you’re pregnant, ask your doctor before you start.</p></div>${p.solo ? '<p class="mute small" style="margin-top:10px">It’s added to your workouts, where you can edit it. Your weekly plan doesn’t change.</p>' : taken ? '<p class="mute small" style="margin-top:10px">This replaces your weekly plan. Your own workouts stay.</p>' : ''}`, foot:`<button class="btn main" data-act="planuse">${p.solo ? 'Add to my workouts' : 'Use this plan'}</button>`}; },
+      <div class="card"><p><b>Starting out:</b> pick a weight you could lift 2 or 3 more times than the plan asks. Learn each movement with light weights first. Thali tells you when to add more.</p><p style="margin-top:8px"><b>Stop</b> if you feel sharp pain, chest pain or dizziness. If you have a heart, joint or blood pressure problem, or you’re pregnant, ask your doctor before you start.</p></div>${p.solo ? '<p class="mute small" style="margin-top:10px">These are added to your workouts, where you can edit them and pick one on the day. Your weekly plan doesn’t change.</p>' : taken ? '<p class="mute small" style="margin-top:10px">This replaces your weekly plan. Your own workouts stay.</p>' : ''}`, foot:`<button class="btn main" data-act="planuse">${p.solo ? 'Add to my workouts' : 'Use this plan'}</button>`}; },
   routine(s){ const ex = parseRoutine(s.text);
     return {title:s.id ? 'Edit workout' : 'New workout', body:`<label class="f"><span>Name</span><input id="rtname" type="text" maxlength="60" value="${esc(s.name)}" placeholder="Back + Biceps"></label><label class="f"><span>Exercises, one on each line</span><textarea id="rttext" style="height:230px" placeholder="Pull-ups 3 sets&#10;Barbell row 3 x 6-10&#10;Treadmill 15 min">${esc(s.text)}</textarea></label><p class="mute" id="rtsum" style="margin-top:8px">${s.text.trim() ? planText(ex) : 'You can paste a list. Add reps like 3 x 8-12 if you want to aim for them.'}</p>${s.id ? `<button class="link" style="color:var(--chilli);margin-top:6px" data-act="rtdel">Delete this workout</button>` : ''}`, foot:`<button class="btn main" data-act="rtsave">Save</button>`}; },
   steps(){ const d = day(date), x = stepEnergy(date); return {title:'Steps', focus:'stepval', body:`<form id="f-steps"><label class="f"><span>Steps ${date === today() ? 'so far today' : 'that day'}</span><input id="stepval" name="v" type="number" inputmode="numeric" min="0" max="100000" value="${d.steps||''}"></label><button class="btn main wide" style="margin-top:16px">Save</button></form>
@@ -5727,7 +5729,7 @@ function updateBar(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['6.7',['Updates install by themselves every time, and bring you back to the same page']],
+  ['6.7',['Updates install by themselves every time, and bring you back to the same page','Sanju’s workout routine now has all three days']],
   ['6.6',['Sanju’s workout routine in Ready-made plans']],
   ['6.5',['Paste steps, weight, heart rate and active energy from Apple Health in one go']],
   ['6.4',['Beginner, moderate and advanced levels in most workout plans','All ready-made plans in one list you can scroll']],
