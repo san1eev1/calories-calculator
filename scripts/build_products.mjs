@@ -5,8 +5,9 @@
 //
 // The checks are offFood() in app.js, the same ones the app applies to a live barcode lookup.
 import fs from 'fs';
-const js = fs.readFileSync('app.js','utf8'), cut = (a,b)=> js.slice(js.indexOf(a),js.indexOf(b,js.indexOf(a)));
-const {offFood} = new Function(`${cut('const PACK_COLS','function packFood').replace(/\/\*[^*]*\*\/\s*$/,'')};return {offFood}`)();
+const health = fs.readFileSync('health.js','utf8'), js = fs.readFileSync('app.js','utf8'), cut = (a,b)=> js.slice(js.indexOf(a),js.indexOf(b,js.indexOf(a)));
+const {offFood} = new Function(`${health}
+${cut('const PACK_COLS','function packFood').replace(/\/\*[^*]*\*\/\s*$/,'')};return {offFood}`)();
 const raw = fs.readFileSync(process.argv[2],'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)), report = process.argv.includes('--report');
 const key = t=> t.toLowerCase().replace(/[^a-z0-9]/g,'');
 // Foreign products get tagged India when a traveller scans them. Keep Indian barcodes (890), brands that also have
@@ -26,6 +27,6 @@ for(const p of raw){
   kept++;
 }
 const items = [...best.values()].sort((a,b)=> b.rank-a.rank).map(v=> v.x), brands = [...new Set(items.map(x=> x.brand))];
-const rows = items.map(x=>{ const v = [...x.v]; while(v.length > 4 && !v[v.length-1]) v.pop(); return [x.code,x.name,brands.indexOf(x.brand),x.label,x.grams,x.diet,...v]; });
+const rows = items.map(x=>{ const v = [...x.v]; while(v.length > 4 && v[v.length-1] === null) v.pop(); return [x.code,x.name,brands.indexOf(x.brand),x.label,x.grams,x.diet,x.tags.join(),...v]; });   // null means the label doesn't say
 fs.writeFileSync('products.json',JSON.stringify({source:'Open Food Facts, https://world.openfoodfacts.org, Open Database License (ODbL) 1.0. Values per 100 g or 100 ml.',brands,rows}).replace(/\],\[/g,'],\n['));
 console.log(raw.length,'read;',kept,'passed;',rows.length,'after merging duplicates;',fs.statSync('products.json').size,'bytes'); console.log(why);

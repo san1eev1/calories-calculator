@@ -16,6 +16,7 @@ const ICON = {
   search: svg('<circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.7-4.7"/>'),
   scan: svg('<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M12 8.5v7M16 8.5v7"/>'),
   dumb: svg('<path d="M3 12h1.6M19.4 12H21M7 7.2v9.6M4.8 9.2v5.6M17 7.2v9.6M19.2 9.2v5.6M7 12h10"/>',2.1), more: svg('<circle cx="5" cy="12" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="19" cy="12" r=".6"/>',3),
+  heart: svg('<path d="M12 19.5S4.5 15 4.5 9.6A4 4 0 0 1 12 7.7a4 4 0 0 1 7.5 1.9c0 5.4-7.5 9.9-7.5 9.9Z"/><path d="M4.8 11.8h4l1.4-2.4 2.3 4.6 1.4-2.2h5.3"/>',1.7),
   star: svg('<path d="m12 4 2.5 5.1 5.6.8-4.1 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.8Z"/>',1.7), lock: svg('<rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',1.8), unlock: svg('<rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 6.8-1.2"/>',1.8),
   bin: svg('<path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7M10.3 10.5v5M13.7 10.5v5"/>',1.7), cam: svg('<path d="M4 8.5h3.2L8.7 6h6.6l1.5 2.5H20V18H4Z"/><circle cx="12" cy="13" r="3.2"/>'),
   check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>',2.4), edit: svg('<path d="M4 20h3.6L19 8.6 15.4 5 4 16.4V20Z"/>'),
@@ -54,6 +55,7 @@ const TARGETS = [['calorieGoal','Calories',800,8000,1],['proteinGoal','Protein (
 const LOCKABLE = TARGETS.map(t=> t[0]), ENERGY = LOCKABLE.slice(0,4);
 const TEXT_GOALS = ['unit','theme','accent','addBurn'];
 
+/*__HEALTH__*/
 /* ---------- Food database ---------- */
 const REGIONS = FOOD_DB.regions, KINDS = FOOD_DB.kinds;
 const FOODS = FOOD_DB.rows.map(r=>{ const f = {}; FOOD_DB.cols.forEach((c,i)=> f[c] = r[i]); f.region = REGIONS[f.region]; f.kind = KINDS[f.kind]; return f; });
@@ -82,8 +84,8 @@ function offFood(p){
   else if(P+C+F > 103) bad = 'the numbers add up to more than the food weighs'; else if(!fits(kcal)) bad = 'the calories don’t match the protein, carbs and fat';
   else if(!kcal && !/water|\bsalt\b|\bsoda\b|diet|zero|sweetener|stevia|\btea\b|coffee/.test(tags)) bad = 'the label isn’t complete';
   else { const rule = PLAUSIBLE.find(x=> x[0].test(tags)); if(rule && (kcal < rule[1] || kcal > rule[2])) bad = 'the calories look wrong for this kind of food'; }
-  const sug = get('sugars'), sat = get('saturated-fat'), na = get('sodium') !== null ? get('sodium') : get('salt') !== null ? get('salt')/2.5 : null, mg = (k,max)=>{ const v = get(k); return v !== null && v*1000 <= max ? v*1000 : 0; };
-  const add = get('added-sugars'), v = [kcal,P,C,F,sat !== null && sat <= F+.6 ? sat : 0,fib !== null && fib <= C+30 ? fib : 0,sug !== null && sug <= C+1 ? sug : 0,add !== null && sug !== null && add <= sug+1 ? add : 0,na !== null && na*1000 <= 40000 && (na < 6 || /salt|masala|pickle|sauce|seasoning/.test(tags)) ? na*1000 : 0,mg('calcium',3000),mg('iron',100),mg('potassium',5000),mg('cholesterol',1500)].map(x=> x === null ? 0 : x >= 100 ? Math.round(x) : Math.round(x*10)/10);
+  const sug = get('sugars'), sat = get('saturated-fat'), na = get('sodium') !== null ? get('sodium') : get('salt') !== null ? get('salt')/2.5 : null, mg = (k,max)=>{ const v = get(k); return v !== null && v*1000 <= max ? v*1000 : null; };
+  const add = get('added-sugars'), v = [kcal,P,C,F,sat !== null && sat <= F+.6 ? sat : null,fib !== null && fib <= C+30 ? fib : null,sug !== null && sug <= C+1 ? sug : null,add !== null && (sug === null || add <= sug+1) && add <= C+1 ? add : null,na !== null && na*1000 <= 40000 && (na < 6 || /salt|masala|pickle|sauce|seasoning/.test(tags)) ? na*1000 : null,mg('calcium',3000),mg('iron',100),mg('potassium',5000),mg('cholesterol',1500)].map(x=> x === null ? null : x >= 100 ? Math.round(x) : Math.round(x*10)/10);
   const sizeOf = t=>{ const m = /([\d.]+)\s*(kg|gms?|gm|g|ml|l|ltr|litres?)\b/i.exec(String(t||'')); return m ? parseFloat(m[1])*(/^(kg|l)/i.test(m[2]) ? 1000 : 1) : 0; };
   const ml = /\d\s*(ml|l|ltr|litres?)\b/i.test(p.serving_size||p.quantity||''), sv = parseFloat(p.serving_quantity)||sizeOf(p.serving_size), pack = sizeOf(p.quantity), u = ml ? 'ml' : 'g';
   let grams = 100, label = '100 g';
@@ -91,16 +93,16 @@ function offFood(p){
   else if(pack >= 5 && pack <= 60){ grams = pack; label = `1 pack (${Math.round(pack)} ${u})`; }
   const an = String(p.ingredients_analysis_tags||''), lab = String(p.labels_tags||''), ing = String(p.ingredients_text||'').toLowerCase();
   const diet = /en:non-vegetarian/.test(an) ? /chicken|fish|mutton|meat|prawn|gelatin|beef|pork/.test(ing+tags) ? 'n' : /egg/.test(ing) ? 'e' : 'n' : /en:vegetarian|en:vegan/.test(an+lab) ? 'v' : '';
-  return {code:String(p.code||'').replace(/\D/g,''),name,brand,label:label.slice(0,30),grams,diet,v,bad};
+  return {code:String(p.code||'').replace(/\D/g,''),name,brand,label:label.slice(0,30),grams,diet,v,bad,tags:[...new Set(nameTags(name+' '+brand).concat(ing.length > 12 ? nameTags(ing).filter(t=> !['sweetdrink','spicy','lactose','tea'].includes(t)) : []))]};
 }
 /* One serving of a packaged food, in the shape every other food has. */
-function packFood(x){ const f = {id:x.code,name:x.name,brand:x.brand,servingLabel:x.label,servingGrams:x.grams,diet:x.diet}; NUTRIENT_KEYS.forEach(k=> f[k] = 0); PACK_COLS.forEach((k,i)=> f[k] = x.v[i]*x.grams/100); return f; }
+function packFood(x){ const f = {id:x.code,name:x.name,brand:x.brand,servingLabel:x.label,servingGrams:x.grams,diet:x.diet}; NUTRIENT_KEYS.forEach(k=> f[k] = 0); PACK_COLS.forEach((k,i)=> f[k] = (x.v[i]||0)*x.grams/100); f.tags = x.tags||[]; f.miss = PACK_COLS.slice(4,9).filter((k,i)=> x.v[i+4] == null); return f; }
 const PACKS = new Map();
 async function loadPacks(){
   try{ const d = await (await fetch('products.json')).json();
     // In slices, so that indexing thousands of names never holds up a tap.
     for(let i = 0; i < d.rows.length; i += 250){
-      d.rows.slice(i,i+250).forEach(a=>{ const x = {code:a[0],name:a[1],brand:d.brands[a[2]]||'',label:a[3],grams:a[4],diet:a[5],v:PACK_COLS.map((_,n)=> a[6+n]||0)}; x.ix = indexOf(x.name,x.brand); PACKS.set(x.code,x); });
+      d.rows.slice(i,i+250).forEach(a=>{ const x = {code:a[0],name:a[1],brand:d.brands[a[2]]||'',label:a[3],grams:a[4],diet:a[5],tags:a[6] ? a[6].split(',') : [],v:PACK_COLS.map((_,n)=> a[7+n] == null ? null : a[7+n])}; x.ix = indexOf(x.name,x.brand); PACKS.set(x.code,x); });
       await new Promise(ok=> setTimeout(ok,0));
     }
     const q = document.getElementById('q'); if(q && (!sheet && view === 'foods' || sheet && sheet.type === 'add')){ q.placeholder = searchHint(); if(q.value) $res().innerHTML = results(filterNow(),!!sheet && !sheet.link); }
@@ -122,7 +124,7 @@ const defaultMealSlots = ()=> [['meal-1','Breakfast'],['meal-2','Lunch'],['meal-
 const defaultProfile = ()=>({name:'',sex:null,age:null,heightCm:null,heightUnit:'cm',activityLevel:'moderate',goalType:'maintain',weeklyRateKg:0.5});
 const clamp = (v,a,b)=> Math.max(a, Math.min(b, v));
 const defaultState = ()=>({goals:{...DEFAULT_GOALS},profile:defaultProfile(),diary:{},weightLog:[],customFoods:[],customMeals:[],barcodeMap:{},mealSlots:defaultMealSlots(),seen:{},
-  routines:[],week:{},metrics:[],fast:null,fasts:[],packs:[],favs:[],locks:[]});
+  routines:[],week:{},metrics:[],fast:null,fasts:[],packs:[],favs:[],locks:[],conds:[],condText:[],condNo:[],tests:[],noLift:''});
 /* A routine is typed or pasted as plain lines: "1. Bench press 3 sets", "Plank 3x", "Treadmill 20 min". */
 function parseRoutine(text){
   return String(text).split('\n').map(l=> l.replace(/^\s*(?:\d+\s*[.)]|[-*•])\s*/,'').trim()).filter(Boolean).slice(0,40).map(l=>{
@@ -181,9 +183,13 @@ function sanitize(p){
   if(Array.isArray(p.customFoods)) s.customFoods = p.customFoods.filter(f=> isObj(f) && typeof f.id === 'string').map(f=>{
     const o = {id:f.id,name:String(f.name||'Food'),servingLabel:String(f.servingLabel||'1 serving'),servingGrams:finite(f.servingGrams) && f.servingGrams > 0 ? f.servingGrams : 100};
     NUTRIENT_KEYS.forEach(k=> o[k] = finite(f[k]) ? f[k] : 0); o.diet = ['v','e','n'].includes(f.diet) ? f.diet : ''; o.ai = f.ai === true; if(f.gone === true) o.gone = true; if(f.plan === true) o.plan = true; if(f.photo === true) o.photo = true; if(typeof f.url === 'string' && /^https:\/\/[^\s"'<>]{3,1000}$/.test(f.url)) o.url = f.url; if(typeof f.site === 'string') o.site = f.site.slice(0,80); return o; });
+  const known = a=> Array.isArray(a) ? CONDITIONS.map(c=> c[0]).filter(c=> a.includes(c)) : []; s.conds = known(p.conds); s.condNo = known(p.condNo);
+  if(Array.isArray(p.condText)) s.condText = p.condText.filter(c=> typeof c === 'string' && c.trim()).slice(0,10).map(c=> c.slice(0,80));
+  if(typeof p.noLift === 'string' && DATE_RE.test(p.noLift)) s.noLift = p.noLift;
+  if(Array.isArray(p.tests)) s.tests = p.tests.filter(t=> isObj(t) && (t.k === 'x' || own(TEST,t.k)) && finite(t.v) && DATE_RE.test(t.date)).map(t=>({id:/^\w{1,20}$/.test(t.id) ? t.id : Math.random().toString(36).slice(2,10),k:t.k,name:t.k === 'x' ? String(t.name||'Test').slice(0,60) : TEST[t.k].n,v:t.v,v2:finite(t.v2) ? t.v2 : null,unit:String(t.unit||'').slice(0,20),lo:finite(t.lo) ? t.lo : null,hi:finite(t.hi) ? t.hi : null,date:t.date,due:typeof t.due === 'string' && DATE_RE.test(t.due) ? t.due : ''}));
   if(Array.isArray(p.favs)) s.favs = p.favs.map(cleanRef).filter(Boolean);
   if(Array.isArray(p.locks)) s.locks = LOCKABLE.filter(k=> p.locks.includes(k));
-  if(Array.isArray(p.packs)) s.packs = p.packs.filter(f=> isObj(f) && /^\d{4,20}$/.test(f.id)).map(f=>{ const o = {id:f.id,name:String(f.name||'Packet').slice(0,80),brand:String(f.brand||'').slice(0,40),servingLabel:String(f.servingLabel||'100 g').slice(0,30),servingGrams:finite(f.servingGrams) && f.servingGrams > 0 ? f.servingGrams : 100,diet:['v','e','n'].includes(f.diet) ? f.diet : ''}; NUTRIENT_KEYS.forEach(k=> o[k] = finite(f[k]) ? f[k] : 0); return o; });
+  if(Array.isArray(p.packs)) s.packs = p.packs.filter(f=> isObj(f) && /^\d{4,20}$/.test(f.id)).map(f=>{ const o = {id:f.id,name:String(f.name||'Packet').slice(0,80),brand:String(f.brand||'').slice(0,40),servingLabel:String(f.servingLabel||'100 g').slice(0,30),servingGrams:finite(f.servingGrams) && f.servingGrams > 0 ? f.servingGrams : 100,diet:['v','e','n'].includes(f.diet) ? f.diet : ''}; NUTRIENT_KEYS.forEach(k=> o[k] = finite(f[k]) ? f[k] : 0); if(Array.isArray(f.tags)) o.tags = f.tags.filter(t=> own(NAME_TAGS,t) || t === 'oats'); if(Array.isArray(f.miss)) o.miss = f.miss.filter(k=> PACK_COLS.includes(k)); return o; });
   if(Array.isArray(p.customMeals)) s.customMeals = p.customMeals.filter(m=> isObj(m) && typeof m.id === 'string').map(m=>({id:m.id,name:String(m.name||'Recipe'),serves:finite(m.serves) && m.serves > 0 ? m.serves : 1,items:cleanItems(m.items).filter(i=> i.ref.type !== 'meal'),...(m.gone === true ? {gone:true} : {}),...(typeof m.split === 'boolean' ? {split:m.split} : {})})).map(m=>({...m,items:m.items.map(({ref,qty})=>({ref,qty}))}));
   if(isObj(p.barcodeMap)) Object.keys(p.barcodeMap).forEach(c=>{ const r = cleanRef(p.barcodeMap[c]); if(r && /^\w{4,40}$/.test(c) && c !== '__proto__') s.barcodeMap[c] = r; });
   const slots = Array.isArray(p.mealSlots) ? p.mealSlots.filter(m=> isObj(m) && /^[\w-]{1,40}$/.test(m.id) && m.id !== '__proto__').map(m=>({id:m.id,name:String(m.name||'Meal'),emoji:String(m.emoji||'')})) : [];
@@ -265,7 +271,7 @@ function resolve(ref){
   let n = zero(), g = 0; const diets = [];
   m.items.forEach(it=>{ const b = resolve(it.ref); if(b){ n = plus(n, scale(b.n,it.qty)); g += b.grams*it.qty; diets.push(b.diet); } });
   const k = 1/(m.serves||1);
-  return {ref,name:m.name,label:'1 serving',grams:g*k,n:scale(n,k),diet:diets.includes('n') ? 'n' : diets.includes('') ? '' : diets.includes('e') ? 'e' : diets.length ? 'v' : '',sub:m.items.length > 1 ? `${m.items.length} foods` : 'My meal',kind:'My meals',src:'c'};
+  return {ref,name:m.name,label:'1 serving',grams:g*k,n:scale(n,k),diet:diets.includes('n') ? 'n' : diets.includes('') ? '' : diets.includes('e') ? 'e' : diets.length ? 'v' : '',sub:m.items.length > 1 ? `${m.items.length} foods` : 'My meal',kind:'My meals',src:'c',parts:m.items.map(it=> resolve(it.ref)).filter(Boolean)};
 }
 const entryN = e=>{ const b = resolve(e.ref); return b ? scale(b.n,e.qty) : zero(); };
 function day(k){
@@ -372,6 +378,48 @@ function forecastText(f){
   return f.how === 'trend' ? `At your pace over the last month (${r1(showW(f.week))} ${wUnit()} a week), you'll reach ${g} around ${longDay(f.date)}.` : `If you keep to your calorie target, you'll reach ${g} around ${longDay(f.date)}.`;
 }
 
+/* ---------- Food check ---------- */
+const FRUITY = /banana|\bapple|mango|orange|guava|papaya|grape|berry|berries|melon|pomegranate|\bdates?\b|chikoo|litchi|pear\b|kiwi|\bfig/i;
+function tagsOf(b){
+  if(b.parts) return [...new Set(b.parts.flatMap(tagsOf))];
+  if(b.ref && b.ref.type === 'pack' && b.n.tags) return b.n.tags;
+  const named = nameTags(b.name); return b.src === 'r' ? [...new Set((b.n.tags ? b.n.tags.split(',') : []).concat(named.filter(t=> ['spicy','sweetdrink','alcohol','beer','tea','chocolate'].includes(t))))] : named;
+}
+/* Zeros on a label or a hand-typed food often mean "not given", so they can't be used to call it good. */
+function missOf(b){
+  if(b.parts) return [...new Set(b.parts.flatMap(missOf))]; const n = b.n; if('rme'.includes(b.src)) return [];
+  if(b.ref && b.ref.type === 'pack' && n.miss) return n.miss;
+  return [n.sodium ? '' : 'sodium',n.satFat || n.fat <= 3 ? '' : 'satFat',n.fiber || n.carbs <= 10 ? '' : 'fiber',n.sugar || n.carbs <= 10 ? '' : 'sugar',n.addedSugar || n.carbs <= 10 ? '' : 'addedSugar'].filter(Boolean);
+}
+const factsOf = (b,q)=>({name:b.name,grams:b.grams*q,n:scale(b.n,q),tags:tagsOf(b),miss:missOf(b),dish:b.src === 'r' || !!b.parts,whole:b.src === 'm',fruit:b.kind === 'Fruits' || !b.parts && FRUITY.test(b.name) && !/juice|shake|chips|jam|bar\b|squash|drink/i.test(b.name)});
+const fit = (b,q,today_)=> STATE.conds.length && b && q > 0 ? checkFood(factsOf(b,q),STATE.conds,today_,STATE.goals) : null;
+const badge = v=> v && ['watch','limit','avoid'].includes(v.level) ? `<em class="tag ${VERDICT[v.level][1]}">${v.level === 'watch' ? 'Watch' : VERDICT[v.level][0]}</em>` : '';
+/* Similar foods that pass every rule: same kind first, then a kind that can stand in for it. */
+const EVERYDAY = /roasted chana|makhana|sprout|sundal|chaas|coconut water|^apple$|^orange$|^banana$|papaya|^curd|^idli$|idli sambar|dhokla|chilla|cheela|^roti|bajra roti|jowar roti|ragi roti|^dal |dal tadka|dalia|oat|poha|upma|salad|kachumber|^tea, black|^coffee, black|green tea|grilled|boiled|rajma|chana masala|sambar$|tandoori|bhindi|lauki|palak|khichdi|jeera rice|brown/i;
+const STAND_IN = {Sweets:['Fruits','Snacks'],Snacks:['Fruits','Nuts & seeds'],Drinks:[],Meals:['Breakfast','Dals','Rice'],Packaged:['Snacks','Fruits','Nuts & seeds'],Breads:['Rice'],Rice:['Breads'],Sides:['Sides'],'Oils & fats':['Oils & fats'],'Meat, fish & egg':['Dals'],'Dairy & eggs':['Drinks','Dairy & eggs']};
+function swaps(b,q){
+  const bad = tagsOf(b), sort = bad.includes('sweetdrink') || bad.includes('alcohol') ? 'Drinks' : b.kind, v0 = fit(b,q), kinds = [sort].concat(STAND_IN[sort]||['Dals','Vegetables']), kcal = b.n.kcal*q, mine = foldAll(b.name.replace(/masala|curry|butter|fried|sweet|plain|cooked|raw/gi,' '));
+  const out = []; FOODS.forEach(f=>{
+    const at = kinds.indexOf(f.kind); if(at < 0 || f.src === 'l' || f.name === b.name || f.region === 'Packaged' || /\braw\b|flour|powder|dry\b|supplement/i.test(f.name) && !['Fruits','Nuts & seeds'].includes(f.kind) || f.kind === 'Fruits' && f.src === 'm') return;
+    if(b.diet === 'v' && f.diet !== 'v' || b.diet === 'e' && f.diet === 'n') return;
+    const oily = ['Oils & fats','Nuts & seeds'].includes(f.kind); if(f.satFat >= 4 || f.addedSugar >= 5 || f.sodium > 700 || !oily && f.kcal > 60 && f.fat*9 > f.kcal*(f.kind === 'Meat, fish & egg' ? .65 : .5)) return;   // a swap should be a decent food for anyone
+    const c = resolve({type:'db',id:f.id}), v = fit(c,1); if(LEVELS[v.level] > LEVELS.ask || v.level === 'okay' || v.reasons.some(z=> z.level === 'unknown' && !z.react)) return;
+    if(f.kind === 'Drinks' !== (sort === 'Drinks') && sort === 'Drinks') return; const k = Math.max(20,f.kcal), ratio = Math.abs(Math.log(k/Math.max(20,kcal)));
+    let p = 6-at*(sort === 'Sweets' || sort === 'Snacks' || sort === 'Packaged' ? .4 : 2.2)-ratio*(sort === 'Drinks' || sort === 'Sweets' ? .5 : 1.4)+Math.min(1.5,(f.fiber*2+f.protein)/k*12)+(f.region === b.sub ? .8 : 0)+(['Pan-India','Everyday drinks & basics','North India','South India'].includes(f.region) ? .7 : 0)+v.plus.length*.5; if(EVERYDAY.test(f.name)) p += 2.2; if(/avocado|kale|quinoa/i.test(f.name)) p -= 2; p -= Math.max(0,Math.log((b.n.protein*q+3)/(f.protein+3)))*(sort === 'Sweets' || sort === 'Drinks' ? 0 : 1.2); if(sort === 'Drinks' && f.kcal < 60) p += 2.5; if(mine.some(w=> w.length > 3 && f.ix.name.includes(w))) p += 3.2; if(f.kind === 'Breads' && bad.includes('gluten') && at === 0) p += .4;
+    out.push({b:c,p}); });
+  const top = [], heads = new Set(); out.sort((a,c)=> c.p-a.p).forEach(o=>{ const h = foldAll(o.b.name)[0]; if(top.length < 3 && !heads.has(h)){ heads.add(h); top.push(o.b); } });
+  const worst = v0.reasons.find(z=> /(sodium|saturated fat|added sugar)/.test(z.text)), key = worst && (/sodium/.test(worst.text) ? 'sodium' : /saturated/.test(worst.text) ? 'satFat' : 'addedSugar');
+  return top.map(c=>{ const bits = []; if(key){ const had = key === 'addedSugar' ? Math.max(b.n.addedSugar,b.n.sugar*(missOf(b).includes('addedSugar') ? 1 : 0))*q : b.n[key]*q, has = c.n[key]; if(had > has*1.3+1) bits.push(`${key === 'addedSugar' ? 'added sugar' : key === 'satFat' ? 'saturated fat' : 'sodium'} ${round1(has)} ${key === 'sodium' ? 'mg' : 'g'}, not ${round1(had)}`); } if(c.n.fiber > b.n.fiber*q+1.5) bits.push(`${round1(c.n.fiber)} g fibre`); if(c.n.protein > b.n.protein*q+3) bits.push(`${Math.round(c.n.protein)} g protein`); return {b:c,why:bits.slice(0,2).join(', ') || 'passes your food rules'}; });
+}
+const srcLink = k=> SOURCES[k][1] ? ` <a href="${SOURCES[k][1]}" target="_blank" rel="noopener">Source</a>` : '';
+function fitHtml(b,q,s){
+  const eaten = totals(date); if(s && s.edit){ const e = entryN(s.edit.e); NUTRIENT_KEYS.forEach(k=> eaten[k] = Math.max(0,eaten[k]-e[k])); }
+  const v = fit(b,q,eaten); if(!v) return ''; const bad = LEVELS[v.level] >= LEVELS.limit, alt = bad && !(s && s.pickFor) ? swaps(b,q) : [], g = v.reasons.find(z=> z.c && GUIDES[GUIDE_FOR[z.c]||z.c]);
+  return `<div class="card fit ${VERDICT[v.level][1]}"><h3>${VERDICT[v.level][0]}<span> for you</span></h3>${v.reasons.slice(0,4).map(z=> `<p>${z.c ? `<b>${esc(COND[z.c][1])}:</b> ` : ''}${esc(z.text)}${srcLink(z.s)}</p>`).join('')}${!v.reasons.length ? '<p>Nothing in it goes against your food rules at this amount.</p>' : ''}${v.plus.length ? `<p>In its favour: ${v.plus.join(', ')}.</p>` : ''}
+    ${alt.length ? `<h4>Try instead</h4>${alt.map(a=> `<button class="alt" data-act="swap" data-id="${esc(a.b.ref.id)}">${mark(a.b.diet)}<span class="t"><b>${esc(a.b.name)}</b><i>${esc(a.why)}</i></span><span class="kc num">${nf(a.b.n.kcal)}</span></button>`).join('')}` : ''}
+    ${STATE.condText.length ? `<p class="mute small">This doesn’t cover ${esc(STATE.condText.join(', '))}. Ask your doctor about that.</p>` : ''}${g ? `<button class="link" data-act="guide" data-k="${GUIDE_FOR[g.c]||g.c}">What to eat with this condition</button>` : ''}</div>`;
+}
+
 /* ---------- Search ----------
    Indian food names have no fixed spelling in English, so both sides are folded to a rough
    phonetic form: "bhindi/bindi", "chhole/chole/choley", "daal/dal", "puri/poori" all meet. */
@@ -426,7 +474,7 @@ function find(f){
   const out = p=> p.b || resolve(p.x ? {type:'pack',id:p.x.code} : {type:'db',id:p.f.id});
   if(!q.length) return pool.filter(p=> f.region || f.kind || (p.x ? false : p.f ? p.f.region !== RAW : true)).slice(0,1500).map(out);
   const loved = new Set(STATE.favs.map(x=> x.type+x.id));
-  const run = fz=> pool.map(p=>{ let s = score(p.ix,q,plain,fz); if(s > 0){ if(p.b) s += 3; if(p.x) s -= .3; if(loved.has(p.b ? p.b.ref.type+p.b.ref.id : p.x ? 'pack'+p.x.code : 'db'+p.f.id)) s += 3; if(p.f && p.f.region === 'Pan-India') s += .6; if(p.f && !wantRaw && p.f.region === RAW) s -= .8; } return {p,s}; }).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s);
+  const run = fz=> pool.map(p=>{ let s = score(p.ix,q,plain,fz); if(s > 0){ if(p.b) s += 3; if(p.x) s -= 1.4; if(loved.has(p.b ? p.b.ref.type+p.b.ref.id : p.x ? 'pack'+p.x.code : 'db'+p.f.id)) s += 3; if(p.f && p.f.region === 'Pan-India') s += .6; if(p.f && !wantRaw && p.f.region === RAW) s -= .8; } return {p,s}; }).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s);
   let hits = run(false); if(hits.length < 3) { const had = new Set(hits.map(h=> h.p)); hits = hits.concat(run(true).filter(x=> !had.has(x.p))); }
   return hits.map(x=> out(x.p));
 }
@@ -449,20 +497,21 @@ function toast(msg, undo){
 }
 
 /* ---------- Frame ---------- */
-const TABS = [['workout','Workout','dumb'],['trends','Trends','trends'],['today','Today','today'],['foods','Foods','foods'],['me','Me','me']];
+const TABS = [['workout','Workout','dumb'],['trends','Trends','trends'],['today','Today','today'],['foods','Foods','foods'],['health','Health','heart']];
 function renderTabs(){
   const cur = view === 'nutrients' ? 'today' : view;
-  $('tabs').innerHTML = TABS.map(([id,label,ic])=> `<button data-act="go" data-v="${id}" class="${id === 'today' ? 'mid' : ''}" ${cur === id ? 'aria-current="page"' : ''}><span class="i">${ICON[ic]}</span>${label}</button>`).join('');
+  $('tabs').innerHTML = TABS.map(([id,label,ic])=> `<button data-act="go" data-v="${id}" class="${id === 'today' ? 'mid' : ''}" ${cur === id ? 'aria-current="page"' : ''}><span class="i">${ICON[ic]}</span>${label}${id === 'health' && dueTests().length ? '<em class="dot" aria-label="retest due"></em>' : ''}</button>`).join('');
 }
 function render(enter){
   const el = $('view');
-  el.innerHTML = {today:viewToday,foods:viewFoods,trends:viewTrends,me:viewMe,nutrients:viewNutrients,workout:viewWorkout}[view]();
+  el.innerHTML = {today:viewToday,foods:viewFoods,trends:viewTrends,me:viewMe,health:viewHealth,nutrients:viewNutrients,workout:viewWorkout}[view]();
   el.classList.toggle('enter', !!enter);
   if(enter) window.scrollTo(0,0);
   renderTabs();
 }
 const go = v=>{ view = v; chartPick = null; render(true); };
-const barHtml = (title,sub,right='',left='')=> `<div class="bar">${left}<h1>${title}${sub ? `<span class="sub">${sub}</span>` : ''}</h1>${right}</div>`;
+const faceBtn = ()=> `<button class="face on me" data-act="go" data-v="me" ${view === 'me' ? 'aria-current="page"' : ''} aria-label="${esc(nameOf(here()))}: profile and settings">${STATE.profile.name.trim() ? esc(STATE.profile.name.trim().charAt(0).toUpperCase()) : ICON.me}</button>`;
+const barHtml = (title,sub,right='',left='')=> `<div class="bar">${left||faceBtn()}<h1>${title}${sub ? `<span class="sub">${sub}</span>` : ''}</h1>${right}</div>`;
 const calIcon = svg('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>');
 const dateBar = (title,sub)=> barHtml(title || dayName(date), sub || (title ? dayName(date) : longDate(date)),
   `<button class="round" data-act="cal" aria-label="Open calendar">${calIcon}</button><button class="round" data-act="day" data-n="-1" aria-label="Previous day">${ICON.left}</button><button class="round" data-act="day" data-n="1" aria-label="Next day">${ICON.right}</button>`,
@@ -523,7 +572,7 @@ function moreCard(){
 }
 function viewToday(){
   const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), f = forecast(), sp = spent(date);
-  return dateBar('', date === today() && name ? `Namaste, ${esc(name)} · ${midDate(date)}` : '') + installNote() + burnNote() + thali(t)
+  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + thali(t)
   + `<div class="macros">${MACROS.map(([k,l,gk])=> `<div style="--c:var(--${k})"><b>${l}</b><span class="num">${nf(t[k])} / ${nf(g[gk])} g</span></div>`).join('')}</div>
   ${f && f.date && date === today() ? `<button class="goalline" data-act="go" data-v="trends">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}
   ${sp ? `<button class="goalline" data-act="energy">Your body uses about <b class="num">${nf(sp.total)} kcal</b> ${date === today() ? 'today' : 'this day'}</button>` : ''}
@@ -557,10 +606,12 @@ function sessionCard(s){
       ${e.sets > 1 ? `<div class="sets">${e.done.map((d,j)=> `<button class="${d ? 'on' : ''}" data-act="set" data-i="${i}" data-j="${j}" ${pressed(d)} aria-label="Set ${j+1}">${d ? ICON.check : j+1}</button>`).join('')}</div>` : ''}</div>`; }).join('')}</div></section>
     <div class="btns" style="margin-top:12px"><button class="btn" style="background:var(--card)" data-act="sreset" ${done ? '' : 'disabled'}>Reset ${date === today() ? 'today' : 'workout'}</button><button class="btn" style="background:var(--card)" data-act="schange">Change workout</button></div>`;
 }
+const allCardio = ex=> ex.every(e=> e.kind === 'cardio');
+const liftNote = ()=> STATE.noLift ? `<div class="note stop"><p><b>No lifting until cleared.</b> On since ${shortDate(STATE.noLift)}. Lifting is switched off here. Log walking or other activity if your doctor has said that’s fine.</p></div>` : '';
 function viewWorkout(){
   const s = day(date).session, p = planned(date), rt = routine(p), order = rt ? [rt].concat(STATE.routines.filter(x=> x !== rt)) : STATE.routines;
-  const pick = `<section class="card meal"><div class="head"><h2>${rt ? `${esc(rt.name)} is planned` : p === 'rest' ? 'Rest day' : 'Choose a workout'}</h2></div>${order.map(x=> `<div class="row"><button data-act="routine" data-id="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><i>${planText(x.ex)}</i></span></button><button class="btn ${x === rt || !rt ? 'main' : ''}" style="min-height:42px;padding:0 16px;margin-right:14px" data-act="sstart" data-id="${esc(x.id)}">Start</button></div>`).join('') || '<div class="row"><span class="main mute">Add your exercises once, then tick off each set as you train.</span></div><button class="btn main" style="margin:4px 16px 16px;width:calc(100% - 32px)" data-act="routine">Create a workout</button>'}</section>`;
-  return dateBar('Workout',longDate(date)) + weekStrip() + (s ? sessionCard(s) : pick)
+  const pick = `<section class="card meal"><div class="head"><h2>${rt ? `${esc(rt.name)} is planned` : p === 'rest' ? 'Rest day' : 'Choose a workout'}</h2></div>${order.map(x=> `<div class="row"><button data-act="routine" data-id="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><i>${planText(x.ex)}</i></span></button><button class="btn ${x === rt || !rt ? 'main' : ''}" style="min-height:42px;padding:0 16px;margin-right:14px" data-act="sstart" data-id="${esc(x.id)}" ${STATE.noLift && !allCardio(x.ex) ? 'disabled' : ''}>Start</button></div>`).join('') || '<div class="row"><span class="main mute">Add your exercises once, then tick off each set as you train.</span></div><button class="btn main" style="margin:4px 16px 16px;width:calc(100% - 32px)" data-act="routine">Create a workout</button>'}</section>`;
+  return dateBar('Workout',longDate(date)) + weekStrip() + liftNote() + (s ? sessionCard(s) : pick)
   + `<button class="btn wide" style="margin-top:12px;background:var(--card)" data-act="workout">${ICON.plus} Log another activity</button>
   <h2 class="title">Your workouts</h2><div class="list" style="margin-top:6px">${STATE.routines.map(x=> `<div class="row"><button data-act="routine" data-id="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><i>${planText(x.ex)}</i></span><span class="mute">${ICON.edit}</span></button></div>`).join('')}<button class="btn" data-act="routine">New workout</button></div>
   <h2 class="title">Weekly plan</h2><div class="card" style="margin-top:6px;padding:4px 16px">${[1,2,3,4,5,6,0].map(i=> `<label class="kv" style="align-items:center;padding:5px 0"><span>${WEEKDAYS[i]}</span><select class="chip" data-week="${i}" aria-label="${WEEKDAYS[i]}"><option value="">Not planned</option><option value="rest" ${STATE.week[i] === 'rest' ? 'selected' : ''}>Rest</option>${STATE.routines.map(x=> `<option value="${esc(x.id)}" ${STATE.week[i] === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`).join('')}</div>
@@ -571,24 +622,41 @@ function installNote(){
   if(STATE.seen.install || standalone() || !/iPhone|iPad/.test(navigator.userAgent) || !/^https/.test(location.protocol) || window.Capacitor) return '';
   return `<div class="note"><p><b>Install Thali before you start.</b> In Safari, tap Share, then Add to Home Screen. The installed app keeps its own diary, separate from this tab.</p><button class="round" data-act="seen" data-k="install" aria-label="Dismiss">${ICON.x}</button></div>`;
 }
-const barRow = (label,val,goal,unit,limit)=>{
-  const p = goal ? val/goal : 0;
-  return `<div class="nut"><div><span>${label}</span><span class="num">${fmt(val)}${goal ? ` ${limit ? 'of max' : '/'} ${fmt(goal)}` : ''} ${unit}</span></div>${goal ? `<div class="track"><i class="${limit && p > 1 ? 'over' : ''}" style="width:${clamp(p,0,1)*100}%"></i></div>` : ''}</div>`;
+/* Your own target where you can set one, otherwise the recommended amount for your sex. */
+const rdaOf = k=>{ const n = NUTRIENTS[k]; return n && n.rda ? n.rda[STATE.profile.sex === 'female' ? 1 : 0] : null; };
+const goalOf = (k,gk)=> gk && own(STATE.goals,gk) ? STATE.goals[gk] : rdaOf(k) || gk && FIXED_TARGETS[gk] || null;
+const ulOf = k=>{ const n = NUTRIENTS[k]; return n && n.ul ? n.ul51 && STATE.profile.age > 50 ? n.ul51 : n.ul : null; };
+const daysShown = ()=> nutDays > 1 ? Array.from({length:nutDays},(_,i)=> addDays(today(),-1-i)).filter(logged) : [date];
+/* Some upper limits count only supplements, so those are compared with supplements alone. */
+const fromPills = k=>{ const ks = daysShown(); return ks.length ? ks.reduce((n,d)=> n+(STATE.diary[d] ? STATE.mealSlots.reduce((m,s)=> m+(STATE.diary[d][s.id]||[]).reduce((x,e)=>{ const b = resolve(e.ref); return x+(b && (b.kind === 'Supplements' || /supplement|tablet|capsule|sachet|multivitamin|softgel|\bIU\b/i.test(b.name)) ? (b.n[k]||0)*e.qty : 0); },0),0) : 0),0)/ks.length : 0; };
+const overUl = (k,val)=>{ const ul = ulOf(k); return !!ul && (NUTRIENTS[k].only ? fromPills(k) : val) >= ul; };
+const barRow = (label,val,goal,unit,limit,k)=>{
+  const p = goal ? val/goal : 0, red = limit ? p > 1 : k ? overUl(k,val) : false, tag = k && NUTRIENTS[k] ? `button data-act="nut" data-k="${k}"` : 'div';
+  return `<${tag} class="nut"><div><span>${label}</span><span class="num">${fmt(val)}${goal ? ` ${limit ? 'of max' : '/'} ${fmt(goal)}` : ''} ${unit}${red && !limit ? '<b class="ul">over limit</b>' : ''}</span></div>${goal ? `<div class="track"><i class="${red ? 'over' : ''}" style="width:${clamp(p,0,1)*100}%"></i></div>` : ''}</${tag.split(' ')[0]}>`;
 };
+function naturalSources(k){
+  const out = []; FOODS.forEach(f=>{ if(!(f.kind in HELPING) || f.src === 'l' || f.region === 'Packaged' || !(f.src === 'm' || f.src === 'e') || /flour|powder|dry fish|dried fish|oil|vanaspati|butter$|condensed|bacon|protein|snail|turtle|brain|betel|octopus|niger|kidney, raw/i.test(f.name) && f.kind !== 'Oils & fats' || f.kind === 'Oils & fats' && !['vitE','vitK','mufa','pufa','omega3Ala','omega6La','satFat','fat'].includes(k)) return;
+    const g0 = f.kind === 'Dairy & eggs' ? (/^milk|milk$|curd|yogh?urt/i.test(f.name) ? 200 : /egg/i.test(f.name) ? 100 : 50) : HELPING[f.kind], small = SMALL.filter(z=> z[0].test(f.name)).pop(), g = small ? small[1] : g0, v = f[k]*g/f.servingGrams; if(v > 0) out.push({f,g,v}); });
+  // At most three meat or fish entries when plants or milk have some too, so everyone finds something to eat.
+  const heads = new Set(), top = [], veg = out.filter(o=> o.f.diet === 'v').length > 4; let meat = 0; out.sort((a,b)=> b.v-a.v).forEach(o=>{ const w = foldAll(o.f.name.replace(/pink|\bred\b|black|white|green(?! gram)|golden|country|sweet /gi,' ')), h = w.includes('liver') ? 'liver' : w.includes('chiken') || w.includes('Ciken') ? 'chicken' : w[0]; if(top.length > 4 || heads.has(h) || veg && o.f.diet === 'n' && meat > 2) return; heads.add(h); top.push(o); if(o.f.diet === 'n') meat++; }); return top;
+}
+function eatenFrom(k){ // what supplied it on the days being shown
+  const m = new Map(), ks = daysShown(); ks.forEach(d=> STATE.diary[d] && STATE.mealSlots.forEach(s=> (STATE.diary[d][s.id]||[]).forEach(e=>{ const b = resolve(e.ref); if(b) m.set(b.name,(m.get(b.name)||0)+(b.n[k]||0)*e.qty/ks.length); }))); return [...m].filter(z=> z[1] > 0).sort((a,b)=> b[1]-a[1]).slice(0,5);
+}
 let nutDays = 1;
 function average(days){
   const ks = Array.from({length:days},(_,i)=> addDays(today(),-1-i)).filter(logged), n = ks.length;
   return {n, t:n ? scale(ks.reduce((t,k)=> plus(t,totals(k)),zero()),1/n) : zero(), burn:n ? ks.reduce((x,k)=> x+burn(k).total,0)/n : 0, budget:n ? ks.reduce((x,k)=> x+budget(k),0)/n : 0, out:n && bmr() ? ks.reduce((x,k)=> x+spent(k).total,0)/n : 0};
 }
-const targetRows = ()=>{ const G = {...FIXED_TARGETS,...STATE.goals}; return NUTRIENT_GROUPS.flatMap(g=> g.rows).filter(r=> r[3] && !r[4] && !['protein','carbs','fat','chromium','molybdenum','vitB7','iodine'].includes(r[0])).map(r=>({k:r[0],label:r[1],unit:r[2],goal:G[r[3]]})); };
+const targetRows = ()=>{ return NUTRIENT_GROUPS.flatMap(g=> g.rows).filter(r=> r[3] && !r[4] && !['protein','carbs','fat','chromium','molybdenum','vitB7','iodine'].includes(r[0])).map(r=>({k:r[0],label:r[1],unit:r[2],goal:goalOf(r[0],r[3])})); };
 const nutScore = t=>{ const rs = targetRows(); return rs.reduce((n,x)=> n+Math.min(1,t[x.k]/x.goal),0)/rs.length*100; };
 const lowest = t=> targetRows().map(x=>({...x,p:t[x.k]/x.goal,v:t[x.k]})).filter(x=> x.p < .7).sort((a,b)=> a.p-b.p).slice(0,4);
 function viewNutrients(){
-  const av = nutDays > 1 ? average(nutDays) : null, t = av ? av.t : totals(date), G = {...FIXED_TARGETS,...STATE.goals};
+  const av = nutDays > 1 ? average(nutDays) : null, t = av ? av.t : totals(date);
   return dateBar('Nutrients') + seg('nutdays',[['1',dayName(date)],['7','7-day average'],['30','30-day']],String(nutDays))
     + `<section class="card"><div class="big num">${Math.round(nutScore(t))}%<small>of your vitamin, mineral and fibre targets${av ? `, over ${av.n} logged day${av.n === 1 ? '' : 's'}` : ''}</small></div></section>`
-    + NUTRIENT_GROUPS.map(gr=> `<h2 class="title">${gr.title}</h2><div class="card" style="margin-top:6px;padding:8px 16px">${gr.rows.map(([k,l,u,gk,lim])=> barRow(l,t[k],gk && G[gk],u,lim)).join('')}${gr.title === 'Main' ? barRow('Net carbs, without fibre',Math.max(0,t.carbs-t.fiber),null,'g') : ''}</div>`).join('')
-    + `<p class="mute small" style="margin:16px 2px">Targets are general adult reference values, not medical advice. Vitamins and minerals for cooked dishes are close estimates: your recipe will differ from the typical one.</p>`;
+    + NUTRIENT_GROUPS.map(gr=> `<h2 class="title">${gr.title}</h2><div class="card" style="margin-top:6px;padding:8px 16px">${gr.rows.map(([k,l,u,gk,lim])=> barRow(l,t[k],goalOf(k,gk),u,lim,k)).join('')}${gr.title === 'Main' ? barRow('Net carbs, without fibre',Math.max(0,t.carbs-t.fiber),null,'g') : ''}</div>`).join('')
+    + `<p class="mute small" style="margin:16px 2px">Tap any nutrient to see what it does, where to get it and its safe limit. Green is fine; red means you’ve passed a limit. Targets are general adult reference values, not medical advice. Vitamins and minerals for cooked dishes are close estimates: your recipe will differ from the typical one.</p>`;
 }
 
 /* ---------- Food lists ---------- */
@@ -603,7 +671,8 @@ const filters = f=>{ const kinds = f.region === RAW ? RAW_KINDS : DISH_KINDS;
 const starBtn = (ref,name,cls)=> `<button class="${cls} star" data-act="fav" data-t="${ref.type}" data-id="${esc(ref.id)}" ${pressed(isFav(ref))} aria-label="Favourite: ${esc(name)}">${ICON.star}</button>`;
 function foodRow(b,adding,qty,del){
   const q = qty||1, sub = `${b.sub === RAW ? 'Raw ingredient' : b.sub} · ${qty ? qtyText(b,qty) : b.label}`;
-  return `<div class="row"><button data-act="food" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" ${qty ? `data-q="${qty}"` : ''}>${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i>${esc(sub)}</i></span><span class="kc num">${nf(b.n.kcal*q)}</span></button>
+  const vb = sheet && (sheet.recipe || sheet.link) ? '' : badge(fit(b,q));
+  return `<div class="row"><button data-act="food" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" ${qty ? `data-q="${qty}"` : ''}>${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i>${vb}${esc(sub)}</i></span><span class="kc num">${nf(b.n.kcal*q)}</span></button>
   ${adding ? `<button class="round add" data-act="quick" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" data-q="${q}" aria-label="Add ${esc(b.name)}">${ICON.plus}</button>` : sheet && (sheet.link || sheet.recipe) ? '' : starBtn(b.ref,b.name,'round')}${del ? `<button class="round" data-act="forget" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" aria-label="Delete ${esc(b.name)}">${ICON.bin}</button>` : ''}</div>`;
 }
 function results(f,adding){
@@ -634,7 +703,7 @@ function calorieChart(){
     ${days.map((d,i)=> `<text x="${i*step+step/2}" y="162" text-anchor="middle">${dateOf(d).toLocaleDateString('en-IN',{weekday:'short'})}</text><rect class="hit" data-act="pick" data-c="kcal" data-i="${i}" x="${i*step}" y="0" width="${step}" height="${H}"/>`).join('')}</svg>
     ${pick >= 0 ? `<div class="tip" style="left:${clamp((pick+.5)/7*100,14,86)}%">${shortDate(days[pick])}: ${nf(vals[pick])} kcal</div>` : ''}</div>`;
 }
-function lineChart(log,conv,unit,goalV,pickable){
+function lineChart(log,conv,unit,goalV,pickable,goalWord = 'Goal'){
   log = log.slice(-60); if(log.length < 2) return log.length ? '<p class="mute" style="margin-top:10px">One more entry and you’ll see a line.</p>' : '';
   const W = 330, H = 170, L = 6, Rr = 44, top = 24, base = 140, goal = goalV;
   const v = log.map(w=> conv(w.v)), all = goal ? v.concat(conv(goal)) : v, lo = Math.min(...all), hi = Math.max(...all), padv = Math.max((hi-lo)*.15,.6);
@@ -642,7 +711,7 @@ function lineChart(log,conv,unit,goalV,pickable){
   const pick = pickable && chartPick && chartPick.c === 'kg' && log[chartPick.i] ? chartPick.i : -1, last = log.length-1, dot = pick >= 0 ? pick : last;
   return `<div class="plot"><svg viewBox="0 0 ${W} ${H}" ${pickable ? 'data-act="pickw"' : ''} role="img" aria-label="From ${shortDate(log[0].date)} to ${shortDate(log[last].date)}: ${r1(v[0])} to ${r1(v[last])} ${unit}">
     <line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--line)"/>
-    ${goal ? `<line x1="0" x2="${W}" y1="${y(conv(goal))}" y2="${y(conv(goal))}" stroke="var(--ink-2)" stroke-width="1.3" stroke-dasharray="4 4"/><text x="${W}" y="${y(conv(goal))-6}" text-anchor="end">Goal ${r1(conv(goal))}</text>` : ''}
+    ${goal ? `<line x1="0" x2="${W}" y1="${y(conv(goal))}" y2="${y(conv(goal))}" stroke="var(--ink-2)" stroke-width="1.3" stroke-dasharray="4 4"/><text x="${W}" y="${y(conv(goal))-6}" text-anchor="end">${goalWord} ${r1(conv(goal))}</text>` : ''}
     <polyline points="${log.map((w,i)=> `${x(w).toFixed(1)},${y(v[i]).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--leaf)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="${x(log[dot])}" cy="${y(v[dot])}" r="5" fill="var(--leaf)" stroke="var(--card)" stroke-width="2"/>
     ${pick < 0 && !(goal && Math.abs(y(v[last])-y(conv(goal))) < 16) ? `<text x="${x(log[last])+10}" y="${y(v[last])+4}" style="fill:var(--ink);font-weight:600">${r1(v[last])}</text>` : ''}
@@ -659,7 +728,7 @@ function viewTrends(){
   const diff = cur != null && start != null ? showW(cur)-showW(start) : 0;
   return barHtml('Trends')
   + `<section class="card"><div class="head"><h2>Calories</h2><span class="mute">Last 7 days</span></div><div class="big num" style="margin-top:12px">${ds.length ? nf(avg) : '—'}<small>${ds.length ? `kcal average, ${ds.length} full day${ds.length > 1 ? 's' : ''}` : 'needs one full day'}</small></div>${calorieChart()}</section>
-  <section class="card"><h2 style="font-size:19px;margin-bottom:10px">Averages</h2>${seg('trenddays',[['7','7 days'],['30','30 days'],['90','90 days']],String(trendDays))}<div style="margin-top:6px">${av.n ? kv('Eaten',nf(av.t.kcal)+' kcal')+kv('Used by your body',av.out ? nf(av.out)+' kcal' : 'Add your details in Me')+kv('Exercise in that',nf(av.burn)+' kcal')+(av.out ? kv(av.t.kcal > av.out ? 'Surplus' : 'Deficit',nf(Math.abs(av.out-av.t.kcal))+' kcal') : '')+kv(av.t.kcal > av.budget ? 'Over target' : 'Under target',nf(Math.abs(av.budget-av.t.kcal))+' kcal')+MACROS.map(([k,l,gk])=> kv(l,`${nf(av.t[k])} of ${nf(STATE.goals[gk])} g`)).join('') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>${low.length ? `<h3 style="font-size:16px;margin-top:12px">Running low</h3>${low.map(x=> barRow(x.label,x.v,x.goal,x.unit)).join('')}` : ''}</section>
+  <section class="card"><h2 style="font-size:19px;margin-bottom:10px">Averages</h2>${seg('trenddays',[['7','7 days'],['30','30 days'],['90','90 days']],String(trendDays))}<div style="margin-top:6px">${av.n ? kv('Eaten',nf(av.t.kcal)+' kcal')+kv('Used by your body',av.out ? nf(av.out)+' kcal' : 'Add your details in Me')+kv('Exercise in that',nf(av.burn)+' kcal')+(av.out ? kv(av.t.kcal > av.out ? 'Surplus' : 'Deficit',nf(Math.abs(av.out-av.t.kcal))+' kcal') : '')+kv(av.t.kcal > av.budget ? 'Over target' : 'Under target',nf(Math.abs(av.budget-av.t.kcal))+' kcal')+MACROS.map(([k,l,gk])=> kv(l,`${nf(av.t[k])} of ${nf(STATE.goals[gk])} g`)).join('') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>${low.length ? `<h3 style="font-size:16px;margin-top:12px">Running low</h3>${low.map(x=> barRow(x.label,x.v,x.goal,x.unit,false,x.k)).join('')}` : ''}</section>
   <section class="card"><div class="head"><h2>Weight</h2><button class="link" data-act="weigh" style="min-height:0">Log weight</button></div>
     <div class="big num" style="margin-top:12px">${cur != null ? r1(showW(cur)) : '—'}<small>${wUnit()}${Math.abs(diff) >= .1 ? `, ${r1(Math.abs(diff))} ${diff < 0 ? 'down' : 'up'} since you started` : ''}</small></div>${weightChart()}
     ${goal && fc ? `<p style="margin-top:10px">${forecastText(fc)}</p>` : `<button class="link" data-act="go" data-v="me">Set a goal weight</button>`}
@@ -669,6 +738,38 @@ function viewTrends(){
     <p class="mute small" style="margin-top:10px">Each column is a week, Monday at the top. Filled squares are days you logged food.</p></section>`;
 }
 
+/* ---------- Health ---------- */
+const whoAmI = ()=>({sex:STATE.profile.sex,age:STATE.profile.age,conds:STATE.conds});
+const testKey = t=> t.k === 'x' ? 'x:'+t.name.toLowerCase() : t.k;
+const testsOf = key=> STATE.tests.filter(t=> testKey(t) === key).sort((a,b)=> a.date < b.date ? -1 : 1);
+const latestTests = ()=> [...new Set(STATE.tests.map(testKey))].map(k=> testsOf(k).pop());
+const dueTests = ()=> latestTests().filter(t=> t.due && t.due <= addDays(today(),7)).sort((a,b)=> a.due < b.due ? -1 : 1);
+const num2 = v=> String(+v.toFixed(2)), valueText = t=> `${num2(t.v)}${t.v2 != null ? '/'+num2(t.v2) : ''} ${t.unit}`;
+const stTag = st=> `<em class="tag ${STATUS[st][1]}">${STATUS[st][0]}</em>`;
+const dueText = t=> t.due < today() ? `Retest was due ${shortDate(t.due)}` : t.due === today() ? 'Retest due today' : `Retest by ${shortDate(t.due)}`;
+function dueNote(){ const d = dueTests(); return d.length ? `<button class="note" data-act="go" data-v="health" style="width:100%;text-align:left"><p><b>${dueText(d[0])}:</b> ${esc(d[0].name)}${d.length > 1 ? ` and ${d.length-1} more` : ''}</p></button>` : ''; }
+function condSuggest(){ // a result outside its range offers the matching food rules; it never adds a condition by itself
+  const seen = new Set(); return latestTests().map(t=>{ const c = t.k !== 'x' && TEST[t.k].c, st = testStatus(t,whoAmI()).st, v = c && toBase(TEST[t.k],t.v,t.unit); if(!c || st === 'in' || st === 'none' || seen.has(c) || STATE.conds.includes(c) || STATE.condNo.includes(c) || c === 'sugar' && STATE.conds.includes('diabetes') || t.k === 'ferritin' && v >= 15 || t.k === 'hb' && v > 16 || t.k === 'vitd' && v >= 20 || t.k === 'tsh' && v < 1 || (t.k === 'fpg' || t.k === 'ogtt') && v < 100 || t.k === 'creat' && v < .9 || t.k === 'uric' && v < 5) return null; seen.add(c); return {t,c}; }).filter(Boolean);
+}
+const guideList = keys=> `<div class="list" style="margin-top:6px">${keys.map(k=> `<div class="row"><button data-act="guide" data-k="${k}"><span class="t"><b>${GUIDES[k][0]}</b></span><span class="mute">${ICON.right}</span></button></div>`).join('')}</div>`;
+function viewHealth(){
+  const conds = STATE.conds, due = dueTests(), sug = condSuggest(), late = latestTests().map(t=>({t,s:testStatus(t,whoAmI())})).sort((a,b)=> (b.s.now-a.s.now) || ['doctor','retest','self','none','in'].indexOf(a.s.st)-['doctor','retest','self','none','in'].indexOf(b.s.st) || (a.t.name < b.t.name ? -1 : 1));
+  const flagged = conds.length ? STATE.mealSlots.flatMap(m=> day(date)[m.id].map((e,i)=>{ const b = resolve(e.ref); return {m,i,b,v:fit(b,e.qty)}; })).filter(z=> z.v && LEVELS[z.v.level] >= LEVELS.watch).sort((a,b)=> LEVELS[b.v.level]-LEVELS[a.v.level]) : [];
+  const mine = [...new Set(conds.map(c=> GUIDE_FOR[c]||c).filter(c=> GUIDES[c]))], rest = Object.keys(GUIDES).filter(k=> !mine.includes(k)), eaten = STATE.mealSlots.some(m=> day(date)[m.id].length);
+  return barHtml('Health') + liftNote()
+  + late.filter(z=> z.s.now).map(z=> `<div class="note stop"><p><b>${esc(z.t.name)} ${esc(valueText(z.t))}:</b> ${z.s.why}</p></div>`).join('')
+  + due.map(t=> `<div class="note"><p><b>${dueText(t)}.</b> ${esc(t.name)}, last ${esc(valueText(t))} on ${shortDate(t.date)}.</p><button class="link" data-act="testadd" data-k="${t.k}" data-name="${esc(t.name)}" style="min-height:0">Add result</button></div>`).join('')
+  + sug.map(z=> `<div class="note"><p>Your ${esc(z.t.name)} is outside its range. Check your food for <b>${esc(COND[z.c][1].toLowerCase())}</b>?</p><span style="display:grid;gap:2px"><button class="link" data-act="condon" data-c="${z.c}" style="min-height:36px">Turn on</button><button class="link" data-act="condno" data-c="${z.c}" style="min-height:36px;color:var(--ink-2)">No</button></span></div>`).join('')
+  + `<section class="card"><div class="head"><h2>Conditions</h2><button class="link" data-act="conds" style="min-height:0">${conds.length || STATE.condText.length ? 'Change' : 'Add'}</button></div>${conds.length || STATE.condText.length ? `<p class="pills">${conds.map(c=> `<span>${esc(COND[c][1])}</span>`).join('')}${STATE.condText.map(c=> `<span class="un">${esc(c)}</span>`).join('')}</p>${STATE.condText.length ? '<p class="mute small" style="margin-top:8px">Dashed ones have no rules here, so foods aren’t checked for them.</p>' : ''}` : '<p class="mute" style="margin-top:8px">Add a medical condition or allergy, and every food is checked against it, with a swap when it doesn’t suit you.</p>'}
+    ${conds.length && eaten ? `<h3 style="font-size:16px;margin-top:16px">${date === today() ? 'Today’s' : dayName(date)+'’s'} food</h3>${flagged.length ? `<div style="margin:4px -16px -8px">${flagged.slice(0,8).map(z=> `<div class="row"><button data-act="entry" data-meal="${esc(z.m.id)}" data-i="${z.i}"><span class="t"><b>${esc(z.b.name)}</b><i class="wrap">${badge(z.v)}${esc(z.v.reasons[0].text)}</i></span></button></div>`).join('')}</div>` : '<p class="mute" style="margin-top:6px">No warnings so far.</p>'}` : ''}</section>
+  <section class="card"><div class="head"><h2>Reports</h2><button class="link" data-act="testadd" style="min-height:0">Add a result</button></div>${late.length ? `<div style="margin:8px -16px -8px">${late.map(({t,s})=> `<div class="row"><button data-act="testinfo" data-id="${esc(testKey(t))}"><span class="t"><b>${esc(t.name)}</b><i>${shortDate(t.date)}${s.target ? `, target ${esc(s.target.charAt(0).toLowerCase()+s.target.slice(1))}` : ''}</i></span><span class="res"><b class="num">${esc(valueText(t))}</b>${stTag(s.st)}</span></button></div>`).join('')}</div>` : '<p class="mute" style="margin-top:8px">Type in results from a lab report. Fixed rules show what’s in range, what you can work on, and what needs a doctor.</p>'}</section>
+  <section class="card"><h2 style="font-size:19px">No lifting until cleared</h2><p class="mute" style="margin:8px 0 12px">Switch this on after surgery, an injury or a doctor’s advice. Weight training can’t be started while it’s on.</p>${seg('liftoff',[['1','On'],['','Off']],STATE.noLift ? '1' : '')}</section>
+  <h2 class="title">Guides</h2>${guideList(mine.concat(['x-base','x-label','x-energy']))}<details><summary>All guides</summary>${guideList(rest.filter(k=> !/^x-/.test(k)))}</details>
+  <button class="btn wide" style="background:var(--card);margin-top:12px" data-act="rules">See every rule and source</button>
+  <p class="mute small" style="margin:14px 2px">General guidance from published sources, checked ${RULES_CHECKED}. It isn’t a diagnosis and doesn’t replace your doctor. Never change a medicine because of this app.</p>`;
+}
+function askText(t,s){ const p = STATE.profile; return `Explain this lab result in simple words: ${t.name} ${valueText(t)}, taken ${t.date}.${t.lo != null || t.hi != null ? ` The report's range is ${t.lo != null ? t.lo : ''} to ${t.hi != null ? t.hi : ''}.` : ''} I'm ${p.age ? p.age+' years old' : 'an adult'}${p.sex ? ', '+p.sex : ''}. My fixed rule says: ${STATUS[s.st][0]}.\nSay what the test measures, common reasons it can be high or low, food and activity that may help, and questions to ask my doctor. Don't diagnose me and don't suggest medicines or supplement doses. Link your sources.`; }
+
 /* ---------- Me ---------- */
 const field = (label,attrs,val,cls='')=> `<label class="f ${cls}"><span>${label}</span><input ${attrs} value="${val == null ? '' : esc(val)}"></label>`;
 const numAttr = (bind,min,max,step=1)=> `type="number" inputmode="decimal" data-bind="${bind}" min="${min}" max="${max}" step="${step}"`;
@@ -677,7 +778,7 @@ function bodyFields(){
   const p = STATE.profile, inch = p.heightCm ? Math.round(p.heightCm/2.54) : null, add = STATE.goals.addBurn;
   return `<div class="f"><span class="f-l">Sex, used for the energy formula</span>${seg('sex',[['female','Female'],['male','Male']],p.sex)}</div>
   <div class="two">${field('Age',numAttr('profile.age',14,100),p.age)}${field(`Weight (${wUnit()})`,numAttr('weight',20,700,.1),latestKg() != null ? r1(showW(latestKg())) : null)}</div>
-  <div class="three">${field('Height (cm)',numAttr('profile.heightCm',100,250),p.heightCm)}${field('or feet',numAttr('ft',3,8),inch ? Math.floor(inch/12) : null)}${field('and inches',numAttr('in',0,11),inch ? inch%12 : null)}</div>
+  <div class="f"><span class="f-l">Height</span><div class="hrow">${seg('hunit',[['cm','cm'],['ft','feet']],p.heightUnit === 'ft' ? 'ft' : 'cm')}${p.heightUnit === 'ft' ? `<label class="in"><input ${numAttr('ft',3,8)} value="${inch ? Math.floor(inch/12) : ''}" aria-label="Feet"><i>ft</i></label><label class="in"><input ${numAttr('in',0,11)} value="${inch ? inch%12 : ''}" aria-label="Inches"><i>in</i></label>` : `<label class="in"><input ${numAttr('profile.heightCm',100,250)} value="${p.heightCm||''}" aria-label="Height in centimetres"><i>cm</i></label>`}</div></div>
   <label class="f"><span>${add ? 'Activity, not counting workouts' : 'Activity, including workouts'}</span><select data-bind="profile.activityLevel">${Object.keys(ACTIVITY).map(k=> `<option value="${k}" ${p.activityLevel === k ? 'selected' : ''}>${ACTIVITY[k][add ? 1 : 2]}</option>`).join('')}</select></label>
   <div class="f"><span class="f-l">Goal</span>${seg('goal',[['cut','Lose'],['maintain','Maintain'],['bulk','Gain']],p.goalType)}</div>
   ${p.goalType === 'maintain' ? '' : `<div class="f"><span class="f-l">How fast, per week</span>${seg('rate',[['0.25','¼ kg'],['0.5','½ kg'],['0.75','¾ kg'],['1','1 kg']],String(p.weeklyRateKg))}</div>`}`;
@@ -752,6 +853,7 @@ const SHEETS = {
     const b = resolve(s.ref), q = s.unit === 'g' ? s.amt/(b.grams||1) : s.amt, n = scale(b.n, finite(q) ? q : 0), edit = s.edit, mine = s.ref.type === 'custom' || s.ref.type === 'meal', pack = s.ref.type === 'pack';
     return {title:esc(b.name), body:`<p class="facts">${mark(b.diet)}<span>${esc(b.sub === RAW ? 'Raw ingredient' : b.sub)} · ${esc(b.kind)}</span>${starBtn(b.ref,b.name,'round')}</p>
       ${mine && (!s.pickFor || s.ref.type === 'custom') ? `<button class="btn wide" style="margin-top:10px" data-act="editmine">${ICON.edit} ${s.ref.type === 'meal' ? 'Edit name and foods' : 'Edit name and numbers'}</button>` : ''}
+      <div id="fit">${fitHtml(b,q,s)}</div>
       <div class="card"><div class="amount"><button class="round" data-act="step" data-n="-1" aria-label="Less">${ICON.minus}</button><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="${Math.round(s.amt*100)/100}" aria-label="Amount"><button class="round" data-act="step" data-n="1" aria-label="More">${ICON.plus}</button></div>
         <p class="mute" id="amt-note">${amtNote(s,b)}</p>${byWeight(b) ? '' : `<div style="margin-top:12px">${seg('unit2',[['s',esc(b.label)],['g','Grams']],s.unit)}</div>`}
         <div class="quick">${(s.unit === 'g' ? [50,100,150,200] : [.5,1,1.5,2,3]).map(v=> `<button class="chip num" data-act="amt" data-v="${v}" ${pressed(Math.abs(s.amt-v) < .001)}>${v === .5 ? '½' : v === 1.5 ? '1½' : v}</button>`).join('')}</div></div>
@@ -761,7 +863,7 @@ const SHEETS = {
       <details><summary>All nutrients in this amount</summary><div id="allnut">${allNut(n)}</div></details>
       <p class="mute small" style="margin-top:8px">${SRC_TEXT[b.src]}${b.url ? ` (<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.site||'source')}</a>)` : ''}${b.src === 'r' ? '. Home cooking varies most in oil and salt.' : ''}</p>
       ${s.ref.type === 'meal' && !s.pickFor ? '<button class="btn wide" style="margin-top:14px" data-act="sharemeal">Share this meal</button>' : ''}${mine && !s.pickFor ? `<div class="btns"><button class="btn warn" data-act="forget" data-t="${s.ref.type}" data-id="${esc(s.ref.id)}">Delete from my ${s.ref.type === 'meal' ? 'meals' : 'foods'}</button></div>` : pack && !s.pickFor ? '<button class="link" data-act="fixpack">My packet says something different</button>' : ''}`,
-      foot: edit ? `<button class="btn warn" data-act="delentry">Remove</button><button class="btn main" data-act="commit">Save</button>` : `<button class="btn main" data-act="commit">${s.pickFor ? s.ri != null ? 'Save amount' : 'Add to meal' : `Add to ${esc(slotName(s.meal))}`}</button>`};
+      foot: edit ? `<button class="btn warn" data-act="delentry">Remove</button><button class="btn main" data-act="commit">Save</button>` : `<button class="btn main" data-act="commit">${s.pickFor ? s.ri != null ? 'Save amount' : 'Add to meal' : LEVELS[(fit(b,finite(q) ? q : 0)||{level:'good'}).level] >= LEVELS.limit ? 'Add anyway' : `Add to ${esc(slotName(s.meal))}`}</button>`};
   },
   energy(){
     const t = totals(date), g = STATE.goals, d = budget(date)-t.kcal, x = spent(date), m = measured(), gap = x && x.eaten-x.total;
@@ -847,12 +949,44 @@ const SHEETS = {
   online(s){ return {title:`“${esc(s.q)}”`, tall:true, body: s.state === 'load' ? '<div class="card" style="text-align:center;padding:34px 16px"><div class="spin"></div><p style="margin-top:14px" class="mute">Searching packaged foods sold in India…</p></div>'
       : s.state === 'off' ? '<div class="card"><p>The product database didn’t answer. It gets busy, so try again in a minute, or ask AI.</p><div class="btns"><button class="btn main" data-act="online">Try again</button><button class="btn" data-act="ai">Ask AI</button></div></div>'
       : `<div class="list">${s.hits.map(r=> foodRow(resolve(r),false)).join('') || '<p>No packaged food with a complete, sensible label matches that.</p>'}<button class="btn" data-act="ai">Ask AI about “${esc(s.q)}”</button><button class="btn" data-act="label">${ICON.cam} Photograph the label</button></div>${s.bad ? `<p class="mute small" style="margin:12px 2px">${s.bad} more left out because their numbers don’t add up.</p>` : ''}<p class="mute small" style="margin:12px 2px">Labels from Open Food Facts.</p>`}; },
-  plan(s){ const p = s.p; return p && p.meals.length ? {title:'Your diet plan', body:`<p class="mute">${p.meals.length} meals, <b class="num">${nf(p.meals.reduce((n,m)=> n+m.items.reduce((k,i)=> k+i.food.kcal*i.qty,0),0))} kcal</b> a day. They’ll be saved in My meals, ready to add in one tap.</p>${p.meals.map(m=> `<h3 class="title">${esc(m.name)}</h3><div class="list" style="margin-top:6px">${m.items.map(i=> `<div class="row"><span class="main"><span class="t"><b>${esc(i.food.name)}</b><i>${esc(i.text)}</i></span><span class="kc num">${nf(i.food.kcal*i.qty)}</span></span></div>`).join('')}</div>`).join('')}`, foot:`<button class="btn" data-act="planback">Back</button><button class="btn main" data-act="plansave">Save ${p.meals.length} meals</button>`}
+  plan(s){ const p = s.p; return p && p.meals.length ? {title:'Your diet plan', body:`<p class="mute">${p.meals.length} meals, <b class="num">${nf(p.meals.reduce((n,m)=> n+m.items.reduce((k,i)=> k+i.food.kcal*i.qty,0),0))} kcal</b> a day. They’ll be saved in My meals, ready to add in one tap.</p>${(()=>{ const f = p.meals.flatMap(m=> m.items).map(i=> [i,planFit(i)]).filter(z=> z[1] && LEVELS[z[1].level] >= LEVELS.watch); return STATE.conds.length ? f.length ? `<div class="card fit mid"><h3>${f.length} food${f.length > 1 ? 's' : ''} to look at</h3>${f.slice(0,8).map(([i,v])=> `<p><b>${esc(i.food.name)}:</b> ${esc(v.reasons[0].text)}</p>`).join('')}</div>` : '<div class="card fit ok"><h3>No warnings</h3><p>Nothing in this plan goes against your food rules. Foods without full labels couldn’t be fully checked.</p></div>' : ''; })()}${p.meals.map(m=> `<h3 class="title">${esc(m.name)}</h3><div class="list" style="margin-top:6px">${m.items.map(i=> `<div class="row"><span class="main"><span class="t"><b>${esc(i.food.name)}</b><i>${badge(planFit(i))}${esc(i.text)}</i></span><span class="kc num">${nf(i.food.kcal*i.qty)}</span></span></div>`).join('')}</div>`).join('')}`, foot:`<button class="btn" data-act="planback">Back</button><button class="btn main" data-act="plansave">Save ${p.meals.length} meals</button>`}
       : {title:'Paste a diet plan', body:`<p>Paste the whole plan. Each food needs a line like <b>Banana - 120 g</b>, with its numbers below: <b>Kcal 105, Protein 1.3g, Carbs 27g, Fat 0.4g</b>. Lines starting with == name the meals.</p><label class="f"><span class="sr">Plan</span><textarea id="plantext" style="height:260px" placeholder="== MEAL 1 ==&#10;Banana - 120 g&#10;Kcal 105, Protein 1.3g, Carbs 27g, Fat 0.4g">${esc(s.text||'')}</textarea></label>`, foot:`<button class="btn main" data-act="planread">Read plan</button>`}; },
   backup(s){ return {title:'Backup', body:`<p>Copy this text and keep it somewhere safe.</p><label class="f"><span class="sr">Backup</span><textarea id="btext" readonly>${esc(s.text)}</textarea></label><button class="btn main wide" style="margin-top:12px" data-act="copy">Copy</button>`}; },
   restore(x){ const n = Object.keys(x.s.diary).length, who = x.s.profile.name; return {title:'Restore a backup', body:`<p>${who ? `This backup is ${esc(who)}’s. ` : ''}It has ${n} day${n === 1 ? '' : 's'} of diary.</p><button class="btn main wide" style="margin-top:16px" data-act="restorenew">Add as a new profile</button><button class="btn warn wide" style="margin-top:10px" data-act="restorehere">Replace everything in ${esc(nameOf(here()))}</button>`}; },
   profile(x){ const p = PROFILES.list.find(y=> y.id === x.id), cur = p.id === PROFILES.cur; return {title:esc(nameOf(p)), body:`<label class="f" style="margin-top:4px"><span>Name</span><input id="pname" type="text" maxlength="60" value="${esc(p.name)}" placeholder="${esc(nameOf(p))}"></label>${cur ? '' : `<button class="btn main wide" style="margin-top:16px" data-act="puse">Switch to ${esc(nameOf(p))}</button>`}<div class="btns"><button class="btn" data-act="pexport">Export</button><button class="btn warn" data-act="pdel">Delete</button></div><p class="mute small" style="margin-top:12px">Export saves everything in this profile as one file. Delete removes it from this phone for good.</p>`}; },
   newprofile(){ return {title:'New profile', focus:'npname', body:`<p class="mute">It starts empty, with its own diary, targets, workouts and settings.</p><form id="f-profile"><label class="f"><span>Name</span><input id="npname" name="name" type="text" maxlength="60" required autocomplete="off"></label><button class="btn main wide" style="margin-top:16px">Create</button></form>`}; },
+  conds(s){ const q = foldAll(s.q||''), hit = c=> !q.length || q.every(w=> foldAll(c[1]+' '+c[3]).some(z=> z.startsWith(w))), list = CONDITIONS.filter(hit), groups = [...new Set(list.map(c=> c[2]))], typed = (s.q||'').trim();
+    return {title:'Conditions and allergies', tall:true, pin:`<div class="search">${ICON.search}<input id="cq" type="search" placeholder="Search or type your own" value="${esc(s.q||'')}" autocomplete="off" autocorrect="off" maxlength="80" aria-label="Search conditions"></div>`, body:`<div id="cres">${groups.map(g=> `<h3 class="title" style="margin-top:14px">${g}</h3><div class="list" style="margin-top:6px">${list.filter(c=> c[2] === g).map(c=> `<div class="row"><button data-act="cond" data-c="${c[0]}" ${pressed(STATE.conds.includes(c[0]))}><span class="t"><b>${esc(c[1])}</b></span><span class="box">${ICON.check}</span></button></div>`).join('')}</div>`).join('')}${typed && !list.some(c=> c[1].toLowerCase() === typed.toLowerCase()) ? `<div class="list"><button class="btn" data-act="condtext">Add “${esc(typed)}”</button></div><p class="mute small" style="margin:8px 2px">Thali has no food rules for this one. It will be shown as not covered, and the app won’t guess.</p>` : ''}${STATE.condText.length ? `<h3 class="title" style="margin-top:14px">Added by you, no rules</h3><div class="list" style="margin-top:6px">${STATE.condText.map((c,i)=> `<div class="row"><span class="main"><span class="t"><b>${esc(c)}</b></span></span><button class="round" data-act="condrm" data-i="${i}" aria-label="Remove ${esc(c)}">${ICON.x}</button></div>`).join('')}</div>` : ''}</div>`, foot:'<button class="btn main" data-act="closeall">Done</button>'}; },
+  test(s){ const t = TEST[s.k], two = t && t.two, needsRange = !t || !(t.r || t.men), f = (k,l,extra='')=> `<label class="f"><span>${l}</span><input data-tf="${k}" type="number" inputmode="decimal" step="any" min="0" value="${s[k] == null ? '' : s[k]}" ${extra}></label>`;
+    return {title:'Add a result', body:`<label class="f" style="margin-top:4px"><span>Test</span><select data-tf="k"><option value="">Choose a test</option>${TESTS.map(([g,l])=> `<optgroup label="${g}">${l.map(z=> `<option value="${z.k}" ${z.k === s.k ? 'selected' : ''}>${esc(z.n)}</option>`).join('')}</optgroup>`).join('')}<optgroup label="Other"><option value="x" ${s.k === 'x' ? 'selected' : ''}>Another test</option></optgroup></select></label>
+      ${s.k === 'x' ? `<label class="f"><span>Name of the test</span><input data-tf="name" type="text" maxlength="60" value="${esc(s.name||'')}"></label>` : ''}
+      ${s.k ? `<div class="two">${two ? f('v','Upper (systolic)')+f('v2','Lower (diastolic)') : f('v','Result')+(t ? t.u.length > 1 ? `<label class="f"><span>Unit</span><select data-tf="unit">${unitsOf(t).map(u=> `<option ${u === s.unit ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></label>` : `<div class="f"><span class="f-l">Unit</span><p style="padding:11px 0">${esc(s.unit)}</p></div>` : `<label class="f"><span>Unit</span><input data-tf="unit" type="text" maxlength="20" value="${esc(s.unit||'')}"></label>`)}</div>
+      <label class="f"><span>Date of the test</span><input data-tf="date" type="date" max="${today()}" value="${s.date}"></label>
+      <h3 class="title">Range printed on the report${needsRange ? '' : ' (optional)'}</h3><div class="two">${f('lo','From')}${f('hi','To')}</div><p class="mute small" style="margin-top:8px">${needsRange ? 'There’s no confirmed general limit for this test here, so your report’s range is used. Leave one side empty if it says “less than” or “more than”.' : 'Labs differ slightly, so add it if your report shows one.'}</p>` : ''}`, foot:s.k ? '<button class="btn main" data-act="testsave">Save</button>' : ''}; },
+  testinfo(s){ const all = testsOf(s.id), t = all[all.length-1]; if(!t) return {title:'Test',body:'<p class="mute">Deleted.</p>'}; const d = TEST[t.k], z = testStatus(t,whoAmI()), g = d && d.c && GUIDES[d.c], base = v=> d ? toBase(d,v.v,v.unit) : v.v, topBand = d && d.r && t.unit === unitsOf(d)[0] ? (d.r.find(b=> b[1] !== 'doctor')||[])[0] : null;
+    return {title:esc(t.name), body:`<div class="card" style="margin-top:4px"><div class="big num">${num2(t.v)}${t.v2 != null ? '/'+num2(t.v2) : ''}<small>${esc(t.unit)}</small></div><p style="margin-top:10px">${stTag(z.st)}</p><p style="margin-top:8px">${esc(z.why)}</p>${z.target ? kv('Target',esc(z.target)) : ''}${kv('Tested',longDay(t.date))}${d && d.note && z.st !== 'in' ? `<p class="mute small">${esc(d.note)}</p>` : ''}${d && d.s ? `<p class="mute small" style="margin-top:6px">Limits: <a href="${SOURCES[d.s][1]}" target="_blank" rel="noopener">${esc(SOURCES[d.s][0])}</a></p>` : ''}</div>
+      ${all.length > 1 ? `<div class="card"><h3 style="font-size:17px">Trend</h3>${lineChart(all.map(q=>({date:q.date,v:base(q)})),v=> v,d ? unitsOf(d)[0] : t.unit,topBand && topBand < 900 ? topBand : null,false,topBand ? 'Limit' : '')}</div>` : ''}
+      ${['self','retest'].includes(z.st) && g ? `<h3 class="title">What you can do</h3><div class="card" style="margin-top:6px"><ul class="dots">${g[1].slice(0,2).concat(g[2].slice(0,2).map(q=> 'Go easy on: '+q.charAt(0).toLowerCase()+q.slice(1)),g[3].slice(0,1)).map(q=> `<li>${esc(q)}</li>`).join('')}</ul></div>` : ''}
+      ${g ? `<button class="link" data-act="guide" data-k="${d.c}">Open the full guide</button>` : ''}
+      <label class="f"><span>Remind me to retest</span><input type="date" data-due="${esc(t.id)}" value="${t.due}"></label><p class="mute small" style="margin-top:6px">Reminders show inside the app, from a week before. ${d && d.d && t.due ? 'The date is this app’s suggestion, so change it to what your doctor says.' : ''}</p>
+      <div class="btns"><button class="btn main" data-act="testadd" data-k="${t.k}" data-name="${esc(t.name)}">Add a new result</button></div><button class="btn wide" style="margin-top:10px" data-act="testask">Copy a question for ChatGPT or Claude</button><p class="mute small" style="margin-top:6px">It copies this result with your age and sex, not your name. The answer explains; it can’t change the status here.</p>
+      <h3 class="title">Results</h3><div class="list" style="margin-top:6px">${[...all].reverse().map(q=> `<div class="row"><span class="main"><span class="t"><b>${esc(valueText(q))}</b><i>${longDay(q.date)}</i></span>${stTag(testStatus(q,whoAmI()).st)}</span><button class="round" data-act="testdel" data-id="${esc(q.id)}" aria-label="Delete this result">${ICON.x}</button></div>`).join('')}</div>`}; },
+  nut(s){
+    const k = s.k, row = NUTRIENT_GROUPS.flatMap(g=> g.rows).find(r=> r[0] === k), [,label,u,gk] = row, n = NUTRIENTS[k], av = nutDays > 1 ? average(nutDays) : null, val = (av ? av.t : totals(date))[k], rda = rdaOf(k), goal = goalOf(k,gk), lim = n.limit ? n.fixed || goal : null, ul = ulOf(k), counted = n.only ? fromPills(k) : val, top = lim || ul, red = lim ? val > lim : !!ul && counted >= ul;
+    const v = x=> `${fmt(x)} ${u}`, full = lim ? lim*1.25 : ul && !n.only ? Math.max(ul*1.08,val) : Math.max((goal||val||1)*1.4,val), at = x=> clamp(x/full,0,1)*100, need = n.kg ? n.kg*bodyKg() : null, src = naturalSources(k), got = eatenFrom(k), when = nutDays > 1 ? `${nutDays}-day average` : dayName(date);
+    const say = red ? lim ? `Over your limit of ${v(lim)}.` : `${n.only ? 'Supplements alone give' : 'You’re at'} ${v(counted)}, at or past the upper limit of ${v(ul)}.${n.only ? '' : ' One day is rarely a problem; it matters when it’s most days.'}` : lim ? `Within your limit. ${v(lim-val)} left.` : goal ? val >= goal ? 'You’ve reached the recommended amount, and you’re within the safe range.' : `${Math.round(val/goal*100)}% of the recommended amount, and within the safe range.` : 'There’s no daily target for this one.';
+    return {title:label, body:`<div class="card" style="margin-top:4px"><div class="big num">${fmt(val)}<small>${u}, ${when.toLowerCase()}</small></div>${goal || top ? `<div class="gauge"><i class="${red ? 'over' : ''}" style="width:${at(val)}%"></i>${goal && !lim ? `<em style="left:${at(goal)}%"></em>` : ''}${top && !(n.only && !lim) ? `<em class="max" style="left:${at(top)}%"></em>` : ''}</div>` : ''}<p style="margin-top:12px" class="${red ? 'redtext' : ''}">${say}</p>
+      ${rda ? kv(n.atleast ? 'Recommended, at least' : n.est ? 'Recommended (estimate)' : 'RDA',v(rda)) : need ? kv('Estimated need for you',v(need)) : ''}${goal && !lim && Math.abs(goal-(rda||goal)) > .01 ? kv('Your own target',v(goal)) : !rda && goal && !lim ? kv('Your target',v(goal)) : ''}${lim ? kv('Limit',v(lim)) : kv('Safe upper limit',ul ? v(ul) : 'None set')}${n.only ? `<p class="mute small">This limit counts only ${n.only}.${counted ? ` From supplements: ${v(counted)}.` : ''}</p>` : n.no ? `<p class="mute small">${n.no}</p>` : ''}</div>
+      <h3 class="title">What it does</h3><div class="card" style="margin-top:6px"><p>${n.w}</p>${n.lo ? `<p style="margin-top:9px"><b>Too little:</b> ${n.lo}</p>` : ''}${n.hi ? `<p style="margin-top:9px"><b>Too much:</b> ${n.hi}</p>` : ''}</div>
+      <h3 class="title">${n.limit ? 'Natural foods with the most' : 'Top natural sources'}</h3>${src.length ? `<div class="list" style="margin-top:6px">${src.map(o=> `<div class="row"><button data-act="food" data-t="db" data-id="${esc(o.f.id)}">${mark(o.f.diet)}<span class="t"><b>${esc(o.f.name)}</b><i>${o.g} g${goal ? `, ${Math.round(o.v/goal*100)}% of a day${lim ? '’s limit' : ''}` : ''}</i></span><span class="kc num">${fmt(o.v)} <i>${u}</i></span></button></div>`).join('')}</div>` : `<div class="card" style="margin-top:6px"><p class="mute">${k === 'chromium' ? 'The food tables used here don’t measure it. Whole grains, meat, nuts and broccoli are known sources.' : k === 'addedSugar' ? 'None. It’s only in food where someone added it.' : k === 'caffeine' ? 'Tea, coffee and cocoa.' : 'The food tables used here don’t measure it.'}</p></div>`}${['vitB12','choline','iodine','creatine'].includes(k) ? '<p class="mute small" style="margin:8px 2px">The Indian food tables don’t measure this one, so these are typical values for each type of food.</p>' : ''}
+      ${got.length ? `<h3 class="title">Where yours came from</h3><div class="card" style="margin-top:6px;padding:4px 16px">${got.map(([a,b])=> kv(esc(a),v(b))).join('')}</div>` : ''}
+      <h3 class="title">Sources</h3><div class="card" style="margin-top:6px">${n.s.map(z=> `<p style="padding:4px 0"><a href="${z[1]}" target="_blank" rel="noopener">${esc(z[0])}</a></p>`).join('')}<p class="mute small" style="margin-top:6px">${STATE.conds.includes('pregnant') || STATE.profile.age && STATE.profile.age < 19 ? 'These are for adults who aren’t pregnant. Yours are different, so ask your doctor.' : 'For healthy adults. Children, pregnancy and some illnesses need different amounts.'}</p></div>`}; },
+  guide(s){ const g = GUIDES[s.k], part = (h,l)=> l.length ? `<h3 class="title">${h}</h3><div class="card" style="margin-top:6px"><ul class="dots">${l.map(q=> `<li>${esc(q)}</li>`).join('')}</ul></div>` : ''; return {title:esc(g[0]), body:part('Eat more of',g[1])+part('Go easy on',g[2])+part('Moving',g[3])+part('See a doctor',g[4])+`<h3 class="title">Sources</h3><div class="card" style="margin-top:6px">${g[5].map(k=> `<p style="padding:5px 0"><a href="${SOURCES[k][1]}" target="_blank" rel="noopener">${esc(SOURCES[k][0])}</a></p>`).join('')}</div><p class="mute small" style="margin-top:12px">Written from these sources in ${RULES_CHECKED}. General guidance, not a diagnosis.</p>`}; },
+  rules(){ const band = (r,u)=> r.map((b,i)=>{ const lo = i ? r[i-1][0] : null, c = v=> +v.toFixed(1); return `${lo == null ? `below ${c(b[0])}` : b[0] === INF ? `${c(lo)}${lo%1 && lo > 1 && String(lo).length > 5 ? ' up' : ' or more'}` : `${c(lo)} to ${c(b[0])}`}: ${STATUS[b[1]][0].toLowerCase()}`; }).join('; ');
+    return {title:'Every rule', tall:true, body:`<p class="mute">These fixed rules decide each status. AI never does. A range printed on your report is used as well, and anything abnormal without a rule becomes “Doctor needed”.</p>${TESTS.map(([g,l])=> `<h3 class="title">${g}</h3><div class="card" style="margin-top:6px;padding:4px 16px">${l.map(t=> `<div class="rule"><b>${esc(t.n)}</b><p>${t.r ? `${esc(unitsOf(t)[0])}: ${band(t.r)}${t.r2 ? `. Lower number: ${band(t.r2)}` : ''}` : t.men ? `${esc(unitsOf(t)[0])}. Men: ${band(t.men)}. Women: ${band(t.women)}` : 'Uses the range on your report'}${t.s ? `.${srcLink(t.s)}` : '.'}</p></div>`).join('')}</div>`).join('')}
+      <h3 class="title">Foods</h3><div class="card" style="margin-top:6px"><p>A portion is “high” at 460 mg sodium, 4 g saturated fat or 5 g added sugar, and “very high” at double that. High sodium and saturated fat follow the FDA’s 20% rule${srcLink('fda')}; the sugar level and the doubling were set by this app.</p><p style="margin-top:8px">Each warning on a food links to its own source.</p></div>
+      <h3 class="title">Retest dates</h3><div class="card" style="margin-top:6px"><p>90 days for sugar, cholesterol, liver and vitamins, 75 for TSH, 30 for blood pressure and 14 for hs-CRP. The first and third are this app’s suggestions. You can change any date.</p></div>
+      <h3 class="title">Sources</h3><div class="card" style="margin-top:6px">${Object.keys(SOURCES).filter(k=> SOURCES[k][1]).map(k=> `<p style="padding:5px 0"><a href="${SOURCES[k][1]}" target="_blank" rel="noopener">${esc(SOURCES[k][0])}</a></p>`).join('')}</div>`}; },
   welcome(){ return {title:'Welcome to Thali', body:`<p class="mute">A few details give you a sensible daily target. They stay on this phone, and you can change them later.</p>${bodyFields()}`, foot:`<button class="btn" data-act="skip">Skip</button><button class="btn main" id="startbtn" data-act="start">${startText()}</button>`}; },
 };
 const countText = s=>{ const n = s.added.length, k = s.added.reduce((t,e)=> t+entryN(e).kcal, 0); return n ? `<b>${n} added</b>, <span class="num">${nf(k)} kcal</span>` : '<span class="mute">Tap + to add a serving</span>'; };
@@ -865,9 +999,11 @@ const localStamp = ms=>{ const d = new Date(ms); return `${keyOf(d)}T${pad(d.get
 const fastLeft = ()=>{ const f = STATE.fast, end = f.start+f.hours*36e5, left = end-Date.now(); return left > 0 ? `${hrs(left)} to go. Ends ${new Date(end).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}.` : `${f.hours} hours reached.`; };
 const rpeText = (v,cardio)=> !v ? '1 is no effort, 10 is everything you had.' : v === 10 ? 'Everything you had.' : cardio ? v >= 8 ? 'Very hard, couldn’t talk.' : v >= 5 ? 'Working, short sentences only.' : 'Easy, could chat.' : v >= 7 ? `About ${10-v} more rep${v === 9 ? '' : 's'} left in you.` : v >= 5 ? 'Several reps left in you.' : 'Light, like a warm-up.';
 function openSet(i,j){
+  if(STATE.noLift && day(date).session.ex[i].kind !== 'cardio'){ toast('Lifting is off until you’re cleared'); return; }
   const e = day(date).session.ex[i], own_ = e.log[j], p = lastSets(e.name,date), src = own_ || [...e.log.slice(0,j)].reverse().find(Boolean) || (p && (p.log[j] || p.log[p.log.length-1])) || {};
   const s = {type:'setlog',i,j,kg:src.kg ? r1(showW(src.kg)) : null,reps:src.reps||null,min:src.min||e.min,rpe:own_ ? own_.rpe : null}; if(sheet){ sheet = s; drawSheet(true); } else openSheet(s);
 }
+const planFit = i=> fit({name:i.food.name,n:i.food,src:'c',kind:'My foods',ref:{type:'custom'}},i.qty);
 const confirmDo = (title,text,yes,fn)=> openSheet({type:'confirm',title,text,yes,fn}, !!sheet);
 const byWeight = b=> /^\d+ ?g$/.test(b.label);   // "100 g" foods are entered in grams only
 function foodSheet(ref,extra){
@@ -878,7 +1014,7 @@ function foodSheet(ref,extra){
 /* redraw numbers without touching the focused input */
 function refreshAmount(){
   const b = resolve(sheet.ref), q = sheet.unit === 'g' ? sheet.amt/(b.grams||1) : sheet.amt, n = scale(b.n,q);
-  $('facts').innerHTML = factsHtml(n); $('allnut').innerHTML = allNut(n); $('amt-note').innerHTML = amtNote(sheet,b);
+  $('fit').innerHTML = fitHtml(b,q,sheet); $('facts').innerHTML = factsHtml(n); $('allnut').innerHTML = allNut(n); $('amt-note').innerHTML = amtNote(sheet,b);
   document.querySelectorAll('.quick .chip').forEach(c=> c.setAttribute('aria-pressed', Math.abs(+c.dataset.v-sheet.amt) < .001));
 }
 function afterFirstLog(){ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }
@@ -1151,11 +1287,12 @@ const ACT = {
     const add = sheet && (sheet.type === 'add' ? sheet : stack.find(x=> x.type === 'add')); openSheet(foodSheet(ref,{amt:d.q ? +d.q : 1,from:add||null,...(add ? {meal:add.meal} : {})}),!!sheet);
   },
   quick(d,el){
-    const s = sheet, ref = {type:d.t,id:d.id}, qty = +d.q;
+    const s = sheet, ref = {type:d.t,id:d.id}, qty = +d.q, v = s.recipe ? null : fit(resolve(ref),qty,totals(date));
+    if(v && LEVELS[v.level] >= LEVELS.limit){ ACT.food(d); return; }   // show why, and what else, before adding
     if(s.recipe){ s.recipe.items.push({ref:keep(ref),qty}); el.classList.add('done'); el.innerHTML = ICON.check; $('count').innerHTML = `<b>${s.recipe.items.length} in the meal</b>`; return; }
     const a = addEntry(ref,qty,s.meal); s.added.push(...a); el.classList.add('done'); el.innerHTML = ICON.check; $('count').innerHTML = countText(s);
     setTimeout(()=>{ if(el.isConnected){ el.classList.remove('done'); el.innerHTML = ICON.plus; } },1100);
-    toast(`${resolve(ref).name} added`,()=>{ a.forEach(e=> removeEntry(e,s.meal)); s.added = s.added.filter(e=> !a.includes(e)); if($('count')) $('count').innerHTML = countText(s); if(!sheet) render(); });
+    toast(`${resolve(ref).name} added${v && v.level === 'watch' ? '. Watch the portion' : ''}`,()=>{ a.forEach(e=> removeEntry(e,s.meal)); s.added = s.added.filter(e=> !a.includes(e)); if($('count')) $('count').innerHTML = countText(s); if(!sheet) render(); });
   },
   entry(d){ const e = day(date)[d.meal][+d.i]; openSheet(foodSheet(e.ref,{amt:e.qty,meal:d.meal,edit:{e,meal:d.meal}})); },
   step(d){ const st = sheet.unit === 'g' ? 10 : .5; sheet.amt = Math.max(st,Math.round((sheet.amt+st*d.n)*100)/100); $('amt').value = sheet.amt; refreshAmount(); },
@@ -1165,7 +1302,7 @@ const ACT = {
     const s = sheet, b = resolve(s.ref), qty = s.unit === 'g' ? s.amt/(b.grams||1) : s.amt;
     if(!(qty > 0)){ toast('Enter an amount first'); return; }
     if(s.pickFor){ const r = s.pickFor; if(s.ri != null) r.items[s.ri].qty = qty; else r.items.push({ref:keep(s.ref),qty}); stack = []; sheet = r; drawSheet(true); return; }
-    if(s.edit){ const {e,meal} = s.edit; e.qty = qty; if(meal !== s.meal){ removeEntry(e,meal); delete e.g; day(date)[s.meal].push(e); } save(); closeSheet(true); return; }
+    if(s.edit){ const {e,meal} = s.edit; e.qty = qty; e.ref = {...keep(s.ref)}; if(meal !== s.meal){ removeEntry(e,meal); delete e.g; day(date)[s.meal].push(e); } save(); closeSheet(true); return; }
     const a = addEntry(s.ref,qty,s.meal);
     if(s.from){ s.from.added.push(...a); while(stack.length && stack[stack.length-1] !== s.from) stack.pop(); closeSheet(); } else { closeSheet(true); if(view !== 'today') go('today'); }
     toast(`${b.name} added to ${slotName(s.meal)}`);
@@ -1182,7 +1319,8 @@ const ACT = {
   fast(){ openSheet({type:'fast'}); }, faststart(d){ STATE.fast = {start:Date.now(),hours:+d.v}; reform(); }, fastend(){ const f = STATE.fast, e = {s:f.start,e:Date.now()}; STATE.fast = null; if(e.e-e.s > 6e4) STATE.fasts.push(e); reform(); toast(`Fasted for ${hrs(e.e-e.s)}`,()=>{ STATE.fast = f; STATE.fasts = STATE.fasts.filter(x=> x !== e); reform(); }); },
   metrics(){ openSheet({type:'metrics'}); }, metric(d){ openSheet({type:'metric',k:d.k},true); }, delmetric(d){ STATE.metrics = STATE.metrics.filter(m=> !(m.k === d.k && m.date === d.d)); reform(); }, note(){ openSheet({type:'note'}); },
   nutdays(d){ nutDays = +d.v; render(); }, trenddays(d){ trendDays = +d.v; render(); },
-  sstart(d){ const x = routine(d.id); day(date).session = {rid:x.id,name:x.name,kg:bodyKg(),ex:x.ex.map(e=>({...e,done:Array(e.sets).fill(false),log:Array(e.sets).fill(null)}))}; save(); afterFirstLog(); render(); window.scrollTo(0,0); openSet(0,0); },
+  sstart(d){ const x = routine(d.id); if(STATE.noLift && !allCardio(x.ex)) return; day(date).session = {rid:x.id,name:x.name,kg:bodyKg(),ex:x.ex.map(e=>({...e,done:Array(e.sets).fill(false),log:Array(e.sets).fill(null)}))}; save(); afterFirstLog(); render(); window.scrollTo(0,0); openSet(0,0); },
+  liftoff(d){ if(d.v && !STATE.noLift){ STATE.noLift = today(); save(); render(); toast('Lifting is switched off'); } else if(!d.v && STATE.noLift) confirmDo('Has your doctor cleared you to lift?','Turn this off only if they have.','Yes, I’m cleared',()=>{ STATE.noLift = ''; save(); }); },
   set(d){ openSet(+d.i,+d.j); }, exnext(d){ const e = day(date).session.ex[+d.i], j = e.done.indexOf(false); openSet(+d.i,j < 0 ? e.sets-1 : j); },
   exall(d){ const e = day(date).session.ex[+d.i], j = e.done.indexOf(false); if(j >= 0){ openSet(+d.i,j); return; } const was = [e.done,e.log]; e.done = e.done.map(()=> false); e.log = e.log.map(()=> null); save(); render(); toast(`${e.name} cleared`,()=>{ [e.done,e.log] = was; save(); render(); }); },
   nudge(d){ const v = Math.max(0,Math.round(((parseFloat($(d.for).value)||0)+(+d.n))*100)/100); sheet[d.for] = v; $(d.for).value = v; },
@@ -1220,10 +1358,25 @@ const ACT = {
   yes(){ const fn = sheet.fn; closeSheet(); fn(); if(sheet) drawSheet(); else render(); },
   newfood(){ const f = filterNow(); openSheet({type:'newfood',name:f.q},!!sheet); }, newrecipe(){ openSheet({type:'recipe',name:'',serves:1,items:[]}); },
   editmine(){ const r = sheet.ref; if(r.type === 'custom') openSheet({type:'newfood',food:STATE.customFoods.find(f=> f.id === r.id),within:!!sheet.pickFor},!!sheet.pickFor); else { const m = STATE.customMeals.find(x=> x.id === r.id); openSheet({type:'recipe',id:m.id,name:m.name,serves:m.serves||1,split:splits(m),items:m.items.map(i=>({...i}))}); } },
+  swap(d){ const s = sheet; sheet = foodSheet({type:'db',id:d.id},{meal:s.meal,from:s.from,edit:s.edit}); drawSheet(true); },
   forget(d){ const list = d.t === 'meal' ? STATE.customMeals : STATE.customFoods, x = list.find(f=> f.id === d.id); if(!x) return; x.gone = true; save(); if(sheet && sheet.type === 'food') closeSheet(true); else redrawList(); if(!sheet && view === 'foods' && !myFoods().length){ browse.kind = ''; render(); }
     toast(`${x.name} deleted. Days you logged it stay the same.`,()=>{ delete x.gone; save(); redrawList(); }); },
   fav(d,el){ const ref = {type:d.t,id:d.id}, on = !isFav(ref); if(on) STATE.favs.push(keep(ref)); else STATE.favs = STATE.favs.filter(x=> !sameRef(x,ref)); save(); el.setAttribute('aria-pressed',on); toast(on ? 'Added to favourites' : 'Removed from favourites'); if(!sheet && view === 'foods'){ if(!favourites().length && browse.kind === 'Favourites') browse.kind = ''; const c = document.querySelector('#view .chips'), x = c ? c.scrollLeft : 0; render(); const n = document.querySelector('#view .chips'); if(n) n.scrollLeft = x; } },
   lock(d){ const k = d.k, on = !STATE.locks.includes(k); STATE.locks = on ? STATE.locks.concat(k) : STATE.locks.filter(x=> x !== k); save(); render(); },
+  conds(){ openSheet({type:'conds',q:''}); },
+  cond(d,el){ const on = !STATE.conds.includes(d.c); STATE.conds = CONDITIONS.map(c=> c[0]).filter(c=> c === d.c ? on : STATE.conds.includes(c)); if(!on) STATE.condNo = STATE.condNo.filter(c=> c !== d.c); save(); el.setAttribute('aria-pressed',on); },
+  condon(d){ STATE.conds = CONDITIONS.map(c=> c[0]).filter(c=> c === d.c || STATE.conds.includes(c)); save(); render(); toast(`Foods are now checked for ${COND[d.c][1].toLowerCase()}`); }, condno(d){ STATE.condNo.push(d.c); save(); render(); },
+  condtext(){ const q = sheet.q.trim().slice(0,80); if(q && STATE.condText.length < 10 && !STATE.condText.some(c=> c.toLowerCase() === q.toLowerCase())) STATE.condText.push(q); sheet.q = ''; reform(); }, condrm(d){ STATE.condText.splice(+d.i,1); reform(); },
+  testadd(d){ const k = d.k||'', last = k && testsOf(k === 'x' ? 'x:'+d.name.toLowerCase() : k).pop(); openSheet({type:'test',k,name:k === 'x' ? d.name : '',unit:last ? last.unit : k && k !== 'x' ? unitsOf(TEST[k])[0] : '',lo:last ? last.lo : null,hi:last ? last.hi : null,v:null,v2:null,date:today()},!!sheet); },
+  testsave(){ const s = sheet, t = TEST[s.k], name = t ? t.n : String(s.name||'').trim(); if(!name){ toast('Give the test a name'); return; } if(!(s.v >= 0) || t && t.two && !(s.v2 > 0)){ toast('Enter the result'); return; } if(!DATE_RE.test(s.date) || s.date > today()){ toast('Check the date'); return; }
+    if(s.lo != null && s.hi != null && s.lo > s.hi){ toast('The range is the wrong way round'); return; }
+    if(t){ const v = toBase(t,s.v,s.unit); if(v < t.ok[0] || v > t.ok[1] || t.two && (s.v2 < t.ok2[0] || s.v2 > t.ok2[1] || s.v2 >= s.v)){ toast('That value doesn’t look possible. Check the number and the unit.'); return; } }
+    const p = {id:uid(),k:s.k,name,v:s.v,v2:t && t.two ? s.v2 : null,unit:s.unit||'',lo:s.lo,hi:s.hi,date:s.date,due:''}, st = testStatus(p,whoAmI()).st; if(t && t.d && (st === 'self' || st === 'retest')) p.due = addDays(s.date,t.d);
+    STATE.tests = STATE.tests.filter(z=> !(testKey(z) === testKey(p) && z.date === p.date)); STATE.tests.push(p); save(); stack = []; sheet = {type:'testinfo',id:testKey(p)}; drawSheet(true); },
+  testinfo(d){ openSheet({type:'testinfo',id:d.id}); },
+  testdel(d){ const t = STATE.tests.find(z=> z.id === d.id); STATE.tests = STATE.tests.filter(z=> z !== t); save(); if(testsOf(testKey(t)).length) drawSheet(); else closeSheet(true); toast('Result deleted',()=>{ STATE.tests.push(t); reform(); }); },
+  testask(){ const t = testsOf(sheet.id).pop(); (navigator.clipboard ? navigator.clipboard.writeText(askText(t,testStatus(t,whoAmI()))) : Promise.reject()).then(()=> toast('Copied. Paste it into ChatGPT or Claude.'),()=> toast('Copying wasn’t allowed')); },
+  nut(d){ openSheet({type:'nut',k:d.k}); }, guide(d){ openSheet({type:'guide',k:d.k},!!sheet); }, rules(){ openSheet({type:'rules'}); },
   fixpack(){ const id = sheet.ref.id, f = packNow(id), k = 100/f.servingGrams, o = {...f,name:f.brand && !f.name.toLowerCase().includes(f.brand.toLowerCase()) ? `${f.brand} ${f.name}` : f.name}; openSheet({type:'newfood',draft:o,code:id},true); },
   label(){ if(!aiKey()){ openSheet({type:'aikey'},!!sheet); toast('Add a free AI key first, then photograph the label'); return; } $('photo').click(); },
   async online(){ const q = (sheet && sheet.type === 'online' ? sheet.q : filterNow().q).trim(), s = {type:'online',q,state:'load',hits:[]}; if(sheet && sheet.type === 'online'){ sheet = s; drawSheet(true); } else openSheet(s,!!sheet);
@@ -1241,7 +1394,7 @@ const ACT = {
   scan(){ openSheet({type:'scan'},!!sheet); startScan(); }, rescan(){ sheet.code = ''; drawSheet(true); startScan(); },
   scanlog(){ openSheet(foodSheet(codeRef(sheet.code),{meal:prevMeal()})); }, scanlink(){ openSheet({type:'add',link:sheet.code,meal:slotNow(),f:newFilter(),added:[],focus:true},true); }, scannew(){ openSheet({type:'newfood',code:sheet.code},true); },
   delcode(d){ delete STATE.barcodeMap[d.c]; save(); drawSheet(); },
-  sex(d){ STATE.profile.sex = d.v; reform(); }, goal(d){ STATE.profile.goalType = d.v; if(!STATE.profile.weeklyRateKg) STATE.profile.weeklyRateKg = .5; reform(); }, rate(d){ STATE.profile.weeklyRateKg = +d.v; reform(); },
+  sex(d){ STATE.profile.sex = d.v; reform(); }, hunit(d){ STATE.profile.heightUnit = d.v; reform(); }, goal(d){ STATE.profile.goalType = d.v; if(!STATE.profile.weeklyRateKg) STATE.profile.weeklyRateKg = .5; reform(); }, rate(d){ STATE.profile.weeklyRateKg = +d.v; reform(); },
   unit(d){ STATE.goals.unit = d.v; reform(); }, theme(d){ STATE.goals.theme = d.v; applyTheme(); reform(); },
   usetargets(){ if(!applySuggested()){ toast('The suggestion doesn’t fit the numbers you’ve locked'); return; } save(); render(); toast(STATE.locks.length ? 'Targets updated, locked ones kept' : 'Targets updated'); },
   start(){ applySuggested(); STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); }, skip(){ STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); },
@@ -1284,7 +1437,7 @@ function bind(el){
   const val = num && !finite(v) ? null : v, p = STATE.profile, before = {...STATE.goals};
   if(b === 'weight'){ if(val) setWeight(today(),readW(val)); }
   else if(b === 'goalweight') STATE.goals.weightGoalKg = val ? readW(val) : null;
-  else if(b === 'ft' || b === 'in'){ const q = n=>{ const e = document.querySelector(`[data-bind="${n}"]`); return parseFloat(e && e.value)||0; }; const t = q('ft')*12+q('in'); p.heightCm = t >= 36 ? Math.round(t*2.54) : null; const c = document.querySelector('[data-bind="profile.heightCm"]'); c.value = c.defaultValue = p.heightCm||''; }
+  else if(b === 'ft' || b === 'in'){ const q = n=>{ const e = document.querySelector(`[data-bind="${n}"]`); return parseFloat(e && e.value)||0; }; const t = q('ft')*12+q('in'); p.heightCm = t >= 36 ? Math.round(t*2.54) : null; const c = document.querySelector('[data-bind="profile.heightCm"]'); if(c) c.value = c.defaultValue = p.heightCm||''; }
   else { const [o,k] = b.split('.'); if(o === 'goals' && val == null) STATE.goals[k] = DEFAULT_GOALS[k]; else STATE[o][k] = val;
     if(k === 'heightCm'){ const inch = val ? Math.round(val/2.54) : 0; [['ft',inch ? Math.floor(inch/12) : ''],['in',inch ? inch%12 : '']].forEach(([n,x])=>{ const e = document.querySelector(`[data-bind="${n}"]`); if(e) e.value = e.defaultValue = x; }); }
     if(k === 'activityLevel') STATE.seen.burn = true; if(b === 'profile.name'){ here().name = val.trim(); saveProfiles(); } }
@@ -1326,6 +1479,8 @@ document.addEventListener('input', e=>{ const el = e.target;
   else if(el.id === 'pname'){ const x = PROFILES.list.find(p=> p.id === sheet.id); x.name = el.value.trim(); saveProfiles(); if(x.id === PROFILES.cur){ STATE.profile.name = x.name; save(); } }
   else if(el.id === 'rtname') sheet.name = el.value;
   else if(el.id === 'rttext'){ sheet.text = el.value; $('rtsum').textContent = el.value.trim() ? planText(parseRoutine(el.value)) : 'You can paste a list.'; }
+  else if(el.id === 'cq'){ sheet.q = el.value; const h = SHEETS.conds(sheet).body, m = document.createElement('div'); m.innerHTML = h; $('cres').replaceWith(m.firstChild); }
+  else if(el.dataset.tf && el.tagName === 'INPUT'){ const k = el.dataset.tf; sheet[k] = el.type === 'number' ? (el.value === '' ? null : parseFloat(el.value)) : el.value; }
   else if(el.dataset.set){ const v = parseFloat(el.value); sheet[el.dataset.set] = v >= 0 ? v : null; }
   else if(el.id === 'wmin'){ sheet.min = parseInt(el.value,10)||0; if(!sheet.own && sheet.mi >= 0){ sheet.kcal = moveNow(sheet.mi,sheet.min); $('wkcal').value = sheet.kcal||''; } }
   else if(el.id === 'wkcal'){ sheet.own = el.value !== ''; sheet.kcal = parseFloat(el.value)||0; }
@@ -1337,6 +1492,8 @@ document.addEventListener('input', e=>{ const el = e.target;
 document.addEventListener('change', e=>{ const el = e.target;
   if(el.dataset.bind) bind(el);
   else if(el.id === 'wsel'){ sheet.mi = el.value === 'other' ? -1 : +el.value; sheet.own = false; sheet.kcal = moveNow(sheet.mi,sheet.min); drawSheet(); }
+  else if(el.dataset.tf && el.tagName === 'SELECT'){ const k = el.dataset.tf; sheet[k] = el.value; if(k === 'k'){ sheet.unit = TEST[el.value] ? unitsOf(TEST[el.value])[0] : ''; sheet.lo = sheet.hi = sheet.v = sheet.v2 = null; drawSheet(); } }
+  else if(el.dataset.due){ const t = STATE.tests.find(z=> z.id === el.dataset.due); if(t){ t.due = el.value; save(); } }
   else if(el.dataset.week){ if(el.value) STATE.week[el.dataset.week] = el.value; else delete STATE.week[el.dataset.week]; save(); render(); }
   else if('accent' in el.dataset){ STATE.goals.accent = el.value; applyTheme(); reform(); }
   else if(el.dataset.fast){ const t = +new Date(el.value); if(t > 0 && t <= Date.now()) STATE.fast.start = t; reform(); }

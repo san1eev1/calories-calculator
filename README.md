@@ -18,13 +18,19 @@ and keeps everything on your phone: no account, no ads, no server.
 - 1,355 dishes and ingredients from across the subcontinent and beyond, and about 8,900 packaged products sold in India
 - Search that forgives spelling: *bhindi* or *bindi*, *chole* or *chhole*, *daal* or *dal*
 - Barcode scanning, favourites, your own foods and recipes, and saved meals you can add in one tap
-- 49 nutrients, from protein and fibre to B12, leucine and cholesterol
+- 49 nutrients, each with a page on what it does, its top natural sources, the recommended amount and the safe upper limit
 - Paste a whole diet plan and get it back as ready-made meals
 - Optional AI lookup for foods that aren't listed, and for reading a photo of a label
 
 **Training**
 - Your own workouts and a weekly plan, ticked off set by set with weight, reps and effort
 - Calories burned for each set, plus 47 other activities from cricket to surya namaskar
+
+**Health**
+- Add a condition or allergy and every food is checked against it, with the reason, a source and a swap that suits you
+- Type in lab results: fixed rules mark each one in range, fix yourself, start then retest, or doctor needed
+- Trends, retest reminders, and short guides written from published guidelines
+- A "No lifting until cleared" switch
 
 **Progress**
 - Twelve daily targets, from calories to sleep, each with a lock that nothing automatic can override
@@ -66,6 +72,10 @@ The tables don't measure B12, choline, iodine or creatine, so those are set per 
   It replaces logged workouts for that day, less the movement the activity level already assumes.
 - **Saved meals** are added to a day as their separate foods, grouped, so one can be changed without touching the saved
   meal. Recipes for several servings stay one line.
+- **Health rules** live in `health.js`, in plain code that no AI can change. Each limit links to its source, and
+  `tests/health.test.mjs` checks it on both sides. A test with no confirmed general limit uses the range printed on the
+  report, and anything abnormal without a rule becomes "Doctor needed". Foods are never called safe for an allergy, or
+  "Good fit" in kidney disease, pregnancy or with warfarin.
 - **Target date** comes from the last five weeks of weigh-ins (4 or more across 14 days), otherwise from the calorie target.
 - **Energy out** is BMR (Mifflin-St Jeor) + NEAT + TEF + exercise. The activity multipliers include about 10% for TEF, so
   NEAT is what is left without it, and TEF is then worked out from the day's food (protein 25%, carbs 8%, fat 2%).
@@ -85,6 +95,7 @@ Thali gives estimates, not medical advice.
 | Path | What it is |
 |---|---|
 | `shell.html` `app.css` `app.js` | The app: vanilla JS, one file each, no framework |
+| `health.js` | Test limits, food rules, guides and their sources |
 | `web/` | Service worker, manifest, icons, font, barcode decoder |
 | `data/` | Food sources: lab tables, recipes, the original 332 foods |
 | `food_db.json` `products.json` | Generated. Don't edit by hand |

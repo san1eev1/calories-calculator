@@ -56,9 +56,15 @@ def from_ifct(code):
              copper=v('cu')*mg, manganese=v('mn')*mg, selenium=v('se')*ug, molybdenum=v('mo')*ug,
              solubleFiber=v('fibsol'), cholesterol=v('cholc')*mg if animal else 0, leucine=v('leu'), bcaa=v('bcaa'), eaa=v('eaa'))
     if g.startswith('Milk'): n['cholesterol'] = n['satFat'] * 4.2   # the tables leave milk cholesterol blank
+    # The published file has these two columns 1,000 times too high for fish and shellfish.
+    if n['vitB6'] > 10: n['vitB6'] /= 1000
+    if n['vitB7'] > 200: n['vitB7'] /= 1000
+    if g == 'Fruits' and n['molybdenum'] > 60: n['molybdenum'] = 0   # a few fruits are 50 times every other one; leave them out
     n['chloride'] = n['sodium'] * 1.5
     n.update(GROUP.get(g, {}))
     if code in ('N005', 'O008'): n.update(vitB12=17 if code == 'N005' else 60, choline=300)
+    if g.startswith('Egg') and 'white' in f['n']: n.update(vitB12=.09, choline=1.1, iodine=1, vitB6=.005)   # the group values are for whole egg
+    if code == 'M003': n.update(vitB12=1.95, choline=820, iodine=100)
     if animal: n['carbs'] = n['sugar'] = n['fiber'] = 0
     # Tables count carbohydrate as "available"; the app follows labels, where carbs include fibre.
     n['carbs'] += n['fiber']
@@ -168,6 +174,17 @@ ING['gr'] = blend([('onion', .5), ('tomato', .4), ('ginger', .05), ('garlic', .0
 MEATS = set('chicken chickenbreast muttonm beefmince salmon bacon ham sausage dryfish duck mutton goatliver lamb beef pork porkliver '
             'rohu catfish prawn hilsa betki bombil karimeen mackerel pomfret sardine tuna seerfish crab squid clam fishsauce gelatin'.split())
 EGGS = {'egg', 'eggwhite', 'mayo'}
+# What each recipe contains, for the app's food checks (allergies, gout, kidney stones and so on).
+TAGS = {k: set(v.split()) for k, v in dict(
+    gluten='atta maida sooji vermicelli bulgur barley bread breadwhole breadroll bun pita tortillaflour pasta noodles soysauce cookie gochujang',
+    milk='milk bufmilk curd hungcurd cream butter paneer khoya condensedmilk milkpowder skimpowder cheese mozz parm feta creamcheese icecream ghee wheyprotein hazelnutspread',
+    lactose='milk bufmilk cream khoya condensedmilk milkpowder skimpowder icecream creamcheese',
+    egg='egg eggwhite mayo', fish='salmon dryfish rohu catfish hilsa betki bombil karimeen mackerel pomfret sardine tuna seerfish fishsauce',
+    shell='prawn crab squid clam', peanut='peanut peanutbutter', nuts='almond cashew pista walnut hazelnutspread',
+    soy='soy soyachunk tofu edamame soysauce miso gochujang', sesame='sesame gingelly tahini', organ='goatliver porkliver', purine='sardine mackerel dryfish',
+    red='mutton muttonm lamb beef beefmince pork bacon ham sausage', cured='bacon ham sausage', oxalate='spinach beet almond cashew peanut peanutbutter cocoa chocdark tea',
+    tea='tea coffee', chocolate='cocoa chocdark hazelnutspread').items()}
+def tags_of(parts): return ','.join(t for t, ing in TAGS.items() if any(p[0] in ing and p[1] >= .2 for p in parts or []))
 KEEP = dict(vitC=.5, vitB9=.65, vitB1=.75, vitB6=.85, vitB2=.9, vitB3=.9, vitB5=.85)   # retained after cooking
 
 def slug(s): return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', s.lower())).strip('-')
@@ -194,6 +211,7 @@ def cook(ings, where, raw):
 # ---- 1. original foods -------------------------------------------------------
 legacy = json.loads((D / "legacy_foods.json").read_text(encoding="utf-8"))
 LEGACY = {}
+SWEETENED = set('chocolate-dark-70 croissant bagel-plain pancake waffle burger-beef-plain muesli-fruit-nut-branded peanut-butter'.split())
 # Labels say otherwise: the original entries had less fat than the product's own name.
 FIX = {'milk-toned-packaged-3-fat': dict(kcal=145, protein=7.8, carbs=11.8, fat=7.5, satFat=4.8, sugar=11.8),
        'milk-full-cream-packaged-6-fat': dict(kcal=217, protein=8, carbs=12.5, fat=15, satFat=9.7, sugar=12.5),
@@ -206,6 +224,7 @@ for f in legacy:
     region, kind, diet, code, aka = LEGACY[f['id']]
     n = {k: float(f.get(k, 0)) for k in KEYS}
     n.update(FIX.get(f['id'], {}))
+    if f['id'] in SWEETENED and not n['addedSugar']: n['addedSugar'] = n['sugar'] * .8   # the original list left it out
     if not n['leucine']: n.update(leucine=n['protein']*.078, bcaa=n['protein']*.178, eaa=n['protein']*.4)
     if not n['cholesterol'] and diet != 'v' and kind != 'Sides': n['cholesterol'] = f['servingGrams'] * .75
     if not n['cholesterol'] and kind == 'Dairy & eggs' and 'plant' not in f['id'] and 'tofu' not in f['id'] and 'almond' not in f['id']: n['cholesterol'] = n['satFat'] * 4.2
@@ -276,9 +295,9 @@ if '--report' in sys.argv:
     print('\n'.join(warn)); print()
     for f in foods:
         if f['src'] == 'r': print(f"{f['name'][:34]:35}{f['grams']:5.0f}g {f['n']['kcal']:5.0f}kcal {f['n']['kcal']/f['grams']*100:4.0f}/100g P{f['n']['protein']:4.0f} C{f['n']['carbs']:4.0f} F{f['n']['fat']:4.0f} {f['diet']}")
-cols = ['id', 'name', 'aka', 'region', 'kind', 'diet', 'src', 'servingLabel', 'servingGrams'] + KEYS
+cols = ['id', 'name', 'aka', 'region', 'kind', 'diet', 'src', 'tags', 'servingLabel', 'servingGrams'] + KEYS
 regions = list(dict.fromkeys(f['region'] for f in foods)); kinds = list(dict.fromkeys(f['kind'] for f in foods))
-rows = [[f['id'], f['name'], f['aka'], regions.index(f['region']), kinds.index(f['kind']), f['diet'], f['src'], f['label'],
+rows = [[f['id'], f['name'], f['aka'], regions.index(f['region']), kinds.index(f['kind']), f['diet'], f['src'], tags_of(f['parts']), f['label'],
          int(f['grams']) if f['grams'] == int(f['grams']) else f['grams']] + tidy(f['n']) for f in foods]
 out = dict(cols=cols, regions=regions, kinds=kinds, rows=rows)
 (ROOT / "food_db.json").write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('],[', '],\n['), encoding="utf-8")
