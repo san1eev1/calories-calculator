@@ -351,6 +351,7 @@ Left of #|# में से बाकी
 All nutrients|सभी पोषक तत्व
 Body uses|शरीर का खर्च
 Theme|थीम
+Units and meals|इकाई और भोजन
 Make my plan|मेरा प्लान बनाएँ
 Speak and make a simple plan|बोलकर आसान प्लान बनाएँ
 Speak and make a plan|बोलकर प्लान बनाएँ

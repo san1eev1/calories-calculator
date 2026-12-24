@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-sN7TNW88euM3saVb7P9R9BtgUIZh+KoiC4lHkuKOnMU=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-km5q0wm9Vbp7WVtTRuq43tDZrbS/m+j6Tt7eYybTzsw=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="5.7.0 98121611c972">
+<meta name="version" content="5.8.0 8ef88c8c965c">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -98,7 +98,7 @@ svg{display:block;flex:none}
 .btns{display:flex;gap:10px;margin-top:16px}.btns>*{flex:1}
 
 /* thali */
-.thali{display:block;width:min(47%,176px);flex:none;border-radius:50%}
+.thali{display:block;width:min(47%,calc(var(--sum) - 24px));flex:none;border-radius:50%}
 .thali svg{width:100%;height:auto;overflow:visible}
 .thali .n{font:650 76px "Anek";font-stretch:82%;fill:var(--ink)}
 .thali .l{font:500 26px "Anek";fill:var(--ink-2)}
@@ -338,7 +338,7 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .incl{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:12px;font-weight:600}
 .outs>div{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0;font-size:calc(14px*var(--fs))}.outs span{flex:1;min-width:0;overflow-wrap:anywhere}.outs .link{flex:none}
 /* trends at a glance */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.tile{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:13px 14px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.tile>span{display:block;color:var(--ink-2);font-size:calc(14.5px*var(--fs))}.tile b{display:block;font-size:calc(27px*var(--fs));line-height:1.15;margin-top:3px}.tile small{font-size:calc(14px*var(--fs));font-weight:450;color:var(--ink-2)}.tile i{display:block;font-style:normal;font-size:calc(13.5px*var(--fs));color:var(--ink-2);margin-top:5px}.tile .spark{margin-top:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:13px 14px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.tile>span{display:block;color:var(--ink-2);font-size:calc(14.5px*var(--fs))}.tile b{display:block;font-size:calc(27px*var(--fs));line-height:1.15;margin-top:3px}.tile small{font-size:calc(14px*var(--fs));font-weight:450;color:var(--ink-2)}.tile i{display:block;font-style:normal;font-size:calc(13.5px*var(--fs));color:var(--ink-2);margin-top:5px}.tile .spark{margin-top:6px}
 .row .spark{margin-right:2px;align-self:center}
 #ed a{color:var(--leaf);font-weight:600}
 .side h4{font-size:calc(15px*var(--fs));font-weight:650;margin:12px 0 2px}.side h4:first-child{margin-top:0}.diet{display:flex;align-items:center;gap:8px;font-size:calc(16px*var(--fs));font-weight:650;margin:14px 2px 0}
@@ -356,15 +356,16 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 /* rings and bars */
 :root[data-tone=orange]{--ink:#22263A;--ink-2:#5A6075;--protein:#2F9E5B;--carbs:#2E7FC4;--fat:#D8483B;--fiber:#8A5BC4}
 :root[data-tone=orange][data-dark]{--ink:#F1F2F7;--ink-2:#A5ABBF;--protein:#4CBF7C;--carbs:#55A0E3;--fat:#EC6A5C;--fiber:#A985DC}
+.plate,.rings{--sum:calc(56px + 5*(17.5px*var(--fs) + 8px));height:var(--sum)}
 .plate{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;margin-top:4px}.plate .mbs{flex:1;min-width:0}button.mbs{text-align:left}.rgb{display:block;width:100%}.mbs.four{width:100%}
 .mbs{display:grid;gap:8px}.mbs.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;text-align:left}
 .mb{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 6px;font-size:calc(14px*var(--fs));line-height:1.25}
 .mb b{font-weight:600}.mb .num{text-align:right;color:var(--ink-2);font-size:calc(13px*var(--fs));white-space:nowrap}
 .mb .track{grid-column:1/-1;display:block;height:5px;margin-top:3px}.mb .track i{background:var(--c)}
 .four .mb{display:block}.four .mb b,.four .mb .num{display:block;text-align:left}.four .mb .num{font-size:calc(12.5px*var(--fs))}
-.rings{display:block;width:100%;padding:12px 14px;margin-top:4px}.rgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.rings{display:flex;flex-direction:column;justify-content:space-between;padding:12px 16px;margin-top:4px}.rgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .rc{position:relative;display:block;width:74px;margin:0 auto}.rc svg{width:100%;height:auto}.rc b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:650;font-stretch:88%}
-.rg i{display:block;font-style:normal;font-weight:550;font-size:calc(13.5px*var(--fs));margin-top:3px}
+.rg i{display:block;font-style:normal;font-weight:550;font-size:calc(13.5px*var(--fs));line-height:1.3;margin:3px -14px 0;white-space:nowrap}
 .trio{flex-wrap:wrap;gap:8px;margin-top:10px}.trio .btn{flex:1 0 auto;padding:0 12px;gap:6px}.trio .btn:not(.main){background:var(--card)}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-top:4px}.facts:empty{display:none}.facts button{min-height:40px;font-size:calc(14px*var(--fs));color:var(--ink-2)}.facts b{color:var(--ink);font-weight:600}
 
@@ -376,6 +377,8 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .pic.none{background:var(--well);display:grid;place-items:center;color:var(--ink-2)}.pic.none .ico{width:20px;height:20px;opacity:.55}
 @media (max-width:350px){.trio{gap:6px}.trio .btn{padding:0 8px;gap:4px;font-size:calc(15px*var(--fs))}.trio .ico{width:18px;height:18px}.plate{gap:12px;padding-right:12px}}
 .enrg>.card:first-child{margin-top:6px}.enrg .title{margin-top:16px}
+.enrg .kv{padding:7px 0}.enrg .card{padding:9px 16px}
+.card>h2,.card>.head>h2,.card.meal .head h2{font-size:calc(19px*var(--fs))}
 
 </style>
 </head>
@@ -3056,6 +3059,7 @@ Left of #|# में से बाकी
 All nutrients|सभी पोषक तत्व
 Body uses|शरीर का खर्च
 Theme|थीम
+Units and meals|इकाई और भोजन
 Make my plan|मेरा प्लान बनाएँ
 Speak and make a simple plan|बोलकर आसान प्लान बनाएँ
 Speak and make a plan|बोलकर प्लान बनाएँ
@@ -3994,7 +3998,7 @@ function viewToday(){
   const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), f = forecast(), sp = spent(date);
   return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + (g.look === 'rings' ? ringsHtml(t,sp) : `<section class="card plate">${thali(t)}<button class="mbs" data-act="go" data-v="nutrients" aria-label="Eaten ${nf(t.kcal)} of ${nf(budget(date))} calories, ${macroSay(t)}. Show all nutrients."><span class="mb" style="--c:var(--leaf)"><b>Eaten</b><span class="num">${nf(t.kcal)} / ${nf(budget(date))}</span><span class="track"><i style="width:${budget(date) > 0 ? clamp(t.kcal/budget(date),0,1)*100 : 0}%"></i></span></span>${macroBars(t,true)}</button></section>`) + `
   <div class="btns trio"><button class="btn main" data-act="add">${ICON.plus} Add food</button><button class="btn" data-act="speak">${ICON.mic} Speak</button><button class="btn" data-act="go" data-v="nutrients">Nutrients</button></div>
-  <div class="facts">${f && f.date && date === today() ? `<button data-act="go" data-v="trends">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}${sp && g.look !== 'rings' ? `<button data-act="energy">Body uses <b class="num">${nf(sp.total)} kcal</b></button>` : ''}</div>`
+  <div class="facts">${f && f.date && date === today() ? `<button data-act="go" data-v="trends">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}${sp ? `<button data-act="energy">Body uses <b class="num">${nf(sp.total)} kcal</b></button>` : ''}</div>`
   + waterCard() + activityCard() + STATE.mealSlots.map(mealCard).join('')
   + `<div class="btns" style="margin-top:12px"><button class="btn" style="background:none;color:var(--leaf)" data-act="slotnew">${ICON.plus} Add a meal</button>${!logged(date) && logged(addDays(date,-1)) ? `<button class="btn" style="background:none;color:var(--leaf)" data-act="copyday">Copy yesterday</button>` : ''}</div>` + moreCard();
 }
@@ -4137,12 +4141,12 @@ const progFrom = s=> cleanProg({k:s.k,start:s.when === 'this' ? thisMonday() : n
 const progLinks = l=> l.map(k=> `<p style="padding:4px 0"><a href="${PROG_SOURCES[k][1]}" target="_blank" rel="noopener">${esc(PROG_SOURCES[k][0])}</a></p>`).join('');
 function viewWorkout(){
   const s = day(date).session, p = planned(date), rt = routine(p), order = rt ? [rt].concat(STATE.routines.filter(x=> x !== rt)) : STATE.routines;
-  const pick = `<section class="card meal"><div class="head"><h2>${rt ? `${esc(rt.name)} is planned` : p === 'rest' ? 'Rest day' : 'Choose a workout'}</h2></div>${order.map(x=> `<div class="row"><button data-act="routine" data-id="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><i>${planText(x.ex)}</i></span></button><button class="btn ${x === rt || !rt ? 'main' : ''}" style="min-height:42px;padding:0 16px;margin-right:14px" data-act="sstart" data-id="${esc(x.id)}" ${STATE.noLift && !allCardio(x.ex) ? 'disabled' : ''}>Start</button></div>`).join('') || '<div class="row"><span class="main mute">Add your exercises once, then tick off each set as you train.</span></div><button class="btn main" style="margin:4px 16px 16px;width:calc(100% - 32px)" data-act="plans">Choose a ready-made plan</button><button class="btn" style="margin:0 16px 16px;width:calc(100% - 32px)" data-act="routine">Create my own</button>'}</section>`;
+  const empty = !order.length && !s, pick = `<section class="card meal"><div class="head"><h2>${rt ? `${esc(rt.name)} is planned` : p === 'rest' ? 'Rest day' : 'Choose a workout'}</h2></div>${order.map(x=> `<div class="row"><button data-act="routine" data-id="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><i>${planText(x.ex)}</i></span></button><button class="btn ${x === rt || !rt ? 'main' : ''}" style="min-height:42px;padding:0 16px;margin-right:14px" data-act="sstart" data-id="${esc(x.id)}" ${STATE.noLift && !allCardio(x.ex) ? 'disabled' : ''}>Start</button></div>`).join('') || '<div class="row"><span class="main mute">Add your exercises once, then tick off each set as you train.</span></div><button class="btn main" style="margin:4px 16px 16px;width:calc(100% - 32px)" data-act="plans">Choose a ready-made plan</button><button class="btn" style="margin:0 16px 16px;width:calc(100% - 32px)" data-act="routine">Create my own</button>'}</section>`;
   return dateBar('Workout',longDate(date)) + weekStrip() + liftNote() + tiredNote(s) + progNote() + (s ? sessionCard(s) : pick) + progCard()
   + `<button class="btn wide" style="margin-top:12px;background:var(--card)" data-act="workout">${ICON.plus} Log another activity</button>
-  <h2 class="title">Your workouts</h2><div class="list" style="margin-top:6px">${STATE.routines.map(x=> `<div class="row"><button data-act="routine" data-id="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><i>${planText(x.ex)}</i></span><span class="mute">${ICON.edit}</span></button></div>`).join('')}<button class="btn" data-act="routine">New workout</button><button class="btn" data-act="plans">Ready-made plans</button></div>
+  ${empty ? '' : `<h2 class="title">Your workouts</h2><div class="list" style="margin-top:6px">${STATE.routines.map(x=> `<div class="row"><button data-act="routine" data-id="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><i>${planText(x.ex)}</i></span><span class="mute">${ICON.edit}</span></button></div>`).join('')}<button class="btn" data-act="routine">New workout</button><button class="btn" data-act="plans">Ready-made plans</button></div>`}
   ${muscleCard()}
-  ${STATE.prog && progOn(today()) ? '<p class="mute small" style="margin:14px 2px 0">Your own weekly plan is paused while a program is running.</p>' : `<h2 class="title">Weekly plan</h2><div class="card" style="margin-top:6px;padding:4px 16px">${[1,2,3,4,5,6,0].map(i=> `<label class="kv" style="align-items:center;padding:5px 0"><span>${WEEKDAYS[i]}</span><select class="chip" data-week="${i}" aria-label="${WEEKDAYS[i]}"><option value="">Not planned</option><option value="rest" ${STATE.week[i] === 'rest' ? 'selected' : ''}>Rest</option>${STATE.routines.map(x=> `<option value="${esc(x.id)}" ${STATE.week[i] === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`).join('')}</div>`}
+  ${STATE.prog && progOn(today()) ? '<p class="mute small" style="margin:14px 2px 0">Your own weekly plan is paused while a program is running.</p>' : empty ? '' : `<h2 class="title">Weekly plan</h2><div class="card" style="margin-top:6px;padding:4px 16px">${[1,2,3,4,5,6,0].map(i=> `<label class="kv" style="align-items:center;padding:5px 0"><span>${WEEKDAYS[i]}</span><select class="chip" data-week="${i}" aria-label="${WEEKDAYS[i]}"><option value="">Not planned</option><option value="rest" ${STATE.week[i] === 'rest' ? 'selected' : ''}>Rest</option>${STATE.routines.map(x=> `<option value="${esc(x.id)}" ${STATE.week[i] === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`).join('')}</div>`}
   <p class="mute small" style="margin:14px 2px">Calories are estimated from your weight and the kind of exercise, about ${nf(setKcal({kind:'compound'},bodyKg()))} for a set of a big lift and ${nf(setKcal({kind:'isolation'},bodyKg()))} for a smaller one, including rest between sets. Entering the weight, reps and effort makes that more exact. Only the energy above resting is counted.</p>`;
 }
 const standalone = ()=> window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
@@ -4181,18 +4185,18 @@ const targetRows = ()=>{ return NUTRIENT_GROUPS.flatMap(g=> g.rows).filter(r=> r
 const nutScore = t=>{ const rs = targetRows(); return rs.reduce((n,x)=> n+Math.min(1,t[x.k]/x.goal),0)/rs.length*100; };
 const lowest = t=> targetRows().map(x=>({...x,p:t[x.k]/x.goal,v:t[x.k]})).filter(x=> x.p < .7).sort((a,b)=> a.p-b.p).slice(0,4);
 /* Target, eaten and left, then what the body used: on its own sheet and inside Nutrients. */
-function energyHtml(){
+function energyHtml(page){
   const t = totals(date), g = STATE.goals, d = budget(date)-t.kcal, x = spent(date), m = measured(), gap = x && x.eaten-x.total;
     return `<div class="card">${kv('Target',nf(g.calorieGoal)+' kcal')}${kv(g.addBurn ? 'Added by exercise' : 'Burned in exercise, not added',nf(burn(date).total)+' kcal')}${kv('Eaten',nf(t.kcal)+' kcal')}${kv(d < 0 ? 'Over' : 'Left',nf(Math.abs(d))+' kcal')}</div>
       <h3 class="title">What your body uses</h3><div class="card" style="margin-top:6px">${x ? kv('At rest (BMR)',nf(x.bmr)+' kcal')+kv('Daily movement (NEAT)',nf(x.neat)+' kcal')+kv('Digesting food (TEF)',nf(x.tef)+' kcal')+kv(x.active ? 'Workouts and extra activity' : 'Workouts and exercise',nf(x.ex)+' kcal')+kv('Total for the day',nf(x.total)+' kcal')+(t.kcal ? kv(gap < 0 ? 'Deficit' : 'Surplus',nf(Math.abs(gap))+' kcal') : '')+`<p class="mute small">${date === today() ? 'This is for the full day, so the deficit shrinks as you eat. ' : ''}Digestion is worked out from what you ate: protein costs about 25% of its calories, carbs 8% and fat 2%.</p>` : '<p>Add your age, height and weight to see how much you burn.</p><button class="btn main wide" style="margin-top:12px" data-act="tome">Add my details</button>'}</div>
       ${m ? `<div class="card">${kv('Measured from your own data',nf(m.kcal)+' kcal')}<p class="mute small">What your body really uses, from ${m.days} days of food and your change in weight. Trust this over any formula, as long as you log everything.</p></div>` : x ? '<p class="mute small" style="margin:10px 2px">After two weeks of logging food and four weigh-ins, Thali can measure this from your own data.</p>' : ''}
-      <h3 class="title">Where they came from</h3><div class="card" style="margin-top:6px">${[['protein','Protein',4],['carbs','Carbs',4],['fat','Fat',9]].map(([k,l,m])=>{ const tot = t.protein*4+t.carbs*4+t.fat*9; return `<div class="nut"><div><span>${l}</span><span class="num">${nf(t[k])} g, ${tot ? Math.round(t[k]*m/tot*100) : 0}%</span></div><div class="track"><i style="width:${tot ? t[k]*m/tot*100 : 0}%;background:var(--${k})"></i></div></div>`; }).join('')}</div>`;
+      ${page ? '' : `<h3 class="title">Where they came from</h3><div class="card" style="margin-top:6px">${[['protein','Protein',4],['carbs','Carbs',4],['fat','Fat',9]].map(([k,l,m])=>{ const tot = t.protein*4+t.carbs*4+t.fat*9; return `<div class="nut"><div><span>${l}</span><span class="num">${nf(t[k])} g, ${tot ? Math.round(t[k]*m/tot*100) : 0}%</span></div><div class="track"><i style="width:${tot ? t[k]*m/tot*100 : 0}%;background:var(--${k})"></i></div></div>`; }).join('')}</div>`}`;
 }
 function viewNutrients(){
   const av = nutDays > 1 ? average(nutDays) : null, t = av ? av.t : totals(date);
   return dateBar('Nutrients') + seg('nutdays',[['1',dayName(date)],['7','7-day average'],['30','30-day']],String(nutDays))
     + `<section class="card"><div class="big num">${Math.round(nutScore(t))}%<small>of your vitamin, mineral and fibre targets${av ? `, over ${av.n} logged day${av.n === 1 ? '' : 's'}` : ''}</small></div></section>`
-    + (av ? '' : `<h2 class="title">Calories</h2><div class="enrg">${energyHtml()}</div>`)
+    + (av ? '' : `<h2 class="title">Calories</h2><div class="enrg">${energyHtml(true)}</div>`)
     + NUTRIENT_GROUPS.map(gr=> `<h2 class="title">${gr.title}</h2><div class="card" style="margin-top:6px;padding:8px 16px">${gr.rows.map(([k,l,u,gk,lim])=> barRow(l,t[k],goalOf(k,gk),u,lim,k)).join('')}${gr.title === 'Main' ? barRow('Net carbs, without fibre',Math.max(0,t.carbs-t.fiber),null,'g') : ''}</div>`).join('')
     + `<p class="mute small" style="margin:16px 2px">Tap any nutrient to see what it does, where to get it and its safe limit. Green is fine; red means you’ve passed a limit. Targets are general adult reference values, not medical advice. Vitamins and minerals for cooked dishes are close estimates: your recipe will differ from the typical one.</p>`;
 }
@@ -4293,22 +4297,26 @@ function dueNote(){ const d = dueTests(); return d.length ? `<button class="note
 function condSuggest(){ // a result outside its range offers the matching food rules; it never adds a condition by itself
   const seen = new Set(); return latestTests().map(t=>{ const c = t.k !== 'x' && TEST[t.k].c, st = testStatus(t,whoAmI()).st, v = c && toBase(TEST[t.k],t.v,t.unit); if(!c || st === 'in' || st === 'none' || seen.has(c) || STATE.conds.includes(c) || STATE.condNo.includes(c) || c === 'sugar' && STATE.conds.includes('diabetes') || t.k === 'ferritin' && v >= 15 || t.k === 'hb' && v > 16 || t.k === 'vitd' && v >= 20 || t.k === 'tsh' && v < 1 || (t.k === 'fpg' || t.k === 'ogtt') && v < 100 || t.k === 'creat' && v < .9 || t.k === 'uric' && v < 5) return null; seen.add(c); return {t,c}; }).filter(Boolean);
 }
-const guideList = keys=> `<div class="list" style="margin-top:6px">${keys.map(k=> `<div class="row"><button data-act="guide" data-k="${k}"><span class="t"><b>${GUIDES[k][0]}</b></span><span class="mute">${ICON.right}</span></button></div>`).join('')}</div>`;
-/* Language, colours and text size: in Me, and at the foot of Health. */
+/* Language, colours and text size. */
 function lookFields(){ const g = STATE.goals; return `<div class="f"><span class="f-l">Language / भाषा</span>${seg('lang',[['en','English'],['hi','हिंदी']],g.lang)}</div><div class="f"><span class="f-l">Appearance</span>${seg('theme',[['system','Automatic'],['light','Light'],['dark','Dark']],g.theme)}</div><div class="f"><span class="f-l">Style</span>${seg('look',[['','Thali plate'],['rings','Rings and bars']],g.look)}</div><div class="f"><span class="f-l">Text size</span>${seg('textsize',[['xs','XS'],['s','S'],['m','M'],['l','L']],g.size)}</div>
   <div class="f"><span class="f-l">Colour</span><div class="swatches">${ACCENTS.map(([v,l,c])=> `<button data-act="accent" data-v="${v}" style="--c:${c||v}" ${pressed(g.accent === v)} aria-label="${l}">${g.accent === v ? ICON.check : ''}</button>`).join('')}<label class="own" style="--c:${ACCENTS.some(a=> a[0] === g.accent) ? 'transparent' : g.accent}" aria-label="Choose any colour"><input type="color" data-accent value="${g.accent||'#17603E'}">${ACCENTS.some(a=> a[0] === g.accent) ? ICON.plus : ICON.check}</label></div></div>`; }
 /* Looking after the app itself: at the foot of Health. */
-const appCards = ()=> `<h2 class="title">Thali app</h2>
+const appCards = ()=>{ const g = STATE.goals; return `<h2 class="title">Thali app</h2>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Theme</h2>${lookFields()}</section>
+  <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Units and meals</h2><div class="f"><span class="f-l">Weight</span>${seg('unit',[['metric','Kilograms'],['imperial','Pounds']],g.unit)}</div>
+  <div class="f"><span class="f-l">Calories burned in workouts</span>${seg('addburn',[['1','Add to my target'],['','Just show them']],g.addBurn ? '1' : '')}</div>
+  <button class="link" data-act="slots" style="margin-top:12px">Edit meals</button></section>
+  <section class="card"><h2 style="font-size:calc(19px*var(--fs))">AI food search</h2><p class="mute" style="margin-top:8px">${aiKey() ? `Ready, using your ${aiKey().startsWith('sk-ant-') ? 'Claude' : 'Gemini'} key.` : 'Looks up foods that aren’t in the app. Needs a free key, once.'}</p><button class="btn wide" style="margin-top:12px" data-act="aikey">${aiKey() ? 'Change key' : 'Set up'}</button></section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Updates</h2><p class="mute num" style="margin-top:8px">Thali ${VERSION.split(' ')[0]}, build ${VERSION.split(' ')[1]}</p><button class="btn main wide" style="margin-top:12px" data-act="update">Update app</button></section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Share Thali</h2><p class="mute" style="margin-top:8px">Anyone with the link can install it, free. They start with an empty diary, and nobody can see yours.</p><button class="btn wide" style="margin-top:12px" data-act="share">Share the app</button>${PHOTOS.length ? '<button class="link" style="margin-top:6px" data-act="credits">Photo credits</button>' : ''}</section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Your data</h2><p class="mute" style="margin-top:8px">Everything stays on this phone: no account, no server. Some things go online when you use them: product lookup sends the barcode or name to Open Food Facts, AI features send what you approve to your AI, and speaking is turned into words by your phone’s speech service. Deleting the app deletes your diary, so save a backup now and then.</p>${storageOk ? '' : '<p style="color:var(--chilli);margin-top:8px">This browser is blocking storage, so nothing will be kept.</p>'}
   <div class="btns"><button class="btn main" data-act="export">Save backup</button><button class="btn" data-act="import">Restore</button></div><input type="file" id="file" accept=".json,application/json" hidden>
-  <button class="link" style="color:var(--chilli);margin-top:10px" data-act="reset">Delete this profile</button></section>`;
+  <button class="link" style="color:var(--chilli);margin-top:10px" data-act="reset">Delete this profile</button></section>
+  <p class="mute small" style="margin:18px 2px">Raw ingredients use lab values from the Indian Food Composition Tables 2017 (National Institute of Nutrition, Hyderabad). Most dishes are calculated from typical recipes; the rest are estimates. Packaged foods come from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> contributors (ODbL). Every food shows which. Thali is not medical advice.</p>`; };
 function viewHealth(){
   const conds = STATE.conds, due = dueTests(), sug = condSuggest(), late = latestTests().map(t=>({t,s:testStatus(t,whoAmI())})).sort((a,b)=> (b.s.now-a.s.now) || ['doctor','retest','self','none','in'].indexOf(a.s.st)-['doctor','retest','self','none','in'].indexOf(b.s.st) || (a.t.name < b.t.name ? -1 : 1));
   const flagged = conds.length ? STATE.mealSlots.flatMap(m=> day(date)[m.id].map((e,i)=>{ const b = resolve(e.ref); return {m,i,b,v:fit(b,e.qty)}; })).filter(z=> z.v && LEVELS[z.v.level] >= LEVELS.watch).sort((a,b)=> LEVELS[b.v.level]-LEVELS[a.v.level]) : [];
-  const mine = [...new Set(conds.map(c=> GUIDE_FOR[c]||c).filter(c=> GUIDES[c]))], rest = Object.keys(GUIDES).filter(k=> !mine.includes(k)), eaten = STATE.mealSlots.some(m=> day(date)[m.id].length);
+  const eaten = STATE.mealSlots.some(m=> day(date)[m.id].length);
   return barHtml('Health') + updateCard() + liftNote() + coachCard()
   + late.filter(z=> z.s.now).map(z=> `<div class="note stop"><p><b>${esc(z.t.name)} ${esc(valueText(z.t))}:</b> ${z.s.why}</p></div>`).join('')
   + (repToCheck() ? `<div class="note"><p><b>${repToCheck()} result${repToCheck() > 1 ? 's' : ''} to check</b> from your report. Nothing is saved until you do.</p><button class="link" data-act="report" style="min-height:0">Check</button></div>` : '')
@@ -4319,7 +4327,6 @@ function viewHealth(){
   <section class="card"><div class="head"><h2>Reports</h2></div><div class="btns" style="margin-top:12px"><button class="btn main" data-act="report">Read a report</button><button class="btn" data-act="testadd">Type a result</button></div>${late.length ? `<div style="margin:8px -16px -8px">${late.map(({t,s})=> `<div class="row"><button data-act="testinfo" data-id="${esc(testKey(t))}"><span class="t"><b>${esc(t.name)}</b><i>${shortDate(t.date)}${s.target ? `, target ${esc(s.target.charAt(0).toLowerCase()+s.target.slice(1))}` : ''}</i></span><span class="res"><b class="num">${esc(valueText(t))}</b>${stTag(s.st)}</span></button></div>`).join('')}</div>` : '<p class="mute" style="margin-top:8px">Add results from a photo, a PDF or by hand. Fixed rules show what’s in range, what you can work on, and what needs a doctor.</p>'}</section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">No lifting until cleared</h2><p class="mute" style="margin:8px 0 12px">Switch this on after surgery, an injury or a doctor’s advice. Weight training can’t be started while it’s on.</p>${seg('liftoff',[['1','On'],['','Off']],STATE.noLift ? '1' : '')}</section>
   ${minor() ? `<section class="card" id="ed"><h2 style="font-size:calc(19px*var(--fs))">When food or weight takes over</h2><p style="margin-top:8px">Worrying about your weight most of the time, skipping meals, eating in secret or feeling out of control, making yourself sick, or exercising to make up for eating can be signs of an eating disorder. It can happen to anyone, at any age or size, and it can be treated. If this sounds like you, stop dieting and tell a doctor or someone you trust soon.</p><p style="margin-top:8px">In India, <a href="tel:14416">call Tele MANAS on 14416</a>, free, day or night. If you faint or have chest pain, get emergency care. <a href="https://www.nhs.uk/mental-health/conditions/anorexia/overview/" target="_blank" rel="noopener">Source: NHS</a></p></section>` : ''}
-  <h2 class="title">Guides</h2>${guideList(mine.concat([...(minor() ? ['x-teen'] : ['x-muscle','x-cut','x-supp']),'x-base','x-label','x-energy']))}<details><summary>All guides</summary>${guideList(rest.filter(k=> !/^x-/.test(k)))}</details>
   <button class="btn wide" style="background:var(--card);margin-top:12px" data-act="rules">See every rule and source</button>
   <p class="mute small" style="margin:14px 2px">General guidance from published sources, checked ${RULES_CHECKED}. It isn’t a diagnosis and doesn’t replace your doctor. Never change a medicine because of this app.</p>`
   + appCards();
@@ -4353,13 +4360,7 @@ function viewMe(){
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Daily targets</h2><div class="two">${TARGETS.map(([k,l,a,b,st])=>{ const on = STATE.locks.includes(k); return `<div class="lockf">${field(l,numAttr('goals.'+k,a,b,st),g[k])}<button class="${on ? 'on' : ''}" data-act="lock" data-k="${k}" ${pressed(on)} aria-label="Lock ${l}">${on ? ICON.lock : ICON.unlock}</button></div>`; }).join('')}</div><p class="mute small" style="margin-top:8px">Tap a lock to fix a number. Only you can change a locked one. Entering calories, protein, carbs or fat moves the unlocked ones among those four.</p>
   ${field(`Goal weight (${wUnit()})`,numAttr('goalweight',20,700,.1),g.weightGoalKg != null ? r1(showW(g.weightGoalKg)) : null)}
   <p id="fc" class="mute" style="margin-top:8px">${forecast() ? forecastText(forecast()) : ''}</p>
-  <details><summary>More vitamins and minerals</summary><div class="two">${[['potassiumGoal','Potassium (mg)'],['ironGoal','Iron (mg)'],['vitAGoal','Vitamin A (mcg)'],['vitCGoal','Vitamin C (mg)']].map(([k,l])=> field(l,numAttr('goals.'+k,0,20000),g[k])).join('')}</div></details></section>
-  <section class="card"><h2 style="font-size:calc(19px*var(--fs))">App</h2>${lookFields()}
-  <div class="f"><span class="f-l">Weight</span>${seg('unit',[['metric','Kilograms'],['imperial','Pounds']],g.unit)}</div>
-  <div class="f"><span class="f-l">Calories burned in workouts</span>${seg('addburn',[['1','Add to my target'],['','Just show them']],g.addBurn ? '1' : '')}</div>
-  <button class="link" data-act="slots" style="margin-top:12px">Edit meals</button></section>
-  <section class="card"><h2 style="font-size:calc(19px*var(--fs))">AI food search</h2><p class="mute" style="margin-top:8px">${aiKey() ? `Ready, using your ${aiKey().startsWith('sk-ant-') ? 'Claude' : 'Gemini'} key.` : 'Looks up foods that aren’t in the app. Needs a free key, once.'}</p><button class="btn wide" style="margin-top:12px" data-act="aikey">${aiKey() ? 'Change key' : 'Set up'}</button></section>
-  <p class="mute small" style="margin:18px 2px">Raw ingredients use lab values from the Indian Food Composition Tables 2017 (National Institute of Nutrition, Hyderabad). Most dishes are calculated from typical recipes; the rest are estimates. Packaged foods come from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> contributors (ODbL). Every food shows which. Thali is not medical advice.</p>`;
+  <details><summary>More vitamins and minerals</summary><div class="two">${[['potassiumGoal','Potassium (mg)'],['ironGoal','Iron (mg)'],['vitAGoal','Vitamin A (mcg)'],['vitCGoal','Vitamin C (mg)']].map(([k,l])=> field(l,numAttr('goals.'+k,0,20000),g[k])).join('')}</div></details></section>`;
 }
 
 /* ---------- Sheets ---------- */
@@ -4749,7 +4750,7 @@ async function aiCall({prompt,photos,schema,search,ms}){
     const res = await fetch(url,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(body),signal:stop.signal});
     if(res.ok) return res.json();
     const s = res.status, why = await res.text().catch(()=> ''), key = s === 401 || s === 400 && /api.?key/i.test(why);
-    const e = new AiError(key || s === 403 ? 'That key was refused. Check it in Me, under AI food search.' : s === 402 || /credit balance/i.test(why) ? 'Your AI account has no credit left.'
+    const e = new AiError(key || s === 403 ? 'That key was refused. Check it at the bottom of Health, under AI food search.' : s === 402 || /credit balance/i.test(why) ? 'Your AI account has no credit left.'
       : s === 429 ? 'Your AI account has hit its limit for now. Wait a minute and try again.' : 'The AI service had a problem. Try again in a moment.');
     e.status = s; e.key = key; throw e;
   };

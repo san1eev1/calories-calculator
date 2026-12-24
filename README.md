@@ -46,7 +46,7 @@ and keeps everything on your phone: no account, no ads, no server.
 - Read a lab report from a photo or PDF. The phone turns it into text and takes out names, numbers and addresses, and only
   that text goes to your own free AI key or an AI app. Nothing is saved until each value is ticked
 - Or type results in. Fixed rules mark each one in range, fix yourself, start then retest, or doctor needed
-- Trends, retest reminders, and short guides written from published guidelines
+- Trends, and reminders to repeat a test
 - A "No lifting until cleared" switch
 
 **Progress**
