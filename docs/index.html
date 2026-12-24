@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G46uj8s79aGuS2oVHxyM+z14YFQlcpaHx2lQ5NfsLRk=' 'sha256-eSHNnx6bV68I4dc5OJyRCYcbGkEL5Tlu/uwC762GcFE=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G46uj8s79aGuS2oVHxyM+z14YFQlcpaHx2lQ5NfsLRk=' 'sha256-3ZtPSVhfjNSTQz+/w6Coel7ZyjwVn3JEx4MrCLUuzTY=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="5.1.0 5c1f8e04bfda">
+<meta name="version" content="5.2.0 957fdf246823">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -22,7 +22,7 @@
 :root{
   --ground:#E9EEEA; --card:#FFFFFF; --well:#F1F5F2; --line:#D5DED8;
   --ink:#16231C; --ink-2:#52635A;
-  --leaf:#17603E; --leaf-ink:#FFFFFF; --leaf-soft:#DCEBE2;
+  --good:#17603E; --good-soft:#DCEBE2; --leaf:#17603E; --leaf-ink:#FFFFFF; --leaf-soft:#DCEBE2;
   --chilli:#BF3A22; --chilli-soft:#F8E3DE; --amber:#7D5200; --amber-soft:#FBEBCB;
   --protein:#B0305C; --carbs:#C9820A; --fat:#2F6DB0; --fiber:#2C9462;
   --steel-1:#FDFEFE; --steel-2:#D9E0DD; --steel-3:#B4BFBA; --steel-4:#EFF3F1;
@@ -33,13 +33,13 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --ground:#0E1512; --card:#18211C; --well:#212C26; --line:#2E3B34; --ink:#EAF1EC; --ink-2:#9FB0A7;
-  --leaf:#6CC596; --leaf-ink:#0B1A12; --leaf-soft:#1F3A2C; --chilli:#F07F66; --chilli-soft:#3B211B; --amber:#EDB95A; --amber-soft:#3A2D12;
+  --good:#6CC596; --good-soft:#1F3A2C; --leaf:#6CC596; --leaf-ink:#0B1A12; --leaf-soft:#1F3A2C; --chilli:#F07F66; --chilli-soft:#3B211B; --amber:#EDB95A; --amber-soft:#3A2D12;
   --protein:#DB5F86; --carbs:#C08416; --fat:#5890DC; --fiber:#2F9E68;
   --steel-1:#3A4640; --steel-2:#252F2A; --steel-3:#56645D; --steel-4:#2B3630;
   --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;}}
 :root[data-theme="dark"]{
   --ground:#0E1512; --card:#18211C; --well:#212C26; --line:#2E3B34; --ink:#EAF1EC; --ink-2:#9FB0A7;
-  --leaf:#6CC596; --leaf-ink:#0B1A12; --leaf-soft:#1F3A2C; --chilli:#F07F66; --chilli-soft:#3B211B; --amber:#EDB95A; --amber-soft:#3A2D12;
+  --good:#6CC596; --good-soft:#1F3A2C; --leaf:#6CC596; --leaf-ink:#0B1A12; --leaf-soft:#1F3A2C; --chilli:#F07F66; --chilli-soft:#3B211B; --amber:#EDB95A; --amber-soft:#3A2D12;
   --protein:#DB5F86; --carbs:#C08416; --fat:#5890DC; --fiber:#2F9E68;
   --steel-1:#3A4640; --steel-2:#252F2A; --steel-3:#56645D; --steel-4:#2B3630;
   --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;}
@@ -178,8 +178,8 @@ svg{display:block;flex:none}
 .bar .me{border:0;width:38px;height:38px;margin-right:2px}.bar .me .ico{width:20px;height:20px}
 .tabs button{position:relative}.dot{position:absolute;top:9px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:var(--chilli)}
 .tag{display:inline-block;font-style:normal;font-size:12.5px;font-weight:650;line-height:1.3;padding:2px 7px;border-radius:7px;margin-right:6px;background:var(--well);color:var(--ink-2)}
-.tag.ok{background:var(--leaf-soft);color:var(--leaf)}.tag.low,.tag.mid{background:var(--amber-soft);color:var(--amber)}.tag.high{background:var(--chilli-soft);color:var(--chilli)}
-.fit{border-left:5px solid var(--line)}.fit.ok{border-color:var(--leaf)}.fit.mid{border-color:var(--carbs)}.fit.high{border-color:var(--chilli)}
+.tag.ok{background:var(--good-soft);color:var(--good)}.tag.low,.tag.mid{background:var(--amber-soft);color:var(--amber)}.tag.high{background:var(--chilli-soft);color:var(--chilli)}
+.fit{border-left:5px solid var(--line)}.fit.ok{border-color:var(--good)}.fit.mid{border-color:var(--carbs)}.fit.high{border-color:var(--chilli)}
 .fit h3{font-size:19px}.fit h3 span{font-weight:450;color:var(--ink-2)}.fit h4{margin:14px 0 2px;font-size:15px;font-weight:600;color:var(--ink-2)}.fit p{margin-top:7px;font-size:15px}.fit a,.rule a{color:var(--leaf);font-weight:600;white-space:nowrap}
 .alt{display:flex;width:100%;align-items:center;gap:10px;min-height:54px;padding:7px 0;border-top:1px solid var(--line)}.alt .t{flex:1;min-width:0}.alt b{display:block;font-weight:550;line-height:1.2}.alt i{display:block;font-style:normal;font-size:14px;color:var(--ink-2)}
 .row .t i.wrap{white-space:normal}
@@ -195,11 +195,11 @@ svg{display:block;flex:none}
 .calnav{display:flex;justify-content:space-between;align-items:center}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;text-align:center}
 .cal>span{font-size:13px;color:var(--ink-2);padding:4px 0}
-.cal button{min-height:54px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:7px 0 4px;background:var(--card);min-width:0}
+.cal button{min-height:66px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:7px 0 4px;background:var(--card);min-width:0}
 .cal button[disabled]{background:none;opacity:.4}
 .cal b{font-weight:600;line-height:1.1}.cal small{font-size:11.5px;color:var(--ink-2);min-height:14px}
 .cal em{width:6px;height:6px;border-radius:50%;margin-top:1px}.cal em.on{background:var(--leaf)}
-.cal [aria-current]{background:var(--leaf);color:var(--leaf-ink)}.cal [aria-current] small{color:inherit}.cal [aria-current] em.on{background:var(--leaf-ink)}
+.cal [aria-current]{box-shadow:0 0 0 2px var(--ground),0 0 0 4.5px var(--ink)}
 
 .swatches{display:flex;flex-wrap:wrap;gap:10px}
 .swatches>*{width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;position:relative}
@@ -346,15 +346,25 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .row .spark{margin-right:2px;align-self:center}
 #ed a{color:var(--leaf);font-weight:600}
 .side h4{font-size:15px;font-weight:650;margin:12px 0 2px}.side h4:first-child{margin-top:0}.diet{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;margin:14px 2px 0}
-.cal button.good{background:var(--leaf-soft)}.cal button.good b{color:var(--leaf)}.cal button.bad{background:var(--chilli-soft)}.cal button.bad b{color:var(--chilli)}
-.key{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-1px;margin-right:6px}.key.good{background:var(--leaf)}.key.bad{background:var(--chilli)}
-.cal button.good[aria-current],.cal button.bad[aria-current]{box-shadow:inset 0 0 0 2.5px var(--ink)}.cal button.good[aria-current] small,.cal button.bad[aria-current] small{color:var(--ink)}.cal button.good[aria-current] em.on,.cal button.bad[aria-current] em.on{background:var(--leaf)}
+.cal button.good,.key.good{background:#1E7F4F}.cal button.bad,.key.bad{background:#C23B2E}
+.cal button.good,.cal button.bad,.cal button.good small,.cal button.bad small{color:#fff}.cal button.good em.on,.cal button.bad em.on{background:#fff}
+.key{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-1px;margin-right:6px}
+.cal .lp{font-size:10.5px;font-weight:500}.cal i{font-style:normal;font-size:11.5px;font-weight:650;line-height:1.15}
 .tip2{background:var(--amber-soft);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:15px;margin:0 0 8px 38px}
 
 /* speaking */
 .mic{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;border-radius:18px;background:var(--leaf);color:var(--leaf-ink);font-weight:650;font-size:18px;margin-top:12px}.mic .ico{width:28px;height:28px}.mic.on{background:var(--chilli);color:#fff;animation:hear 1.2s ease-in-out infinite}
 @keyframes hear{50%{opacity:.72}}@media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
 .saybox{width:100%;height:84px;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:10px 13px}.btn .ico{vertical-align:-5px}
+
+/* rings and bars */
+:root[data-look=rings]{--ink:#22263A;--ink-2:#5A6075;--protein:#2F9E5B;--carbs:#2E7FC4;--fat:#D8483B;--fiber:#8A5BC4}
+:root[data-look=rings][data-dark]{--ink:#F1F2F7;--ink-2:#A5ABBF;--protein:#4CBF7C;--carbs:#55A0E3;--fat:#EC6A5C;--fiber:#A985DC}
+.rings{display:block;width:100%;text-align:center}.rgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rg{position:relative;display:block;min-width:0}.rg svg{width:100%;max-width:120px;height:auto;margin:0 auto}
+.rg b{position:absolute;left:0;right:0;top:0;aspect-ratio:1;max-height:120px;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5.6vw,24px);font-weight:650;padding-bottom:12px}
+.rg small{position:absolute;left:0;right:0;top:min(50cqw,60px);font-size:12px;color:var(--ink-2)}.rg{container-type:inline-size}
+.rg i{display:block;font-style:normal;font-weight:600;font-size:15px;margin-top:6px}
 
 </style>
 </head>
@@ -1780,12 +1790,12 @@ const METRICS = {fat:['Body fat','%',2,70],waist:['Waist','cm',30,250],hips:['Hi
 const ACCENTS = [['','Leaf','#17603E'],['#0E6783','Ocean'],['#3D4DB0','Indigo'],['#6D3EA3','Jamun'],['#A02458','Beetroot'],['#B03A20','Chilli'],['#8A5A00','Turmeric'],['#46525A','Slate']];
 const WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const DEFAULT_GOALS = {calorieGoal:2000,proteinGoal:75,carbGoal:270,fatGoal:65,fiberGoal:30,sodiumLimit:2300,potassiumGoal:3500,calciumGoal:1000,ironGoal:18,vitAGoal:900,vitCGoal:90,
-  weightGoalKg:null,startWeightKg:null,unit:'metric',theme:'system',waterGoalMl:2500,satFatLimit:22,addedSugarLimit:50,stepsGoal:8000,sleepGoal:8,accent:'',addBurn:true,healthAll:true,lang:'en',voice:'hi'};
+  weightGoalKg:null,startWeightKg:null,unit:'metric',theme:'system',waterGoalMl:2500,satFatLimit:22,addedSugarLimit:50,stepsGoal:8000,sleepGoal:8,accent:'',addBurn:true,healthAll:true,lang:'en',voice:'hi',look:''};
 const GLASS = 250;
 // [key, label, lowest, highest, step]. The first four depend on each other; every one can be locked.
 const TARGETS = [['calorieGoal','Calories',800,8000,1],['proteinGoal','Protein (g)',0,500,1],['carbGoal','Carbs (g)',0,1000,1],['fatGoal','Fat (g)',0,500,1],['satFatLimit','Saturated fat, max (g)',0,200,1],['fiberGoal','Fibre (g)',0,200,1],['addedSugarLimit','Added sugar, max (g)',0,300,1],['sodiumLimit','Sodium, max (mg)',0,20000,1],['calciumGoal','Calcium (mg)',0,5000,1],['waterGoalMl','Water (ml)',250,10000,50],['stepsGoal','Steps',0,100000,100],['sleepGoal','Sleep (hours)',0,16,.25]];
 const LOCKABLE = TARGETS.map(t=> t[0]), ENERGY = LOCKABLE.slice(0,4);
-const TEXT_GOALS = ['unit','theme','accent','addBurn','healthAll','lang','voice'];
+const TEXT_GOALS = ['unit','theme','accent','addBurn','healthAll','lang','voice','look'];
 
 /* ---------- Health knowledge ----------
    Plain rules written from published guidance. No AI decides anything here: the same input always gives the same answer.
@@ -2828,6 +2838,13 @@ Calories|कैलोरी
 Target|लक्ष्य
 Target #|लक्ष्य #
 Eaten|खाया
+Burned|खर्च
+low P|प्रो. कम
+Style|ढंग
+Thali plate|थाली
+Rings and bars|गोले और पट्टियाँ
+Past days are compared with the targets you have now. In each box: the date, calories eaten, then how far over (+) or under (−) your target. “low P” means calories were fine but protein was short. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। “प्रो. कम” यानी कैलोरी ठीक थी पर प्रोटीन कम था। बिंदु व्यायाम वाला दिन दिखाता है।
+Past days are compared with the targets you have now. In each box: the date, calories eaten, then how far over (+) or under (−) your target. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। बिंदु व्यायाम वाला दिन दिखाता है।
 Left|बाकी
 Over|ज़्यादा
 Added by exercise|व्यायाम से जुड़ी
@@ -3469,7 +3486,7 @@ function sanitize(p){
   if(!['metric','imperial'].includes(s.goals.unit)) s.goals.unit = 'metric';
   if(!['light','dark','system'].includes(s.goals.theme)) s.goals.theme = 'system';
   if(!/^#[0-9a-f]{6}$/i.test(s.goals.accent)) s.goals.accent = '';
-  s.goals.addBurn = s.goals.addBurn !== false; s.goals.healthAll = s.goals.healthAll !== false; if(!['en','hi'].includes(s.goals.lang)) s.goals.lang = 'en'; if(!['en','hi'].includes(s.goals.voice)) s.goals.voice = 'hi';
+  s.goals.addBurn = s.goals.addBurn !== false; s.goals.healthAll = s.goals.healthAll !== false; if(!['en','hi'].includes(s.goals.lang)) s.goals.lang = 'en'; if(!['','rings'].includes(s.goals.look)) s.goals.look = ''; if(!['en','hi'].includes(s.goals.voice)) s.goals.voice = 'hi';
   if(Array.isArray(p.routines)) s.routines = p.routines.filter(x=> isObj(x) && /^[\w-]{1,40}$/.test(x.id)).map(x=>({id:x.id,name:String(x.name||'Workout').slice(0,60),ex:cleanEx(x.ex)}));
   if(isObj(p.week)) for(let i = 0; i < 7; i++) if(typeof p.week[i] === 'string' && (p.week[i] === 'rest' || s.routines.some(x=> x.id === p.week[i]))) s.week[i] = p.week[i];
   if(Array.isArray(p.metrics)) s.metrics = p.metrics.filter(m=> isObj(m) && own(METRICS,m.k) && DATE_RE.test(m.date) && finite(m.v)).map(m=>({k:m.k,date:m.date,v:m.v}));
@@ -3863,6 +3880,14 @@ function thali(t){
     ${katoris}
     <text class="n num" x="${c}" y="238" text-anchor="middle">${nf(Math.abs(left))}</text><text class="l num" x="${c}" y="263" text-anchor="middle">${over ? 'kcal over' : 'kcal left'}</text><text class="l num" x="${c}" y="284" text-anchor="middle">of ${nf(all)}</text></svg></button>`;
 }
+/* The other style: three rings for energy, then a bar for each target. */
+function ringsHtml(t,sp){
+  const g = STATE.goals, all = budget(date), left = Math.round(all-t.kcal), over = left < 0, out = sp ? sp.total : burn(date).total, C = 2*Math.PI*42;
+  const ring = (v,share,label,c)=> `<span class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="8"/>${share > 0 ? `<circle cx="50" cy="50" r="42" fill="none" stroke="var(--${c})" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*clamp(share,.004,1)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>` : ''}</svg><b class="num">${nf(v)}</b><small>kcal</small><i>${label}</i></span>`;
+  const bar = (l,v,goal,u,c)=> `<div class="nut"><div><span><b>${l}</b></span><span class="num">${nf(v)} / ${nf(goal)} ${u}</span></div><div class="track"><i style="width:${goal > 0 ? clamp(v/goal,0,1)*100 : 0}%;background:var(--${c})"></i></div></div>`;
+  return `<button class="card rings" data-act="energy" aria-label="${nf(t.kcal)} calories eaten, ${nf(out)} burned, ${nf(Math.abs(left))} ${over ? 'over' : 'left'}. Show the breakdown."><span class="rgs">${ring(t.kcal,all > 0 ? t.kcal/all : 0,'Eaten','leaf')}${ring(out,out > 0 ? 1 : 0,'Burned','carbs')}${ring(Math.abs(left),over ? 1 : all > 0 ? left/all : 0,over ? 'Over' : 'Left',over ? 'chilli' : 'good')}</span></button>
+  <section class="card">${bar('Calories',t.kcal,all,'kcal',over ? 'chilli' : 'leaf')}${MACROS.map(([k,l,gk])=> bar(l,t[k],g[gk],'g',k)).join('')}</section>`;
+}
 const macroLine = t=> `<p class="mline num">${MACROS.map(([k,l])=> `<span style="--c:var(--${k})"><i></i>${l} ${nf(t[k])} g</span>`).join('')}</p>`;
 /* ---------- Meal times ---------- */
 const minutesOf = t=> { const [h,m] = t.split(':').map(Number); return h*60+m; }, minuteNow = ()=>{ const d = new Date(); return d.getHours()*60+d.getMinutes(); };
@@ -3921,8 +3946,8 @@ function moreCard(){
 }
 function viewToday(){
   const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), f = forecast(), sp = spent(date);
-  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + thali(t)
-  + `<div class="macros">${MACROS.map(([k,l,gk])=> `<div style="--c:var(--${k})"><b>${l}</b><span class="num">${nf(t[k])} / ${nf(g[gk])} g</span></div>`).join('')}</div>
+  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + (g.look === 'rings' ? ringsHtml(t,sp) : thali(t)
+  + `<div class="macros">${MACROS.map(([k,l,gk])=> `<div style="--c:var(--${k})"><b>${l}</b><span class="num">${nf(t[k])} / ${nf(g[gk])} g</span></div>`).join('')}</div>`) + `
   ${f && f.date && date === today() ? `<button class="goalline" data-act="go" data-v="trends">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}
   ${sp ? `<button class="goalline" data-act="energy">Your body uses about <b class="num">${nf(sp.total)} kcal</b> ${date === today() ? 'today' : 'this day'}</button>` : ''}
   <div class="btns" style="margin-top:8px"><button class="btn main" data-act="add">${ICON.plus} Add food</button><button class="btn" style="background:var(--card)" data-act="speak">${ICON.mic} Speak</button></div><button class="btn wide" style="background:var(--card);margin-top:10px" data-act="go" data-v="nutrients">Nutrients</button>`
@@ -4261,7 +4286,7 @@ function viewMe(){
   ${field(`Goal weight (${wUnit()})`,numAttr('goalweight',20,700,.1),g.weightGoalKg != null ? r1(showW(g.weightGoalKg)) : null)}
   <p id="fc" class="mute" style="margin-top:8px">${forecast() ? forecastText(forecast()) : ''}</p>
   <details><summary>More vitamins and minerals</summary><div class="two">${[['potassiumGoal','Potassium (mg)'],['ironGoal','Iron (mg)'],['vitAGoal','Vitamin A (mcg)'],['vitCGoal','Vitamin C (mg)']].map(([k,l])=> field(l,numAttr('goals.'+k,0,20000),g[k])).join('')}</div></details></section>
-  <section class="card"><h2 style="font-size:19px">App</h2><div class="f"><span class="f-l">Language / भाषा</span>${seg('lang',[['en','English'],['hi','हिंदी']],g.lang)}</div><div class="f"><span class="f-l">Appearance</span>${seg('theme',[['system','Automatic'],['light','Light'],['dark','Dark']],g.theme)}</div>
+  <section class="card"><h2 style="font-size:19px">App</h2><div class="f"><span class="f-l">Language / भाषा</span>${seg('lang',[['en','English'],['hi','हिंदी']],g.lang)}</div><div class="f"><span class="f-l">Appearance</span>${seg('theme',[['system','Automatic'],['light','Light'],['dark','Dark']],g.theme)}</div><div class="f"><span class="f-l">Style</span>${seg('look',[['','Thali plate'],['rings','Rings and bars']],g.look)}</div>
   <div class="f"><span class="f-l">Colour</span><div class="swatches">${ACCENTS.map(([v,l,c])=> `<button data-act="accent" data-v="${v}" style="--c:${c||v}" ${pressed(g.accent === v)} aria-label="${l}">${g.accent === v ? ICON.check : ''}</button>`).join('')}<label class="own" style="--c:${ACCENTS.some(a=> a[0] === g.accent) ? 'transparent' : g.accent}" aria-label="Choose any colour"><input type="color" data-accent value="${g.accent||'#17603E'}">${ACCENTS.some(a=> a[0] === g.accent) ? ICON.plus : ICON.check}</label></div></div>
   <div class="f"><span class="f-l">Weight</span>${seg('unit',[['metric','Kilograms'],['imperial','Pounds']],g.unit)}</div>
   <div class="f"><span class="f-l">Calories burned in workouts</span>${seg('addburn',[['1','Add to my target'],['','Just show them']],g.addBurn ? '1' : '')}</div>
@@ -4394,7 +4419,7 @@ const SHEETS = {
       <details ${d.active ? '' : 'open'}><summary>Set up the shortcut, once</summary><div><p>iPhones don’t let web apps read Health directly, so a small shortcut copies the number for you.</p><ol class="steps"><li>Open Apple’s <b>Shortcuts</b> app and tap <b>+</b>.</li><li>Add <b>Find Health Samples</b>. Set Type to <b>Active Energy</b> and Start Date to <b>is today</b>.</li><li>Add <b>Calculate Statistics</b> and choose <b>Sum</b>.</li><li>Add <b>Copy to Clipboard</b>.</li><li>Name it <b>Active Energy</b> and add it to your home screen.</li></ol><p>Then: run the shortcut, open this page, and tap <b>Paste from Health</b>. You can also read the number off the Fitness app and type it in.</p></div></details>`}; },
   cal(s){ const mark_ = (k,l)=>{ if(!l || k >= today()) return ''; return onDiet(k) ? 'good' : 'bad'; }; const [y,m] = s.ym.split('-').map(Number), first = new Date(y,m-1,1), lead = (first.getDay()+6)%7, n = new Date(y,m,0).getDate(), t = today();
     return {title:first.toLocaleDateString(LOC(),{month:'long',year:'numeric'}), body:`<div class="calnav"><button class="round" data-act="calmove" data-n="-1" aria-label="Previous month">${ICON.left}</button><button class="btn" data-act="setday" data-d="${t}">Today</button><button class="round" data-act="calmove" data-n="1" ${s.ym >= t.slice(0,7) ? 'disabled' : ''} aria-label="Next month">${ICON.right}</button></div>
-      <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=> `<span>${x}</span>`).join('')}${'<i></i>'.repeat(lead)}${Array.from({length:n},(_,i)=>{ const k = `${s.ym}-${pad(i+1)}`, l = logged(k), kc = l ? totals(k).kcal : 0; const q = mark_(k,l); return `<button class="${q}" data-act="setday" data-d="${k}" ${k > t ? 'disabled' : ''} ${k === date ? 'aria-current="date"' : ''} aria-label="${longDate(k)}${l ? `, ${nf(kc)} calories` : ''}${q ? q === 'good' ? ', close to your plan' : ', off your plan' : ''}${trained(k) ? ', trained' : ''}"><b class="num">${i+1}</b><small class="num">${l ? nf(kc) : ''}</small><em class="${trained(k) ? 'on' : ''}"></em></button>`; }).join('')}</div><p class="mute small" style="margin-top:12px"><span class="key good"></span>Close to your plan: calories within 10% of your target${STATE.conds.includes('kidney') ? '' : ' and at least 90% of your protein'}. <span class="key bad"></span>Other days you logged food. Today is coloured once it’s over.</p><p class="mute small" style="margin-top:6px">Past days are compared with the targets you have now. Numbers are calories eaten, and a dot marks a day you trained.</p>`}; },
+      <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=> `<span>${x}</span>`).join('')}${'<i></i>'.repeat(lead)}${Array.from({length:n},(_,i)=>{ const k = `${s.ym}-${pad(i+1)}`, l = logged(k), kc = l ? totals(k).kcal : 0, gap = l ? Math.round(kc-budget(k)) : 0, sign = `${gap > 0 ? '+' : gap < 0 ? '−' : ''}${nf(Math.abs(gap))}`; const q = mark_(k,l), low = q === 'bad' && Math.abs(kc-budget(k)) <= budget(k)*.1; return `<button class="${q}" data-act="setday" data-d="${k}" ${k > t ? 'disabled' : ''} ${k === date ? 'aria-current="date"' : ''} aria-label="${longDate(k)}${l ? `, ${nf(kc)} calories, ${gap ? `${nf(Math.abs(gap))} ${gap > 0 ? 'over' : 'under'} target` : 'on target'}` : ''}${q ? q === 'good' ? ', close to your plan' : low ? ', protein was low' : ', off your plan' : ''}${trained(k) ? ', trained' : ''}"><b class="num">${i+1}</b><small class="num">${l ? nf(kc) : ''}</small>${l ? `<i class="num">${sign}</i>${low ? '<i class="lp">low P</i>' : ''}` : ''}<em class="${trained(k) ? 'on' : ''}"></em></button>`; }).join('')}</div><p class="mute small" style="margin-top:12px"><span class="key good"></span>Close to your plan: calories within 10% of your target${STATE.conds.includes('kidney') ? '' : ' and at least 90% of your protein'}. <span class="key bad"></span>Other days you logged food. Today is coloured once it’s over.</p><p class="mute small" style="margin-top:6px">Past days are compared with the targets you have now. In each box: the date, calories eaten, then how far over (+) or under (−) your target. ${STATE.conds.includes('kidney') ? '' : '“low P” means calories were fine but protein was short. '}A dot marks a day you trained.</p>`}; },
   meal(s){ const m = STATE.mealSlots.find(x=> x.id === s.id), list = day(date)[s.id], y = STATE.diary[addDays(date,-1)], i = STATE.mealSlots.indexOf(m);
     return {title:esc(m.name), focus:s.fresh ? 'mname' : '', body:`<label class="f" style="margin-top:4px"><span>Meal name</span><input id="mname" type="text" data-slot="${esc(m.id)}" value="${esc(m.name)}" maxlength="30"></label><div class="f"><label class="f-l" for="mtime">Meal time</label><div class="hrow"><input id="mtime" type="time" data-mtime="${esc(m.id)}" value="${m.time||''}">${m.time ? '<button class="btn" data-act="notime">Clear</button>' : ''}</div></div>
       ${m.time ? `<button class="btn wide" style="margin-top:10px" data-act="tocal">Add alerts to my Calendar</button><p class="mute small" style="margin-top:8px">Your phone’s Calendar can alert you when Thali is closed. This adds a daily event for each meal with a time (${STATE.mealSlots.filter(z=> z.time).length}). If you change a time later, delete the old event in Calendar and add it again.</p>` : '<p class="mute small" style="margin-top:8px">Set a time for a countdown on Today, a reminder when Thali is open, and a daily alert through your Calendar.</p>'}<div class="list" style="margin-top:16px">
@@ -5030,18 +5055,19 @@ const contrast = (a,b)=>{ const x = lum(a), y = lum(b); return (Math.max(x,y)+.0
 /* Any colour can be picked, so nudge it until text in it is readable (4.5:1) on the card. */
 function readable(c,card,towards){ let t = 1, out = c; while(contrast(out,card) < 4.6 && t > .05){ t -= .05; out = mix(c,towards,t); } return out; }
 function paint(){
-  const st = document.documentElement.style, a = STATE.goals.accent, dark = STATE.goals.theme === 'dark' || STATE.goals.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches;
+  const st = document.documentElement.style, rings = STATE.goals.look === 'rings', a = STATE.goals.accent || (rings ? '#F4661B' : ''), dark = STATE.goals.theme === 'dark' || STATE.goals.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches;
   const set = o=> Object.keys(o).forEach(k=> o[k] ? st.setProperty('--'+k,o[k]) : st.removeProperty('--'+k));
   const keys = ['leaf','leaf-ink','leaf-soft','ground','card','well','line','steel-1','steel-2','steel-3','steel-4'];
   if(!a){ set(Object.fromEntries(keys.map(k=> [k,'']))); return; }
+  document.documentElement.toggleAttribute('data-dark',dark);
   // tint of the chosen colour in: page, card, field, line, then the four steel shades
-  const [base,t] = dark ? [['#101112','#1B1C1D','#262829','#343738','#434647','#2A2C2D','#606364','#303334'],.07] : [['#EFF0F0','#FFFFFF','#F5F6F6','#DDDFDF','#FEFEFE','#DCDFDE','#B8BCBB','#F2F3F3'],.06];
+  const plain = rings && !STATE.goals.accent, [base,t] = dark ? [rings ? ['#12141F','#1D2130','#282D3F','#363C50','#434647','#2A2C2D','#606364','#303334'] : ['#101112','#1B1C1D','#262829','#343738','#434647','#2A2C2D','#606364','#303334'],plain ? 0 : .07] : [plain ? ['#F1F3F7','#FFFFFF','#F3F5F9','#DEE2EA','#FEFEFE','#DCDFDE','#B8BCBB','#F2F3F3'] : ['#EFF0F0','#FFFFFF','#F5F6F6','#DDDFDF','#FEFEFE','#DCDFDE','#B8BCBB','#F2F3F3'],plain ? 0 : .06];
   const [ground,card,well,line,...st4] = base.map((c,i)=> !dark && i === 1 ? c : mix(a,c,t)), l = readable(a,card,dark ? '#FFFFFF' : '#000000');
   const ink = contrast(l,'#0C1210') > contrast(l,'#FFFFFF') ? '#0C1210' : '#FFFFFF';
   set({leaf:l,'leaf-ink':ink,'leaf-soft':mix(l,card,dark ? .2 : .14),ground,card,well,line,'steel-1':st4[0],'steel-2':st4[1],'steel-3':st4[2],'steel-4':st4[3]});
 }
 function applyTheme(){
-  const t = STATE.goals.theme, el = document.documentElement; if(t === 'system') el.removeAttribute('data-theme'); else el.setAttribute('data-theme',t); paint();
+  const t = STATE.goals.theme, el = document.documentElement; if(t === 'system') el.removeAttribute('data-theme'); else el.setAttribute('data-theme',t); if(STATE.goals.look) el.setAttribute('data-look',STATE.goals.look); else el.removeAttribute('data-look'); paint();
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(el).getPropertyValue('--ground').trim();
 }
 
@@ -5216,7 +5242,7 @@ const ACT = {
   scanlog(){ openSheet(foodSheet(codeRef(sheet.code),{meal:prevMeal()})); }, scanlink(){ openSheet({type:'add',link:sheet.code,meal:slotNow(),f:newFilter(),added:[],focus:true},true); }, scannew(){ openSheet({type:'newfood',code:sheet.code},true); },
   delcode(d){ delete STATE.barcodeMap[d.c]; save(); drawSheet(); },
   sex(d){ STATE.profile.sex = d.v; reform(); }, hunit(d){ STATE.profile.heightUnit = d.v; reform(); }, goal(d){ STATE.profile.goalType = d.v; if(!STATE.profile.weeklyRateKg) STATE.profile.weeklyRateKg = .5; reform(); }, rate(d){ STATE.profile.weeklyRateKg = +d.v; reform(); },
-  unit(d){ STATE.goals.unit = d.v; reform(); }, theme(d){ STATE.goals.theme = d.v; applyTheme(); reform(); },
+  unit(d){ STATE.goals.unit = d.v; reform(); }, theme(d){ STATE.goals.theme = d.v; applyTheme(); reform(); }, look(d){ STATE.goals.look = d.v; applyTheme(); reform(); },
   usetargets(){ if(!applySuggested()){ toast('The suggestion doesn’t fit the numbers you’ve locked'); return; } save(); render(); toast(STATE.locks.length ? 'Targets updated, locked ones kept' : 'Targets updated'); },
   start(){ applySuggested(); STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); }, skip(){ STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); },
   pinfo(d){ openSheet({type:'profile',id:d.id}); }, padd(){ openSheet({type:'newprofile'}); }, pgo(d){ save(); enter(d.id); toast(`Switched to ${nameOf(here())}`); }, puse(){ const id = sheet.id; save(); enter(id); toast(`Switched to ${nameOf(here())}`); },

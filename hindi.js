@@ -147,6 +147,13 @@ Calories|कैलोरी
 Target|लक्ष्य
 Target #|लक्ष्य #
 Eaten|खाया
+Burned|खर्च
+low P|प्रो. कम
+Style|ढंग
+Thali plate|थाली
+Rings and bars|गोले और पट्टियाँ
+Past days are compared with the targets you have now. In each box: the date, calories eaten, then how far over (+) or under (−) your target. “low P” means calories were fine but protein was short. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। “प्रो. कम” यानी कैलोरी ठीक थी पर प्रोटीन कम था। बिंदु व्यायाम वाला दिन दिखाता है।
+Past days are compared with the targets you have now. In each box: the date, calories eaten, then how far over (+) or under (−) your target. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। बिंदु व्यायाम वाला दिन दिखाता है।
 Left|बाकी
 Over|ज़्यादा
 Added by exercise|व्यायाम से जुड़ी
