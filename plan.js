@@ -70,8 +70,8 @@ function readCoach(text,c,check){
 const dayTotal = (d,k)=> d.meals.reduce((n,m)=> n+m.items.reduce((x,i)=> x+i.f[k]*i.q,0),0);
 /* AIs are poor at adding up, so portions are nudged half a serving at a time until the day fits the person's own targets.
    Every food stays, no portion more than doubles, and none is raised into a food warning. */
-function fitDay(d,goal,check){
-  const items = d.meals.flatMap(m=> m.items), start = items.map(i=> i.q), off = ()=>{ const k = dayTotal(d,'kcal'), p = dayTotal(d,'protein'), c = dayTotal(d,'carbs'), f = dayTotal(d,'fat'); return 3*Math.abs(k-goal.kcal)/goal.kcal+1.5*Math.max(0,goal.protein-p)/goal.protein+.3*Math.max(0,p-goal.protein*1.25)/goal.protein+.25*Math.abs(c-goal.carbs)/(goal.carbs||1)+.25*Math.abs(f-goal.fat)/(goal.fat||1)+items.reduce((n,i,j)=> n+Math.abs(i.q-start[j])/start[j],0)*.02; };
-  for(let n = 0; n < 80; n++){ let best = off()-1e-6, pick = null; items.forEach((i,j)=> [-.5,.5].forEach(s=>{ const q = i.q+s; if(q < .5 || q > Math.min(8,Math.max(2,start[j]*2)) || s > 0 && LEVELS[check(i.f.ref,q)] >= LEVELS.watch) return; i.q = q; const v = off(); i.q -= s; if(v < best){ best = v; pick = [i,s]; } })); if(!pick) break; pick[0].q += pick[1]; }
+function fitDay(d,goal,check,least = ()=> .5){
+  const items = d.meals.flatMap(m=> m.items), start = items.map(i=> i.q), off = ()=>{ const k = dayTotal(d,'kcal'), p = dayTotal(d,'protein'), c = dayTotal(d,'carbs'), f = dayTotal(d,'fat'); return 3*Math.abs(k-goal.kcal)/goal.kcal+(goal.push||1.5)*Math.max(0,goal.protein-p)/goal.protein+.3*Math.max(0,p-goal.protein*1.25)/goal.protein+.25*Math.abs(c-goal.carbs)/(goal.carbs||1)+.25*Math.abs(f-goal.fat)/(goal.fat||1)+items.reduce((n,i,j)=> n+Math.abs(i.q-start[j])/start[j],0)*.02; };
+  for(let n = 0; n < 80; n++){ let best = off()-1e-6, pick = null; items.forEach((i,j)=> [-.5,.5].forEach(s=>{ const q = i.q+s; if(q < Math.min(i.q,least(i.f)) || q < .5 || q > (goal.most ? goal.most(i.f) : Math.min(8,Math.max(2,start[j]*2))) || s > 0 && LEVELS[check(i.f.ref,q)] >= LEVELS.watch) return; i.q = q; const v = off(); i.q -= s; if(v < best){ best = v; pick = [i,s]; } })); if(!pick) break; pick[0].q += pick[1]; }
   return d;
 }

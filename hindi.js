@@ -350,8 +350,43 @@ Advice|सलाह
 Day #|दिन #
 # / # g|# / # ग्राम
 # / # kcal|# / # कैलोरी
-Worked out from Thali’s own food data. Portions were adjusted to fit slow, steady weight loss.|मात्रा इस तरह रखी गई है कि वज़न धीरे-धीरे और ठीक से घटे।
-Worked out from Thali’s own food data. Portions were adjusted to fit your weight, which is already healthy.|आपका वज़न ठीक है, इसलिए मात्रा उसी को बनाए रखने के हिसाब से है।
+Worked out from Thali’s own food data. Portions were adjusted to fit losing about # kg a week, with big helpings of vegetables, salad and dal to keep you full.|मात्रा ऐसी है कि हफ़्ते में लगभग # किलो घटे। पेट भरा रहे, इसलिए सब्ज़ी, सलाद और दाल ज़्यादा रखी गई है।
+Worked out from Thali’s own food data. Portions were adjusted to fit your present weight, which suits your age and height.|आपका वज़न उम्र और लंबाई के हिसाब से ठीक है, इसलिए मात्रा उसी को बनाए रखने के लिए है।
+Portions were adjusted to fit your present weight, until your doctor has looked at your sugar medicines.|डॉक्टर जब तक आपकी शुगर की दवाएँ न देख लें, मात्रा अभी वाले वज़न के हिसाब से है।
+Ankle up and down, seated|बैठकर पंजा ऊपर-नीचे करना
+Ankle circles, seated|बैठकर टखना गोल घुमाना
+Thyroid|थायराइड
+Joints|जोड़
+Everyday advice|रोज़ की सलाह
+Take a thyroid tablet with water on an empty stomach, # to # minutes before breakfast, tea or coffee.|थायराइड की गोली खाली पेट पानी से लें, नाश्ते, चाय या कॉफ़ी से # से # मिनट पहले।
+Keep calcium, iron and antacid tablets about # hours away from it.|कैल्शियम, आयरन और एसिडिटी की गोली इससे लगभग # घंटे दूर रखें।
+This plan assumes an underactive thyroid. If yours is overactive, get it treated first and don’t use this diet.|यह प्लान थायराइड कम काम करने वालों के लिए है। अगर आपका थायराइड ज़्यादा काम करता है, तो पहले इलाज कराएँ और यह डाइट न लें।
+Losing weight can change the dose you need, so ask when to repeat your TSH test.|वज़न घटने से दवा की ज़रूरत बदल सकती है, इसलिए डॉक्टर से पूछें कि TSH की जाँच दोबारा कब करानी है।
+Strength builds slowly. Give it # to # weeks of regular days before you judge it.|ताकत धीरे-धीरे बनती है। असर देखने से पहले # से # हफ़्ते नियम से करें।
+Wear comfortable, supportive shoes, such as trainers. Heels and thin soles can make pain worse.|आरामदायक और सहारा देने वाले जूते पहनें, जैसे स्पोर्ट्स शूज़। हील और पतले तलवे से दर्द बढ़ सकता है।
+See a doctor if a joint is hot, red or very swollen, if you can’t put weight on it, or if nothing is better after # weeks.|जोड़ गरम, लाल या बहुत सूजा हो, उस पर वज़न न डाल पाएँ, या # हफ़्ते में कोई आराम न हो, तो डॉक्टर को दिखाएँ।
+Eating less without going hungry|कम खाएँ, पर भूखे न रहें
+Start each meal with salad, vegetables and dal, so you fill up before the roti or rice.|हर बार पहले सलाद, सब्ज़ी और दाल खाएँ, ताकि रोटी या चावल से पहले ही पेट भरने लगे।
+Still hungry? Have more salad, vegetables or plain chaas. Don’t skip meals.|फिर भी भूख लगे तो और सलाद, सब्ज़ी या सादी छाछ लें। खाना न छोड़ें।
+If you feel weak or dizzy, or lose more than # kg a week after the first two weeks, eat more and see your doctor.|कमज़ोरी या चक्कर आए, या पहले दो हफ़्ते के बाद हफ़्ते में # किलो से ज़्यादा घटे, तो ज़्यादा खाएँ और डॉक्टर को दिखाएँ।
+Eating less while on insulin or these tablets can drop your sugar too low. Your doctor needs to adjust them first, so this plan doesn’t cut calories yet.|इंसुलिन या शुगर की ऐसी गोली के साथ कम खाने से शुगर बहुत गिर सकती है। पहले डॉक्टर को दवा ठीक करनी होगी, इसलिए यह प्लान अभी कैलोरी नहीं घटाता।
+Blood pressure can fall as you lose weight. If you get dizzy on standing, check it and ask about your tablets.|वज़न घटने से बीपी कम हो सकता है। खड़े होने पर चक्कर आए तो बीपी नापें और डॉक्टर से गोली के बारे में पूछें।
+Ask which effort is safe for you before week #.|हफ़्ता # शुरू करने से पहले पूछें कि कितनी मेहनत आपके लिए सुरक्षित है।
+Ask whether your TSH, blood sugar, cholesterol, vitamin B# and vitamin D need checking.|पूछें कि TSH, शुगर, कोलेस्ट्रॉल, विटामिन B# और विटामिन D की जाँच करानी है या नहीं।
+Never change a medicine on your own because of this app.|इस ऐप के कहने पर अपने आप कोई दवा न बदलें।
+Roasted chana|भुना चना
+Paneer bhurji|पनीर भुर्जी
+Paneer, raw|पनीर
+Milk, skim|बिना मलाई का दूध
+Kachumber salad|कचूमर सलाद
+Garden salad|सलाद
+Sprouts salad|अंकुरित सलाद
+Sprout & vegetable chaat|अंकुरित और सब्ज़ी की चाट
+Oatmeal, cooked|पका ओट्स
+Lassi, salted|नमकीन लस्सी
+Peanuts, raw (Moongphali)|मूंगफली
+Moong dal chilla|मूंग दाल चीला
+Sambar|सांभर
 This day is # g short of your protein. Raise a protein food below, or ask for more of them.|इस दिन प्रोटीन # ग्राम कम है। नीचे दाल, पनीर, दही जैसी चीज़ बढ़ाएँ।
 Save these meals|ये भोजन सेव करें
 Change what I said|जो बोला था उसे बदलें

@@ -21,7 +21,7 @@ const WORKS = [
   [/^balance/i,{}],
   [/pull-?apart/i,{Shoulders:1,Back:.5}],
   [/leg raise|knee raise|bird ?dog|crunch|plank|\babs?\b|\bcore\b|twist|sit-?\s?up|roll-?\s?out|woodchop|dead ?bug|hollow/i,{Abs:1}],
-  [/calf|calves/i,{Calves:1}],
+  [/calf|calves|ankle/i,{Calves:1}],
   [/leg extension/i,{Quads:1}],
   [/hip thrust|glute|hip abduct/i,{Glutes:1,Hamstrings:.5}],
   [/back extension|hyperextension|romanian|\brdl\b|stiff|good ?morning/i,{Hamstrings:1,Glutes:1,Back:.5}],
