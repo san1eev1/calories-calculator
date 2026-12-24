@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-lWhO3yeAWvFB6B1iHZpalENI5znbJxri0Jx+C0hNrJw=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-uvWznGQN/djVViJr3O3qVU+S7sg7zMXn5HvywH4Yznk=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="7.1.0 671775eddf84">
+<meta name="version" content="7.2.0 b7815079fb35">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -394,6 +394,12 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 /* "Calories consumed" takes two lines beside the plate, so the rows sit a little closer. */
 .plate .mbs{gap:5px}.plate .mb .cc{line-height:1.12}.rg i{font-stretch:82%}
 @media (max-width:350px){.plate .mb .cc{font-stretch:78%}.plate .mb:first-child{gap:0 4px}.plate .mb:first-child .num{font-size:calc(12px*var(--fs));font-stretch:88%}}
+
+/* A food's photo beside its portion. Both are the same square, so neither jumps when the amount changes. */
+.look{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}.look.solo{grid-template-columns:1fr}.look figure{position:relative;margin:0}
+.shot{display:block;aspect-ratio:1;border-radius:var(--r);background:var(--well) url(foods.webp) calc(var(--x)*100%/9) calc(var(--y)*100%/3)/1000% 400% no-repeat}.look figcaption{position:absolute;left:8px;bottom:8px;background:var(--card);color:var(--ink);border-radius:8px;padding:3px 8px;font-size:calc(13px*var(--fs))}
+.portion{background:var(--card);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;min-width:0;aspect-ratio:1}.solo .portion{aspect-ratio:auto;height:150px}.portion svg{flex:1;min-height:0;width:100%}.portion .num{font-size:calc(15px*var(--fs));color:var(--ink-2)}.portion b{color:var(--ink)}
+.pv{fill:var(--well)}.pl{fill:none;stroke:var(--ink-2);stroke-width:3.5}.pl.thin{stroke-width:1.5;opacity:.5}.ph{fill:none;stroke:var(--ink-2);stroke-width:8;stroke-linecap:round}
 
 </style>
 </head>
@@ -2201,6 +2207,11 @@ const TRAIN_SOURCES = {
 const MUSCLES = ['Chest','Back','Shoulders','Biceps','Triceps','Quads','Hamstrings','Glutes','Calves','Abs'], BIG_MUSCLES = ['Chest','Back','Shoulders','Quads','Hamstrings'];
 /* First match wins. A muscle that only helps counts as half a set. */
 const WORKS = [
+  [/stick the landing|curtsy|single-leg squat/i,{Quads:1,Glutes:.5}],
+  [/donkey kick/i,{Glutes:1}],
+  [/wrist push/i,{}],
+  [/shrug in a plank/i,{Shoulders:.5}],
+  [/pike hold/i,{Shoulders:1}],
   [/pelvic floor/i,{}],
   [/heel drop/i,{Calves:1}],
   [/small jump|stamping/i,{Quads:.5,Calves:.5}],
@@ -2243,7 +2254,7 @@ const WORKS = [
   [/bench|chest|\bfl(y|ye|yes|ies)\b|push-?\s?up|\bpec\b|incline|decline|press/i,{Chest:1,Triceps:.5,Shoulders:.5}],
 ];
 const works = e=>{ if(e.kind === 'cardio') return {}; const w = WORKS.find(x=> x[0].test(e.name)); if(!w) return null; return /\bfl(y|ye|yes|ies)\b|\bpec\b|cross-?over/i.test(e.name) && w[1].Chest ? {Chest:1} : w[1]; };
-const timed = name=> /^balance|bird ?dog|dead ?bug|plank|hold(?!ing)|hollow|wall ?sit|superman|snow angel|climber|bear crawl|march|step touch|dead ?hang|\bcarry/i.test(name);
+const timed = name=> /^balance|pike hold|bird ?dog|dead ?bug|plank|hold(?!ing)|hollow|wall ?sit|superman|snow angel|climber|bear crawl|march|step touch|dead ?hang|\bcarry/i.test(name);
 const barbell = name=> !/\bdb\b|dumb|machine|cable|smith|goblet|bulgarian|split|sissy|hack|kettle|\bkb\b/i.test(name) && /barbell|\bbench press|\bsquat|deadlift|overhead press|military/i.test(name);
 const legLift = name=> /squat|deadlift|leg press|hip thrust/i.test(name) && !/split|goblet|pistol/i.test(name);
 
@@ -2624,6 +2635,82 @@ women('pcos','PCOS / PCOD plan',12,'Strength and brisk cardio through the week, 
   const easy = S_('Brisk cardio',`${g ? 'Treadmill, bike or elliptical, brisk' : 'Brisk walk or dancing'} ${mins}m`,'Fast enough that you can talk but not sing. Split it in two if that’s easier.'), rounds = Math.min(8,by(o,3,4,6)+Math.floor(w/3)), fast = w < by(o,6,3,1) || lighter(w) ? easy : S_('Faster cardio',`Warm-up: easy pace 5m; Fast 1 min, easy 2 min, ${rounds} times ${rounds*3}m; Cool-down: easy pace 5m`,'In the fast minutes you can only say a few words. Any machine, a hill, stairs or skipping will do.');
   const flip = w%2; return o.days === '4' ? {1:A,2:easy,4:B,6:fast} : o.days === '5' ? {1:flip ? B : A,2:easy,3:flip ? A : B,5:flip ? B : A,6:fast} : {1:flip ? B : A,2:easy,3:flip ? A : B,4:fast,5:flip ? B : A,6:{...easy}}; },
   {guide:'pcos',info:()=> 'No one kind of exercise is best for PCOS, so choose what you’ll keep doing. It helps even if your weight doesn’t change. A 10-minute walk after meals is a good habit too. This doesn’t replace treatment from your doctor.'});
+
+/* ---------- Women's versions of every section ----------
+   With Female chosen, these take the place of the general ones. 50+ and rehab are shared. `who` says who sees a program:
+   'f' women only, 'm' everyone else, '' nobody new (kept so a program already running carries on). */
+Object.assign(PROG_SOURCES,{
+  reds:['International Olympic Committee 2023, eating enough for sport','https://pubmed.ncbi.nlm.nih.gov/37752011/'],
+  acl:['Knee injury prevention for female athletes, 2018 review','https://pubmed.ncbi.nlm.nih.gov/30001501/'],
+});
+const own4 = (k,g,n,weeks,w,s,opts,build,more = {})=>{ PROGS[k] = {n,weeks,g,w,s,opts,build,...more}; };
+const D34 = d=> ['days','Days a week',[['3','3'],['4','4']],d||'3'], ABAB = (o,w,A,B)=> spread(+o.days,i=> (i+(o.days === '3' ? w : 0))%2 ? B : A);
+
+/* Strength */
+own4('wlegs','women','Glutes and legs, 10 weeks',10,'Three lower-body days for the gym or home, with a little upper body so nothing is left out.',['volume3','cycle'],[levelOpt('b'),PLACE],(w,o)=>{ const {n,r,m,s,note} = dose(w,o), g = o.place === 'gym'; return {
+  1:S_('Glutes and quads',g ? by(o,`Leg press ${n}x${r}; Glute bridge with a dumbbell ${n}x${r}; Leg extension ${m}x${s}; Calf raise ${m}x${s}`,`Squat ${n}x${r}; Barbell hip thrust ${n}x${r}; Walking lunge ${m}x${s}; Calf raise ${m}x${s}`,`Front squat ${n}x${r}; Barbell hip thrust ${n}x${r}; Deficit reverse lunge ${m}x${s}; Single-leg calf raise ${m}x${s}`) : by(o,`Chair squat ${n}x${r}; Glute bridge ${n}x${r}; Side leg raise ${m}x${s}; Calf raise ${m}x${s}`,`Goblet squat ${n}x${r}; Hip thrust, one leg ${n}x${r}; Step-back lunge ${m}x${s}; Calf raise ${m}x${s}`,`DB Bulgarian split squat ${n}x${r}; Hip thrust, one leg, with a dumbbell ${n}x${r}; Deficit reverse lunge ${m}x${s}; Single-leg calf raise ${m}x${s}`),note),
+  3:S_('Hamstrings and upper body',g ? by(o,`Hip hinge with light dumbbells ${n}x${r}; Seated leg curl ${m}x${s}; Lat pulldown ${m}x${s}; Chest press machine ${m}x${s}`,`Romanian deadlift ${n}x${r}; Seated leg curl ${m}x${s}; Lat pulldown ${m}x${s}; DB shoulder press ${m}x${s}`,`Romanian deadlift ${n}x${r}; Seated leg curl ${m}x${s}; Pull-up ${m}x4-8; Overhead press ${m}x${s}`) : by(o,`Hip hinge with light dumbbells ${n}x${r}; Hamstring curl on a towel, both legs ${m}x${s}; Band row ${m}x${s}; Incline push-up ${m}x${s}`,`DB Romanian deadlift ${n}x${r}; Hamstring slide ${m}x${s}; DB row ${m}x${s}; Knee push-up ${m}x${s}`,`DB single-leg Romanian deadlift ${n}x${r}; Hamstring slide, one leg ${m}x${s}; DB row ${m}x${s}; Push-up ${m}x6-12`),note),
+  5:S_('Side glutes, lighter',g ? by(o,`Goblet squat, to a bench ${n}x${r}; Hip abduction machine ${m}x15-20; Cable glute kickback ${m}x${s}; Dead bug 2s`,`Bulgarian split squat ${n}x${r}; Hip abduction machine ${m}x15-20; Cable glute kickback ${m}x${s}; Plank 3s`,`Bulgarian split squat ${n}x${r}; Hip abduction machine ${m}x15-20; Cable glute kickback ${m}x${s}; Hanging leg raise 3x8-12`) : by(o,`Step-up, low step ${n}x${r}; Clam ${m}x${s}; Side steps with a band ${m}x${s}; Dead bug 2s`,`Step-up with dumbbells ${n}x${r}; Clam with a band ${m}x${s}; Side steps with a band ${m}x${s}; Plank 3s`,`Step-up with dumbbells ${n}x${r}; Side plank with a leg raise 3s; Band glute kickback ${m}x${s}; Single-leg glute bridge ${m}x${s}`),note)}; },{who:'f'});
+own4('whs3','women','Strength at home, 12 weeks',12,'Three days with a pair of dumbbells or a loaded bag. Lower body first, and push-ups built up step by step.',['volume3','cycle'],[levelOpt('b')],(w,o)=>{ const {n,r,m,s,note} = dose(w,o);
+  const A = S_('Home A',by(o,`Chair squat ${n}x${r}; Wall push-up ${n}x${r}; DB row ${n}x${r}; Glute bridge ${m}x${s}; Dead bug 2s`,`Goblet squat ${n}x${r}; Incline push-up ${n}x${r}; DB row ${n}x${r}; Single-leg glute bridge ${m}x${s}; Plank 3s`,`DB Bulgarian split squat ${n}x${r}; Push-up ${n}x6-12; DB row, pause at the top ${n}x${r}; Hip thrust, one leg, with a dumbbell ${m}x${s}; Side plank 3s`),note), B = S_('Home B',by(o,`Hip hinge with light dumbbells ${n}x${r}; DB shoulder press, seated ${n}x${r}; Step-up, low step ${m}x${s}; Side leg raise ${m}x${s}; Bird dog 2s`,`DB Romanian deadlift ${n}x${r}; DB shoulder press ${n}x${r}; Step-back lunge ${m}x${s}; Clam with a band ${m}x${s}; Bird dog 3s`,`DB single-leg Romanian deadlift ${n}x${r}; DB shoulder press ${n}x${r}; Deficit reverse lunge ${m}x${s}; Hamstring slide ${m}x${s}; Hollow hold 3s`),note); return w%2 ? {1:B,3:A,5:B} : {1:A,3:B,5:A}; },{who:'f'});
+own4('wbar','women','Barbell strength, 12 weeks',12,'Squat, hinge, press and row with a barbell, plus hip thrusts. Starts with the empty bar or lighter.',['volume3','cycle'],[levelOpt('b')],(w,o)=>{ const lt = lighter(w), L = LV(o), [n,r] = [[[3,'6-8'],[3,'5-8'],[4,'5-6'],[2,'6-8']],[[4,'5-6'],[4,'4-6'],[5,'4-5'],[2,'5-6']],[[5,'4-5'],[5,'3-4'],[6,'2-3'],[3,'4-5']]][L][w%4], m = lt ? 2 : 3, note = lt ? 'A lighter week. Use about 80% of last week’s weight.' : by(o,'An empty bar weighs 15 or 20 kg. If that’s too heavy for pressing, use dumbbells or a lighter fixed bar first.','Leave 2 reps in reserve. Add 2.5 kg on squats and deadlifts, and 0.5 to 1 kg on presses.','Leave 1 to 2 reps in reserve. Rest 3 to 5 minutes and use safety bars.');
+  const A = S_('Squat and press',`${by(o,'Goblet squat','Squat','Squat')} ${n}x${r}; Bench press ${n}x${r}; Barbell hip thrust ${m}x8-12; Face pull ${m}x12-15`,note), B = S_('Hinge and pull',`${by(o,'Romanian deadlift','Deadlift','Deadlift')} ${Math.max(2,n-1)}x${r}; Barbell row ${m}x6-10; Walking lunge ${m}x8-12; Plank 3s`,note), C = S_('Overhead and glutes',`Overhead press ${n}x${r}; ${by(o,'Lat pulldown','Lat pulldown','Pull-up')} ${m}x${by(o,'8-12','6-10','4-8')}; ${by(o,'Leg press','Front squat','Paused squat')} ${m}x${by(o,'10-12','6-8','3-5')}; Barbell hip thrust ${m}x8-12`,note); return {1:A,3:B,5:C}; },{who:'f'});
+own4('wdb','women','Dumbbells only, 12 weeks',12,'For home or a small gym. Two pairs help: a heavier one for legs and a lighter one for shoulders.',['volume3','cycle'],[levelOpt('b'),D34()],(w,o)=>{ const {n,r,m,s,note} = dose(w,o);
+  return ABAB(o,w,S_('Legs and pull',by(o,`Goblet squat, to a bench ${n}x${r}; DB row ${n}x${r}; Glute bridge with a dumbbell ${m}x${s}; DB curl ${m}x${s}; Dead bug 2s`,`Goblet squat ${n}x${r}; DB row ${n}x${r}; Hip thrust, one leg ${m}x${s}; DB curl ${m}x${s}; Plank 3s`,`DB front squat ${n}x${r}; DB row, pause at the top ${n}x${r}; Hip thrust, one leg, with a dumbbell ${m}x${s}; Hammer curl ${m}x${s}; Side plank 3s`),note),S_('Hips and push',by(o,`Hip hinge with light dumbbells ${n}x${r}; DB floor press ${n}x${r}; Step-up with dumbbells, low step ${m}x${s}; DB lateral raise ${m}x${s}; Bird dog 2s`,`DB Romanian deadlift ${n}x${r}; DB shoulder press ${n}x${r}; Step-back lunge ${m}x${s}; DB floor press ${m}x${s}; DB lateral raise ${m}x${s}`,`DB single-leg Romanian deadlift ${n}x${r}; DB shoulder press ${n}x${r}; DB Bulgarian split squat ${m}x${s}; DB floor press ${m}x${s}; DB lateral raise ${m}x${s}`),note)); },{who:'f'});
+own4('wband','women','Resistance bands only, 12 weeks',12,'A loop band for the hips and a long band for the rest. Easy to pack and quiet at home.',['bands','cycle'],[levelOpt('b'),D34()],(w,o)=>{ const n = lighter(w) ? 2 : by(o,2,3,4)+(w >= 4 && o.level !== 'a' ? 1 : 0), r = w < 6 ? '12-20' : '10-15', note = 'Move to a thicker band, or slow down, when the top number feels easy. Check bands for cracks first.';
+  return ABAB(o,w,S_('Bands: glutes and back',by(o,`Band squat ${n}x${r}; Glute bridge, band above the knees ${n}x${r}; Band row ${n}x${r}; Side steps with a band 2x12-20; Band curl 2x12-20`,`Band squat ${n}x${r}; Single-leg glute bridge, band above the knees ${n}x${r}; Band row ${n}x${r}; Side steps with a band 3x12-20; Band curl 3x12-20`,`Band split squat ${n}x${r}; Single-leg glute bridge, band above the knees ${n}x${r}; Band row, one arm ${n}x${r}; Band glute kickback 3x12-20; Band curl 3x12-20`),note),S_('Bands: hips and shoulders',by(o,`Band hip hinge ${n}x${r}; Band chest press ${n}x${r}; Clam with a band ${n}x${r}; Band shoulder press, seated 2x12-20; Band pull-apart 2x15-20`,`Band Romanian deadlift ${n}x${r}; Band chest press ${n}x${r}; Clam with a band ${n}x${r}; Band shoulder press 3x12-20; Band pull-apart 3x15-20`,`Band single-leg Romanian deadlift ${n}x${r}; Band push-up ${n}x8-15; Band lat pulldown ${n}x${r}; Band shoulder press 3x12-20; Band pull-apart 3x15-20`),note)); },{who:'f'});
+
+/* Bodyweight skills. More steps between the easy and the hard version, because the upper body usually needs longer. */
+const WLADDER = {
+  push:['Wall push-up','Incline push-up','Incline push-up, lower step','Knee push-up','Push-up, lowering slowly','Push-up','Diamond push-up','Decline push-up'],
+  pull:['Inverted row, knees bent','Inverted row','Inverted row, feet raised','Band-assisted pull-up, thick band','Band-assisted pull-up, thin band','Pull-up, 5 seconds down','Pull-up','Chest-to-bar pull-up'],
+  leg:['Chair squat','Bodyweight squat','Split squat','Bulgarian split squat','Single-leg squat to a chair','Shrimp squat, holding on','Pistol squat, holding on','Pistol squat'],
+  hip:['Glute bridge','Single-leg glute bridge','Hip thrust, one leg','Hamstring slide','Hamstring slide, one leg','Nordic curl, band help','Nordic curl, slow lowering','Nordic curl'],
+  pike:['Pike hold, hands raised','Pike push-up, hands raised','Pike push-up, small range','Pike push-up','Pike push-up, feet raised','Handstand push-up at a wall, lowering only','Handstand push-up at a wall, half way','Handstand push-up at a wall'],
+  abs:['Dead bug','Plank on knees','Plank','Side plank','Hollow hold','Hanging knee raise','Hanging leg raise','L-sit hold'],
+}, wstep = (k,i,sets,r)=>{ const n = WLADDER[k][Math.min(7,Math.max(0,i))]; return HOLDS.test(n) || /^pike hold|plank/i.test(n) ? `${n} ${sets}s` : `${n} ${sets}x${r}`; };
+own4('wcal','body','Calisthenics, 12 weeks',12,'Strength with your own body, in smaller steps for push-ups and pull-ups. You need a low bar or a pull-up bar.',['pushup','pullup','cycle'],[levelOpt('b'),D34()],(w,o)=>{ const at = by(o,0,2,4)+Math.floor(w/4), n = lighter(w) ? 2 : by(o,3,4,4), r = by(o,'8-12','6-10','5-8'), up = k=> WLADDER[k][Math.min(7,at+1)].toLowerCase(), note = lighter(w) ? 'A lighter week. Next week the exercises step up.' : `When every set reaches the top number, try the next step: ${up('push')}, or ${up('pull')}. Too hard? Go back one.`;
+  return ABAB(o,w,S_('Push, pull, legs',[wstep('push',at,n,r),wstep('pull',at,n,r),wstep('leg',at+1,n,r),wstep('abs',at,3,r)].join('; '),note),S_('Hips, shoulders, back',[wstep('hip',at+1,n,r),wstep('pike',at,n,r),wstep('leg',at,n,r),wstep('pull',at,3,r),at < 1 ? 'Side plank on knees 2s' : wstep('abs',at-1,2,r)].join('; '),note)); },{who:'f'});
+own4('wpull','body','First pull-up and beyond, 12 weeks',12,'Built for the first one, which takes longer for most women. Then sets of three, five and more. You need a bar and a band.',['pullup','cycle'],[levelOpt('b')],(w,o)=>{ const lt = lighter(w), n = lt ? 2 : 4, st = Math.floor(w/3), back = by(o,'Lat pulldown or band pulldown','DB row','DB row'), tip = by(o,'Start each rep by pulling your shoulders down. Lowering slowly builds pull-ups fastest, so never drop.','Rest 2 minutes. Many good small sets beat a few ugly long ones.','Stop each set one rep early, except on test day.');
+  if(w === 11) return {1:S_('Easy practice','Dead hang 2s; Scapular pull-up 2x5; Band-assisted pull-up, thin band 2x4','Light, so you’re fresh for the test.'),5:S_('Pull-up test',by(o,'Warm-up: arm circles and hangs 5m; Pull-up 3x1','Warm-up: arm circles and hangs 5m; Pull-up 1x5; Band-assisted pull-up, thin band 2x5-8','Warm-up: arm circles and hangs 5m; Pull-up 1x10; Weighted pull-up 2x2-4'),'Rest 3 minutes between tries. Not there yet? Repeat the last three weeks. That’s normal.')};
+  const main = by(o,[`Dead hang 3s; Scapular pull-up 3x5-8; Band-assisted pull-up, thick band ${n}x5-8`,`Scapular pull-up 3x6-8; Band-assisted pull-up, thick band ${n}x5-8; Pull-up, 3 seconds down 3x2-3`,`Pull-up, 5 seconds down ${n}x2-4; Band-assisted pull-up, thin band ${n}x4-6`,`Pull-up, 5 seconds down ${n}x3-5; Band-assisted pull-up, thin band ${n}x3-5; Pull-up, top half 3x2-3`][st],[`Pull-up ${n}x1-2; Band-assisted pull-up, thin band 3x5-8`,`Pull-up ${n}x2-3; Band-assisted pull-up, thin band 3x5-8`,`Pull-up ${n}x3-4; Chin-up 2x3-5`,`Pull-up ${n}x4-5; Chin-up 2x4-6`][st],[`Pull-up ${n}x5-6; Weighted pull-up 3x2-3`,`Pull-up ${n}x6-7; Weighted pull-up 3x2-4`,`Pull-up ${n}x6-8; Weighted pull-up 3x3-4`,`Pull-up ${n}x7-9; Weighted pull-up 3x3-5`][st]);
+  return {1:S_('Pull-ups',`${main}; Hollow hold 3s`,tip),3:S_('Back and arms',`${back} ${lt ? 2 : 4}x8-12; Inverted row${o.level === 'a' ? ', feet raised' : ''} 3x8-12; DB curl 3x10-15; Band pull-apart 3x15-20`,'This is where the muscle comes from. Don’t skip it.'),5:S_('Pull-ups',`${main}; Hanging knee raise 3x8-12`,tip)}; },{who:'f',next:'wcal'});
+own4('wpush','body','Push-ups, 12 weeks',12,'From the wall to full push-ups on your toes, then to sets of twenty. Three short sessions a week.',['pushup','cycle'],[['level','Your level',LEVELS3,'b']],(w,o)=>{ const b = o.level === 'b', a = o.level === 'a', st = Math.floor(w/3), lt = lighter(w), n = lt ? 3 : 5, main = b ? ['Wall push-up','Incline push-up','Incline push-up, lower step','Knee push-up'][st] : 'Push-up', reps = b ? ['8-12','6-10','6-10','6-10'][st] : a ? ['8-10','10-12','12-14','14-16'][st] : ['2-4','4-6','6-8','8-10'][st];
+  if(w === 11) return {1:S_('Easy practice',`${main} 3x5; Plank 2s`,'Light, so you’re fresh for the test.'),5:S_('Push-up test',b ? 'Push-up 3x1-3; Knee push-up 1x10-15' : a ? 'Push-up 1x20-30' : 'Push-up 1x12-15',b ? 'Try full push-ups on your toes, resting 2 minutes between. One is a win.' : 'One set, chest close to the floor each time. Whatever you get is your new starting number.')};
+  return {1:S_('Many sets',`${main} ${n}x${reps}; Plank 3s`,'Rest 1 to 2 minutes. Hands a little wider than your shoulders, body in one line.'),3:S_('Strength',`${b ? 'Push-up, lowering slowly from the knees' : a ? 'Diamond push-up' : 'Push-up, lowering slowly'} 4x${b ? '3-5' : '4-8'}; DB floor press 3x8-12; Inverted row or band row 3x8-12`,'Take 4 seconds on the way down.'),5:S_('Easier and longer',`${b ? 'Wall push-up' : a ? 'Push-up' : 'Knee push-up'} 3x12-20; DB overhead extension 3x10-15; Band pull-apart 3x15-20; Side plank ${b ? 'on knees ' : ''}2s`,'Strong triceps and upper back make push-ups easier.')}; },{who:'f'});
+{ const base = PROGS.hs.build; own4('whs','body','Handstand, 12 weeks',12,'Wall handstands to free balance, with extra shoulder and wrist strength first. About 5 push-ups is a good start.',['pullup'],[levelOpt('b')],(w,o)=>{ const d = swapSets(base(w,{level:o.level,goal:'hs'}),{'Pike push-up':'Pike push-up, small range','Pike push-up, feet raised':'Pike push-up','Handstand push-up at a wall, lowering only':'Pike push-up, feet raised','Push-up':o.level === 'b' ? 'Knee push-up' : 'Push-up'},0), more = X('Wrist push-back on the floor 2x8-12; Shoulder shrug in a plank 2x10-15'); [1,3,5].forEach(i=>{ if(d[i]) d[i] = {...d[i],ex:d[i].ex.concat(more[i === 3 ? 1 : 0])}; }); return d; },{who:'f',info:o=> ({b:'You’ve never tried, or only against a wall with help.',i:'You can hold a handstand facing the wall for 30 seconds.',a:'You can already balance for a few seconds.'}[o.level])}); }
+
+/* Running */
+const HER_RUN = 'Wear a supportive sports bra and shoes that fit. Eat enough on run days: if your periods stop or become irregular, you may be eating too little for your training, so see a doctor. Heavy periods can lower iron, which makes running feel harder.';
+const herStrength = w=> X(`Single-leg glute bridge ${w < 3 ? 2 : 3}x8-12; Step-up ${w < 3 ? 2 : 3}x8-12; Side steps with a band 2x12-15; Single-leg calf raise ${w < 3 ? 2 : 3}x8-15; Side plank 2s`);
+const herRun = (k,base,next)=>{ const p = PROGS[base], days = p.build || ((w,o)=> runWeek(base,w,o)); own4(k,'run',p.n,p.weeks,p.w,[...p.s,'reds'],undefined,(w,o)=>{ const d = days(w,o), i = Object.keys(d).find(z=> /^Strength/.test(d[z].name)); if(i) d[i] = {name:'Hips, glutes and calves',ex:herStrength(w),note:'Strong hips keep your knees in line when you run. Do these on both sides.'}; else if(w < p.weeks-1) d[5] = {name:'Hips, glutes and calves',ex:herStrength(w),note:'If the next day’s long run feels heavy, move this to Tuesday after your run.'}; return d; },{who:'f',next,info:()=> HER_RUN}); };
+const HER_WALK = [[1,2,7],[1,1.5,8],[1.5,2,7],[2,2,6],[3,2,5],[4,2,4],[5,2,4],[8,2.5,3],[12,2,2],[30,0,1]];
+own4('wr5','run','Start running: 0 to 5 km, 10 weeks',10,'Never run before, or not for years. Three run and walk days, plus one short strength day for hips and knees.',['c25k','reds'],undefined,(w,o)=>{ const [r,wk,n] = HER_WALK[w], last = w === 9, mt = v=> v%1 ? `${Math.floor(v)}½` : v, s = {name:last ? 'Your 30-minute run' : 'Run and walk',ex:[cardio('Warm-up walk',5),cardio(n > 1 ? `Run ${mt(r)} min, walk ${mt(wk)} min, ${n} times` : 'Run 30 min without stopping',(r+wk)*n),cardio('Cool-down walk',5)],note:last ? 'Go slowly enough to talk. By the third run, see how close to 5 km you get.' : 'Run slowly enough to talk in sentences. If it’s too much, repeat the week.'}; return {2:s,4:s,6:s,0:{name:'Hips, glutes and calves',ex:herStrength(w),note:'Ten to fifteen minutes. It protects your knees while the running builds up.'}}; },{who:'f',next:'wr10',info:()=> HER_RUN+' After a birth, wait for your doctor’s OK, and at least 3 months, before you run.'});
+herRun('wr10','r10','wr21'); herRun('wr21','r21','wr42'); herRun('wr42','r42'); herRun('wr5f','r5f','wr10f'); herRun('wr10f','r10f','wr21');
+
+/* Hyrox and sport */
+{ const base = PROGS.hyrox; own4('whyrox','sport',base.n,12,'Eight 1 km runs with a station after each, at women’s race weights. Extra pulling and grip work, which slows most women down.',base.s,base.opts,(w,o)=>{ const d = base.build(w,o), m = lighter(w) ? 2 : by(o,2,3,4); Object.values(d).forEach(x=>{ if(x.name === 'Strength') x.ex = X(w%2 ? `Deadlift ${m}x5-8; Lat pulldown ${m}x8-12; Walking lunge ${m}x10-12; DB row ${m}x8-12; Farmers carry 3s` : `Squat ${m}x5-8; Seated cable row ${m}x8-12; Barbell hip thrust ${m}x8-12; DB shoulder press ${m}x8-12; Dead hang 3s`); }); return d; },
+  {who:'f',info:o=> o.kit === 'race' ? 'Women’s Open race weights: sled push 102 kg, sled pull 78 kg, farmers carry 2 × 16 kg, sandbag 10 kg, wall ball 4 kg. Sled weights include the sled. Start at about half and check hyrox.com before you race.' : 'No sled, SkiErg or wall balls needed. To match women’s race weights, carry two 16 kg dumbbells and lunge with 10 kg.'}); }
+{ const base = PROGS.swim; own4('wswim','sport',base.n,8,'From one slow length to steady kilometres, with a short shoulder session on land. If you can’t swim a length yet, take lessons first.',base.s,base.opts,(w,o)=>({...base.build(w,o),5:S_('Shoulders on land','Band external rotation 3x12-15; Band pull-apart 3x15-20; Band row 3x12-15; Dead bug 3s','Ten minutes. It keeps swimmers’ shoulders from getting sore.')}),{who:'f',info:()=> 'Swim where there’s a lifeguard, and stay in water you can stand in until you’re sure of yourself. You can swim during your period with a tampon, cup or period swimwear.'}); }
+{ const base = PROGS.sport; own4('wsport','sport',base.n,8,'Speed and strength, with landing and hip work every session, because knee ligament injuries are more common in women.',['acl','eleven','nordic'],base.opts,(w,o)=>{ const d = base.build(w,o), land = X(by(o,'Step off a low box and stick the landing 2x5; Balance: one leg 2s','Jump and stick the landing 3x5; Side steps with a band 2x12-15','Single-leg hop and stick the landing 3x5; Side steps with a band 3x12-15')); [1,3].forEach(i=>{ const e = d[i].ex; d[i] = {...d[i],ex:[e[0],...land,...e.slice(1)],note:'Land softly, with your knees over your toes and not falling inwards. '+d[i].note}; }); return d; },{who:'f'}); }
+
+/* At home */
+const WHOME = [
+  {l:['Chair squat','Glute bridge','Side leg raise','Step-back lunge, holding a chair','Clam','Calf raise'],p:['Wall push-up','Incline push-up','Bench dip, knees bent'],b:['Reverse snow angel','Superman'],c:['Dead bug','Bird dog','Plank on knees'],h:['Marching on the spot','Step touch with arm swings']},
+  {l:['Bodyweight squat','Single-leg glute bridge','Curtsy lunge','Side step squat','Donkey kick','Step-back lunge'],p:['Knee push-up','Pike push-up, hands raised','Bench dip'],b:['Reverse snow angel','Superman'],c:['Plank','Side plank','Dead bug'],h:['High knee march','Mountain climber, slow']},
+  {l:['Bulgarian split squat','Hip thrust, one leg','Curtsy lunge to knee drive','Jump squat','Single-leg squat to a chair','Walking lunge'],p:['Push-up','Pike push-up','Diamond push-up'],b:['Reverse snow angel','Superman'],c:['Hollow hold','Side plank with a leg raise','Plank with shoulder taps'],h:['Mountain climber','Burpee']}];
+own4('whome','home','Home workouts, 15 to 60 minutes',8,'No equipment. Lower body and core lead, with push-ups at your level. Pick how long you have.',['older','cycle'],PROGS.home.opts,(w,o)=>{ const H = WHOME[+o.level], [warm,k,sets,cool] = {15:[2,4,3,1],30:[4,6,4,2],45:[5,9,4,4],60:[5,10,5,5]}[o.mins], shape = ['l','p','l','c','b','h','l','c','l','p'].slice(0,k); return spread(+o.days,d=>{ const seen = {}, pick = shape.map(t=>{ const i = seen[t] = (seen[t]||0)+1, a = H[t]; return a[(d+w+i-1)%a.length]; }), names = [...new Set(pick)], extra = [...H.l,...H.c,...H.p,...H.h].filter(x=> !names.includes(x)).slice(0,pick.length-names.length); return S_(`${o.mins}-minute workout`,`Warm-up: march and hip circles ${warm}m; ${circuit(names.concat(extra),sets,w)}; Stretch: hips, legs and chest ${cool}m`,'40 seconds on, 20 seconds off. Go through the list once, then start again until your rounds are done.'); }); },{who:'f'});
+const WBURN = {b:[['Chair squat','Standing march, knees high','Wall push-up','Glute bridge','Step touch with arm swings','Side leg raise','Bird dog'],['Side step squat','Squat and punch','Glute bridge','High knee march','Incline push-up','Clam','Dead bug'],['Step touch with arm swings','Chair squat','Superman','Standing march, knees high','Calf raise','Donkey kick','Plank on knees']],
+  i:[['Curtsy lunge','Knee push-up','Squat and punch','Mountain climber, slow','Single-leg glute bridge','High knee march','Dead bug'],['Side step squat','Plank walkout','Donkey kick','Step touch with arm swings','Bodyweight squat','Bench dip, knees bent','Side plank'],['Walking lunge','Bear crawl','Glute bridge','Squat pulse','Incline push-up','High knee march','Plank']],
+  a:[['Curtsy lunge to knee drive','Push-up','Squat pulse','Mountain climber, cross-body','Hip thrust, one leg','Plank with shoulder taps','High knee march'],['Bulgarian split squat','Plank walkout to push-up','Side step squat','Mountain climber','Single-leg glute bridge','Bench dip','Hollow hold'],['Step-back lunge to knee drive','Bear crawl','Squat and punch','Push-up','Walking lunge','Side plank with a leg raise','High knee march']]};
+own4('wburn','home','Fat-loss circuits, no jumping',8,'Gets you out of breath without a jump, so it’s kind to knees, pelvic floor and neighbours. No equipment.',['older','cycle'],PROGS.burn.opts,(w,o)=>{ const [k,s] = {20:[5,3],30:[6,4],40:[7,5]}[o.mins]; return spread(+o.days,d=> S_('No-jump circuit',`Warm-up: march and arm circles 3m; ${circuit(WBURN[o.level][(d+w)%3].slice(0,k),s,w)}; Stretch: hips, calves and chest 2m`,by(o,'20 seconds on, 40 off. Keep going gently rather than stopping.',w < 3 ? '30 seconds on, 30 off. One round, then a minute’s rest.' : '40 seconds on, 20 off. One round, then a minute’s rest.','45 seconds on, 15 off. Go straight into the next round.'))); },{who:'f',info:()=> 'Fat loss comes mostly from food. These help you burn more and keep muscle. Don’t cut food so far that you feel faint or your periods change.'});
+{ const base = PROGS.desk; own4('wdesk','home',base.n,4,'Loosens hips, lower back and neck, and strengthens the upper back. Gentle enough for period days.',base.s,base.opts,(w,o)=>{ const d = base.build(w,o), add = [['Stretch: butterfly, soles together 1m'],['Stretch: cat and cow 1m'],['Stretch: legs up the wall 1m'],['Stretch: side bend, seated 1m']]; Object.values(d).forEach((x,i)=>{ x.ex = x.ex.concat(X(add[(i+w)%4][0])); }); return d; },{who:'f',info:()=> base.info()+' For period cramps, child’s pose, cat and cow, and a warm pack often feel good. Cramps that stop you living normally need a doctor.'}); }
+
+/* Who sees what */
+['wstart','wfull','wul','wppl','wglute','wpower','wcore','wbone','pcos','aerial'].forEach(k=>{ PROGS[k].who = 'f'; }); PROGS.glute.who = '';
+['pl','bar','db','band','cal','pull','push','hs','r5','r10','r21','r42','r5f','r10f','hyrox','swim','sport','home','burn','desk'].forEach(k=>{ PROGS[k].who = 'm'; });
+const progFor = (k,f)=> PROGS[k].who === undefined || PROGS[k].who === (f ? 'f' : 'm');
+PROG_CATS[0] = ['women','Strength for women'];
 
 /* ---------- Reading a lab report ----------
    The AI only copies text off the page. Everything it returns is untrusted: this code decides which test a line is, whether
@@ -3481,6 +3568,35 @@ You don’t need to change your training to match your cycle. On a day you feel 
 No one kind of exercise is best for PCOS, so choose what you’ll keep doing. It helps even if your weight doesn’t change. A 10-minute walk after meals is a good habit too. This doesn’t replace treatment from your doctor.|पीसीओएस के लिए कोई एक व्यायाम सबसे अच्छा नहीं है, इसलिए वही चुनें जो आप निभा सकें। वज़न न बदले तब भी फ़ायदा होता है। खाने के बाद 10 मिनट टहलना भी अच्छी आदत है। यह डॉक्टर के इलाज की जगह नहीं है।
 For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan|महिलाओं के लिए बने-बनाए प्लान: हर स्तर के जिम प्रोग्राम, कूल्हे, पावरलिफ़्टिंग, पेट और पेल्विक फ़्लोर, मज़बूत हड्डियाँ और पीसीओएस / पीसीओडी प्लान
 PCOS / PCOD in Conditions, with what to eat and food checks|बीमारियों में पीसीओएस / पीसीओडी, क्या खाएँ और खाने की जाँच के साथ
+Strength for women|महिलाओं के लिए ताकत
+Eggetarian|अंडा खाते हैं
+Non-veg|नॉन-वेज
+Egg|अंडा
+A similar dish|मिलती-जुलती डिश
+Three lower-body days for the gym or home, with a little upper body so nothing is left out.|जिम या घर पर पैरों और कूल्हों के तीन दिन, साथ में थोड़ा ऊपरी शरीर भी।
+Strength at home, # weeks|घर पर ताकत, # हफ़्ते
+Three days with a pair of dumbbells or a loaded bag. Lower body first, and push-ups built up step by step.|डंबल की जोड़ी या भरे बैग के साथ तीन दिन। पहले पैर और कूल्हे, और पुश-अप धीरे-धीरे।
+Squat, hinge, press and row with a barbell, plus hip thrusts. Starts with the empty bar or lighter.|बारबेल से स्क्वॉट, डेडलिफ़्ट, प्रेस और रो, साथ में हिप थ्रस्ट। शुरुआत खाली बार या उससे हल्के वज़न से।
+For home or a small gym. Two pairs help: a heavier one for legs and a lighter one for shoulders.|घर या छोटे जिम के लिए। दो जोड़ी अच्छी रहती हैं: पैरों के लिए भारी, कंधों के लिए हल्की।
+A loop band for the hips and a long band for the rest. Easy to pack and quiet at home.|कूल्हों के लिए छोटा बैंड और बाकी के लिए लंबा बैंड। साथ ले जाना आसान, घर पर कोई शोर नहीं।
+Strength with your own body, in smaller steps for push-ups and pull-ups. You need a low bar or a pull-up bar.|अपने शरीर के वज़न से ताकत, पुश-अप और पुल-अप छोटे-छोटे कदमों में। नीची रॉड या पुल-अप बार चाहिए।
+First pull-up and beyond, # weeks|पहला पुल-अप और उससे आगे, # हफ़्ते
+Built for the first one, which takes longer for most women. Then sets of three, five and more. You need a bar and a band.|पहले पुल-अप के लिए, जिसमें ज़्यादातर महिलाओं को ज़्यादा समय लगता है। फिर तीन, पाँच और उससे ज़्यादा। बार और बैंड चाहिए।
+Push-ups, # weeks|पुश-अप, # हफ़्ते
+From the wall to full push-ups on your toes, then to sets of twenty. Three short sessions a week.|दीवार से शुरू करके पूरे पुश-अप तक, फिर बीस-बीस के सेट। हफ़्ते में तीन छोटे सत्र।
+Handstand, # weeks|हैंडस्टैंड, # हफ़्ते
+Wall handstands to free balance, with extra shoulder and wrist strength first. About 5 push-ups is a good start.|दीवार के सहारे से बिना सहारे तक, पहले कंधों और कलाइयों की मज़बूती। करीब 5 पुश-अप आते हों तो अच्छी शुरुआत है।
+Start running: # to # km, # weeks|दौड़ना शुरू करें: # से # किमी, # हफ़्ते
+Never run before, or not for years. Three run and walk days, plus one short strength day for hips and knees.|कभी नहीं दौड़ीं, या सालों से नहीं। दौड़ने-चलने के तीन दिन, और कूल्हों-घुटनों की मज़बूती का एक छोटा दिन।
+Eight # km runs with a station after each, at women’s race weights. Extra pulling and grip work, which slows most women down.|# किमी की आठ दौड़, हर एक के बाद एक स्टेशन, महिलाओं की रेस के वज़न पर। खींचने और पकड़ की मज़बूती पर ज़्यादा काम।
+From one slow length to steady kilometres, with a short shoulder session on land. If you can’t swim a length yet, take lessons first.|एक धीमी लंबाई से लगातार किलोमीटर तक, साथ में कंधों का छोटा व्यायाम। अभी तैरना न आता हो तो पहले सीखें।
+Speed and strength, with landing and hip work every session, because knee ligament injuries are more common in women.|तेज़ी और ताकत, हर बार सही लैंडिंग और कूल्हों का काम, क्योंकि महिलाओं में घुटने के लिगामेंट की चोट ज़्यादा होती है।
+No equipment. Lower body and core lead, with push-ups at your level. Pick how long you have.|कोई सामान नहीं चाहिए। पैर, कूल्हे और पेट पर ज़ोर, पुश-अप आपके स्तर के। जितना समय हो उतना चुनें।
+Gets you out of breath without a jump, so it’s kind to knees, pelvic floor and neighbours. No equipment.|बिना कूदे साँस फुलाता है, इसलिए घुटनों, पेल्विक फ़्लोर और पड़ोसियों के लिए ठीक। कोई सामान नहीं चाहिए।
+Loosens hips, lower back and neck, and strengthens the upper back. Gentle enough for period days.|कूल्हे, कमर और गर्दन खोलता है और ऊपरी पीठ मज़बूत करता है। पीरियड के दिनों में भी आराम से कर सकती हैं।
+Open a food to see its photo, and a drawing of your portion that fills as you change the amount|कोई खाना खोलें तो उसकी फ़ोटो और मात्रा का चित्र दिखेगा, जो मात्रा बदलने पर भरता है
+Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything|बताएँ कि आप वेज, अंडा, नॉन-वेज या वीगन हैं, और खाना जोड़ते समय वही दिखेगा। खोजने पर सब मिलता है
+Women now have their own version of every kind of plan|महिलाओं के लिए अब हर तरह के प्लान का अपना रूप है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -4067,40 +4183,44 @@ function toHindi(text,food){
   for(const sep of [' · ',': ',', ']){ if(!t.includes(sep)) continue; const p = t.split(sep), r = p.map(q=> one(q) || (sep !== ', ' && q.includes(', ') ? toHindi(q,food) : null)); if(sep === ' · ' || t.length < 90 ? r.some(Boolean) : r.every(Boolean)) return p.map((q,i)=> r[i]||q).join(sep); } return null;
 }
 
-/* Food photos, in the order they sit in web/foods.webp (ten to a row): food id, page on Wikimedia Commons, who took it, licence.
-   While this is empty the app shows no pictures at all. */
+/* Food photos, in the order they sit in web/foods.webp (ten to a row): food id, page on Wikimedia Commons, who took it, licence,
+   and the food's own colour, used to draw its portion. */
 const PHOTOS = [
-  ["aloo-paratha", "https://commons.wikimedia.org/wiki/File:Aloo_Paratha_2.jpg", "Affaf Ali", "CC BY-SA 4.0"],
-  ["baingan-bharta", "https://commons.wikimedia.org/wiki/File:Baigan_Bharta.jpg", "Richa1808", "CC BY-SA 4.0"],
-  ["banana", "https://commons.wikimedia.org/wiki/File:27_cm_banana.JPG", "BrokenSphere", "CC BY-SA 3.0"],
-  ["besan-ladoo", "https://commons.wikimedia.org/wiki/File:Besan_Laddu_cropped.jpg", "Tinkesh ; cropped by Off-shell", "CC BY-SA 4.0"],
-  ["buttermilk-chaas", "https://commons.wikimedia.org/wiki/File:Buttermilk_glass.jpg", "Dr. Satish Upalkar", "CC BY-SA 4.0"],
-  ["chana-masala-chole", "https://commons.wikimedia.org/wiki/File:Chanamasala.jpg", "Monali.mishra", "CC BY-SA 4.0"],
-  ["chole-bhature", "https://commons.wikimedia.org/wiki/File:Bikaner_chole_bhature.jpg", "Aleemk72", "CC BY-SA 4.0"],
-  ["coffee-black", "https://commons.wikimedia.org/wiki/File:Black_coffee(hot)_offered_in_Dezhou_city,_China.jpg", "Suginami", "CC BY-SA 4.0"],
-  ["dhokla", "https://commons.wikimedia.org/wiki/File:Dhokla_5.jpg", "Yakshitha", "CC BY-SA 4.0"],
-  ["egg-boiled", "https://commons.wikimedia.org/wiki/File:Boiled_Chicken_Eggs_-_Kolkata_2011-03-28_2077.JPG", "Biswarup Ganguly", "CC BY 3.0"],
-  ["egg-curry", "https://commons.wikimedia.org/wiki/File:Egg_curry_pic.jpg", "Ekabhishek", "CC BY-SA 4.0"],
-  ["fish-curry", "https://commons.wikimedia.org/wiki/File:Fish_Curry.JPG", "Miansari66", "Public domain"],
-  ["gajar-ka-halwa", "https://commons.wikimedia.org/wiki/File:Gajar_halwa.JPG", "Manish Ricku", "CC BY-SA 4.0"],
-  ["grapes", "https://commons.wikimedia.org/wiki/File:A_bunch_of_grapes_a.jpg", "Vijay Kumar Soren", "CC BY-SA 4.0"],
-  ["marie-biscuits-branded-4-pc", "https://commons.wikimedia.org/wiki/File:Morinaga_marie_biscuit_2014-2.jpg", "Kentin", "CC BY-SA 4.0"],
-  ["masala-chai-with-milk-sugar", "https://commons.wikimedia.org/wiki/File:Masala_Chai.jpg", "Ganesh Mohan T", "CC BY-SA 4.0"],
-  ["matar-paneer", "https://commons.wikimedia.org/wiki/File:Matar-Paneer.JPG", "Mdsmds0", "CC BY-SA 4.0"],
-  ["oatmeal-cooked", "https://commons.wikimedia.org/wiki/File:Fruit_and_Honey_French_Oatmeal_2.jpg", "Bajinra", "CC0"],
-  ["paneer-raw", "https://commons.wikimedia.org/wiki/File:Surati_Paneer.jpg", "RonalLee", "CC0"],
-  ["raita", "https://commons.wikimedia.org/wiki/File:Aloo_Ka_Raita.JPG", "Miansari66", "CC0"],
-  ["rajma", "https://commons.wikimedia.org/wiki/File:Rajma_dal.JPG", "Nithyasrm", "CC BY-SA 4.0"],
-  ["uttapam", "https://commons.wikimedia.org/wiki/File:Mixed_Uttapam.jpg", "Sudiptorana", "CC BY-SA 4.0"],
-  ["vegetable-biryani", "https://commons.wikimedia.org/wiki/File:Achari_Biryani.JPG", "Miansari66", "CC0"],
-  ["dosa-plain", "https://commons.wikimedia.org/wiki/File:A_Crispy_Dosa.jpg", "Smart Specky", "CC BY-SA 4.0"],
-  ["kadhi", "https://commons.wikimedia.org/wiki/File:Andhra_Kadhi_-_Its_a_buttermilk_based_stew_which_is_a_Telugu_people_food._Vegetables_are_cooked_in_it..jpg", "Srivatsava Sabniveesu", "CC BY-SA 4.0"],
-  ["omelette-indian-style-2-eggs", "https://commons.wikimedia.org/wiki/File:06211jfPulilan_Calumpit_Bulacan_Roadfvf_01.JPG", "Judgefloro", "Public domain"],
-  ["paratha-plain", "https://commons.wikimedia.org/wiki/File:An_aestheticTandoori_Parata.jpg", "Thamizhpparithi Maari", "CC BY-SA 4.0"],
-  ["poha", "https://commons.wikimedia.org/wiki/File:Aloo_Poha_with_Sing.jpg", "Kumawat10", "CC BY-SA 4.0"],
-  ["puri", "https://commons.wikimedia.org/wiki/File:A_set_of_puries.jpg", "Thamizhpparithi Maari", "CC BY-SA 4.0"],
-  ["rice-cooked-white", "https://commons.wikimedia.org/wiki/File:09703jfCuisine_Foods_Fruits_Philippines_Baliuag_Bulacanfvf_30.jpg", "Judgefloro", "CC0"],
-  ["roti-chapati-whole-wheat", "https://commons.wikimedia.org/wiki/File:2020-05-08_19_39_03_Chapati_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg", "Famartin", "CC BY-SA 4.0"],
+  ["aloo-paratha", "https://commons.wikimedia.org/wiki/File:Aloo_Paratha_2.jpg", "Affaf Ali", "CC BY-SA 4.0", "#D8B086"],
+  ["baingan-bharta", "https://commons.wikimedia.org/wiki/File:Baigan_Bharta.jpg", "Richa1808", "CC BY-SA 4.0", "#BB9C4E"],
+  ["banana", "https://commons.wikimedia.org/wiki/File:27_cm_banana.JPG", "BrokenSphere", "CC BY-SA 3.0", "#B59441"],
+  ["besan-ladoo", "https://commons.wikimedia.org/wiki/File:Besan_Laddu_cropped.jpg", "Tinkesh ; cropped by Off-shell", "CC BY-SA 4.0", "#D17D1B"],
+  ["buttermilk-chaas", "https://commons.wikimedia.org/wiki/File:Buttermilk_glass.jpg", "Dr. Satish Upalkar", "CC BY-SA 4.0", "#989FA3"],
+  ["chana-masala-chole", "https://commons.wikimedia.org/wiki/File:Chanamasala.jpg", "Monali.mishra", "CC BY-SA 4.0", "#C57116"],
+  ["chole-bhature", "https://commons.wikimedia.org/wiki/File:Bikaner_chole_bhature.jpg", "Aleemk72", "CC BY-SA 4.0", "#99663E"],
+  ["coffee-black", "https://commons.wikimedia.org/wiki/File:Black_coffee(hot)_offered_in_Dezhou_city,_China.jpg", "Suginami", "CC BY-SA 4.0", "#7A6548"],
+  ["dhokla", "https://commons.wikimedia.org/wiki/File:Dhokla_5.jpg", "Yakshitha", "CC BY-SA 4.0", "#C89739"],
+  ["egg-boiled", "https://commons.wikimedia.org/wiki/File:Boiled_Chicken_Eggs_-_Kolkata_2011-03-28_2077.JPG", "Biswarup Ganguly", "CC BY 3.0", "#DDDBCA"],
+  ["egg-curry", "https://commons.wikimedia.org/wiki/File:Egg_curry_pic.jpg", "Ekabhishek", "CC BY-SA 4.0", "#CD7A09"],
+  ["fish-curry", "https://commons.wikimedia.org/wiki/File:Fish_Curry.JPG", "Miansari66", "Public domain", "#DD6A00"],
+  ["gajar-ka-halwa", "https://commons.wikimedia.org/wiki/File:Gajar_halwa.JPG", "Manish Ricku", "CC BY-SA 4.0", "#B68A58"],
+  ["grapes", "https://commons.wikimedia.org/wiki/File:A_bunch_of_grapes_a.jpg", "Vijay Kumar Soren", "CC BY-SA 4.0", "#A19F26"],
+  ["marie-biscuits-branded-4-pc", "https://commons.wikimedia.org/wiki/File:Morinaga_marie_biscuit_2014-2.jpg", "Kentin", "CC BY-SA 4.0", "#D09A4D"],
+  ["masala-chai-with-milk-sugar", "https://commons.wikimedia.org/wiki/File:Masala_Chai.jpg", "Ganesh Mohan T", "CC BY-SA 4.0", "#E5A155"],
+  ["matar-paneer", "https://commons.wikimedia.org/wiki/File:Matar-Paneer.JPG", "Mdsmds0", "CC BY-SA 4.0", "#C24000"],
+  ["oatmeal-cooked", "https://commons.wikimedia.org/wiki/File:Fruit_and_Honey_French_Oatmeal_2.jpg", "Bajinra", "CC0", "#B49C7A"],
+  ["paneer-raw", "https://commons.wikimedia.org/wiki/File:Surati_Paneer.jpg", "RonalLee", "CC0", "#F0E7C2"],
+  ["raita", "https://commons.wikimedia.org/wiki/File:Aloo_Ka_Raita.JPG", "Miansari66", "CC0", "#E7CEA1"],
+  ["rajma", "https://commons.wikimedia.org/wiki/File:Rajma_dal.JPG", "Nithyasrm", "CC BY-SA 4.0", "#CB9146"],
+  ["uttapam", "https://commons.wikimedia.org/wiki/File:Mixed_Uttapam.jpg", "Sudiptorana", "CC BY-SA 4.0", "#B09E3E"],
+  ["vegetable-biryani", "https://commons.wikimedia.org/wiki/File:Achari_Biryani.JPG", "Miansari66", "CC0", "#BC7C0C"],
+  ["palak-paneer", "https://commons.wikimedia.org/wiki/File:Palakpaneer.jpg", "The original uploader was Leningrad at English Wikipedia.", "CC BY-SA 3.0", "#768F64"],
+  ["jalebi", "https://commons.wikimedia.org/wiki/File:COVID19Jalebi.jpg", "ABHINAVKUMARSAHAI", "CC BY-SA 4.0", "#AD7D23"],
+  ["papad-roasted", "https://commons.wikimedia.org/wiki/File:Chutney,_papadum_(2283727823).jpg", "stu_spivack", "CC BY-SA 2.0", "#C8550C"],
+  ["walnuts", "https://commons.wikimedia.org/wiki/File:3_walnuts.jpg", "J.Dncsn", "CC BY-SA 3.0", "#A3591E"],
+  ["dosa-plain", "https://commons.wikimedia.org/wiki/File:A_Crispy_Dosa.jpg", "Smart Specky", "CC BY-SA 4.0", "#BEA886"],
+  ["kadhi", "https://commons.wikimedia.org/wiki/File:Andhra_Kadhi_-_Its_a_buttermilk_based_stew_which_is_a_Telugu_people_food._Vegetables_are_cooked_in_it..jpg", "Srivatsava Sabniveesu", "CC BY-SA 4.0", "#BDB9A9"],
+  ["omelette-indian-style-2-eggs", "https://commons.wikimedia.org/wiki/File:06211jfPulilan_Calumpit_Bulacan_Roadfvf_01.JPG", "Judgefloro", "Public domain", "#C79419"],
+  ["paratha-plain", "https://commons.wikimedia.org/wiki/File:An_aestheticTandoori_Parata.jpg", "Thamizhpparithi Maari", "CC BY-SA 4.0", "#F2C8A3"],
+  ["poha", "https://commons.wikimedia.org/wiki/File:Aloo_Poha_with_Sing.jpg", "Kumawat10", "CC BY-SA 4.0", "#C4A125"],
+  ["puri", "https://commons.wikimedia.org/wiki/File:A_set_of_puries.jpg", "Thamizhpparithi Maari", "CC BY-SA 4.0", "#BA8E49"],
+  ["rice-cooked-white", "https://commons.wikimedia.org/wiki/File:09703jfCuisine_Foods_Fruits_Philippines_Baliuag_Bulacanfvf_30.jpg", "Judgefloro", "CC0", "#BEBEB4"],
+  ["roti-chapati-whole-wheat", "https://commons.wikimedia.org/wiki/File:2020-05-08_19_39_03_Chapati_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg", "Famartin", "CC BY-SA 4.0", "#AC8855"],
 ];
 
 /* ---------- Recipes ----------
@@ -4323,7 +4443,7 @@ const PHOTO_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{100,60000}$/;
 const defaultProfile = ()=>({name:'',photo:'',sex:null,age:null,heightCm:null,heightUnit:'cm',activityLevel:'moderate',goalType:'maintain',weeklyRateKg:0.5});
 const clamp = (v,a,b)=> Math.max(a, Math.min(b, v));
 const REST_FOR = {compound:150,isolation:90,core:60};   // seconds between sets
-const LIFE = {text:'',diet:'',train:'3',place:'gym',days:'2'}, DIETS = {v:'Vegetarian',e:'Vegetarian and eggs',n:'Everything',vegan:'Vegan'}, PLACES = {gym:'Gym',home:'Home, with weights',none:'No equipment'};
+const LIFE = {text:'',diet:'',train:'3',place:'gym',days:'2'}, DIETS = {v:'Vegetarian',e:'Vegetarian and eggs',n:'Everything',vegan:'Vegan'}, DIET_SEG = [['v','Veg'],['e','Eggetarian'],['n','Non-veg'],['vegan','Vegan']], PLACES = {gym:'Gym',home:'Home, with weights',none:'No equipment'};
 const defaultState = ()=>({goals:{...DEFAULT_GOALS},profile:defaultProfile(),diary:{},weightLog:[],customFoods:[],customMeals:[],barcodeMap:{},mealSlots:defaultMealSlots(),seen:{tone:true},
   routines:[],week:{},metrics:[],fast:null,fasts:[],packs:[],favs:[],locks:[],conds:[],condText:[],condNo:[],tests:[],noLift:'',rest:{...REST_FOR},life:{...LIFE},plan:null,prog:null});
 /* A routine is typed or pasted as plain lines: "1. Bench press 3 sets", "Plank 3x", "Treadmill 20 min". */
@@ -4652,11 +4772,14 @@ const badge = v=> v && ['watch','limit','avoid'].includes(v.level) ? `<em class=
 /* Similar foods that pass every rule: same kind first, then a kind that can stand in for it. */
 const EVERYDAY = /roasted chana|makhana|sprout|sundal|chaas|coconut water|^apple$|^orange$|^banana$|papaya|^curd|^idli$|idli sambar|dhokla|chilla|cheela|^roti|bajra roti|jowar roti|ragi roti|^dal |dal tadka|dalia|oat|poha|upma|salad|kachumber|^tea, black|^coffee, black|green tea|grilled|boiled|rajma|chana masala|sambar$|tandoori|bhindi|lauki|palak|khichdi|jeera rice|brown/i;
 const STAND_IN = {Sweets:['Fruits','Snacks'],Snacks:['Fruits','Nuts & seeds'],Drinks:[],Meals:['Breakfast','Dals','Rice'],Packaged:['Snacks','Fruits','Nuts & seeds'],Breads:['Rice'],Rice:['Breads'],Sides:['Sides'],'Oils & fats':['Oils & fats'],'Meat, fish & egg':['Dals'],'Dairy & eggs':['Drinks','Dairy & eggs']};
+/* What someone eats decides what is offered to them. Foods with no known type always stay, and a search finds everything. */
+const MILKY = /milk|\bcurd\b|dahi|paneer|ghee|butter|lassi|raita|cheese|kheer|chaas|cream|khoa|yogh?urt|kulfi|honey|omelette|\begg/i;
+const eats = (diet,name = '')=>{ const d = STATE.life.diet; return !d || d === 'n' || !diet || diet === 'v' && (d !== 'vegan' || !MILKY.test(name) || /(soy|soya|almond|coconut|oat|peanut) (milk|butter)/i.test(name)) || d === 'e' && diet === 'e'; };
 function swaps(b,q){
   const bad = tagsOf(b), sort = bad.includes('sweetdrink') || bad.includes('alcohol') ? 'Drinks' : b.kind, v0 = fit(b,q), kinds = [sort].concat(STAND_IN[sort]||['Dals','Vegetables']), kcal = b.n.kcal*q, mine = foldAll(b.name.replace(/masala|curry|butter|fried|sweet|plain|cooked|raw/gi,' '));
   const out = []; FOODS.forEach(f=>{
     const at = kinds.indexOf(f.kind); if(at < 0 || f.src === 'l' || f.name === b.name || f.region === 'Packaged' || /\braw\b|flour|powder|dry\b|supplement/i.test(f.name) && !['Fruits','Nuts & seeds'].includes(f.kind) || f.kind === 'Fruits' && f.src === 'm') return;
-    if(b.diet === 'v' && f.diet !== 'v' || b.diet === 'e' && f.diet === 'n') return;
+    if(b.diet === 'v' && f.diet !== 'v' || b.diet === 'e' && f.diet === 'n' || !eats(f.diet,f.name)) return;
     const oily = ['Oils & fats','Nuts & seeds'].includes(f.kind); if(f.satFat >= 4 || f.addedSugar >= 5 || f.sodium > 700 || !oily && f.kcal > 60 && f.fat*9 > f.kcal*(f.kind === 'Meat, fish & egg' ? .65 : .5)) return;   // a swap should be a decent food for anyone
     const c = resolve({type:'db',id:f.id}), v = fit(c,1); if(LEVELS[v.level] > LEVELS.ask || v.level === 'okay' || v.reasons.some(z=> z.level === 'unknown' && !z.react)) return;
     if(f.kind === 'Drinks' !== (sort === 'Drinks') && sort === 'Drinks') return; const k = Math.max(20,f.kcal), ratio = Math.abs(Math.log(k/Math.max(20,kcal)));
@@ -4735,23 +4858,23 @@ function recent(limit){
 const RAW = 'Ingredients';
 function find(f){
   const wantRaw = f.region === RAW, q = foldAll(f.q), plain = words(f.q).join(' ');
-  const packs = f.region ? [] : [...PACKS.values()].filter(x=> (!f.veg || x.diet === 'v') && (!f.kind || f.kind === 'Packaged')).map(x=>({x,ix:x.ix}));
-  const ok = b=> (!f.veg || b.diet === 'v') && (!f.kind || b.kind === f.kind) && (!f.region || b.sub === f.region || b.region === f.region);
-  if(f.kind === 'Favourites'){ const l = favourites().filter(b=> (!f.veg || b.diet === 'v') && !(b.ref.type === 'meal' && sheet && sheet.recipe)).map(b=>({b,ix:indexOf(b.name,b.sub)})); return (q.length ? l.map(p=>({p,s:score(p.ix,q,plain,true)})).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s).map(x=> x.p) : l).map(p=> p.b); }
+  const packs = f.region ? [] : [...PACKS.values()].filter(x=> (!f.diet || x.diet === f.diet) && (q.length || eats(x.diet,x.name)) && (!f.kind || f.kind === 'Packaged')).map(x=>({x,ix:x.ix}));
+  const ok = b=> (!f.diet || b.diet === f.diet) && (q.length || b.ref || eats(b.diet,b.name)) && (!f.kind || b.kind === f.kind) && (!f.region || b.sub === f.region || b.region === f.region);
+  if(f.kind === 'Favourites'){ const l = favourites().filter(b=> (!f.diet || b.diet === f.diet) && !(b.ref.type === 'meal' && sheet && sheet.recipe)).map(b=>({b,ix:indexOf(b.name,b.sub)})); return (q.length ? l.map(p=>({p,s:score(p.ix,q,plain,true)})).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s).map(x=> x.p) : l).map(p=> p.b); }
   const noMeals = sheet && sheet.recipe;
   let pool = f.region || (f.kind && !/^My /.test(f.kind)) ? [] : myFoods().filter(b=> !(noMeals && b.ref.type === 'meal')).map(b=>({b,ix:indexOf(b.name,'')}));
   pool = pool.concat(f.kind === 'Packaged' ? [] : FOODS.map(x=>({f:x,ix:x.ix}))).filter(p=> ok(p.b || p.f)).concat(packs);
   const out = p=> p.b || resolve(p.x ? {type:'pack',id:p.x.code} : {type:'db',id:p.f.id});
   if(!q.length) return pool.filter(p=> f.region || f.kind || (p.x ? false : p.f ? p.f.region !== RAW : true)).slice(0,1500).map(out);
   const loved = new Set(STATE.favs.map(x=> x.type+x.id));
-  const run = fz=> pool.map(p=>{ let s = score(p.ix,q,plain,fz); if(s > 0){ if(p.b) s += 3; if(p.x) s -= 1.4; if(loved.has(p.b ? p.b.ref.type+p.b.ref.id : p.x ? 'pack'+p.x.code : 'db'+p.f.id)) s += 3; if(p.f && p.f.region === 'Pan-India') s += .6; if(p.f && !wantRaw && p.f.region === RAW) s -= .8; } return {p,s}; }).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s);
+  const run = fz=> pool.map(p=>{ let s = score(p.ix,q,plain,fz); if(s > 0){ if(p.b) s += 3; if(p.x) s -= 1.4; if(loved.has(p.b ? p.b.ref.type+p.b.ref.id : p.x ? 'pack'+p.x.code : 'db'+p.f.id)) s += 3; if(p.f && p.f.region === 'Pan-India') s += .6; if(p.f && !wantRaw && p.f.region === RAW) s -= .8; if(p.f && !eats(p.f.diet,p.f.name)) s -= 1.5; } return {p,s}; }).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s);
   let hits = run(false); if(hits.length < 3) { const had = new Set(hits.map(h=> h.p)); hits = hits.concat(run(true).filter(x=> !had.has(x.p))); }
   return hits.map(x=> out(x.p));
 }
 
 /* ---------- View state ---------- */
 let view = 'today', date = today(), lastToday = today();
-const newFilter = ()=>({q:'',kind:'',region:'',veg:false,more:60});
+const newFilter = ()=>({q:'',kind:'',region:'',diet:'',more:60});
 let browse = newFilter();
 let sheet = null;   // {type, ...} — what the bottom sheet is showing
 let stack = [];     // sheets to return to
@@ -5029,14 +5152,14 @@ function progCard(){
 /* Reasons a program isn't offered, or a warning to show with it. */
 const female = ()=> STATE.profile.sex === 'female';
 /* What only concerns women is shown when Female is chosen in Profile, or when it's already ticked. */
-const forMe = c=> STATE.conds.includes(c) || (c === 'pcos' ? female() : c !== 'pregnant' || STATE.profile.sex !== 'male'), progCats = ()=> PROG_CATS.filter(c=> c[0] !== 'women' || female());
+const forMe = c=> STATE.conds.includes(c) || (c === 'pcos' ? female() : c !== 'pregnant' || STATE.profile.sex !== 'male'), progCats = ()=> PROG_CATS.filter(([g])=> g === 'power' && !female() || Object.keys(PROGS).some(k=> PROGS[k].g === g && progFor(k,female())));
 function progStop(k){ const has = c=> STATE.conds.includes(c), age = STATE.profile.age;
   if((k === 'pl' || k === 'wpower') && minor()) return ['stop','Testing your heaviest single lift isn’t advised under 18. The full body plan is a better start.'];
-  if(k === 'r42' && minor()) return ['stop','Marathons are for adults. The 10 km and half marathon programs are open to you.'];
+  if((k === 'r42' || k === 'wr42') && minor()) return ['stop','Marathons are for adults. The 10 km and half marathon programs are open to you.'];
   if(k === 'aerial' && !has('pregnant') && (has('bp') || has('heart'))) return ['stop','Aerial yoga isn’t advised with high blood pressure or a heart problem unless your doctor agrees. Try stretching or the home workouts.'];
-  if(k === 'hs' && has('bp')) return ['warn','Being upside down raises blood pressure. Check with your doctor first, or choose the muscle-up.'];
+  if((k === 'hs' || k === 'whs') && has('bp')) return ['warn','Being upside down raises blood pressure. Check with your doctor first, or choose the muscle-up.'];
   if(k === 'rehab') return has('pregnant') ? ['stop','In pregnancy, aches should be checked by your doctor or midwife first.'] : minor() ? ['warn','Under 18, have an ache checked by a doctor or physiotherapist first. Growing bones are different.'] : null;
-  if(k === 'desk') return has('pregnant') ? ['warn','In pregnancy, skip anything lying flat on your back, and ask your doctor or midwife.'] : null;
+  if(k === 'desk' || k === 'wdesk') return has('pregnant') ? ['warn','In pregnancy, skip anything lying flat on your back, and ask your doctor or midwife.'] : null;
   if(has('pregnant') && k !== 'j50') return ['stop','In pregnancy, plan harder training with your doctor.'];
   if(k !== 'j50' && (has('heart') || has('kidney') || has('bp') && (k === 'pl' || k === 'wpower'))) return ['warn','You’ve added a condition that hard training can affect. Ask your doctor before you start.'];
   const kg = latestKg(), h = STATE.profile.heightCm; if(PROGS[k].g === 'run' && (kg && h && kg/(h/100)**2 >= 32 || age >= 60)) return ['warn','Running is hard on joints at first. If your knees or hips hurt, start with the 50+ and sore joints program, then come back.']; return null; }
@@ -5114,14 +5237,29 @@ const DISH_KINDS = ['Packaged','Breakfast','Breads','Rice','Dals','Vegetables','
 const RAW_KINDS = KINDS.filter(k=> !DISH_KINDS.includes(k)).concat('Vegetables');
 const searchHint = ()=> `Search ${nf(FOODS.length+PACKS.size)} foods`;
 const searchBox = (f,id)=> `<div class="search">${ICON.search}<input id="${id}" type="search" placeholder="${searchHint()}" value="${esc(f.q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search foods"><button class="round" data-act="scan" aria-label="Scan a barcode">${ICON.scan}</button></div>`;
-const filters = f=>{ const kinds = f.region === RAW ? RAW_KINDS : DISH_KINDS;
-  return `<div class="chips"><button class="chip" data-act="veg" ${pressed(f.veg)}>${mark('v')} Veg</button>
+const filters = f=>{ const kinds = (f.region === RAW ? RAW_KINDS : DISH_KINDS).filter(k=> k !== 'Meat, fish & egg' || !['v','vegan'].includes(STATE.life.diet));
+  return `<div class="chips">${({v:[],vegan:[],e:['v','e']}[STATE.life.diet] || ['v','e','n']).map(d=> `<button class="chip" data-act="diet" data-v="${d}" ${pressed(f.diet === d)}>${mark(d)} ${{v:'Veg',e:'Egg',n:'Non-veg'}[d]}</button>`).join('')}
   <select class="chip ${f.region ? 'on' : ''}" data-chg="region" aria-label="Cuisine"><option value="">All cuisines</option>${REGIONS.map(r=> `<option ${f.region === r ? 'selected' : ''} value="${esc(r)}">${r === RAW ? 'Raw ingredients' : esc(r)}</option>`).join('')}</select>
   ${(favourites().length ? ['Favourites'] : []).concat(STATE.customMeals.some(m=> !m.gone) && !(sheet && sheet.recipe) ? ['My meals'] : []).concat(STATE.customFoods.some(m=> !m.gone) ? ['My foods'] : [],kinds).map(k=> `<button class="chip" data-act="kind" data-k="${esc(k)}" ${pressed(f.kind === k)}>${esc(k)}</button>`).join('')}</div>`; };
 const starBtn = (ref,name,cls)=> `<button class="${cls} star" data-act="fav" data-t="${ref.type}" data-id="${esc(ref.id)}" ${pressed(isFav(ref))} aria-label="Favourite: ${esc(name)}">${ICON.star}</button>`;
 /* A small photo beside a food. All of them are in one picture file kept on the phone, so nothing is fetched while you search. */
 const PIC_AT = new Map(PHOTOS.map((p,i)=> [p[0],i]));
 function pic(ref){ if(!PHOTOS.length) return ''; const i = ref.type === 'db' ? PIC_AT.get(ref.id) : undefined; return i === undefined ? `<span class="pic none" aria-hidden="true">${ICON.foods}</span>` : `<span class="pic" aria-hidden="true" style="--x:${i%10};--y:${Math.floor(i/10)}"></span>`; }
+/* Foods without a photo of their own borrow a close relative's, and the screen says so. Never across veg, egg and non-veg. */
+const LIKE = [[/(aloo|gobi|paneer|methi|mooli|pyaz|onion|dal|palak|sattu).* paratha/i,'aloo-paratha'],[/paratha/i,'paratha-plain'],[/uttapam/i,'uttapam'],[/dosa\b/i,'dosa-plain'],[/biryani|pulao|tehri/i,'vegetable-biryani'],[/dhokla/i,'dhokla'],[/raita/i,'raita'],[/chole bhature/i,'chole-bhature'],[/chole|chana masala/i,'chana-masala-chole'],[/rajma(?! chawal)/i,'rajma'],[/kadhi(?! chawal)/i,'kadhi'],[/egg curry|anda curry/i,'egg-curry'],[/fish curry|macher jhol|meen (curry|moilee)/i,'fish-curry'],[/ladd?oo?|laddu/i,'besan-ladoo'],[/gajar.*halwa/i,'gajar-ka-halwa'],[/(steamed|jeera|plain|basmati|cooked).*rice|rice.*(steamed|cooked)/i,'rice-cooked-white'],[/(palak|saag) paneer/i,'palak-paneer'],[/(shahi|kadai|matar|butter|masala).* paneer|paneer (butter|masala|makhani|lababdar)/i,'matar-paneer'],[/\broti\b|phulka|chapati/i,'roti-chapati-whole-wheat'],[/poha/i,'poha'],[/\bpuri\b|poori|bhatura/i,'puri'],[/chaas|buttermilk/i,'buttermilk-chaas'],[/(masala|adrak|ginger|elaichi) (chai|tea)/i,'masala-chai-with-milk-sugar'],[/omelette/i,'omelette-indian-style-2-eggs'],[/boiled egg|egg.*boiled/i,'egg-boiled'],[/oat(s|meal).*cooked|porridge/i,'oatmeal-cooked'],[/papad/i,'papad-roasted'],[/jalebi/i,'jalebi']];
+function photoOf(b){ if(!PHOTOS.length) return null; const id = b.ref.type === 'db' ? b.ref.id : '', own_ = PIC_AT.get(id); if(own_ !== undefined) return {i:own_,own:true}; if(!id || b.sub === RAW || /\b(raw|mix|dry|powder|flour|frozen|batter|jowar|bajra|ragi|makki)\b/i.test(b.name)) return null; const l = LIKE.find(x=> x[0].test(b.name)), f = l && FOOD_BY_ID.get(l[1]); return f && f.diet === b.diet && PIC_AT.has(l[1]) ? {i:PIC_AT.get(l[1]),own:false} : null; }
+/* The portion, drawn: bowls, glasses, plates, spoons or pieces that fill up as the amount changes. */
+const KIND_COLOUR = [[/palak|spinach|saag|green|mint|pudina|methi|broccoli|cucumber|lettuce/i,'#5E8F3A'],[/milk|curd|dahi|raita|lassi|chaas|kheer|idli|coconut|paneer|rice|cream|egg white/i,'#EFE3C8'],[/tomato|watermelon|strawberr|beet|carrot|gajar|papaya/i,'#D9502F'],[/coffee|chocolate|cola/i,'#6B4226']], KIND_HUE = {Rice:'#EFE3C8',Breads:'#D9A35B',Dals:'#E0A52E',Vegetables:'#6E9A45','Meat, fish & egg':'#B5532E',Snacks:'#D98A3D',Sweets:'#D9772F',Drinks:'#D9A066',Fruits:'#E8843C'};
+const leadNum = t=>{ const m = /^\s*(\d+)?\s*([½¼¾])|^\s*(\d+)\/(\d+)|^\s*(\d+(?:\.\d+)?)/.exec(t); return !m ? 1 : m[2] ? (+m[1]||0)+{'½':.5,'¼':.25,'¾':.75}[m[2]] : m[3] ? m[3]/m[4] : +m[5]; };
+function portionHtml(b,q){
+  q = finite(q) && q > 0 ? q : 0; const l = b.label.toLowerCase(), g = byWeight(b), type = g ? 'bowl' : /glass|mug|bottle|\bcan\b/.test(l) || b.kind === 'Drinks' ? 'glass' : /tbsp|tsp|pinch|spoon/.test(l) ? 'spoon' : /plate/.test(l) ? 'plate' : /katori|bowl|cup|scoop|serving|handful/.test(l) ? 'bowl' : 'piece', lead = /\/|[½¼¾]/.test(l.slice(0,5)) || type === 'piece' ? leadNum(l) : 1;
+  const units = g ? q*b.grams/200 : q*lead, n = clamp(Math.ceil(units-.02),1,4), ph = photoOf(b), c = ph ? PHOTOS[ph.i][4] : (KIND_COLOUR.find(x=> x[0].test(b.name))||[])[1] || KIND_HUE[b.kind] || '#C98B4B';
+  const pie = (f,r)=> f >= .995 ? `<circle cx="50" cy="50" r="${r}" fill="${c}"/>` : f <= .01 ? '' : `<path d="M50 50V${50-r}A${r} ${r} 0 ${f > .5 ? 1 : 0} 1 ${(50+r*Math.sin(f*2*Math.PI)).toFixed(1)} ${(50-r*Math.cos(f*2*Math.PI)).toFixed(1)}z" fill="${c}"/>`;
+  const one = (f,i)=>{ const id = 'pv'+i, level = (top,bot,shape)=> `<clipPath id="${id}"><path d="${shape}"/></clipPath><path d="${shape}" class="pv"/><rect x="0" y="${(bot-(bot-top)*f).toFixed(1)}" width="100" height="100" fill="${c}" clip-path="url(#${id})"/><path d="${shape}" class="pl"/>`;
+    return type === 'bowl' ? level(40,84,'M8 38H92C92 66 74 84 50 84S8 66 8 38z') : type === 'glass' ? level(20,90,'M24 12H76L69 90H31z') : type === 'spoon' ? `<path d="M50 56V94" class="ph"/>`+level(10,60,'M50 8C66 8 73 24 73 36S64 61 50 61 27 48 27 36 34 8 50 8z') : type === 'plate' ? `<circle cx="50" cy="50" r="44" class="pv"/>${pie(f,33)}<circle cx="50" cy="50" r="44" class="pl"/><circle cx="50" cy="50" r="33" class="pl thin"/>` : `<circle cx="50" cy="50" r="38" class="pv"/>${pie(f,38)}<circle cx="50" cy="50" r="38" class="pl"/>`; };
+  const size = n === 1 ? 100 : n === 2 ? 72 : 60, at = n === 1 ? [[0,0]] : n === 2 ? [[0,0],[76,0]] : n === 3 ? [[0,0],[64,0],[32,62]] : [[0,0],[64,0],[0,62],[64,62]], w = n === 1 ? 100 : n === 2 ? 148 : 124, h = n < 3 ? size : 122, grams = Math.round((b.grams||0)*q);
+  return `<svg viewBox="-2 -2 ${w+4} ${h+4}" role="img" aria-label="Portion: ${grams} g">${at.map(([x,y],i)=> `<g transform="translate(${x} ${y}) scale(${size/100})">${one(clamp(units-i,0,1),i)}</g>`).join('')}</svg><span class="num">${units > 4.02 ? `<b>× ${fmt(units)}</b> ` : ''}${nf(grams)} g</span>`;
+}
 function foodRow(b,adding,qty,del){
   const q = qty||1, sub = `${b.sub === RAW ? 'Raw ingredient' : b.sub}, ${qty ? qtyText(b,qty) : b.label}`;
   const vb = sheet && (sheet.recipe || sheet.link) ? '' : badge(fit(b,q));
@@ -5129,7 +5267,7 @@ function foodRow(b,adding,qty,del){
   ${adding ? `<button class="round add" data-act="quick" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" data-q="${q}" aria-label="Add ${esc(b.name)}">${ICON.plus}</button>` : sheet && (sheet.link || sheet.recipe) ? '' : starBtn(b.ref,b.name,'round')}${del ? `<button class="round" data-act="forget" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" aria-label="Delete ${esc(b.name)}">${ICON.bin}</button>` : ''}</div>`;
 }
 function results(f,adding){
-  if(adding && !f.q && !f.kind && !f.region && !f.veg){
+  if(adding && !f.q && !f.kind && !f.region && !f.diet){
     const r = recent(25).filter(b=> !isFav(b.ref) && !(b.ref.type === 'meal' && sheet && sheet.recipe));
     const part = (t,l)=> l.length ? `<h3 class="title" style="margin-top:14px">${t}</h3><div class="list" style="margin-top:6px">${l.join('')}</div>` : '';
     if(r.length) return part('You often eat',r.map(b=> foodRow(b,true,b.lastQty)));
@@ -5145,8 +5283,8 @@ const RX_KINDS = [['veg','Veg'],['protein','High protein'],['fibre','High fibre'
 const rxFood = r=> resolve({type:'db',id:r.id});
 const rxIs = (r,b,k)=> k === 'veg' ? b.diet === 'v' : k === 'protein' ? b.n.protein*4 >= b.n.kcal*.2 && b.n.protein >= 6 : k === 'fibre' ? b.n.fiber >= 5 : k === 'quick' ? r.min <= 20 : k === 'light' ? b.n.kcal <= 200 : true;
 function recipeList(){
-  const l = RECIPES.map(r=>({r,b:rxFood(r)})).filter(x=> x.b && rxIs(x.r,x.b,rxKind)).map(x=>({...x,v:fit(x.b,1)})).sort((a,b)=> (a.v ? LEVELS[a.v.level] : 0)-(b.v ? LEVELS[b.v.level] : 0) || a.r.min-b.r.min);
-  return `<div class="quick wrap">${RX_KINDS.map(([k,n])=> `<button class="chip" data-act="rxkind" data-v="${k}" ${pressed(rxKind === k)}>${n}</button>`).join('')}</div><div class="list" style="margin-top:12px">${l.map(({r,b,v})=> `<div class="row"><button data-act="rxopen" data-id="${r.id}">${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i class="wrap">${badge(v)}${r.min} min, ${Math.round(b.n.protein)} g protein</i></span><span class="kc num">${nf(b.n.kcal)}</span></button></div>`).join('') || '<p>No recipe matches.</p>'}</div>`;
+  const l = RECIPES.map(r=>({r,b:rxFood(r)})).filter(x=> x.b && eats(x.b.diet,x.b.name) && rxIs(x.r,x.b,rxKind)).map(x=>({...x,v:fit(x.b,1)})).sort((a,b)=> (a.v ? LEVELS[a.v.level] : 0)-(b.v ? LEVELS[b.v.level] : 0) || a.r.min-b.r.min);
+  return `<div class="quick wrap">${RX_KINDS.filter(x=> x[0] !== 'veg' || !['v','vegan'].includes(STATE.life.diet)).map(([k,n])=> `<button class="chip" data-act="rxkind" data-v="${k}" ${pressed(rxKind === k)}>${n}</button>`).join('')}</div><div class="list" style="margin-top:12px">${l.map(({r,b,v})=> `<div class="row"><button data-act="rxopen" data-id="${r.id}">${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i class="wrap">${badge(v)}${r.min} min, ${Math.round(b.n.protein)} g protein</i></span><span class="kc num">${nf(b.n.kcal)}</span></button></div>`).join('') || '<p>No recipe matches.</p>'}</div>`;
 }
 function viewFoods(){
   if(foodTab === 'recipes') return barHtml('Foods') + seg('foodtab',[['foods','Foods'],['recipes','Recipes']],foodTab) + recipeList();
@@ -5262,7 +5400,7 @@ function goalNote(){ // when the target weight and the goal don't agree, or the 
 function goalWeight(){ const g = STATE.goals, a = goalShown(), n = goalNote(); if(a === '' || a === 'maintain' && g.weightGoalKg == null || minor() && g.weightGoalKg == null) return ''; return `${field(`Target weight (${wUnit()})`,numAttr('goalweight',20,700,.1),g.weightGoalKg != null ? r1(showW(g.weightGoalKg)) : null)}<p id="goalnote" class="warn small" style="margin-top:6px">${n}</p><p id="fc" class="mute small">${!n && !(sheet && sheet.type === 'welcome') && forecast() ? forecastText(forecast()) : ''}</p>`; }
 function bodyFields(){
   const p = STATE.profile, inch = p.heightCm ? Math.round(p.heightCm/2.54) : null;
-  return `<div class="f"><span class="f-l">Sex, used for the energy formula</span>${seg('sex',[['female','Female'],['male','Male']],p.sex)}</div>
+  return `<div class="f"><span class="f-l">What do you eat?</span>${seg('life-diet',DIET_SEG,STATE.life.diet)}</div><div class="f"><span class="f-l">Sex, used for the energy formula</span>${seg('sex',[['female','Female'],['male','Male']],p.sex)}</div>
   <div class="two">${field('Age',numAttr('profile.age',14,100),p.age)}${field(`Weight (${wUnit()})`,numAttr('weight',20,700,.1),latestKg() != null ? r1(showW(latestKg())) : null)}</div>
   <div class="f"><span class="f-l">Height</span><div class="hrow">${seg('hunit',[['cm','cm'],['ft','feet']],p.heightUnit === 'ft' ? 'ft' : 'cm')}${p.heightUnit === 'ft' ? `<label class="in"><input ${numAttr('ft',3,8)} value="${inch ? Math.floor(inch/12) : ''}" aria-label="Feet"><i>ft</i></label><label class="in"><input ${numAttr('in',0,11)} value="${inch ? inch%12 : ''}" aria-label="Inches"><i>in</i></label>` : `<label class="in"><input ${numAttr('profile.heightCm',100,250)} value="${p.heightCm||''}" aria-label="Height in centimetres"><i>cm</i></label>`}</div></div>
   <label class="f"><span>Activity, not counting workouts</span><select data-bind="profile.activityLevel">${Object.keys(ACTIVITY).map(k=> `<option value="${k}" ${p.activityLevel === k ? 'selected' : ''}>${ACTIVITY[k][1]}</option>`).join('')}</select></label>
@@ -5327,6 +5465,7 @@ const SHEETS = {
   food(s){
     const b = resolve(s.ref), q = s.unit === 'g' ? s.amt/(b.grams||1) : s.amt, n = scale(b.n, finite(q) ? q : 0), edit = s.edit, mine = s.ref.type === 'custom' || s.ref.type === 'meal', pack = s.ref.type === 'pack';
     return {title:esc(b.name), body:`<p class="facts">${mark(b.diet)}<span>${esc(b.sub === RAW ? 'Raw ingredient' : b.sub)}, ${esc(b.kind)}</span>${starBtn(b.ref,b.name,'round')}</p>
+      ${(ph=> `<div class="look ${ph ? '' : 'solo'}">${ph ? `<figure><span class="shot" role="img" aria-label="Photo of ${esc(b.name)}" style="--x:${ph.i%10};--y:${Math.floor(ph.i/10)}"></span>${ph.own ? '' : '<figcaption>A similar dish</figcaption>'}</figure>` : ''}<div class="portion" id="portion">${portionHtml(b,q)}</div></div>`)(photoOf(b))}
       ${mine && (!s.pickFor || s.ref.type === 'custom') ? `<button class="btn wide" style="margin-top:10px" data-act="editmine">${ICON.edit} ${s.ref.type === 'meal' ? 'Edit name and foods' : 'Edit name and numbers'}</button>` : ''}
       <div id="fit">${fitHtml(b,q,s)}</div>
       <div class="card"><div class="amount"><button class="round" data-act="step" data-n="-1" aria-label="Less">${ICON.minus}</button><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="${Math.round(s.amt*100)/100}" aria-label="Amount"><button class="round" data-act="step" data-n="1" aria-label="More">${ICON.plus}</button></div>
@@ -5369,7 +5508,7 @@ const SHEETS = {
     if(minor()) return {title:'Speak and make a plan', body:'<p>This plan is for adults. Under 18, use “Make my plan” instead.</p>'};
     return {title:'Speak and make a plan', body:`${voiceSeg()}<h3 class="title">1. What troubles you?</h3><p class="mute small">Pain or illness, such as knee pain, ankle pain, thyroid or sugar.</p>${micBtn('painbox')}<textarea id="painbox" data-easy="pain" class="saybox" placeholder="घुटने और टखने में दर्द, थायराइड">${esc(s.pain||'')}</textarea><p class="pills" id="painout">${painPills(s)}</p>
       <h3 class="title">2. What do you like to eat?</h3><p class="mute small">Name as many foods as you like. The plan is built from them.</p>${micBtn('likebox')}<textarea id="likebox" data-easy="like" class="saybox" placeholder="रोटी, मूंग दाल, लौकी, दही, पोहा, पपीता">${esc(s.like||'')}</textarea><p class="pills" id="likeout">${likePills(s)}</p>
-      <div class="f"><span class="f-l">What do you eat?</span>${seg('life-diet',[['v','Veg'],['e','Veg + egg'],['n','All'],['vegan','Vegan']],STATE.life.diet)}</div><div class="f"><span class="f-l">Where will you exercise?</span>${opt('place',[['home','At home'],['gym','Gym']],s.place||'home')}</div><h3 class="title">3. What can you do?</h3><p class="mute small">Such as “I can walk at home and cycle for 10 minutes. I can’t sit on the floor.”</p>${micBtn('canbox')}<textarea id="canbox" data-easy="cansay" class="saybox" placeholder="घर पर चल सकती हूँ, साइकिल 10 मिनट, ज़मीन पर नहीं बैठ सकती">${esc(s.cansay||'')}</textarea><div id="canout">${canOut(s)}</div>
+      <div class="f"><span class="f-l">What do you eat?</span>${seg('life-diet',DIET_SEG,STATE.life.diet)}</div><div class="f"><span class="f-l">Where will you exercise?</span>${opt('place',[['home','At home'],['gym','Gym']],s.place||'home')}</div><h3 class="title">3. What can you do?</h3><p class="mute small">Such as “I can walk at home and cycle for 10 minutes. I can’t sit on the floor.”</p>${micBtn('canbox')}<textarea id="canbox" data-easy="cansay" class="saybox" placeholder="घर पर चल सकती हूँ, साइकिल 10 मिनट, ज़मीन पर नहीं बैठ सकती">${esc(s.cansay||'')}</textarea><div id="canout">${canOut(s)}</div>
       <p class="mute small" style="margin-top:12px">Made on this phone, without AI. If you take medicine for sugar, thyroid, blood pressure or the heart, show the plan to your doctor before you start.</p>`, foot:'<button class="btn main" data-act="easygo">Make my plan</button>'}; },
   prog(s){ const p = PROGS[s.k], o = s.o, block = progStop(s.k), pr = progFrom(s), wk = pr && progWeekOf(pr,0), opt = (k,l,v)=> `<div class="f">${l ? `<span class="f-l">${l}</span>` : ''}${seg('popt-'+k,v,String(o[k]))}</div>`;
     if(block && block[0] === 'stop') return {title:p.n, body:`<p>${block[1]}</p>`};
@@ -5386,7 +5525,7 @@ const SHEETS = {
   progall(s){ const p = s.p, g = PROGS[p.k], now = STATE.prog === p ? Math.floor(progDays(today())/7) : -1; return {title:g.n, body:Array.from({length:g.weeks},(_,w)=>{ const d = progWeekOf(p,w); return `<details ${w === Math.max(0,now) ? 'open' : ''}><summary>Week ${w+1}${w === now ? ', this week' : ''}${LONG_RUN[p.k] ? `: longest ${LONG_RUN[p.k][w]} km` : ''}</summary><div>${WEEKORDER.map((i,j)=> d[i] ? dayCard(d[i],i,addDays(p.start,w*7+j)) : '').join('')}</div></details>`; }).join('')}; },
   progday(s){ const d = progDay(s.d); return {title:d ? esc(d.name) : 'Rest day', body:d ? dayCard(d,dateOf(s.d).getDay(),s.d)+'<p class="mute small" style="margin-top:10px">Once you start it, you can log each part as usual.</p>' : ''}; },
   plans(x){ const cat = x.cat||progCats()[0][0], row = (act,k,n,w)=> `<div class="row"><button data-act="${act}" ${k}><span class="t"><b>${n}</b><i class="wrap">${w}</i></span><span class="mute">${ICON.right}</span></button></div>`;
-    return {title:'Ready-made plans', tall:true, pin:`<div class="chips" style="margin:0">${progCats().map(([g,h])=> `<button class="chip" data-act="plancat" data-v="${g}" ${pressed(cat === g)}>${h}</button>`).join('')}</div>`, body:`${STATE.noLift ? '<p class="redtext" style="margin-bottom:10px">Lifting is off until you’re cleared. You can add a plan now and start it later.</p>' : ''}${progCats().map(([g,h],i)=> `<section data-cat="${g}"><h3 class="title" style="margin-top:${i ? 24 : 4}px">${h}</h3><div class="list" style="margin-top:6px">${g === 'power' ? PLANS.map(p=> row('planview',`data-id="${p.id}"`,p.n,p.w)).join('') : ''}${Object.keys(PROGS).filter(k=> PROGS[k].g === g).map(k=> row('progopen',`data-k="${k}"`,PROGS[k].n,PROGS[k].w+((PROGS[k].opts||[]).some(x=> x[1] === 'Your level') ? '</i><i class="lv">Beginner, moderate, advanced' : ''))).join('')}</div></section>`).join('')}<p class="mute small" style="margin-top:12px">Not sure? Take the one with the days you can keep every week.</p>`}; },
+    return {title:'Ready-made plans', tall:true, pin:`<div class="chips" style="margin:0">${progCats().map(([g,h])=> `<button class="chip" data-act="plancat" data-v="${g}" ${pressed(cat === g)}>${h}</button>`).join('')}</div>`, body:`${STATE.noLift ? '<p class="redtext" style="margin-bottom:10px">Lifting is off until you’re cleared. You can add a plan now and start it later.</p>' : ''}${progCats().map(([g,h],i)=> `<section data-cat="${g}"><h3 class="title" style="margin-top:${i ? 24 : 4}px">${h}</h3><div class="list" style="margin-top:6px">${g === 'power' ? PLANS.map(p=> row('planview',`data-id="${p.id}"`,p.n,p.w)).join('') : ''}${Object.keys(PROGS).filter(k=> PROGS[k].g === g && progFor(k,female())).map(k=> row('progopen',`data-k="${k}"`,PROGS[k].n,PROGS[k].w+((PROGS[k].opts||[]).some(x=> x[1] === 'Your level') ? '</i><i class="lv">Beginner, moderate, advanced' : ''))).join('')}</div></section>`).join('')}<p class="mute small" style="margin-top:12px">Not sure? Take the one with the days you can keep every week.</p>`}; },
   planview(s){ const p = PLANS.find(x=> x.id === s.id), ms = muscleSets((p.solo ? Object.keys(p.r) : Object.values(p.days)).flatMap(d=> parseRoutine(p.r[d][1]).map(e=>({e,n:e.sets})))).m, taken = Object.values(STATE.week).length;
     return {title:p.n, body:`<p>${p.w}</p>${Object.keys(p.r).map(k=> `<div class="card"><h3 style="font-size:calc(17px*var(--fs))">${p.r[k][0]}</h3><p class="mute small">${Object.keys(p.days).filter(d=> p.days[d] === k).map(d=> WEEKDAYS[d]).join(' and ')}</p>${p.r[k][1].split('\n').map(l=>{ const e = parseRoutine(l)[0]; return exLine(e); }).join('')}</div>`).join('')}
       <div class="card"><h3 style="font-size:calc(17px*var(--fs))">${p.solo ? 'Sets for each muscle' : 'Sets a week'}</h3>${MUSCLES.filter(m=> ms[m]).map(m=> kv(m,r1(ms[m]))).join('')}</div>
@@ -5596,7 +5735,7 @@ function foodSheet(ref,extra){
 /* redraw numbers without touching the focused input */
 function refreshAmount(){
   const b = resolve(sheet.ref), q = sheet.unit === 'g' ? sheet.amt/(b.grams||1) : sheet.amt, n = scale(b.n,q);
-  $('fit').innerHTML = fitHtml(b,q,sheet); $('facts').innerHTML = factsHtml(n); $('allnut').innerHTML = allNut(n); $('amt-note').innerHTML = amtNote(sheet,b);
+  $('fit').innerHTML = fitHtml(b,q,sheet); $('facts').innerHTML = factsHtml(n); $('allnut').innerHTML = allNut(n); $('portion').innerHTML = portionHtml(b,q); $('amt-note').innerHTML = amtNote(sheet,b);
   document.querySelectorAll('.quick .chip').forEach(c=> c.setAttribute('aria-pressed', Math.abs(+c.dataset.v-sheet.amt) < .001));
 }
 function afterFirstLog(){ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }
@@ -6025,6 +6164,7 @@ function updateBar(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
+  ['7.2',['Open a food to see its photo, and a drawing of your portion that fills as you change the amount','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
   ['7.1',['Photos beside common foods when you search','“Eaten” is now “Calories consumed”']],
   ['7.0',['For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan','PCOS / PCOD in Conditions, with what to eat and food checks']],
   ['6.9',['A safety check of the whole app: backup files are checked more strictly before they open','Cleaner, more consistent screens, and one name for bringing in health data everywhere','On Android, copy your steps from Google Health and paste them in','Weight and blood pressure are in Body measurements too']],
@@ -6152,7 +6292,7 @@ const ACT = {
   setday(d){ date = d.d; if(sheet) closeSheet(true); else render(); }, close(){ closeSheet(); }, closeall(){ closeSheet(true); },
   seen(d){ STATE.seen[d.k] = true; save(); render(); }, energy(){ openSheet({type:'energy'}); },
   add(d){ openSheet({type:'add',meal:d.meal||slotNow(),f:newFilter(),added:[],focus:!recent(1).length}); },
-  veg(){ const f = filterNow(); f.veg = !f.veg; f.more = 60; redrawList(); },
+  diet(d){ const f = filterNow(); f.diet = f.diet === d.v ? '' : d.v; f.more = 60; redrawList(); },
   kind(d){ const f = filterNow(); f.kind = f.kind === d.k ? '' : d.k; f.more = 60; const x = document.querySelector((sheet ? '#sheet' : '#view')+' .chips').scrollLeft; redrawList(); document.querySelector((sheet ? '#sheet' : '#view')+' .chips').scrollLeft = x; },
   more(){ const f = filterNow(); f.more += 100; $res().innerHTML = results(f, !!sheet && !sheet.link); },
   food(d){
@@ -6299,7 +6439,7 @@ const ACT = {
     else if(c.work){ STATE.prog = null; STATE.routines = STATE.routines.filter(x=> !old.routines.includes(x.id)); plan.routines = []; STATE.week = {0:'rest',1:'rest',2:'rest',3:'rest',4:'rest',5:'rest',6:'rest'}; r.work.forEach(w=>{ const id = 'routine-'+uid(); STATE.routines.push({id,name:w.name,ex:w.ex}); STATE.week[w.d] = id; plan.routines.push(id); }); }
     STATE.plan = plan; coach = null; save(); closeSheet(true); go('health'); toast('Plan saved',()=>{ [STATE.customMeals,STATE.routines,STATE.week,STATE.plan,STATE.prog,STATE.conds,STATE.goals,STATE.profile] = was; coach = c; save(); render(); }); },
   planday(d){ const ms = STATE.plan.meals[+d.i].map(id=> STATE.customMeals.find(m=> m.id === id && !m.gone)).filter(Boolean), dd = day(date), added = []; if(!ms.length){ toast('Those meals were deleted'); return; } ms.forEach((m,i)=>{ const slot_ = STATE.mealSlots.find(z=> m.name.toLowerCase().endsWith(' '+z.name.toLowerCase())) || STATE.mealSlots[Math.min(i,STATE.mealSlots.length-1)]; unpack(m,1).forEach(e=>{ dd[slot_.id].push(e); added.push([slot_.id,e]); }); }); save(); go('today'); toast(`Day ${+d.i+1} added`,()=>{ added.forEach(([k,e])=>{ dd[k] = dd[k].filter(z=> z !== e); }); save(); render(); }); },
-  'life-diet'(d){ STATE.life.diet = d.v; save(); drawSheet(); }, 'life-train'(d){ STATE.life.train = d.v; save(); drawSheet(); }, 'life-place'(d){ STATE.life.place = d.v; save(); drawSheet(); }, 'life-days'(d){ STATE.life.days = d.v; save(); drawSheet(); },
+  'life-diet'(d){ STATE.life.diet = d.v; browse = newFilter(); rxKind = ''; reform(); }, 'life-train'(d){ STATE.life.train = d.v; save(); drawSheet(); }, 'life-place'(d){ STATE.life.place = d.v; save(); drawSheet(); }, 'life-days'(d){ STATE.life.days = d.v; save(); drawSheet(); },
   report(){ openSheet({type:'report'}); }, reppick(){ $('repfile').click(); }, repcover(d){ covering = covering && covering.i === +d.i ? null : {i:+d.i}; drawSheet(); }, repundo(d){ draft.pages[+d.i].cover.pop(); drawSheet(); },
   repremove(d){ draft.pages.splice(+d.i,1); covering = null; if(!draft.pages.length) draft = null; drawSheet(); }, async repgroup(d){ const x = draft; covering = null; try{ await pdfPages(x,+d.n); }catch(e){ toast('Those pages couldn’t be opened'); } if(draft === x && sheet) drawSheet(); },
   repocr(){ covering = null; photosToText(); }, reppics(){ draft.pics = true; draft.stage = 'pick'; draft.msg = ''; drawSheet(true); }, repback(d){ draft.text = `${draft.text.trimEnd()}\n${draft.out.splice(+d.i,1)[0]}`; draft.found++; drawSheet(); },
@@ -6340,7 +6480,7 @@ const ACT = {
     if(z && meFrom && z.calorieGoal !== meFrom.sug && g.calorieGoal === meFrom.goal && z.calorieGoal !== g.calorieGoal){ openSheet({type:'retarget',to:z.calorieGoal,now:g.calorieGoal,p:z.proteinGoal}); return; } leave('Saved'); },
   retkeep(){ closeSheet(true); go('today'); toast('Saved'); }, retuse(){ const ok = applySuggested(); save(); closeSheet(true); go('today'); toast(ok ? 'Saved, with new daily targets' : 'Saved. Your locked targets didn’t leave room for the new ones'); },
   usetargets(){ if(!applySuggested()){ toast('The suggestion doesn’t fit the numbers you’ve locked'); return; } save(); render(); toast(STATE.locks.length ? 'Targets updated, locked ones kept' : 'Targets updated'); },
-  start(){ if(!sheet.picked){ toast('Choose your goal: lose, maintain or gain'); const e = $('sheet').querySelector('[data-act=goal]'); if(e) e.scrollIntoView({block:'center'}); return; } applySuggested(); STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); }, skip(){ STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); },
+  start(){ if(!STATE.life.diet){ toast('Choose what you eat'); const e = $('sheet').querySelector('[data-act=life-diet]'); if(e) e.scrollIntoView({block:'center'}); return; } if(!sheet.picked){ toast('Choose your goal: lose, maintain or gain'); const e = $('sheet').querySelector('[data-act=goal]'); if(e) e.scrollIntoView({block:'center'}); return; } applySuggested(); STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); }, skip(){ STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); },
   pinfo(d){ openSheet({type:'profile',id:d.id}); }, padd(){ openSheet({type:'newprofile'}); }, pgo(d){ save(); enter(d.id); toast(`Switched to ${nameOf(here())}`); }, puse(){ const id = sheet.id; save(); enter(id); toast(`Switched to ${nameOf(here())}`); },
   pexport(){ exportData(sheet.id); }, pdel(){ const x = PROFILES.list.find(p=> p.id === sheet.id), n = nameOf(x); confirmDo(`Delete ${n}?`,'Its diary, workouts, weights, meals and settings will be deleted from this phone. This cannot be undone, so export it first if you might want it.','Delete',()=> dropProfile(x.id)); },
   restorenew(){ const s = sheet.s; s.seen.welcome = true; addProfile(s.profile.name||'Restored',s); toast('Backup added as a new profile'); }, restorehere(){ const s = sheet.s; closeSheet(true); $('toasts').replaceChildren(); STATE = s; if(s.profile.name){ here().name = s.profile.name; saveProfiles(); } keepFace(); save(); applyTheme(); go('today'); toast('Backup restored'); },

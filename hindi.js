@@ -469,6 +469,35 @@ You don’t need to change your training to match your cycle. On a day you feel 
 No one kind of exercise is best for PCOS, so choose what you’ll keep doing. It helps even if your weight doesn’t change. A 10-minute walk after meals is a good habit too. This doesn’t replace treatment from your doctor.|पीसीओएस के लिए कोई एक व्यायाम सबसे अच्छा नहीं है, इसलिए वही चुनें जो आप निभा सकें। वज़न न बदले तब भी फ़ायदा होता है। खाने के बाद 10 मिनट टहलना भी अच्छी आदत है। यह डॉक्टर के इलाज की जगह नहीं है।
 For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan|महिलाओं के लिए बने-बनाए प्लान: हर स्तर के जिम प्रोग्राम, कूल्हे, पावरलिफ़्टिंग, पेट और पेल्विक फ़्लोर, मज़बूत हड्डियाँ और पीसीओएस / पीसीओडी प्लान
 PCOS / PCOD in Conditions, with what to eat and food checks|बीमारियों में पीसीओएस / पीसीओडी, क्या खाएँ और खाने की जाँच के साथ
+Strength for women|महिलाओं के लिए ताकत
+Eggetarian|अंडा खाते हैं
+Non-veg|नॉन-वेज
+Egg|अंडा
+A similar dish|मिलती-जुलती डिश
+Three lower-body days for the gym or home, with a little upper body so nothing is left out.|जिम या घर पर पैरों और कूल्हों के तीन दिन, साथ में थोड़ा ऊपरी शरीर भी।
+Strength at home, # weeks|घर पर ताकत, # हफ़्ते
+Three days with a pair of dumbbells or a loaded bag. Lower body first, and push-ups built up step by step.|डंबल की जोड़ी या भरे बैग के साथ तीन दिन। पहले पैर और कूल्हे, और पुश-अप धीरे-धीरे।
+Squat, hinge, press and row with a barbell, plus hip thrusts. Starts with the empty bar or lighter.|बारबेल से स्क्वॉट, डेडलिफ़्ट, प्रेस और रो, साथ में हिप थ्रस्ट। शुरुआत खाली बार या उससे हल्के वज़न से।
+For home or a small gym. Two pairs help: a heavier one for legs and a lighter one for shoulders.|घर या छोटे जिम के लिए। दो जोड़ी अच्छी रहती हैं: पैरों के लिए भारी, कंधों के लिए हल्की।
+A loop band for the hips and a long band for the rest. Easy to pack and quiet at home.|कूल्हों के लिए छोटा बैंड और बाकी के लिए लंबा बैंड। साथ ले जाना आसान, घर पर कोई शोर नहीं।
+Strength with your own body, in smaller steps for push-ups and pull-ups. You need a low bar or a pull-up bar.|अपने शरीर के वज़न से ताकत, पुश-अप और पुल-अप छोटे-छोटे कदमों में। नीची रॉड या पुल-अप बार चाहिए।
+First pull-up and beyond, # weeks|पहला पुल-अप और उससे आगे, # हफ़्ते
+Built for the first one, which takes longer for most women. Then sets of three, five and more. You need a bar and a band.|पहले पुल-अप के लिए, जिसमें ज़्यादातर महिलाओं को ज़्यादा समय लगता है। फिर तीन, पाँच और उससे ज़्यादा। बार और बैंड चाहिए।
+Push-ups, # weeks|पुश-अप, # हफ़्ते
+From the wall to full push-ups on your toes, then to sets of twenty. Three short sessions a week.|दीवार से शुरू करके पूरे पुश-अप तक, फिर बीस-बीस के सेट। हफ़्ते में तीन छोटे सत्र।
+Handstand, # weeks|हैंडस्टैंड, # हफ़्ते
+Wall handstands to free balance, with extra shoulder and wrist strength first. About 5 push-ups is a good start.|दीवार के सहारे से बिना सहारे तक, पहले कंधों और कलाइयों की मज़बूती। करीब 5 पुश-अप आते हों तो अच्छी शुरुआत है।
+Start running: # to # km, # weeks|दौड़ना शुरू करें: # से # किमी, # हफ़्ते
+Never run before, or not for years. Three run and walk days, plus one short strength day for hips and knees.|कभी नहीं दौड़ीं, या सालों से नहीं। दौड़ने-चलने के तीन दिन, और कूल्हों-घुटनों की मज़बूती का एक छोटा दिन।
+Eight # km runs with a station after each, at women’s race weights. Extra pulling and grip work, which slows most women down.|# किमी की आठ दौड़, हर एक के बाद एक स्टेशन, महिलाओं की रेस के वज़न पर। खींचने और पकड़ की मज़बूती पर ज़्यादा काम।
+From one slow length to steady kilometres, with a short shoulder session on land. If you can’t swim a length yet, take lessons first.|एक धीमी लंबाई से लगातार किलोमीटर तक, साथ में कंधों का छोटा व्यायाम। अभी तैरना न आता हो तो पहले सीखें।
+Speed and strength, with landing and hip work every session, because knee ligament injuries are more common in women.|तेज़ी और ताकत, हर बार सही लैंडिंग और कूल्हों का काम, क्योंकि महिलाओं में घुटने के लिगामेंट की चोट ज़्यादा होती है।
+No equipment. Lower body and core lead, with push-ups at your level. Pick how long you have.|कोई सामान नहीं चाहिए। पैर, कूल्हे और पेट पर ज़ोर, पुश-अप आपके स्तर के। जितना समय हो उतना चुनें।
+Gets you out of breath without a jump, so it’s kind to knees, pelvic floor and neighbours. No equipment.|बिना कूदे साँस फुलाता है, इसलिए घुटनों, पेल्विक फ़्लोर और पड़ोसियों के लिए ठीक। कोई सामान नहीं चाहिए।
+Loosens hips, lower back and neck, and strengthens the upper back. Gentle enough for period days.|कूल्हे, कमर और गर्दन खोलता है और ऊपरी पीठ मज़बूत करता है। पीरियड के दिनों में भी आराम से कर सकती हैं।
+Open a food to see its photo, and a drawing of your portion that fills as you change the amount|कोई खाना खोलें तो उसकी फ़ोटो और मात्रा का चित्र दिखेगा, जो मात्रा बदलने पर भरता है
+Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything|बताएँ कि आप वेज, अंडा, नॉन-वेज या वीगन हैं, और खाना जोड़ते समय वही दिखेगा। खोजने पर सब मिलता है
+Women now have their own version of every kind of plan|महिलाओं के लिए अब हर तरह के प्लान का अपना रूप है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
