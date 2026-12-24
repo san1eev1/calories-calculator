@@ -25,6 +25,10 @@ and keeps everything on your phone: no account, no ads, no server.
 
 **Training**
 - Your own workouts and a weekly plan, ticked off set by set with weight, reps and effort
+- What to lift next, worked out from your last sessions, with a rest timer, plate maths and warm-up sets
+- Personal bests and a strength chart for every exercise
+- Weekly sets for each muscle, done and planned, against the 10 to 20 that research supports
+- Four ready-made plans, from three days at home to six days in the gym
 - Calories burned for each set, plus 47 other activities from cricket to surya namaskar
 
 **Health**
@@ -34,6 +38,7 @@ and keeps everything on your phone: no account, no ads, no server.
 - A "No lifting until cleared" switch
 
 **Progress**
+- A weekly check-in on food, weight, training, cardio and sleep, which can adjust your calories in small steps
 - Twelve daily targets, from calories to sleep, each with a lock that nothing automatic can override
 - Energy used, split into resting, daily movement, digestion and exercise
 - Weight trend and the date you're likely to reach your goal
@@ -97,6 +102,7 @@ Thali gives estimates, not medical advice.
 |---|---|
 | `shell.html` `app.css` `app.js` | The app: vanilla JS, one file each, no framework |
 | `health.js` | Test limits, food rules, guides and their sources |
+| `train.js` | Training rules: what to lift next, muscles, ready-made plans, pace, and their sources |
 | `web/` | Service worker, manifest, icons, font, barcode decoder |
 | `data/` | Food sources: lab tables, recipes, the original 332 foods |
 | `food_db.json` `products.json` | Generated. Don't edit by hand |

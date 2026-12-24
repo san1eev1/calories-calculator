@@ -302,3 +302,11 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .has-sheet .toasts{bottom:auto;top:calc(var(--top) + 12px)}
 @media (max-width:350px){:root{--pad:12px}.macros b{font-size:14px}.macros b::before{width:7px;height:7px;margin-right:3px}.bar h1{font-size:25px}.btn{padding:0 12px}.f>span{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* training */
+.next{display:block;color:var(--leaf);font-weight:600;margin-top:2px}
+.aim{background:var(--leaf-soft);border-radius:14px;padding:12px 14px;margin-top:12px}.aim b{font-size:17px}.aim p{font-size:15px;margin-top:3px}
+.rest{display:flex;align-items:center;gap:8px;background:var(--leaf);color:var(--leaf-ink);border-radius:14px;padding:6px 6px 6px 16px;margin:12px 0}.rest b{font-size:24px;min-width:58px}.rest span{flex:1}.rest .btn{min-height:44px;padding:0 11px;background:none;color:inherit;border:1.5px solid currentColor;flex:none;width:auto}.rest .round{color:inherit;background:none}
+.chk{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.chk .tag{flex:none;width:66px;margin:2px 0 0;text-align:center;align-self:flex-start;padding:2px 3px}.chk>div{flex:1;min-width:0}.chk b{margin-right:8px}.chk p{font-size:15px;color:var(--ink-2);margin-top:2px}.chk a{color:var(--leaf);font-weight:600}.head+.chk{margin-top:10px}
+.mus .track{position:relative}.mus .track em{position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--ink-2)}.mus .track i.part{background:var(--carbs)!important}
+.hist{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.hist:first-child{border:0}.hist b{flex:none;width:64px}
