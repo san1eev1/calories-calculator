@@ -354,6 +354,10 @@ An estimate from your height and weight, kept on the low side.|आपकी ल�
 Where to find your steps|कदम कहाँ दिखेंगे
 Most Android phones count steps by themselves. To see the number, use the phone’s own health app if it has one, or install Google Fit or Google Health, which are free. Allow “Physical activity” when it asks, and keep the phone in your pocket when you walk.|ज़्यादातर एंड्रॉइड फ़ोन खुद कदम गिनते हैं। देखने के लिए फ़ोन का अपना हेल्थ ऐप खोलें, या मुफ़्त Google Fit या Google Health लगाएँ। “शारीरिक गतिविधि” की इजाज़त दें, और चलते समय फ़ोन जेब में रखें।
 Android doesn’t let a web app like Thali read the count, so type it in at the end of the day.|एंड्रॉइड थाली जैसे वेब ऐप को यह गिनती पढ़ने नहीं देता, इसलिए दिन के आख़िर में यहाँ लिख दें।
+Paste steps, weight, heart rate and active energy from Apple Health in one go|ऐपल हेल्थ से कदम, वज़न, धड़कन और सक्रिय ऊर्जा एक बार में लाएँ
+Paste from Health|हेल्थ से पेस्ट करें
+From Apple Health|ऐपल हेल्थ से
+Add these numbers|ये जोड़ें
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
