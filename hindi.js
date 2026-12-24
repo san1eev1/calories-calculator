@@ -156,6 +156,7 @@ Past days are compared with the targets you have now. In each box: the date, cal
 Not sure what this is. Tap to find it|यह समझ नहीं आया। खोजने के लिए दबाएँ
 A new version of Thali is ready|थाली का नया अपडेट आ गया है
 Update|अपडेट करें
+Thali app|थाली ऐप
 Update available|नया अपडेट
 A new version of Thali is ready. Your diary stays as it is.|थाली का नया अपडेट आ गया है। आपकी डायरी वैसी ही रहेगी।
 Update now|अभी अपडेट करें

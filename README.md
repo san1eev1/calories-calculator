@@ -64,8 +64,8 @@ and keeps everything on your phone: no account, no ads, no server.
 2. Tap **Share**, then **Add to Home Screen**.
 3. Open Thali from the home screen and fill in your details.
 
-Your diary lives only on your phone, so deleting the app deletes it. Use **Me → Save backup** now and then.
-To get a new version, tap **Me → Update app**.
+Your diary lives only on your phone, so deleting the app deletes it. Use **Health → Save backup** now and then, at the bottom of the page.
+To get a new version, tap **Update** when the app tells you, or **Health → Update app**.
 
 ## Where the numbers come from
 
