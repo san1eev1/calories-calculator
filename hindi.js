@@ -336,6 +336,24 @@ Glaucoma, or eye surgery in the last few months|ग्लूकोमा (का
 High blood pressure, a heart problem, or a stroke|हाई बीपी, दिल की तकलीफ़, या स्ट्रोक
 Pregnancy or a recent birth|गर्भावस्था या हाल में प्रसव
 Vertigo, a recent head injury, a slipped disc or thin bones|चक्कर की बीमारी, सिर की हाल की चोट, स्लिप डिस्क या कमज़ोर हड्डियाँ
+On Android, type in your steps and Thali works out the calories|एंड्रॉइड पर अपने कदम लिखें, थाली कैलोरी निकाल देगी
+Type in what your phone counted|फ़ोन ने जितने गिने, यहाँ लिखें
+# steps|# कदम
+Steps so far today|आज अब तक के कदम
+Steps that day|उस दिन के कदम
+Steps saved|कदम सेव हो गए
+Steps removed|कदम हटा दिए
+Distance|दूरी
+about # km|लगभग # किमी
+Walking|चलना
+Already in your target|लक्ष्य में पहले से शामिल
+Walks you logged|आपकी लिखी सैर
+Added to your target|लक्ष्य में जुड़ी
+Extra burned|अलग से खर्च
+An estimate from your height and weight, kept on the low side.|आपकी लंबाई और वज़न से लगाया अंदाज़ा, थोड़ा कम ही रखा गया है।
+Where to find your steps|कदम कहाँ दिखेंगे
+Most Android phones count steps by themselves. To see the number, use the phone’s own health app if it has one, or install Google Fit or Google Health, which are free. Allow “Physical activity” when it asks, and keep the phone in your pocket when you walk.|ज़्यादातर एंड्रॉइड फ़ोन खुद कदम गिनते हैं। देखने के लिए फ़ोन का अपना हेल्थ ऐप खोलें, या मुफ़्त Google Fit या Google Health लगाएँ। “शारीरिक गतिविधि” की इजाज़त दें, और चलते समय फ़ोन जेब में रखें।
+Android doesn’t let a web app like Thali read the count, so type it in at the end of the day.|एंड्रॉइड थाली जैसे वेब ऐप को यह गिनती पढ़ने नहीं देता, इसलिए दिन के आख़िर में यहाँ लिख दें।
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

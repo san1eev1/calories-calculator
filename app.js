@@ -220,12 +220,12 @@ function sanitize(p){
   if(isObj(p.diary)) Object.keys(p.diary).forEach(date=>{
     const day = p.diary[date]; if(!DATE_RE.test(date) || !isObj(day)) return;
     const d = {water:finite(day.water) && day.water > 0 ? day.water : 0, workouts:Array.isArray(day.workouts) ? day.workouts.filter(isObj).map(w=>({name:String(w.name||'Activity'),duration:finite(w.duration) ? w.duration : null,kcal:finite(w.kcal) && w.kcal > 0 ? w.kcal : 0})) : []};
-    if(finite(day.active) && day.active > 0) d.active = day.active;
+    if(finite(day.active) && day.active > 0) d.active = day.active; if(finite(day.steps) && day.steps > 0) d.steps = Math.min(100000,Math.round(day.steps));
     if(typeof day.note === 'string' && day.note) d.note = day.note.slice(0,2000);
     const ses = cleanSession(day.session); if(ses) d.session = ses;
     s.mealSlots.forEach(m=> d[m.id] = []);
     Object.keys(day).forEach(k=>{ const id = own(legacy,k) ? legacy[k] : k; if(own(d,id) && Array.isArray(day[k]) && !['workouts','session'].includes(id)) d[id] = d[id].concat(cleanItems(day[k])); });
-    if(d.water || d.workouts.length || d.active || d.note || d.session || s.mealSlots.some(m=> d[m.id].length)) s.diary[date] = d;
+    if(d.water || d.workouts.length || d.active || d.steps || d.note || d.session || s.mealSlots.some(m=> d[m.id].length)) s.diary[date] = d;
   });
   return s;
 }
@@ -375,11 +375,19 @@ const planKcal = ex=> ex.reduce((n,e)=> n+e.sets*setKcal(e,bodyKg()),0);
 const doneSets = s=> s.ex.reduce((n,e)=> n+e.done.filter(Boolean).length,0), allSets = ex=> ex.reduce((n,e)=> n+e.sets,0);
 const sessionKcal = s=> s ? s.ex.reduce((n,e)=> n+exKcal(e,s.kg),0) : 0;
 const volume = s=> s.ex.reduce((n,e)=> n+(e.kind === 'cardio' ? 0 : e.done.reduce((m,d,j)=>{ const l = d && e.log && e.log[j]; return m+(l && l.reps && l.kg ? l.kg*l.reps*(perHand(e.name) ? 2 : 1) : 0); },0)),0);
+/* Steps to calories, on the low side: a step is about 0.41 of your height, and walking costs about half a kcal for each kilo
+   and kilometre above resting. What the Activity setting already covers, and walks logged on their own, are taken off. */
+function stepEnergy(k){
+  const d = STATE.diary[k]||{}, km = (d.steps||0)*.414*(STATE.profile.heightCm||165)/1e5, all = Math.round(km*.5*bodyKg()), walks = (d.workouts||[]).filter(w=> /walk|run|jog|treadmill|hik/i.test(w.name)).reduce((n,w)=> n+(w.kcal||0),0)+(d.session ? d.session.ex.filter(e=> e.kind === 'cardio' && /walk|run|jog|treadmill/i.test(e.name)).reduce((n,e)=> n+exKcal(e,d.session.kg),0) : 0);
+  return {km,all,walks,extra:Math.max(0,Math.round(all-(bmr() ? neat() : 0)-walks))};
+}
+const android = ()=> /Android/i.test(navigator.userAgent);
 /* Apple Health's active energy and logged workouts are added together. With healthAll off, the daily movement that the
    activity level already puts in the target is taken off Health's number first. extra is always net of it, for the
    "what your body uses" total, where daily movement has its own line. */
 function burn(k){
   const d = STATE.diary[k]||{}, moves = (d.workouts||[]).reduce((n,w)=> n+(w.kcal||0),0), gym = sessionKcal(d.session), b = bmr();
+  if(d.steps && !d.active){ const x = stepEnergy(k); return {moves,gym,active:x.all,assumed:x.all-x.extra,extra:x.extra,health:x.extra,steps:d.steps,total:x.extra+moves+gym}; }
   const active = d.active||0, assumed = active && b ? Math.min(active,neat()) : 0, extra = active-assumed, health = STATE.goals.healthAll ? active : extra;
   return {moves,gym,active,assumed,extra,health,total:health+moves+gym};
 }
@@ -644,7 +652,8 @@ function activityCard(){
   const d = day(date), b = burn(date), s = d.session, rows = [];
   if(s) rows.push(`<div class="row"><button data-act="go" data-v="workout"><span class="t"><b>${esc(s.name)}</b><i>${doneSets(s)} of ${allSets(s.ex)} sets done</i></span><span class="kc num">${nf(b.gym)}</span></button></div>`);
   d.workouts.forEach((w,i)=> rows.push(`<div class="row"><span class="main"><span class="t"><b>${esc(w.name)}</b>${w.duration ? `<i>${w.duration} minutes</i>` : ''}</span><span class="kc num">${w.kcal ? nf(w.kcal) : ''}</span></span><button class="round" data-act="delworkout" data-i="${i}" aria-label="Remove ${esc(w.name)}">${ICON.x}</button></div>`));
-  rows.push(`<div class="row"><button data-act="health"><span class="t"><b>Apple Health</b><i>${d.active ? 'Active energy' : 'Bring in your active energy'}</i></span>${d.active ? `<span class="kc num">${nf(b.health)}</span>` : `<span class="mute">${ICON.right}</span>`}</button></div>`);
+  if(android()) rows.push(`<div class="row"><button data-act="stepsheet"><span class="t"><b>Steps</b><i>${d.steps ? `${nf(d.steps)} steps` : 'Type in what your phone counted'}</i></span>${d.steps ? `<span class="kc num">${nf(b.health)}</span>` : `<span class="mute">${ICON.right}</span>`}</button></div>`);
+  else rows.push(`<div class="row"><button data-act="health"><span class="t"><b>Apple Health</b><i>${d.active ? 'Active energy' : 'Bring in your active energy'}</i></span>${d.active ? `<span class="kc num">${nf(b.health)}</span>` : `<span class="mute">${ICON.right}</span>`}</button></div>`);
   return `<section class="card meal"><div class="head"><h3>Activity</h3><span class="num"><b>${nf(b.total)}</b> <span class="mute">kcal${STATE.goals.addBurn ? ' added' : ' burned'}</span></span><button class="round" data-act="workout" aria-label="Add activity">${ICON.plus}</button></div>${rows.join('')}</section>`;
 }
 function waterCard(){
@@ -1162,6 +1171,9 @@ const SHEETS = {
       <div class="card"><p><b>Starting out:</b> pick a weight you could lift 2 or 3 more times than the plan asks. Learn each movement with light weights first. Thali tells you when to add more.</p><p style="margin-top:8px"><b>Stop</b> if you feel sharp pain, chest pain or dizziness. If you have a heart, joint or blood pressure problem, or you’re pregnant, ask your doctor before you start.</p></div>${taken ? '<p class="mute small" style="margin-top:10px">This replaces your weekly plan. Your own workouts stay.</p>' : ''}`, foot:`<button class="btn main" data-act="planuse">Use this plan</button>`}; },
   routine(s){ const ex = parseRoutine(s.text);
     return {title:s.id ? 'Edit workout' : 'New workout', body:`<label class="f"><span>Name</span><input id="rtname" type="text" maxlength="60" value="${esc(s.name)}" placeholder="Back + Biceps"></label><label class="f"><span>Exercises, one on each line</span><textarea id="rttext" style="height:230px" placeholder="Pull-ups 3 sets&#10;Barbell row 3 x 6-10&#10;Treadmill 15 min">${esc(s.text)}</textarea></label><p class="mute" id="rtsum" style="margin-top:8px">${s.text.trim() ? planText(ex) : 'You can paste a list. Add reps like 3 x 8-12 if you want to aim for them.'}</p>${s.id ? `<button class="link" style="color:var(--chilli);margin-top:6px" data-act="rtdel">Delete this workout</button>` : ''}`, foot:`<button class="btn main" data-act="rtsave">Save</button>`}; },
+  steps(){ const d = day(date), x = stepEnergy(date); return {title:'Steps', focus:'stepval', body:`<form id="f-steps"><label class="f"><span>Steps ${date === today() ? 'so far today' : 'that day'}</span><input id="stepval" name="v" type="number" inputmode="numeric" min="0" max="100000" value="${d.steps||''}"></label><button class="btn main wide" style="margin-top:16px">Save</button></form>
+      ${d.steps ? `<div class="card" style="margin-top:14px">${kv('Distance',`about ${r1(x.km)} km`)}${kv('Walking',nf(x.all)+' kcal')}${bmr() ? kv('Already in your target',nf(Math.min(x.all,Math.round(neat())))+' kcal') : ''}${x.walks ? kv('Walks you logged',nf(x.walks)+' kcal') : ''}${kv(STATE.goals.addBurn ? 'Added to your target' : 'Extra burned',nf(x.extra)+' kcal')}<p class="mute small">An estimate from your height and weight, kept on the low side.</p></div>` : ''}
+      <details ${d.steps ? '' : 'open'}><summary>Where to find your steps</summary><div><p>Most Android phones count steps by themselves. To see the number, use the phone’s own health app if it has one, or install Google Fit or Google Health, which are free. Allow “Physical activity” when it asks, and keep the phone in your pocket when you walk.</p><p>Android doesn’t let a web app like Thali read the count, so type it in at the end of the day.</p></div></details>`}; },
   health(){ const d = day(date), b = burn(date);
     return {title:'Apple Health', body:`<p>${date === today() ? 'Today’s' : dayName(date)+'’s'} active energy, from your iPhone or Watch.</p><form id="f-health"><label class="f"><span>Active energy (kcal)</span><input id="hval" name="v" type="number" inputmode="decimal" min="0" max="15000" step="any" value="${d.active||''}"></label><div class="btns"><button type="button" class="btn" data-act="hpaste">Paste from Health</button><button class="btn main">Save</button></div></form>
       ${d.active ? `<div class="card">${kv('Active energy',nf(d.active)+' kcal')}${STATE.goals.healthAll ? '' : kv('Already in your target',nf(b.assumed)+' kcal')}${kv(STATE.goals.addBurn ? 'Added from Health' : 'Counted from Health',nf(b.health)+' kcal')}${b.moves+b.gym ? kv('Workouts you logged',nf(b.moves+b.gym)+' kcal') : ''}<p class="mute small">Workouts are added on top only when you log them here. If you wear an Apple Watch while you train, Health already includes that workout, so logging it too counts its calories twice.</p></div>
@@ -1777,6 +1789,7 @@ function updateBar(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
+  ['6.3',['On Android, type in your steps and Thali works out the calories']],
   ['6.2',['32 healthy recipes in Foods, with steps in English and Hindi','Aerial yoga for beginners','Tap the play sign beside an exercise to see it on YouTube']],
   ['6.1',['A 50+ plan built from what you can do, how long, and how last week felt','Rehab plans for knee, back, shoulder, neck, ankle and elbow','Thali now updates itself when you open it']],
   ['6.0',['15 new workout programs, from calisthenics to Hyrox','Goal, target weight and pace on the first screen','A Done button in Profile']],
@@ -1960,7 +1973,7 @@ const ACT = {
   mic(d){ const on = mic && mic.id === d.for; micStop(); if(!on) micStart(d.for); }, voice(d){ micStop(); STATE.goals.voice = d.v; save(); drawSheet(); },
   lang(d){ if(STATE.goals.lang === d.v) return; STATE.goals.lang = d.v; if(d.v === 'hi') STATE.goals.voice = 'hi'; save(); location.reload(); },
   speak(){ openSheet({type:'speak',text:'',items:[],unknown:[],meal:slotNow()}); }, saydel(d){ sheet.items.splice(+d.i,1); drawSheet(); }, sayqty(d){ const i = sheet.items[+d.i], q = i.q+(+d.n); if(q <= 0) sheet.items.splice(+d.i,1); else i.q = Math.min(20,q); drawSheet(); },
-  credits(){ openSheet({type:'credits'}); },
+  credits(){ openSheet({type:'credits'}); }, stepsheet(){ openSheet({type:'steps'}); },
   foodtab(d){ foodTab = d.v; render(); }, rxkind(d){ rxKind = rxKind === d.v ? '' : d.v; render(); }, rxopen(d){ openSheet({type:'rx',id:d.id,n:2}); }, rxserve(d){ sheet.n = +d.v; drawSheet(); },
   sayfind(d){ const s = sheet, m = s.missed[+d.i], f = newFilter(); f.q = m.w; openSheet({type:'add',meal:s.meal,f,added:[],focus:true,sayFor:{s,miss:m}},true); },
   saypick(d){ const s = sheet; openSheet({type:'add',meal:s.meal,f:newFilter(),added:[],focus:true,sayFor:{s,i:+d.i}},true); },
@@ -2125,6 +2138,7 @@ function bind(el){
 }
 const SUBMIT = {
   'f-workout'(fd){ const m = MOVES[+fd.get('move')], name = m ? m[0] : String(fd.get('name')||'').trim(), min = parseInt(fd.get('min'),10), k = parseFloat(fd.get('kcal')); if(!name || !(min > 0)) return; day(date).workouts.push({name,duration:min,kcal:k > 0 ? Math.round(k) : 0}); save(); closeSheet(true); },
+  'f-steps'(fd){ const v = Math.round(parseFloat(fd.get('v'))), d = day(date); if(v > 0) d.steps = Math.min(100000,v); else delete d.steps; STATE.metrics = STATE.metrics.filter(m=> !(m.k === 'steps' && m.date === date)); if(v > 0) STATE.metrics.push({k:'steps',date,v:d.steps}); save(); drawSheet(true); toast(v > 0 ? 'Steps saved' : 'Steps removed'); },
   'f-health'(fd){ const v = parseFloat(fd.get('v')), d = day(date); if(v > 0) d.active = Math.min(15000,Math.round(v)); else delete d.active; save(); drawSheet(true); toast(v > 0 ? 'Active energy saved' : 'Active energy removed'); },
   'f-water'(fd){ const v = parseFloat(fd.get('ml')); if(v > 0){ day(date).water += v; save(); } closeSheet(true); },
   'f-savemeal'(fd){ const name = String(fd.get('name')).trim(); if(!name) return; STATE.customMeals.push({id:'meal-'+uid(),name,serves:1,split:true,items:sheet.items}); save(); closeSheet(true); toast(`${name} saved to My meals`); },
