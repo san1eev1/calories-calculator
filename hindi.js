@@ -168,6 +168,14 @@ Past days are compared with the targets you have now. In each box: the date, cal
 Not sure what this is. Tap to find it|यह समझ नहीं आया। खोजने के लिए दबाएँ
 A new version of Thali is ready|थाली का नया अपडेट आ गया है
 Update|अपडेट करें
+Saved|सेव हो गया
+Saved, with new daily targets|सेव हो गया, नए लक्ष्य के साथ
+Update your daily targets?|रोज़ के लक्ष्य बदलें?
+Your details changed, so the suggestion did too.|आपकी जानकारी बदली है, इसलिए सुझाव भी बदल गया है।
+Now|अभी
+Suggested|सुझाव
+Keep mine|मेरे ही रखें
+Use new targets|नए लक्ष्य रखें
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

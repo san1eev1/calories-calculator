@@ -559,7 +559,9 @@ function render(enter){
   if(enter) window.scrollTo(0,0);
   renderTabs();
 }
-const go = v=>{ view = v; chartPick = null; render(true); };
+/* What the details suggested when Profile was opened, so Done can tell whether they changed. */
+let meFrom = null, badAt = 0;
+const go = v=>{ if(v === 'me' && view !== 'me'){ const z = suggested(); meFrom = {sug:z && z.calorieGoal,goal:STATE.goals.calorieGoal}; } view = v; chartPick = null; render(true); };
 /* A profile's photo, or its first letter. The list keeps its own small copy so every profile can be shown at once. */
 const faceOf = x=>{ const pic = x === here() ? STATE.profile.photo : x.pic; return pic ? `<img src="${pic}" alt="">` : esc(nameOf(x).trim().charAt(0).toUpperCase()); };
 function keepFace(){ if((here().pic||'') !== STATE.profile.photo){ here().pic = STATE.profile.photo; saveProfiles(); } }
@@ -1024,7 +1026,8 @@ function viewMe(){
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">About you</h2><div class="facerow"><span class="face on big">${STATE.profile.photo || STATE.profile.name.trim() ? faceOf(here()) : ICON.me}</span><div class="btns" style="margin:0"><button class="btn" data-act="facepick">${STATE.profile.photo ? 'Change photo' : 'Add photo'}</button>${STATE.profile.photo ? '<button class="btn" data-act="facedrop">Remove</button>' : ''}</div><input type="file" id="facefile" accept="image/*" hidden></div>${field('Name','type="text" data-bind="profile.name" maxlength="60" autocomplete="given-name" placeholder="Optional"',STATE.profile.name)}${bodyFields()}
   <div id="suggest">${suggestHtml()}</div></section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Daily targets</h2><div class="two">${TARGETS.map(([k,l,a,b,st])=>{ const on = STATE.locks.includes(k); return `<div class="lockf">${field(l,numAttr('goals.'+k,a,b,st),g[k])}<button class="${on ? 'on' : ''}" data-act="lock" data-k="${k}" ${pressed(on)} aria-label="Lock ${l}">${on ? ICON.lock : ICON.unlock}</button></div>`; }).join('')}</div><p class="mute small" style="margin-top:8px">Tap a lock to fix a number. Only you can change a locked one. Entering calories, protein, carbs or fat moves the unlocked ones among those four.</p>
-  <details><summary>More vitamins and minerals</summary><div class="two">${[['potassiumGoal','Potassium (mg)'],['ironGoal','Iron (mg)'],['vitAGoal','Vitamin A (mcg)'],['vitCGoal','Vitamin C (mg)']].map(([k,l])=> field(l,numAttr('goals.'+k,0,20000),g[k])).join('')}</div></details></section>`;
+  <details><summary>More vitamins and minerals</summary><div class="two">${[['potassiumGoal','Potassium (mg)'],['ironGoal','Iron (mg)'],['vitAGoal','Vitamin A (mcg)'],['vitCGoal','Vitamin C (mg)']].map(([k,l])=> field(l,numAttr('goals.'+k,0,20000),g[k])).join('')}</div></details></section>
+  <div class="donebar"><button class="btn main wide" data-act="medone">Done</button></div>`;
 }
 
 /* ---------- Sheets ---------- */
@@ -1171,6 +1174,7 @@ const SHEETS = {
   slots(){
     return {title:'Meals', body:`<div class="list">${STATE.mealSlots.map((m,i,a)=> `<div class="row" style="padding-left:12px"><label class="f" style="flex:1;margin:6px 0"><span class="sr">Meal ${i+1} name</span><input type="text" data-slot="${esc(m.id)}" value="${esc(m.name)}" maxlength="30"></label><button class="round" data-act="slotup" data-i="${i}" ${i ? '' : 'disabled'} aria-label="Move ${esc(m.name)} up" style="margin-right:-8px">${ICON.up}</button><button class="round" data-act="slotdel" data-i="${i}" ${a.length > 1 ? '' : 'disabled'} aria-label="Delete ${esc(m.name)}">${ICON.x}</button></div>`).join('')}<button class="btn" data-act="slotadd">Add a meal</button></div>`};
   },
+  retarget(x){ return {title:'Update your daily targets?', body:`<p>Your details changed, so the suggestion did too.</p><div class="card" style="margin-top:12px">${kv('Now',nf(x.now)+' kcal')}${kv('Suggested',nf(x.to)+' kcal')}${kv('Protein',nf(x.p)+' g')}</div>`, foot:'<button class="btn" data-act="retkeep">Keep mine</button><button class="btn main" data-act="retuse">Use new targets</button>'}; },
   confirm(s){ return {title:esc(s.title), body:`<p>${esc(s.text)}</p><div class="btns"><button class="btn" data-act="close">Cancel</button><button class="btn warn" data-act="yes">${esc(s.yes)}</button></div>`}; },
   newfood(s){
     const f = s.food || s.draft, v = k=> f && f[k] ? r1(f[k]*10)/10 : '';
@@ -2004,6 +2008,10 @@ const ACT = {
   delcode(d){ delete STATE.barcodeMap[d.c]; save(); drawSheet(); },
   sex(d){ STATE.profile.sex = d.v; reform(); }, hunit(d){ STATE.profile.heightUnit = d.v; reform(); }, goal(d){ if(sheet) sheet.picked = true; STATE.profile.goalType = d.v; if(!STATE.profile.weeklyRateKg) STATE.profile.weeklyRateKg = .5; reform(); }, rate(d){ STATE.profile.weeklyRateKg = +d.v; reform(); },
   unit(d){ STATE.goals.unit = d.v; reform(); }, theme(d){ STATE.goals.theme = d.v; applyTheme(); reform(); }, look(d){ STATE.goals.look = d.v; applyTheme(); reform(); }, textsize(d){ STATE.goals.size = d.v; applyTheme(); reform(); },
+  medone(){ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); if(Date.now()-badAt < 1500) return;   // the entry was refused and put back, so stay to fix it
+    const bad = goalNote(); if(bad){ toast(bad); const e = $('goalnote'); if(e) e.scrollIntoView({block:'center'}); return; } save(); const z = suggested(), g = STATE.goals, leave = m=>{ go('today'); toast(m); };
+    if(z && meFrom && z.calorieGoal !== meFrom.sug && g.calorieGoal === meFrom.goal && z.calorieGoal !== g.calorieGoal){ openSheet({type:'retarget',to:z.calorieGoal,now:g.calorieGoal,p:z.proteinGoal}); return; } leave('Saved'); },
+  retkeep(){ closeSheet(true); go('today'); toast('Saved'); }, retuse(){ const ok = applySuggested(); save(); closeSheet(true); go('today'); toast(ok ? 'Saved, with new daily targets' : 'Saved. Your locked targets didn’t leave room for the new ones'); },
   usetargets(){ if(!applySuggested()){ toast('The suggestion doesn’t fit the numbers you’ve locked'); return; } save(); render(); toast(STATE.locks.length ? 'Targets updated, locked ones kept' : 'Targets updated'); },
   start(){ if(!sheet.picked){ toast('Choose your goal: lose, maintain or gain'); const e = $('sheet').querySelector('[data-act=goal]'); if(e) e.scrollIntoView({block:'center'}); return; } applySuggested(); STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); }, skip(){ STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); },
   pinfo(d){ openSheet({type:'profile',id:d.id}); }, padd(){ openSheet({type:'newprofile'}); }, pgo(d){ save(); enter(d.id); toast(`Switched to ${nameOf(here())}`); }, puse(){ const id = sheet.id; save(); enter(id); toast(`Switched to ${nameOf(here())}`); },
@@ -2045,7 +2053,7 @@ function balance(k,was){
 /* Settings save as you type them; there is no Save button to forget. */
 function bind(el){
   const b = el.dataset.bind, num = el.type === 'number', v = num ? parseFloat(el.value) : el.value;
-  if(num && el.value !== '' && !(v >= +el.min && v <= +el.max)){ toast(`Enter a number from ${el.min} to ${nf(+el.max)}`); el.value = el.defaultValue; return; }
+  if(num && el.value !== '' && !(v >= +el.min && v <= +el.max)){ badAt = Date.now(); toast(`Enter a number from ${el.min} to ${nf(+el.max)}`); el.value = el.defaultValue; return; }
   const val = num && !finite(v) ? null : v, p = STATE.profile, before = {...STATE.goals};
   if(b === 'weight'){ if(val) setWeight(today(),readW(val)); }
   else if(b === 'goalweight') STATE.goals.weightGoalKg = val ? readW(val) : null;
