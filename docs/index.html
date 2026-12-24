@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-F3z1peLbR227EfwUygr3Ymu5PLBw4KHfH0QOq9ufR3U=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-WPR+I5c/K/3jE+sl5NYRfWZieIFxkYAzH3E125RCWGM=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="6.9.0 594dcb8d6e65">
+<meta name="version" content="6.9.1 424352b54836">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2933,8 +2933,9 @@ function likedDays(liked,rest,role,meals,days){
 /* ---------- Hindi ----------
    English on the left, Hindi on the right. # stands for any number, kept in order; {2} puts the second number there instead.
    Text is swapped as it appears on screen, so anything not listed here simply stays in English. */
-/* How to make the export file, whole sentences because the word order differs. Apple first, then Android. */
-const HI_EXPORT = ['<li><b>Health</b> ऐप खोलें और ऊपर दाईं ओर अपनी फ़ोटो दबाएँ।</li><li>नीचे जाकर <b>Export All Health Data</b> दबाएँ। कुछ मिनट लग सकते हैं।</li><li><b>Save to Files</b> दबाएँ।</li><li>वापस आकर <b>export.zip</b> चुनें।</li>','<li><b>Google Health</b> (जो पहले Fitbit था) या अपनी घड़ी का ऐप खोलें और उसे <b>Health Connect</b> के साथ शेयर करने दें।</li><li>फ़ोन की <b>Settings</b> खोलें और <b>Health Connect</b> खोजें।</li><li><b>Manage data</b>, फिर <b>Backup and restore</b>, फिर <b>Scheduled export</b> दबाएँ।</li><li>इसे चालू करें, <b>Daily</b> चुनें और <b>Google Drive</b> में सेव करें।</li><li>पहली फ़ाइल बन जाए तो वापस आकर <b>Health Connect.zip</b> चुनें।</li>'];
+/* How to make the export file, whole sentences because the word order differs. */
+const HI_EXPORT = '<li><b>Health</b> ऐप खोलें और ऊपर दाईं ओर अपनी फ़ोटो दबाएँ।</li><li>नीचे जाकर <b>Export All Health Data</b> दबाएँ। कुछ मिनट लग सकते हैं।</li><li><b>Save to Files</b> दबाएँ।</li><li>वापस आकर <b>export.zip</b> चुनें।</li>';
+const HI_STEPS = '<ol class="steps"><li><b>Google Health</b> खोलें। यह मुफ़्त है और पहले इसका नाम फ़िटबिट था।</li><li>उस दिन के कदमों की संख्या कॉपी करें या याद रखें।</li><li>वापस यहाँ आकर <b>पेस्ट करें</b> दबाएँ, फिर <b>सेव करें</b>।</li></ol><p>कदम आपका फ़ोन या घड़ी गिनती है, इसलिए चलते समय उसे साथ रखें। वज़न, नींद जैसी बाकी चीज़ें आज वाले पेज पर <b>शरीर का नाप</b> में लिखें।</p>';
 const HI_TEXT = `Today|आज
 Workouts now add to your daily calories.|अब व्यायाम की कैलोरी आपके रोज़ के लक्ष्य में जुड़ती है।
 In Profile, set Activity to describe your day without workouts, so exercise isn't counted twice.|“प्रोफ़ाइल” में गतिविधि ऐसे चुनें जैसे व्यायाम के बिना दिन होता है, ताकि व्यायाम दो बार न गिना जाए।
@@ -3285,8 +3286,6 @@ Added to your target|लक्ष्य में जुड़ी
 Extra burned|अलग से खर्च
 An estimate from your height and weight, kept on the low side.|आपकी लंबाई और वज़न से लगाया अंदाज़ा, थोड़ा कम ही रखा गया है।
 Where to find your steps|कदम कहाँ दिखेंगे
-Most Android phones count steps by themselves. To see the number, use the phone’s own health app if it has one, or install Google Fit or Google Health, which are free. Allow “Physical activity” when it asks, and keep the phone in your pocket when you walk.|ज़्यादातर एंड्रॉइड फ़ोन खुद कदम गिनते हैं। देखने के लिए फ़ोन का अपना हेल्थ ऐप खोलें, या मुफ़्त Google Fit या Google Health लगाएँ। “शारीरिक गतिविधि” की इजाज़त दें, और चलते समय फ़ोन जेब में रखें।
-Android doesn’t let a web app like Thali read the count, so type it in at the end of the day, or bring in the Health Connect file.|एंड्रॉइड थाली जैसे वेब ऐप को यह गिनती पढ़ने नहीं देता, इसलिए दिन के अंत में खुद लिखें या Health Connect की फ़ाइल लाएँ।
 Paste steps, weight, heart rate and active energy from Apple Health in one go|ऐपल हेल्थ से कदम, वज़न, धड़कन और सक्रिय ऊर्जा एक बार में लाएँ
 Paste from Health|हेल्थ से पेस्ट करें
 Add these numbers|ये जोड़ें
@@ -3299,7 +3298,6 @@ Added to your workouts|आपके व्यायाम में जुड़
 Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं
 Bring in the steps, sleep, weight and heart numbers your phone has recorded.|फ़ोन में दर्ज कदम, नींद, वज़न और दिल के आँकड़े यहाँ लाएँ।
 Choose the file|फ़ाइल चुनें
-Health Connect is where Android keeps what your phone, watch and health apps record. It can save all of it as one file, and Thali reads that file here on your phone.|आपका फ़ोन, घड़ी और सेहत वाले ऐप जो दर्ज करते हैं, एंड्रॉइड उसे Health Connect में रखता है। वह सब एक फ़ाइल में सेव हो सकता है, और थाली उसे यहीं आपके फ़ोन पर पढ़ती है।
 Your iPhone can save all your Health data as one file, and Thali reads that file here on your phone.|आपका आईफ़ोन सेहत का सारा डेटा एक फ़ाइल में सेव कर सकता है, और थाली उसे यहीं आपके फ़ोन पर पढ़ती है।
 Brings in steps, active energy, distance, weight, body fat, waist, sleep, resting heart rate, blood pressure and a few more, one number a day. Workouts, ECGs, glucose and medical records are left out. The file never leaves your phone.|कदम, खर्च हुई कैलोरी, दूरी, वज़न, शरीर की चर्बी, कमर, नींद, आराम की धड़कन, बीपी और कुछ और आँकड़े आते हैं, हर दिन का एक। व्यायाम, ईसीजी, शुगर और मेडिकल रिकॉर्ड नहीं आते। फ़ाइल आपके फ़ोन से बाहर नहीं जाती।
 Reading your file…|फ़ाइल पढ़ी जा रही है…
@@ -3323,22 +3321,18 @@ That file is empty. Make the export again, then try once more.|यह फ़ा�
 There’s nothing Thali can use from the last 2 years in that file.|इस फ़ाइल में पिछले 2 साल का कोई काम का डेटा नहीं है।
 That file couldn’t be read. Make the export again, then try once more.|यह फ़ाइल पढ़ी नहीं जा सकी। दोबारा एक्सपोर्ट करके फिर कोशिश करें।
 Your phone’s browser is too old to open this file. Update your phone and try again.|फ़ोन का ब्राउज़र इस फ़ाइल के लिए पुराना है। फ़ोन अपडेट करके फिर कोशिश करें।
-That file is too big for this phone to open.|यह फ़ाइल इस फ़ोन के लिए बहुत बड़ी है।
 There isn’t room for that much. Choose a shorter time.|इतने डेटा की जगह नहीं है। कम समय चुनें।
 Numbers you already logged stay. For steps, distance and active energy, the higher number is kept.|जो आपने पहले लिखा है वह रहेगा। कदम, दूरी और खर्च हुई कैलोरी में बड़ा आँकड़ा रखा जाएगा।
-Bring in everything your phone has recorded, from one file: Apple Health on iPhone, Health Connect on Android|फ़ोन में दर्ज सारा डेटा एक फ़ाइल से लाएँ: आईफ़ोन पर Apple Health, एंड्रॉइड पर Health Connect
 Active energy|खर्च हुई कैलोरी
 Blood pressure|बीपी
 # hours|# घंटे
 # km|# किमी
 Health data|सेहत का डेटा
 From Apple Health, a watch or Fitbit|ऐपल हेल्थ, घड़ी या फ़िटबिट से
-Type them in, or bring in your health data|खुद लिखें, या सेहत का डेटा लाएँ
 Paste from Apple Health|Apple Health से पेस्ट करें
 Workouts you logged|आपके लिखे व्यायाम
 Using a Fitbit?|फ़िटबिट है?
 In the Google Health app (it used to be called Fitbit), let it share with Apple Health first.|पहले Google Health ऐप (जो पहले फ़िटबिट था) में ऐपल हेल्थ के साथ शेयर चालू करें।
-The calories in it are always added to your day|इसकी कैलोरी हमेशा आपके दिन में जुड़ती है
 I wear a smartwatch or Fitbit|मैं स्मार्टवॉच या फ़िटबिट पहनता/पहनती हूँ
 Then workout calories come only from your watch.|तब व्यायाम की कैलोरी सिर्फ़ घड़ी से आएगी।
 Calories come only from your watch.|कैलोरी सिर्फ़ आपकी घड़ी से आ रही है।
@@ -3349,7 +3343,6 @@ Tick “I wear a smartwatch or Fitbit” in Activity and workout calories come o
 Your phone|आपका फ़ोन
 iPhone|आईफ़ोन
 Android|एंड्रॉइड
-No Backup and restore there? Update your phone, or type your steps in.|Backup and restore नहीं दिख रहा? फ़ोन अपडेट करें, या कदम खुद लिखें।
 Choose iPhone or Android, and Thali shows only the steps for your phone|आईफ़ोन या एंड्रॉइड चुनें, और थाली सिर्फ़ आपके फ़ोन के तरीके दिखाएगी
 Bring in health data|सेहत का डेटा लाएँ
 Check your health data|सेहत का डेटा जाँचें
@@ -3360,6 +3353,15 @@ Check for an update|अपडेट देखें
 # day added|# दिन जुड़ा
 A safety check of the whole app: backup files are checked more strictly before they open|पूरे ऐप की सुरक्षा जाँच: बैकअप फ़ाइलें खुलने से पहले और सख़्ती से जाँची जाती हैं
 Cleaner, more consistent screens, and one name for bringing in health data everywhere|साफ़ और एक जैसी स्क्रीन, और सेहत का डेटा लाने का हर जगह एक ही नाम
+Paste|पेस्ट करें
+Paste or type them from Google Health|गूगल हेल्थ से पेस्ट करें या लिखें
+Copy your steps from Google Health. Fill in weight, sleep and the rest under Body measurements on Today.|गूगल हेल्थ से अपने कदम कॉपी करें। वज़न, नींद और बाकी चीज़ें आज वाले पेज पर शरीर का नाप में लिखें।
+Add today’s steps|आज के कदम जोड़ें
+Paste wasn’t allowed. Type the steps instead.|पेस्ट की इजाज़त नहीं मिली। कदम खुद लिखें।
+There’s no number to paste. Copy your steps first.|पेस्ट करने के लिए कोई संख्या नहीं है। पहले कदम कॉपी करें।
+Bring in everything your iPhone has recorded, from one Apple Health file|आईफ़ोन में दर्ज सारा डेटा ऐपल हेल्थ की एक फ़ाइल से लाएँ
+On Android, copy your steps from Google Health and paste them in|एंड्रॉइड पर गूगल हेल्थ से कदम कॉपी करके पेस्ट करें
+Weight and blood pressure are in Body measurements too|वज़न और बीपी अब शरीर का नाप में भी हैं
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -4042,7 +4044,7 @@ function ingText(k,g,hi){
 }
 
 /* ---------- The phone's own health file ----------
-   Apple Health's "Export All Health Data" (a zip with export.xml) and Android Health Connect's scheduled export (a zip with an SQLite file).
+   Apple Health's "Export All Health Data": a zip with export.xml inside. Android's steps are pasted in instead.
    Everything is read here on the phone. Several apps and a watch often record the same walk, so steps and energy take the source with the most, never the sum of them all. */
 const PHONE_KINDS = {steps:['Steps','',1,100000],active:['Active energy','kcal',1,15000],dist:['Walking distance','km',.01,300],weight:['Weight','kg',20,400],fat:['Body fat','%',2,70],waist:['Waist','cm',30,250],sleep:['Sleep','hours',.3,24],rhr:['Resting heart rate','bpm',25,200],hrv:['Heart rate variability','ms',1,400],vo2:['Cardio fitness (VO₂ max)','ml/kg/min',5,100],spo2:['Blood oxygen','%',50,100],resp:['Breathing rate','a minute',4,60],bp:['Blood pressure','mmHg',60,280]};
 const bytesOf = async(f,a,b)=> new DataView(await f.slice(a,b).arrayBuffer());
@@ -4090,37 +4092,12 @@ async function readApple(stream,from,tick){
   const out = book.close(); if(Object.keys(rings).length) out.active = {...out.active,...rings}; return tidyDays(out);
 }
 
-/* Just enough of the SQLite file format to walk a table from start to end. */
-function sqliteFile(buf){
-  const v = new DataView(buf), b = new Uint8Array(buf), dec = new TextDecoder(); if(dec.decode(b.subarray(0,15)) !== 'SQLite format 3') throw Error('kind'); const page = v.getUint16(16) === 1 ? 65536 : v.getUint16(16), use = page-b[20];
-  const vint = o=>{ let n = 0; for(let i=0;i<8;i++){ const x = b[o+i]; n = n*128+(x&127); if(x < 128) return [n,o+i+1]; } return [n*256+b[o+8],o+9]; };
-  const row = d=>{ const bb = d, dv = new DataView(d.buffer,d.byteOffset,d.byteLength), vi = o=>{ let n = 0; for(let i=0;i<8;i++){ const x = bb[o+i]; n = n*128+(x&127); if(x < 128) return [n,o+i+1]; } return [n*256+bb[o+8],o+9]; }; let [hl,o] = vi(0), p = hl; const out = [];
-    while(o < hl){ let t; [t,o] = vi(o); if(t === 0) out.push(null); else if(t === 8 || t === 9) out.push(t-8); else if(t === 7){ out.push(dv.getFloat64(p)); p += 8; } else if(t <= 6){ const n = [0,1,2,3,4,6,8][t]; let x = dv.getInt8(p); for(let i=1;i<n;i++) x = x*256+bb[p+i]; out.push(x); p += n; } else { const n = (t-12)>>1; out.push(t&1 ? dec.decode(bb.subarray(p,p+n)) : null); p += n; } } return out; };
-  const walk = (root,cb)=>{ const stack = [root], been = new Set(); while(stack.length){ const no = stack.pop(); if(no < 1 || no*page > b.length || been.has(no)) continue; been.add(no); const at = (no-1)*page, h = at+(no === 1 ? 100 : 0), type = b[h], n = v.getUint16(h+3);
-    if(type === 5){ stack.push(v.getUint32(h+8)); for(let i=0;i<n;i++) stack.push(v.getUint32(at+v.getUint16(h+12+i*2))); }
-    else if(type === 13) for(let i=0;i<n;i++){ let o = at+v.getUint16(h+8+i*2), size; [size,o] = vint(o); [,o] = vint(o); const max = use-35, min = Math.floor((use-12)*32/255)-23, k = min+(size-min)%(use-4), here = size <= max ? size : k <= max ? k : min; let d = b.subarray(o,o+here);
-      if(size > here){ const all = new Uint8Array(size); all.set(d); let got = here, nx = v.getUint32(o+here); while(nx && got < size && nx*page <= b.length){ const q = (nx-1)*page, l = Math.min(use-4,size-got); all.set(b.subarray(q+4,q+4+l),got); got += l; nx = v.getUint32(q); } d = all; }
-      cb(row(d)); } } };
-  const tables = {}; walk(1,r=>{ if(r[0] !== 'table' || !r[4]) return; const sql = r[4], inner = sql.slice(sql.indexOf('(')+1,sql.lastIndexOf(')')), cols = []; let deep = 0, cur = ''; for(const ch of inner+','){ if(ch === '(') deep++; if(ch === ')') deep--; if(ch === ',' && !deep){ const w = cur.trim().replace(/^["`[]|["`\]]/g,'').split(/\s/)[0]; if(!/^(foreign|unique|primary|check|constraint)$/i.test(w)) cols.push(w.toLowerCase()); cur = ''; } else cur += ch; } tables[r[1].toLowerCase().replace(/_/g,'')] = {root:r[3],cols}; });
-  return {tables,walk};
-}
-/* Tables are found by what they are called and columns by what they hold, because Google doesn't publish the layout and may change it. */
-const CONNECT = [['steps',/^stepsrecord/,/^count$/],['active',/^activecalories/,/energy|calor/],['dist',/^distancerecord/,/^distance/],['weight',/^weightrecord/,/^weight/],['fat',/^bodyfat/,/percent/],['rhr',/^restingheartrate/,/beats|bpm/],['hrv',/^heartratevariability/,/millis|variab/],['vo2',/^vo2max/,/millilit|vo2/],['spo2',/^oxygensaturation/,/percent/],['resp',/^respiratoryrate/,/^rate/],['sleep',/^sleepsession/,/^end_time/],['bp',/^bloodpressurerecord/,/^systolic/]];
-function readConnect(buf,from){
-  const db = sqliteFile(buf), book = dayBook(), names = Object.keys(db.tables), here = -new Date().getTimezoneOffset()*60; let real = 0;
-  CONNECT.forEach(([k,re,col])=>{ const t = db.tables[names.find(n=> re.test(n))]; if(!t) return; real++; const at = f=> t.cols.findIndex(c=> f.test(c)), iv = at(col), it = at(/^(start_)?time$/), iz = at(/^(start_)?zone_offset$/), is = at(/^app_info_id$/), ie = at(/^end_time$/), idi = at(/^diastolic/); if(iv < 0 || it < 0) return;
-    db.walk(t.root,r=>{ const ms = r[it], v = r[iv]; if(!Number.isFinite(ms) || !Number.isFinite(v)) return; const z = Number.isFinite(r[iz]) ? r[iz] : here, day = new Date(ms+z*1000+(k === 'sleep' ? 216e5 : 0)).toISOString().slice(0,10), src = String(r[is]); if(day < from) return;
-      if(k === 'sleep') book.night(day,src,ms,r[ie]); else if(k === 'bp') book.last(k,day,ms,[v,r[idi]]); else if(k === 'steps' || k === 'active') book.add(k,day,src,v); else if(k === 'dist') book.add(k,day,src,v/1000); else if(k === 'weight') book.last(k,day,ms,v > 700 ? v/1000 : v); else if(k === 'fat' || k === 'vo2') book.last(k,day,ms,v); else book.mean(k,day,v); }); });
-  if(!real) throw Error('kind'); const out = book.close(); if(out.active && Math.max(...Object.values(out.active)) > 20000) Object.keys(out.active).forEach(d=>{ out.active[d] /= 1000; }); return tidyDays(out);
-}
-/* Any of the four: either zip, or the file inside it. */
+/* The zip the Health app makes, or the export.xml inside it. */
 async function readPhoneFile(f,from,tick){
-  const head = new TextDecoder().decode(await f.slice(0,400).arrayBuffer()), all = async s=>{ const rd = s.getReader(), got = []; let n = 0; for(;;){ const {value,done} = await rd.read(); if(done) break; n += value.length; if(n > 7e8){ rd.cancel(); throw Error('big'); } got.push(value); } const out = new Uint8Array(n); let o = 0; got.forEach(x=>{ out.set(x,o); o += x.length; }); return out.buffer; };   // counts what really comes out, whatever the zip claims
-  if(head.startsWith('SQLite format 3')) return {from:'android',days:readConnect(await all(f.stream()),from)};
-  if(!head.startsWith('PK')){ if(!/<\?xml|<HealthData/.test(head)) throw Error('kind'); return {from:'apple',days:await readApple(f.stream(),from,n=> tick(n/f.size))}; }
-  const list = await zipList(f), db = list.find(x=> /\.(db|sqlite3?)$/i.test(x.name)), xml = list.filter(x=> /\.xml$/i.test(x.name) && !/cda/i.test(x.name)).sort((a,b)=> b.size-a.size)[0];
-  if(db){ if(db.size > 7e8) throw Error('big'); return {from:'android',days:readConnect(await all(await unzip(f,db)),from)}; }
-  if(xml) return {from:'apple',days:await readApple(await unzip(f,xml),from,n=> tick(n/xml.size))}; throw Error(list.length ? 'kind' : 'empty');
+  const head = new TextDecoder().decode(await f.slice(0,400).arrayBuffer());
+  if(!head.startsWith('PK')){ if(!/<\?xml|<HealthData/.test(head)) throw Error('kind'); return {days:await readApple(f.stream(),from,n=> tick(n/f.size))}; }
+  const list = await zipList(f), xml = list.filter(x=> /\.xml$/i.test(x.name) && !/cda/i.test(x.name)).sort((a,b)=> b.size-a.size)[0];
+  if(xml) return {days:await readApple(await unzip(f,xml),from,n=> tick(n/xml.size))}; throw Error(list.length ? 'kind' : 'empty');
 }
 
 /* ---------- Food database ---------- */
@@ -4633,10 +4610,12 @@ let chartPick = null;
 async function openPhoneFile(f){
   const s = sheet; if(!s || s.type !== 'hfile') return; s.stage = 'work'; s.msg = ''; drawSheet(true); let shown = 0;
   try{ const r = await readPhoneFile(f,addDays(today(),-729),n=>{ const p = Math.min(99,Math.floor(n*100)), e = $('hpct'); if(p > shown && e){ shown = p; e.textContent = `Reading your file… ${p}%`; } }); if(!Object.keys(r.days).length) throw Error('none'); s.r = r; s.stage = 'check'; }
-  catch(e){ s.stage = 'pick'; s.msg = {kind:'That isn’t a health export. Choose the zip file your phone made.',empty:'That file is empty. Make the export again, then try once more.',none:'There’s nothing Thali can use from the last 2 years in that file.',old:'Your phone’s browser is too old to open this file. Update your phone and try again.',big:'That file is too big for this phone to open.'}[e.message] || 'That file couldn’t be read. Make the export again, then try once more.'; }
+  catch(e){ s.stage = 'pick'; s.msg = {kind:'That isn’t a health export. Choose the zip file your phone made.',empty:'That file is empty. Make the export again, then try once more.',none:'There’s nothing Thali can use from the last 2 years in that file.',old:'Your phone’s browser is too old to open this file. Update your phone and try again.'}[e.message] || 'That file couldn’t be read. Make the export again, then try once more.'; }
   if(sheet === s) drawSheet(true);
 }
 const activeCard = (d,b)=> d.active ? `<div class="card" style="margin-top:14px">${kv('Active energy',nf(d.active)+' kcal')}${kv('Added to your target',nf(b.health)+' kcal')}${b.moves+b.gym ? kv('Workouts you logged',nf(b.moves+b.gym)+' kcal') : ''}<p class="mute small">${STATE.goals.watch ? 'Calories come only from your watch. Workouts you log in Thali still save your sets and weights.' : 'If your watch or Fitbit already records your workouts, tick “I wear a smartwatch or Fitbit” in Activity, so their calories don’t count twice.'}</p></div>` : '';
+/* The first number in what was typed or pasted: "8,123 steps", "8.123" and "8 123" are all 8123. */
+const readSteps = t=>{ const m = /\d{1,3}(?:[,.\s\u00a0\u202f’]\d{2,3})+(?!\d)|\d+/.exec(String(t)); return m ? Math.min(100000,+m[0].replace(/\D/g,'')) : 0; };
 function toast(msg, undo){
   const el = document.createElement('div'); el.className = 'toast';
   const t = document.createElement('span'); t.textContent = msg; el.append(t);
@@ -4741,9 +4720,9 @@ function activityCard(){
   const d = day(date), b = burn(date), s = d.session, rows = [];
   if(s) rows.push(`<div class="row"><button data-act="go" data-v="workout"><span class="t"><b>${esc(s.name)}</b><i>${doneSets(s)} of ${allSets(s.ex)} sets done</i></span><span class="kc num">${b.watch ? '' : nf(b.gym)}</span></button></div>`);
   d.workouts.forEach((w,i)=> rows.push(`<div class="row"><span class="main"><span class="t"><b>${esc(w.name)}</b>${w.duration ? `<i>${w.duration} minutes</i>` : ''}</span><span class="kc num">${w.kcal && !b.watch ? nf(w.kcal) : ''}</span></span><button class="round" data-act="delworkout" data-i="${i}" aria-label="Remove ${esc(w.name)}">${ICON.x}</button></div>`));
-  if(android()) rows.push(`<div class="row"><button data-act="stepsheet"><span class="t"><b>Steps</b><i>${d.steps ? `${nf(d.steps)} steps` : 'Type them in, or bring in your health data'}</i></span>${d.steps ? `<span class="kc num">${nf(b.health)}</span>` : `<span class="mute">${ICON.right}</span>`}</button></div>`);
+  if(android()) rows.push(`<div class="row"><button data-act="stepsheet"><span class="t"><b>Steps</b><i>${d.steps ? `${nf(d.steps)} steps` : 'Paste or type them from Google Health'}</i></span>${d.steps ? `<span class="kc num">${nf(b.health)}</span>` : `<span class="mute">${ICON.right}</span>`}</button></div>`);
   else rows.push(`<div class="row"><button data-act="health"><span class="t"><b>Health data</b><i>${d.active ? 'Active energy' : 'From Apple Health, a watch or Fitbit'}</i></span>${d.active ? `<span class="kc num">${nf(b.health)}</span>` : `<span class="mute">${ICON.right}</span>`}</button></div>`);
-  return `<section class="card meal"><div class="head"><h3>Activity</h3><span class="num"><b>${nf(b.total)}</b> <span class="mute">kcal added</span></span><button class="round" data-act="workout" aria-label="Add activity">${ICON.plus}</button></div>${rows.join('')}<div class="row"><button class="incl" style="margin:0" data-act="watch" ${pressed(STATE.goals.watch)}><span class="box">${ICON.check}</span><span><b style="display:block;font-weight:600">I wear a smartwatch or Fitbit</b><span class="mute small">${STATE.goals.watch ? b.watch ? 'Calories come only from your watch.' : 'No watch data for this day yet, so Thali estimates your workouts.' : 'Then workout calories come only from your watch.'}</span></span></button></div></section>`;
+  return `<section class="card meal"><div class="head"><h3>Activity</h3><span class="num"><b>${nf(b.total)}</b> <span class="mute">kcal added</span></span><button class="round" data-act="workout" aria-label="Add activity">${ICON.plus}</button></div>${rows.join('')}${android() && !d.active ? '' : `<div class="row"><button class="incl" style="margin:0" data-act="watch" ${pressed(STATE.goals.watch)}><span class="box">${ICON.check}</span><span><b style="display:block;font-weight:600">I wear a smartwatch or Fitbit</b><span class="mute small">${STATE.goals.watch ? b.watch ? 'Calories come only from your watch.' : 'No watch data for this day yet, so Thali estimates your workouts.' : 'Then workout calories come only from your watch.'}</span></span></button></div>`}</section>`;
 }
 function waterCard(){
   const w = day(date).water, goal = STATE.goals.waterGoalMl;
@@ -5091,7 +5070,7 @@ const appCards = ()=>{ const g = STATE.goals; return `<h2 class="title">Thali ap
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Units and meals</h2><div class="f"><span class="f-l">Weight</span>${seg('unit',[['metric','Kilograms'],['imperial','Pounds']],g.unit)}</div>
   <button class="link" data-act="slots" style="margin-top:12px">Edit meals</button></section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">AI food search</h2><p class="mute" style="margin-top:8px">${aiKey() ? `Ready, using your ${aiKey().startsWith('sk-ant-') ? 'Claude' : 'Gemini'} key.` : 'Looks up foods that aren’t in the app. Needs a free key, once.'}</p><button class="btn wide" style="margin-top:12px" data-act="aikey">${aiKey() ? 'Change key' : 'Set up'}</button></section>
-  <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Health data</h2><p class="mute" style="margin-top:8px">Bring in the steps, sleep, weight and heart numbers your phone has recorded.</p>${phonePick()}<button class="btn wide" style="margin-top:12px" data-act="hfile">Bring in health data</button></section>
+  <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Health data</h2><p class="mute" style="margin-top:8px">${android() ? 'Copy your steps from Google Health. Fill in weight, sleep and the rest under Body measurements on Today.' : 'Bring in the steps, sleep, weight and heart numbers your phone has recorded.'}</p>${phonePick()}<button class="btn wide" style="margin-top:12px" data-act="${android() ? 'stepsheet' : 'hfile'}">${android() ? 'Add today’s steps' : 'Bring in health data'}</button></section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Updates</h2><p class="mute num" style="margin-top:8px">Thali ${VERSION.split(' ')[0]}, build ${VERSION.split(' ')[1]}</p><p class="mute" style="margin-top:4px">Updates install by themselves.</p><button class="btn wide" style="margin-top:12px" data-act="update">Check for an update</button></section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Share Thali</h2><p class="mute" style="margin-top:8px">Anyone with the link can install it, free. They start with an empty diary, and nobody can see yours.</p><button class="btn wide" style="margin-top:12px" data-act="share">Share the app</button>${PHOTOS.length ? '<button class="link" style="margin-top:6px" data-act="credits">Photo credits</button>' : ''}</section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Your data</h2><p class="mute" style="margin-top:8px">Everything stays on this phone: no account, no server. Some things go online when you use them: product lookup sends the barcode or name to Open Food Facts, AI features send what you approve to your AI, an AI plan looks up studies for your conditions on PubMed without saying who you are, and speaking is turned into words by your phone’s speech service. Deleting the app deletes your diary, so save a backup now and then.</p>${storageOk ? '' : '<p style="color:var(--chilli);margin-top:8px">This browser is blocking storage, so nothing will be kept.</p>'}
@@ -5260,16 +5239,16 @@ const SHEETS = {
       <div class="card"><p><b>Starting out:</b> pick a weight you could lift 2 or 3 more times than the plan asks. Learn each movement with light weights first. Thali tells you when to add more.</p><p style="margin-top:8px"><b>Stop</b> if you feel sharp pain, chest pain or dizziness. If you have a heart, joint or blood pressure problem, or you’re pregnant, ask your doctor before you start.</p></div>${p.solo ? '<p class="mute small" style="margin-top:10px">These are added to your workouts, where you can edit them and pick one on the day. Your weekly plan doesn’t change.</p>' : taken ? '<p class="mute small" style="margin-top:10px">This replaces your weekly plan. Your own workouts stay.</p>' : ''}`, foot:`<button class="btn main" data-act="planuse">${p.solo ? 'Add to my workouts' : 'Use this plan'}</button>`}; },
   routine(s){ const ex = parseRoutine(s.text);
     return {title:s.id ? 'Edit workout' : 'New workout', body:`<label class="f"><span>Name</span><input id="rtname" type="text" maxlength="60" value="${esc(s.name)}" placeholder="Back + Biceps"></label><label class="f"><span>Exercises, one on each line</span><textarea id="rttext" style="height:230px" placeholder="Pull-ups 3 sets&#10;Barbell row 3 x 6-10&#10;Treadmill 15 min">${esc(s.text)}</textarea></label><p class="mute" id="rtsum" style="margin-top:8px">${s.text.trim() ? planText(ex) : 'You can paste a list. Add reps like 3 x 8-12 if you want to aim for them.'}</p>${s.id ? `<button class="link" style="color:var(--chilli);margin-top:6px" data-act="rtdel">Delete this workout</button>` : ''}`, foot:`<button class="btn main" data-act="rtsave">Save</button>`}; },
-  steps(){ const d = day(date), x = stepEnergy(date); return {title:'Steps', focus:'stepval', body:`<form id="f-steps"><label class="f"><span>Steps ${date === today() ? 'so far today' : 'that day'}</span><input id="stepval" name="v" type="number" inputmode="numeric" min="0" max="100000" value="${d.steps||''}"></label><button class="btn main wide" style="margin-top:16px">Save</button></form><button type="button" class="btn wide" style="margin-top:10px" data-act="hfile">Bring in health data</button>
+  steps(){ const d = day(date), x = stepEnergy(date); return {title:'Steps', focus:'stepval', body:`<form id="f-steps"><label class="f"><span>Steps ${date === today() ? 'so far today' : 'that day'}</span><input id="stepval" name="v" type="text" inputmode="numeric" maxlength="40" autocomplete="off" value="${d.steps||''}"></label><div class="btns"><button type="button" class="btn" data-act="steppaste">Paste</button><button class="btn main">Save</button></div></form>
       ${d.active ? activeCard(d,burn(date)) : d.steps ? `<div class="card" style="margin-top:14px">${kv('Distance',`about ${r1(x.km)} km`)}${kv('Walking',nf(x.all)+' kcal')}${bmr() ? kv('Already in your target',nf(Math.min(x.all,Math.round(neat())))+' kcal') : ''}${x.walks ? kv('Walks you logged',nf(x.walks)+' kcal') : ''}${kv('Added to your target',nf(x.extra)+' kcal')}<p class="mute small">An estimate from your height and weight, kept on the low side.</p></div>` : ''}
-      <details ${d.steps ? '' : 'open'}><summary>Where to find your steps</summary><div><p>Most Android phones count steps by themselves. To see the number, use the phone’s own health app if it has one, or install Google Fit or Google Health, which are free. Allow “Physical activity” when it asks, and keep the phone in your pocket when you walk.</p><p>Android doesn’t let a web app like Thali read the count, so type it in at the end of the day, or bring in the Health Connect file.</p></div></details>`}; },
-  hfile(x){ const a = x.r ? x.r.from === 'android' : android(), name = a ? 'Health Connect' : 'Apple Health', cut = x.r ? addDays(today(),1-x.span) : '';
+      <details ${d.steps ? '' : 'open'}><summary>Where to find your steps</summary><div>${STATE.goals.lang === 'hi' ? HI_STEPS : `<ol class="steps"><li>Open <b>Google Health</b>. It’s free, and it used to be called Fitbit.</li><li>Copy or note the number of steps for ${date === today() ? 'today' : 'that day'}.</li><li>Come back here, tap <b>Paste</b>, then <b>Save</b>.</li></ol><p>Your phone or watch counts the steps, so keep it on you when you walk. Fill in everything else, like weight and sleep, under <b>Body measurements</b> on Today.</p>`}</div></details>`}; },
+  hfile(x){ const cut = x.r ? addDays(today(),1-x.span) : '';
     if(x.stage === 'work') return {title:'Bring in health data', body:`<p id="hpct" role="status">Reading your file…</p><p class="mute" style="margin-top:8px">A few years of data can take a minute or two. Keep Thali open.</p>`};
     if(x.stage === 'check') return {title:'Check your health data', tall:true, body:`<div class="f" style="margin-top:0"><span class="f-l">How far back</span>${seg('hspan',[['30','30 days'],['90','90 days'],['365','1 year'],['730','2 years']],String(x.span))}</div><div class="card" style="margin-top:14px;padding:6px 16px">${Object.keys(PHONE_KINDS).filter(k=> x.r.days[k]).map(k=>{ const [l,u] = PHONE_KINDS[k], ds = Object.keys(x.r.days[k]).filter(d=> d >= cut && d <= today()).sort(), v = ds.length ? x.r.days[k][ds[ds.length-1]] : null; return `<button class="incl" style="margin-top:0" data-act="hkind" data-k="${k}" ${ds.length ? '' : 'disabled'} ${pressed(!!ds.length && !x.off[k])}><span class="box">${ICON.check}</span><span><b style="display:block;font-weight:600">${l}</b><span class="mute small">${ds.length ? `<span>${ds.length} ${ds.length === 1 ? 'day' : 'days'}, latest</span> ${k === 'bp' ? v.join('/') : k === 'weight' ? `${r1(showW(v))} ${wUnit()}` : `${v >= 1000 ? nf(v) : v} ${u}`}` : 'Nothing in this time'}</span></span></button>`; }).join('')}</div>
       <p class="mute small" style="margin-top:12px">Numbers you already logged stay. For steps, distance and active energy, the higher number is kept.</p>`, foot:`<button class="btn main" data-act="hbring" ${Object.keys(x.r.days).some(k=> !x.off[k] && Object.keys(x.r.days[k]).some(d=> d >= cut && d <= today())) ? '' : 'disabled'}>Add these</button>`};
-    return {title:'Bring in health data', body:`${x.msg ? `<p class="warn" role="alert" style="margin-bottom:12px">${x.msg}</p>` : ''}<p>${a ? 'Health Connect is where Android keeps what your phone, watch and health apps record. It can save all of it as one file, and Thali reads that file here on your phone.' : 'Your iPhone can save all your Health data as one file, and Thali reads that file here on your phone.'}</p>
-      <ol class="steps">${STATE.goals.lang === 'hi' ? HI_EXPORT[a ? 1 : 0] : a ? '<li>Open <b>Google Health</b> (it used to be called Fitbit) or your watch’s app, and let it share with <b>Health Connect</b>.</li><li>Open your phone’s <b>Settings</b> and search for <b>Health Connect</b>.</li><li>Tap <b>Manage data</b>, then <b>Backup and restore</b>, then <b>Scheduled export</b>.</li><li>Turn it on, choose <b>Daily</b>, and save to <b>Google Drive</b>.</li><li>When the first file is there, come back and choose <b>Health Connect.zip</b>.</li>' : '<li>Open the <b>Health</b> app and tap your picture at the top right.</li><li>Scroll down and tap <b>Export All Health Data</b>. It can take a few minutes.</li><li>Tap <b>Save to Files</b>.</li><li>Come back and choose <b>export.zip</b>.</li>'}</ol>
-      <p class="mute small">Brings in steps, active energy, distance, weight, body fat, waist, sleep, resting heart rate, blood pressure and a few more, one number a day. Workouts, ECGs, glucose and medical records are left out. The file never leaves your phone.</p>${a ? '' : '<p class="mute small" style="margin-top:8px"><b>Using a Fitbit?</b> <span>In the Google Health app (it used to be called Fitbit), let it share with Apple Health first.</span></p>'}${a ? '<p class="mute small" style="margin-top:8px">No Backup and restore there? Update your phone, or type your steps in.</p>' : ''}<input type="file" id="phonefile" accept=".zip,.xml,.db,application/zip,application/x-zip-compressed" hidden>`, foot:'<button class="btn main" data-act="hpick">Choose the file</button>'}; },
+    return {title:'Bring in health data', body:`${x.msg ? `<p class="warn" role="alert" style="margin-bottom:12px">${x.msg}</p>` : ''}<p>Your iPhone can save all your Health data as one file, and Thali reads that file here on your phone.</p>
+      <ol class="steps">${STATE.goals.lang === 'hi' ? HI_EXPORT : '<li>Open the <b>Health</b> app and tap your picture at the top right.</li><li>Scroll down and tap <b>Export All Health Data</b>. It can take a few minutes.</li><li>Tap <b>Save to Files</b>.</li><li>Come back and choose <b>export.zip</b>.</li>'}</ol>
+      <p class="mute small">Brings in steps, active energy, distance, weight, body fat, waist, sleep, resting heart rate, blood pressure and a few more, one number a day. Workouts, ECGs, glucose and medical records are left out. The file never leaves your phone.</p><p class="mute small" style="margin-top:8px"><b>Using a Fitbit?</b> <span>In the Google Health app (it used to be called Fitbit), let it share with Apple Health first.</span></p><input type="file" id="phonefile" accept=".zip,.xml,application/zip,application/x-zip-compressed" hidden>`, foot:'<button class="btn main" data-act="hpick">Choose the file</button>'}; },
   hcheck(x){ return {title:'Check your health data', body:`<p class="mute">For ${date === today() ? 'today' : longDate(date)}. Untick anything that looks wrong.</p><div class="card" style="margin-top:12px;padding:6px 16px">${x.got.map((g,i)=>{ const h = HEALTH_LINES.find(z=> z[0] === g.k); return `<button class="incl" style="margin-top:0" data-act="htick" data-i="${i}" ${pressed(g.on)}><span class="box">${ICON.check}</span><span>${h[2]}: <b class="num">${g.k === 'weight' ? `${r1(showW(g.v))} ${wUnit()}` : `${g.v >= 1000 ? nf(g.v) : g.v} ${h[3]}`}</b></span></button>`; }).join('')}</div>`, foot:`<button class="btn main" data-act="hsaveall" ${x.got.some(g=> g.on) ? '' : 'disabled'}>Add these</button>`}; },
   health(){ const d = day(date), b = burn(date);
     return {title:'Health data', body:`<p>Bring in ${date === today() ? 'today’s' : dayName(date)+'’s'} active energy, steps, weight, sleep and resting heart rate.</p><button type="button" class="btn main wide" style="margin-top:12px" data-act="hpaste">Paste from Apple Health</button><button type="button" class="btn wide" style="margin-top:10px" data-act="hfile">Bring in health data</button><form id="f-health"><label class="f"><span>Or type the active energy (kcal)</span><input id="hval" name="v" type="number" inputmode="decimal" min="0" max="15000" step="any" value="${d.active||''}"></label><button class="btn main wide" style="margin-top:12px;background:var(--well);color:var(--ink)">Save</button></form>
@@ -5296,7 +5275,7 @@ const SHEETS = {
     return {title:'Fasting', body:(f ? `<div class="card"><div class="big num"><span id="fast-now">${hrs(now-f.start)}</span></div><p class="mute" id="fast-left" style="margin-top:8px">${fastLeft()}</p><div class="track" style="margin-top:10px"><i id="fast-bar" style="width:${clamp((now-f.start)/(f.hours*36e5),0,1)*100}%"></i></div></div><label class="f"><span>Started at</span><input type="datetime-local" data-fast="start" max="${localStamp(now)}" value="${localStamp(f.start)}"></label><button class="btn main wide" style="margin-top:16px" data-act="fastend">End fast</button>`
       : `<div class="f" style="margin-top:4px"><span class="f-l">How many hours?</span>${seg('faststart',[['12','12'],['14','14'],['16','16'],['18','18'],['20','20']],'')}</div><p class="mute small" style="margin-top:10px">Choosing starts the timer now. You can change the start time after.</p>`)
       + `${hist.length ? `<h3 class="title">Recent fasts</h3><div class="card" style="margin-top:6px;padding:4px 16px">${hist.map(x=> kv(shortDate(keyOf(new Date(x.e))),hrs(x.e-x.s))).join('')}</div>` : ''}`}; },
-  metrics(){ return {title:'Body measurements', body:`<div class="list">${Object.keys(METRICS).map(k=>{ const [l,u] = METRICS[k], v = metric(k).pop(); return `<div class="row"><button data-act="metric" data-k="${k}"><span class="t"><b>${l}</b><i>${v ? shortDate(v.date) : 'Not logged yet'}</i></span><span class="kc num">${v ? `${nf(v.v) === String(v.v) || v.v >= 1000 ? nf(v.v) : r1(v.v)} <i>${u}</i>` : ''}</span></button></div>`; }).join('')}</div>`}; },
+  metrics(){ const w = [...STATE.weightLog].sort((a,b)=> a.date < b.date ? -1 : 1).pop(), bp = testsOf('bp').pop(), line = (act,l,on,v)=> `<div class="row"><button data-act="${act}" ${act === 'testadd' ? 'data-k="bp"' : ''}><span class="t"><b>${l}</b><i>${on ? shortDate(on) : 'Not logged yet'}</i></span><span class="kc num">${v}</span></button></div>`; return {title:'Body measurements', body:`<div class="list">${line('weigh','Weight',w && w.date,w ? `${r1(showW(w.kg))} <i>${wUnit()}</i>` : '')}${line('testadd','Blood pressure',bp && bp.date,bp ? `${bp.v}/${bp.v2} <i>mmHg</i>` : '')}${Object.keys(METRICS).map(k=>{ const [l,u] = METRICS[k], v = metric(k).pop(); return `<div class="row"><button data-act="${k === 'steps' && android() ? 'stepsheet' : 'metric'}" data-k="${k}"><span class="t"><b>${l}</b><i>${v ? shortDate(v.date) : 'Not logged yet'}</i></span><span class="kc num">${v ? `${nf(v.v) === String(v.v) || v.v >= 1000 ? nf(v.v) : r1(v.v)} <i>${u}</i>` : ''}</span></button></div>`; }).join('')}</div>`}; },
   metric(s){ const [l,u,lo,hi] = METRICS[s.k], log = metric(s.k);
     return {title:l, body:`${log.length > 1 ? `<div class="card" style="margin-top:0">${lineChart(log,v=> v,u,null,false)}</div>` : ''}<form id="f-metric"><div class="two"><label class="f"><span>${l}${u ? ` (${u})` : ''}</span><input id="mval" name="v" type="number" inputmode="decimal" step="any" min="${lo}" max="${hi}" required></label>${field('Date',`name="date" type="date" max="${today()}" required`,date > today() ? today() : date)}</div><button class="btn main wide" style="margin-top:16px">Save</button></form>
       ${log.length ? `<h3 class="title">History</h3><div class="list" style="margin-top:6px">${[...log].reverse().slice(0,30).map(x=> `<div class="row"><span class="main"><span class="t"><b>${r1(x.v)} ${u}</b><i>${longDate(x.date)}</i></span></span><button class="round" data-act="delmetric" data-k="${s.k}" data-d="${x.date}" aria-label="Delete">${ICON.x}</button></div>`).join('')}</div>` : ''}`}; },
@@ -5892,8 +5871,8 @@ function updateBar(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['6.9',['A safety check of the whole app: backup files are checked more strictly before they open','Cleaner, more consistent screens, and one name for bringing in health data everywhere']],
-  ['6.8',['Bring in everything your phone has recorded, from one file: Apple Health on iPhone, Health Connect on Android','The calories in it are always added to your day','Tick “I wear a smartwatch or Fitbit” in Activity and workout calories come only from your watch','Choose iPhone or Android, and Thali shows only the steps for your phone']],
+  ['6.9',['A safety check of the whole app: backup files are checked more strictly before they open','Cleaner, more consistent screens, and one name for bringing in health data everywhere','On Android, copy your steps from Google Health and paste them in','Weight and blood pressure are in Body measurements too']],
+  ['6.8',['Bring in everything your iPhone has recorded, from one Apple Health file','Tick “I wear a smartwatch or Fitbit” in Activity and workout calories come only from your watch','Choose iPhone or Android, and Thali shows only the steps for your phone']],
   ['6.7',['Updates install by themselves every time, and bring you back to the same page','Sanju’s workout routine now has all three days']],
   ['6.6',['Sanju’s workout routine in Ready-made plans']],
   ['6.5',['Paste steps, weight, heart rate and active energy from Apple Health in one go']],
@@ -6059,15 +6038,15 @@ const ACT = {
   watersheet(){ openSheet({type:'water'}); },
   health(){ openSheet({type:'health'}); },
   async hpaste(){ let t = ''; try{ t = await navigator.clipboard.readText(); }catch(e){ toast('Paste wasn’t allowed. Type the numbers instead.'); return; } const got = readHealth(t); if(!got.length){ toast('There’s nothing from Health on the clipboard. Run the shortcut first.'); return; } if(got.length === 1 && got[0].k === 'active'){ $('hval').value = got[0].v; SUBMIT['f-health'](new FormData($('f-health'))); return; } openSheet({type:'hcheck',got:got.map(x=>({...x,on:true}))}); },
-  hfile(){ openSheet({type:'hfile',stage:'pick',off:{},span:90},!!sheet); }, hpick(){ $('phonefile').click(); }, hspan(d){ sheet.span = +d.v; drawSheet(true); }, hkind(d){ sheet.off[d.k] = !sheet.off[d.k]; drawSheet(true); },
+  async steppaste(){ let t = ''; try{ t = await navigator.clipboard.readText(); }catch(e){ toast('Paste wasn’t allowed. Type the steps instead.'); return; } const v = readSteps(t); if(!v){ toast('There’s no number to paste. Copy your steps first.'); return; } $('stepval').value = v; }, hfile(){ openSheet({type:'hfile',stage:'pick',off:{},span:90},!!sheet); }, hpick(){ $('phonefile').click(); }, hspan(d){ sheet.span = +d.v; drawSheet(true); }, hkind(d){ sheet.off[d.k] = !sheet.off[d.k]; drawSheet(true); },
   /* Saved in one go, or not at all: if the phone has no room, the diary goes back to exactly what it was. */
-  hbring(){ const x = sheet, id = PROFILES.cur, was = JSON.stringify(STATE), cut = addDays(today(),1-x.span), have = new Set(STATE.metrics.map(m=> m.k+m.date)), days = new Set(), on = k=> x.off[k] ? [] : Object.entries(x.r.days[k]||{}).filter(([d])=> d >= cut && d <= today()).sort(), droid = x.r.from === 'android', at = d=>{ days.add(d); return d; };
+  hbring(){ const x = sheet, id = PROFILES.cur, was = JSON.stringify(STATE), cut = addDays(today(),1-x.span), have = new Set(STATE.metrics.map(m=> m.k+m.date)), days = new Set(), on = k=> x.off[k] ? [] : Object.entries(x.r.days[k]||{}).filter(([d])=> d >= cut && d <= today()).sort(), at = d=>{ days.add(d); return d; };
     const top = new Map(STATE.metrics.filter(m=> m.k === 'steps' || m.k === 'dist').map(m=> [m.k+m.date,m]));
     Object.keys(PHONE_KINDS).forEach(k=> on(k).forEach(([d,v])=>{
       if(k === 'active'){ day(at(d)).active = Math.max(v,day(d).active||0); }
       else if(k === 'weight'){ if(!STATE.weightLog.some(w=> w.date === d)) setWeight(at(d),v); }
       else if(k === 'bp'){ if(!STATE.tests.some(t=> t.k === 'bp' && t.date === d)) putTest({k:'bp',v:v[0],v2:v[1],unit:'mmHg',lo:null,hi:null,date:at(d)}); }
-      else { const old = top.get(k+d); if(old) old.v = Math.max(old.v,v); else if(!have.has(k+d)) STATE.metrics.push({k,date:d,v}); if(k === 'steps' && droid) day(d).steps = Math.max(v,day(d).steps||0); at(d); } }));
+      else { const old = top.get(k+d); if(old) old.v = Math.max(old.v,v); else if(!have.has(k+d)) STATE.metrics.push({k,date:d,v}); at(d); } }));
     STATE = sanitize(JSON.parse(JSON.stringify(STATE))); try{ localStorage.setItem(slot(id),JSON.stringify(STATE)); }catch(e){ STATE = sanitize(JSON.parse(was)); save(); toast('There isn’t room for that much. Choose a shorter time.'); drawSheet(true); return; }
     closeSheet(true); render(); toast(`${days.size} ${days.size === 1 ? 'day' : 'days'} added`,()=>{ if(PROFILES.cur !== id) return; STATE = sanitize(JSON.parse(was)); save(); render(); }); },
   watch(){ STATE.goals.watch = !STATE.goals.watch; save(); render(); },
@@ -6097,7 +6076,7 @@ const ACT = {
   mic(d){ const on = mic && mic.id === d.for; micStop(); if(!on) micStart(d.for); }, voice(d){ micStop(); STATE.goals.voice = d.v; save(); drawSheet(); },
   lang(d){ if(STATE.goals.lang === d.v) return; STATE.goals.lang = d.v; if(d.v === 'hi') STATE.goals.voice = 'hi'; save(); location.reload(); },
   speak(){ openSheet({type:'speak',text:'',items:[],unknown:[],meal:slotNow()}); }, saydel(d){ sheet.items.splice(+d.i,1); drawSheet(); }, sayqty(d){ const i = sheet.items[+d.i], q = i.q+(+d.n); if(q <= 0) sheet.items.splice(+d.i,1); else i.q = Math.min(20,q); drawSheet(); },
-  credits(){ openSheet({type:'credits'}); }, stepsheet(){ openSheet({type:'steps'}); },
+  credits(){ openSheet({type:'credits'}); }, stepsheet(){ if(view === 'health') date = today(); openSheet({type:'steps'}); },
   foodtab(d){ foodTab = d.v; render(); }, rxkind(d){ rxKind = rxKind === d.v ? '' : d.v; render(); }, rxopen(d){ openSheet({type:'rx',id:d.id,n:2}); }, rxserve(d){ sheet.n = +d.v; drawSheet(); },
   sayfind(d){ const s = sheet, m = s.missed[+d.i], f = newFilter(); f.q = m.w; openSheet({type:'add',meal:s.meal,f,added:[],focus:true,sayFor:{s,miss:m}},true); },
   saypick(d){ const s = sheet; openSheet({type:'add',meal:s.meal,f:newFilter(),added:[],focus:true,sayFor:{s,i:+d.i}},true); },
@@ -6262,7 +6241,7 @@ function bind(el){
 }
 const SUBMIT = {
   'f-workout'(fd){ const m = MOVES[+fd.get('move')], name = m ? m[0] : String(fd.get('name')||'').trim(), min = parseInt(fd.get('min'),10), k = parseFloat(fd.get('kcal')); if(!name || !(min > 0)) return; day(date).workouts.push({name,duration:min,kcal:k > 0 ? Math.round(k) : 0}); save(); closeSheet(true); },
-  'f-steps'(fd){ const v = Math.round(parseFloat(fd.get('v'))), d = day(date); if(v > 0) d.steps = Math.min(100000,v); else delete d.steps; STATE.metrics = STATE.metrics.filter(m=> !(m.k === 'steps' && m.date === date)); if(v > 0) STATE.metrics.push({k:'steps',date,v:d.steps}); save(); drawSheet(true); toast(v > 0 ? 'Steps saved' : 'Steps removed'); },
+  'f-steps'(fd){ const v = readSteps(fd.get('v')), d = day(date); if(v > 0) d.steps = Math.min(100000,v); else delete d.steps; STATE.metrics = STATE.metrics.filter(m=> !(m.k === 'steps' && m.date === date)); if(v > 0) STATE.metrics.push({k:'steps',date,v:d.steps}); save(); drawSheet(true); toast(v > 0 ? 'Steps saved' : 'Steps removed'); },
   'f-health'(fd){ const v = parseFloat(fd.get('v')), d = day(date); if(v > 0) d.active = Math.min(15000,Math.round(v)); else delete d.active; save(); drawSheet(true); toast(v > 0 ? 'Active energy saved' : 'Active energy removed'); },
   'f-water'(fd){ const v = parseFloat(fd.get('ml')); if(v > 0){ day(date).water += v; save(); } closeSheet(true); },
   'f-savemeal'(fd){ const name = String(fd.get('name')).trim(); if(!name) return; STATE.customMeals.push({id:'meal-'+uid(),name,serves:1,split:true,items:sheet.items}); save(); closeSheet(true); toast(`${name} saved to My meals`); },

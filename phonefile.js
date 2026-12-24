@@ -1,5 +1,5 @@
 /* ---------- The phone's own health file ----------
-   Apple Health's "Export All Health Data" (a zip with export.xml) and Android Health Connect's scheduled export (a zip with an SQLite file).
+   Apple Health's "Export All Health Data": a zip with export.xml inside. Android's steps are pasted in instead.
    Everything is read here on the phone. Several apps and a watch often record the same walk, so steps and energy take the source with the most, never the sum of them all. */
 const PHONE_KINDS = {steps:['Steps','',1,100000],active:['Active energy','kcal',1,15000],dist:['Walking distance','km',.01,300],weight:['Weight','kg',20,400],fat:['Body fat','%',2,70],waist:['Waist','cm',30,250],sleep:['Sleep','hours',.3,24],rhr:['Resting heart rate','bpm',25,200],hrv:['Heart rate variability','ms',1,400],vo2:['Cardio fitness (VO₂ max)','ml/kg/min',5,100],spo2:['Blood oxygen','%',50,100],resp:['Breathing rate','a minute',4,60],bp:['Blood pressure','mmHg',60,280]};
 const bytesOf = async(f,a,b)=> new DataView(await f.slice(a,b).arrayBuffer());
@@ -47,35 +47,10 @@ async function readApple(stream,from,tick){
   const out = book.close(); if(Object.keys(rings).length) out.active = {...out.active,...rings}; return tidyDays(out);
 }
 
-/* Just enough of the SQLite file format to walk a table from start to end. */
-function sqliteFile(buf){
-  const v = new DataView(buf), b = new Uint8Array(buf), dec = new TextDecoder(); if(dec.decode(b.subarray(0,15)) !== 'SQLite format 3') throw Error('kind'); const page = v.getUint16(16) === 1 ? 65536 : v.getUint16(16), use = page-b[20];
-  const vint = o=>{ let n = 0; for(let i=0;i<8;i++){ const x = b[o+i]; n = n*128+(x&127); if(x < 128) return [n,o+i+1]; } return [n*256+b[o+8],o+9]; };
-  const row = d=>{ const bb = d, dv = new DataView(d.buffer,d.byteOffset,d.byteLength), vi = o=>{ let n = 0; for(let i=0;i<8;i++){ const x = bb[o+i]; n = n*128+(x&127); if(x < 128) return [n,o+i+1]; } return [n*256+bb[o+8],o+9]; }; let [hl,o] = vi(0), p = hl; const out = [];
-    while(o < hl){ let t; [t,o] = vi(o); if(t === 0) out.push(null); else if(t === 8 || t === 9) out.push(t-8); else if(t === 7){ out.push(dv.getFloat64(p)); p += 8; } else if(t <= 6){ const n = [0,1,2,3,4,6,8][t]; let x = dv.getInt8(p); for(let i=1;i<n;i++) x = x*256+bb[p+i]; out.push(x); p += n; } else { const n = (t-12)>>1; out.push(t&1 ? dec.decode(bb.subarray(p,p+n)) : null); p += n; } } return out; };
-  const walk = (root,cb)=>{ const stack = [root], been = new Set(); while(stack.length){ const no = stack.pop(); if(no < 1 || no*page > b.length || been.has(no)) continue; been.add(no); const at = (no-1)*page, h = at+(no === 1 ? 100 : 0), type = b[h], n = v.getUint16(h+3);
-    if(type === 5){ stack.push(v.getUint32(h+8)); for(let i=0;i<n;i++) stack.push(v.getUint32(at+v.getUint16(h+12+i*2))); }
-    else if(type === 13) for(let i=0;i<n;i++){ let o = at+v.getUint16(h+8+i*2), size; [size,o] = vint(o); [,o] = vint(o); const max = use-35, min = Math.floor((use-12)*32/255)-23, k = min+(size-min)%(use-4), here = size <= max ? size : k <= max ? k : min; let d = b.subarray(o,o+here);
-      if(size > here){ const all = new Uint8Array(size); all.set(d); let got = here, nx = v.getUint32(o+here); while(nx && got < size && nx*page <= b.length){ const q = (nx-1)*page, l = Math.min(use-4,size-got); all.set(b.subarray(q+4,q+4+l),got); got += l; nx = v.getUint32(q); } d = all; }
-      cb(row(d)); } } };
-  const tables = {}; walk(1,r=>{ if(r[0] !== 'table' || !r[4]) return; const sql = r[4], inner = sql.slice(sql.indexOf('(')+1,sql.lastIndexOf(')')), cols = []; let deep = 0, cur = ''; for(const ch of inner+','){ if(ch === '(') deep++; if(ch === ')') deep--; if(ch === ',' && !deep){ const w = cur.trim().replace(/^["`[]|["`\]]/g,'').split(/\s/)[0]; if(!/^(foreign|unique|primary|check|constraint)$/i.test(w)) cols.push(w.toLowerCase()); cur = ''; } else cur += ch; } tables[r[1].toLowerCase().replace(/_/g,'')] = {root:r[3],cols}; });
-  return {tables,walk};
-}
-/* Tables are found by what they are called and columns by what they hold, because Google doesn't publish the layout and may change it. */
-const CONNECT = [['steps',/^stepsrecord/,/^count$/],['active',/^activecalories/,/energy|calor/],['dist',/^distancerecord/,/^distance/],['weight',/^weightrecord/,/^weight/],['fat',/^bodyfat/,/percent/],['rhr',/^restingheartrate/,/beats|bpm/],['hrv',/^heartratevariability/,/millis|variab/],['vo2',/^vo2max/,/millilit|vo2/],['spo2',/^oxygensaturation/,/percent/],['resp',/^respiratoryrate/,/^rate/],['sleep',/^sleepsession/,/^end_time/],['bp',/^bloodpressurerecord/,/^systolic/]];
-function readConnect(buf,from){
-  const db = sqliteFile(buf), book = dayBook(), names = Object.keys(db.tables), here = -new Date().getTimezoneOffset()*60; let real = 0;
-  CONNECT.forEach(([k,re,col])=>{ const t = db.tables[names.find(n=> re.test(n))]; if(!t) return; real++; const at = f=> t.cols.findIndex(c=> f.test(c)), iv = at(col), it = at(/^(start_)?time$/), iz = at(/^(start_)?zone_offset$/), is = at(/^app_info_id$/), ie = at(/^end_time$/), idi = at(/^diastolic/); if(iv < 0 || it < 0) return;
-    db.walk(t.root,r=>{ const ms = r[it], v = r[iv]; if(!Number.isFinite(ms) || !Number.isFinite(v)) return; const z = Number.isFinite(r[iz]) ? r[iz] : here, day = new Date(ms+z*1000+(k === 'sleep' ? 216e5 : 0)).toISOString().slice(0,10), src = String(r[is]); if(day < from) return;
-      if(k === 'sleep') book.night(day,src,ms,r[ie]); else if(k === 'bp') book.last(k,day,ms,[v,r[idi]]); else if(k === 'steps' || k === 'active') book.add(k,day,src,v); else if(k === 'dist') book.add(k,day,src,v/1000); else if(k === 'weight') book.last(k,day,ms,v > 700 ? v/1000 : v); else if(k === 'fat' || k === 'vo2') book.last(k,day,ms,v); else book.mean(k,day,v); }); });
-  if(!real) throw Error('kind'); const out = book.close(); if(out.active && Math.max(...Object.values(out.active)) > 20000) Object.keys(out.active).forEach(d=>{ out.active[d] /= 1000; }); return tidyDays(out);
-}
-/* Any of the four: either zip, or the file inside it. */
+/* The zip the Health app makes, or the export.xml inside it. */
 async function readPhoneFile(f,from,tick){
-  const head = new TextDecoder().decode(await f.slice(0,400).arrayBuffer()), all = async s=>{ const rd = s.getReader(), got = []; let n = 0; for(;;){ const {value,done} = await rd.read(); if(done) break; n += value.length; if(n > 7e8){ rd.cancel(); throw Error('big'); } got.push(value); } const out = new Uint8Array(n); let o = 0; got.forEach(x=>{ out.set(x,o); o += x.length; }); return out.buffer; };   // counts what really comes out, whatever the zip claims
-  if(head.startsWith('SQLite format 3')) return {from:'android',days:readConnect(await all(f.stream()),from)};
-  if(!head.startsWith('PK')){ if(!/<\?xml|<HealthData/.test(head)) throw Error('kind'); return {from:'apple',days:await readApple(f.stream(),from,n=> tick(n/f.size))}; }
-  const list = await zipList(f), db = list.find(x=> /\.(db|sqlite3?)$/i.test(x.name)), xml = list.filter(x=> /\.xml$/i.test(x.name) && !/cda/i.test(x.name)).sort((a,b)=> b.size-a.size)[0];
-  if(db){ if(db.size > 7e8) throw Error('big'); return {from:'android',days:readConnect(await all(await unzip(f,db)),from)}; }
-  if(xml) return {from:'apple',days:await readApple(await unzip(f,xml),from,n=> tick(n/xml.size))}; throw Error(list.length ? 'kind' : 'empty');
+  const head = new TextDecoder().decode(await f.slice(0,400).arrayBuffer());
+  if(!head.startsWith('PK')){ if(!/<\?xml|<HealthData/.test(head)) throw Error('kind'); return {days:await readApple(f.stream(),from,n=> tick(n/f.size))}; }
+  const list = await zipList(f), xml = list.filter(x=> /\.xml$/i.test(x.name) && !/cda/i.test(x.name)).sort((a,b)=> b.size-a.size)[0];
+  if(xml) return {days:await readApple(await unzip(f,xml),from,n=> tick(n/xml.size))}; throw Error(list.length ? 'kind' : 'empty');
 }
