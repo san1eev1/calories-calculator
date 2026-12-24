@@ -17,6 +17,7 @@ and keeps everything on your phone: no account, no ads, no server.
 **Food**
 - 1,355 dishes and ingredients from across the subcontinent and beyond, and about 8,900 packaged products sold in India
 - Search that forgives spelling: *bhindi* or *bindi*, *chole* or *chhole*, *daal* or *dal*
+- Meals you can rename, minimise and give a time, with a daily alert through your phone's calendar
 - Barcode scanning, favourites, your own foods and recipes, and saved meals you can add in one tap
 - 49 nutrients, each with a page on what it does, its top natural sources, the recommended amount and the safe upper limit
 - Paste a whole diet plan and get it back as ready-made meals

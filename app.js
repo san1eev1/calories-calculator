@@ -192,7 +192,7 @@ function sanitize(p){
   if(Array.isArray(p.packs)) s.packs = p.packs.filter(f=> isObj(f) && /^\d{4,20}$/.test(f.id)).map(f=>{ const o = {id:f.id,name:String(f.name||'Packet').slice(0,80),brand:String(f.brand||'').slice(0,40),servingLabel:String(f.servingLabel||'100 g').slice(0,30),servingGrams:finite(f.servingGrams) && f.servingGrams > 0 ? f.servingGrams : 100,diet:['v','e','n'].includes(f.diet) ? f.diet : ''}; NUTRIENT_KEYS.forEach(k=> o[k] = finite(f[k]) ? f[k] : 0); if(Array.isArray(f.tags)) o.tags = f.tags.filter(t=> own(NAME_TAGS,t) || t === 'oats'); if(Array.isArray(f.miss)) o.miss = f.miss.filter(k=> PACK_COLS.includes(k)); return o; });
   if(Array.isArray(p.customMeals)) s.customMeals = p.customMeals.filter(m=> isObj(m) && typeof m.id === 'string').map(m=>({id:m.id,name:String(m.name||'Recipe'),serves:finite(m.serves) && m.serves > 0 ? m.serves : 1,items:cleanItems(m.items).filter(i=> i.ref.type !== 'meal'),...(m.gone === true ? {gone:true} : {}),...(typeof m.split === 'boolean' ? {split:m.split} : {})})).map(m=>({...m,items:m.items.map(({ref,qty})=>({ref,qty}))}));
   if(isObj(p.barcodeMap)) Object.keys(p.barcodeMap).forEach(c=>{ const r = cleanRef(p.barcodeMap[c]); if(r && /^\w{4,40}$/.test(c) && c !== '__proto__') s.barcodeMap[c] = r; });
-  const slots = Array.isArray(p.mealSlots) ? p.mealSlots.filter(m=> isObj(m) && /^[\w-]{1,40}$/.test(m.id) && m.id !== '__proto__').map(m=>({id:m.id,name:String(m.name||'Meal'),emoji:String(m.emoji||'')})) : [];
+  const slots = Array.isArray(p.mealSlots) ? p.mealSlots.filter(m=> isObj(m) && /^[\w-]{1,40}$/.test(m.id) && m.id !== '__proto__').map(m=>({id:m.id,name:String(m.name||'Meal'),emoji:String(m.emoji||''),...(typeof m.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(m.time) ? {time:m.time} : {}),...(m.shut === true ? {shut:true} : {})})) : [];
   if(slots.length) s.mealSlots = slots;
   const legacy = slots.length ? {} : {breakfast:'meal-1',lunch:'meal-2',snacks:'meal-3',dinner:'meal-4'};
   if(isObj(p.diary)) Object.keys(p.diary).forEach(date=>{
@@ -537,6 +537,28 @@ function thali(t){
     <text class="n num" x="${c}" y="238" text-anchor="middle">${nf(Math.abs(left))}</text><text class="l num" x="${c}" y="263" text-anchor="middle">${over ? 'kcal over' : 'kcal left'}</text><text class="l num" x="${c}" y="284" text-anchor="middle">of ${nf(all)}</text></svg></button>`;
 }
 const macroLine = t=> `<p class="mline num">${MACROS.map(([k,l])=> `<span style="--c:var(--${k})"><i></i>${l} ${nf(t[k])} g</span>`).join('')}</p>`;
+/* ---------- Meal times ---------- */
+const minutesOf = t=> { const [h,m] = t.split(':').map(Number); return h*60+m; }, minuteNow = ()=>{ const d = new Date(); return d.getHours()*60+d.getMinutes(); };
+const clockText = t=>{ const [h,m] = t.split(':').map(Number); return `${h%12||12}:${pad(m)} ${h < 12 ? 'am' : 'pm'}`; };
+const span = n=> n >= 60 ? `${Math.floor(n/60)} h${n%60 ? ` ${n%60} m` : ''}` : `${n} m`;
+const isEmpty = m=> !(STATE.diary[today()] && (STATE.diary[today()][m.id]||[]).length);
+/* A meal is due from its time until two hours after, unless something is logged in it. */
+const mealsDue = ()=> STATE.mealSlots.filter(m=>{ const late = m.time ? minuteNow()-minutesOf(m.time) : -1; return late >= 0 && late < 120 && isEmpty(m) && !hushed.has(today()+m.id); });
+const hushed = new Set();
+function mealNote(){ return date !== today() ? '' : mealsDue().map(m=> `<div class="note"><p><b>Time for ${esc(m.name)}.</b> Set for ${clockText(m.time)}, nothing logged yet.</p><button class="link" data-act="add" data-meal="${esc(m.id)}" style="min-height:0">Add food</button><button class="round" data-act="hush" data-meal="${esc(m.id)}" aria-label="Dismiss">${ICON.x}</button></div>`).join(''); }
+function timeLine(m){ if(!m.time) return ''; const left = minutesOf(m.time)-minuteNow(); return `<i class="when num">${clockText(m.time)}${date === today() && isEmpty(m) && left > 0 ? `, in ${span(left)}` : ''}</i>`; }
+/* Repeating events with an alert, at local time. The same meal always has the same id, so calendars that support it update the old one. */
+function calendarFile(){
+  const day_ = today().replace(/-/g,''), text = t=> String(t).replace(/[\\;,]/g,'\\$&').replace(/[\r\n]+/g,' '), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Thali//Meal times//EN',...STATE.mealSlots.filter(m=> m.time).flatMap(m=> ['BEGIN:VEVENT',`UID:${PROFILES.cur}-${m.id}@thali`,`DTSTAMP:${stamp}`,`DTSTART:${day_}T${m.time.replace(':','')}00`,'DURATION:PT15M','RRULE:FREQ=DAILY',`SUMMARY:${text(m.name)}`,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${text(m.name)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT']),'END:VCALENDAR',''].join('\r\n');
+}
+async function toCalendar(){
+  if(!STATE.mealSlots.some(m=> m.time)){ toast('Set a time first'); return; }
+  const file = new File([calendarFile()],'thali-meals.ics',{type:'text/calendar'});
+  try{ if(navigator.canShare && navigator.canShare({files:[file]}) && /iPhone|iPad|Android/.test(navigator.userAgent)){ await navigator.share({files:[file]}); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(()=> URL.revokeObjectURL(a.href),10000); toast('Open the file to add it to your calendar');
+}
+
 const folded = new Set();   // groups closed by hand; they start open
 function entryRow(m,e,i){
   const b = resolve(e.ref); if(!b) return ''; const sm = e.ref.type === 'meal' && STATE.customMeals.find(x=> x.id === e.ref.id);
@@ -550,8 +572,8 @@ function entryRows(m,list){
 }
 function mealCard(m){
   const list = day(date)[m.id], t = sumEntries(list);
-  return `<section class="card meal"><div class="head"><button class="mname" data-act="meal" data-meal="${esc(m.id)}" aria-label="${esc(m.name)}: rename and options"><h3>${esc(m.name)}</h3>${ICON.more}</button>${list.length ? `<span class="num"><b>${nf(t.kcal)}</b> <span class="mute">kcal</span></span>` : ''}<button class="round" data-act="add" data-meal="${esc(m.id)}" aria-label="Add to ${esc(m.name)}">${ICON.plus}</button></div>${list.length ? macroLine(t) : ''}`
-    + entryRows(m,list) + `</section>`;
+  return `<section class="card meal"><div class="head"><button class="round chev" data-act="shut" data-meal="${esc(m.id)}" aria-expanded="${!m.shut}" aria-label="${m.shut ? 'Open' : 'Minimise'} ${esc(m.name)}">${ICON.right}</button><button class="mname" data-act="meal" data-meal="${esc(m.id)}" aria-label="${esc(m.name)}: rename, time and options"><span class="mt"><h3>${esc(m.name)}</h3>${timeLine(m)}</span>${ICON.more}</button>${list.length ? `<span class="num"><b>${nf(t.kcal)}</b> <span class="mute">kcal</span></span>` : ''}<button class="round" data-act="add" data-meal="${esc(m.id)}" aria-label="Add to ${esc(m.name)}">${ICON.plus}</button></div>${list.length && !m.shut ? macroLine(t) : ''}`
+    + (m.shut ? '' : entryRows(m,list)) + `</section>`;
 }
 function activityCard(){
   const d = day(date), b = burn(date), s = d.session, rows = [];
@@ -572,7 +594,7 @@ function moreCard(){
 }
 function viewToday(){
   const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), f = forecast(), sp = spent(date);
-  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + thali(t)
+  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + thali(t)
   + `<div class="macros">${MACROS.map(([k,l,gk])=> `<div style="--c:var(--${k})"><b>${l}</b><span class="num">${nf(t[k])} / ${nf(g[gk])} g</span></div>`).join('')}</div>
   ${f && f.date && date === today() ? `<button class="goalline" data-act="go" data-v="trends">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}
   ${sp ? `<button class="goalline" data-act="energy">Your body uses about <b class="num">${nf(sp.total)} kcal</b> ${date === today() ? 'today' : 'this day'}</button>` : ''}
@@ -894,8 +916,9 @@ const SHEETS = {
     return {title:first.toLocaleDateString('en-IN',{month:'long',year:'numeric'}), body:`<div class="calnav"><button class="round" data-act="calmove" data-n="-1" aria-label="Previous month">${ICON.left}</button><button class="btn" data-act="setday" data-d="${t}">Today</button><button class="round" data-act="calmove" data-n="1" ${s.ym >= t.slice(0,7) ? 'disabled' : ''} aria-label="Next month">${ICON.right}</button></div>
       <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=> `<span>${x}</span>`).join('')}${'<i></i>'.repeat(lead)}${Array.from({length:n},(_,i)=>{ const k = `${s.ym}-${pad(i+1)}`, l = logged(k), kc = l ? totals(k).kcal : 0; return `<button data-act="setday" data-d="${k}" ${k > t ? 'disabled' : ''} ${k === date ? 'aria-current="date"' : ''} aria-label="${longDate(k)}${l ? `, ${nf(kc)} calories` : ''}${trained(k) ? ', trained' : ''}"><b class="num">${i+1}</b><small class="num">${l ? nf(kc) : ''}</small><em class="${trained(k) ? 'on' : ''}"></em></button>`; }).join('')}</div><p class="mute small" style="margin-top:12px">Numbers are calories eaten. A dot marks a day you trained.</p>`}; },
   meal(s){ const m = STATE.mealSlots.find(x=> x.id === s.id), list = day(date)[s.id], y = STATE.diary[addDays(date,-1)], i = STATE.mealSlots.indexOf(m);
-    return {title:esc(m.name), focus:s.fresh ? 'mname' : '', body:`<label class="f" style="margin-top:4px"><span>Meal name</span><input id="mname" type="text" data-slot="${esc(m.id)}" value="${esc(m.name)}" maxlength="30"></label><div class="list" style="margin-top:16px">
-      <button class="btn" data-act="savemeal" ${list.length ? '' : 'disabled'}>Save these foods as my meal</button><button class="btn" data-act="copymeal" ${y && y[m.id] && y[m.id].length ? '' : 'disabled'}>Copy yesterday’s ${esc(m.name)}</button><button class="btn" data-act="slotup" data-i="${i}" ${i ? '' : 'disabled'}>Move up</button><button class="btn" style="color:var(--chilli)" data-act="slotdel" data-i="${i}" ${STATE.mealSlots.length > 1 ? '' : 'disabled'}>Delete this meal</button></div>`, foot:`<button class="btn main" data-act="closeall">Done</button>`}; },
+    return {title:esc(m.name), focus:s.fresh ? 'mname' : '', body:`<label class="f" style="margin-top:4px"><span>Meal name</span><input id="mname" type="text" data-slot="${esc(m.id)}" value="${esc(m.name)}" maxlength="30"></label><div class="f"><label class="f-l" for="mtime">Meal time</label><div class="hrow"><input id="mtime" type="time" data-mtime="${esc(m.id)}" value="${m.time||''}">${m.time ? '<button class="btn" data-act="notime">Clear</button>' : ''}</div></div>
+      ${m.time ? `<button class="btn wide" style="margin-top:10px" data-act="tocal">Add alerts to my Calendar</button><p class="mute small" style="margin-top:8px">Your phone’s Calendar can alert you when Thali is closed. This adds a daily event for each meal with a time (${STATE.mealSlots.filter(z=> z.time).length}). If you change a time later, delete the old event in Calendar and add it again.</p>` : '<p class="mute small" style="margin-top:8px">Set a time for a countdown on Today, a reminder when Thali is open, and a daily alert through your Calendar.</p>'}<div class="list" style="margin-top:16px">
+      <button class="btn" data-act="savemeal" ${list.length ? '' : 'disabled'}>Save these foods as my meal</button><button class="btn" data-act="copymeal" ${y && y[m.id] && y[m.id].length ? '' : 'disabled'}>Copy from yesterday</button><button class="btn" data-act="slotup" data-i="${i}" ${i ? '' : 'disabled'}>Move up</button><button class="btn" style="color:var(--chilli)" data-act="slotdel" data-i="${i}" ${STATE.mealSlots.length > 1 ? '' : 'disabled'}>Delete this meal</button></div>`, foot:`<button class="btn main" data-act="closeall">Done</button>`}; },
   savemeal(s){ return {title:'Save as my meal', focus:'smname', body:`<p class="mute">Next time, add all ${s.items.length} foods in one tap from My meals.</p><form id="f-savemeal"><label class="f"><span>Name</span><input id="smname" name="name" type="text" maxlength="80" required placeholder="Gym day breakfast"></label><button class="btn main wide" style="margin-top:16px">Save</button></form>`}; },
   water(){ return {title:'Add water', focus:'wml', body:`<div class="quick">${[150,330,500,750,1000].map(v=> `<button class="chip num" data-act="water" data-n="${v}" data-close="1">${v}</button>`).join('')}</div><form id="f-water"><label class="f"><span>Another amount (ml)</span><input id="wml" name="ml" type="number" inputmode="numeric" min="1" max="5000" required></label><button class="btn main wide" style="margin-top:16px">Add</button></form>`}; },
   fast(){ const f = STATE.fast, now = Date.now(), hist = STATE.fasts.slice(-7).reverse();
@@ -1307,6 +1330,7 @@ const ACT = {
     if(s.from){ s.from.added.push(...a); while(stack.length && stack[stack.length-1] !== s.from) stack.pop(); closeSheet(); } else { closeSheet(true); if(view !== 'today') go('today'); }
     toast(`${b.name} added to ${slotName(s.meal)}`);
   },
+  shut(d){ const m = STATE.mealSlots.find(x=> x.id === d.meal); if(m.shut) delete m.shut; else m.shut = true; save(); render(); }, hush(d){ hushed.add(today()+d.meal); render(); }, notime(){ delete STATE.mealSlots.find(x=> x.id === sheet.id).time; reform(); }, tocal(){ toCalendar(); },
   fold(d){ if(folded.has(d.g)) folded.delete(d.g); else folded.add(d.g); render(); },
   split(d){ const l = day(date)[d.meal], e = l[+d.i], m = STATE.customMeals.find(x=> x.id === e.ref.id); if(!m) return; l.splice(+d.i,1,...unpack(m,e.qty)); save(); render(); },
   delgroup(d){ const k = date, was = day(k)[d.meal].slice(), n = was.find(e=> e.g && e.g.id === d.g).g.name; day(k)[d.meal] = was.filter(e=> !(e.g && e.g.id === d.g)); save(); render(); toast(`${n} removed`,()=>{ day(k)[d.meal] = was; save(); render(); }); },
@@ -1493,6 +1517,7 @@ document.addEventListener('change', e=>{ const el = e.target;
   if(el.dataset.bind) bind(el);
   else if(el.id === 'wsel'){ sheet.mi = el.value === 'other' ? -1 : +el.value; sheet.own = false; sheet.kcal = moveNow(sheet.mi,sheet.min); drawSheet(); }
   else if(el.dataset.tf && el.tagName === 'SELECT'){ const k = el.dataset.tf; sheet[k] = el.value; if(k === 'k'){ sheet.unit = TEST[el.value] ? unitsOf(TEST[el.value])[0] : ''; sheet.lo = sheet.hi = sheet.v = sheet.v2 = null; drawSheet(); } }
+  else if(el.dataset.mtime){ const m = STATE.mealSlots.find(x=> x.id === el.dataset.mtime); if(el.value) m.time = el.value.slice(0,5); else delete m.time; reform(); }
   else if(el.dataset.due){ const t = STATE.tests.find(z=> z.id === el.dataset.due); if(t){ t.due = el.value; save(); } }
   else if(el.dataset.week){ if(el.value) STATE.week[el.dataset.week] = el.value; else delete STATE.week[el.dataset.week]; save(); render(); }
   else if('accent' in el.dataset){ STATE.goals.accent = el.value; applyTheme(); reform(); }
@@ -1520,6 +1545,11 @@ document.addEventListener('visibilitychange', wake); window.addEventListener('pa
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden' && cam && sheet && sheet.type === 'scan'){ stopScan(); $('cam-msg').textContent = 'Paused. Close and scan again.'; } });
 
+let told = '';
+setInterval(()=>{ // countdowns on Today, and a nudge the moment a meal is due
+  if(document.visibilityState !== 'visible' || !STATE.mealSlots.some(m=> m.time)) return; const due = mealsDue().map(m=> m.id).join(), fresh = mealsDue().find(m=> !told.split(',').includes(m.id)); if(fresh && minuteNow()-minutesOf(fresh.time) < 3) toast(`Time for ${fresh.name}`); told = due;
+  if(!sheet && view === 'today' && !(document.activeElement && document.activeElement.matches('input,select,textarea'))) render();
+},20000);
 setInterval(()=>{ if(!STATE.fast || document.visibilityState !== 'visible') return; const e = $('fast-now'); if(e){ e.textContent = hrs(Date.now()-STATE.fast.start); $('fast-left').textContent = fastLeft(); $('fast-bar').style.width = clamp((Date.now()-STATE.fast.start)/(STATE.fast.hours*36e5),0,1)*100+'%'; } else if(!sheet && view === 'today') render(); },30000);
 
 applyTheme(); render(true); setTimeout(loadPacks,400);
