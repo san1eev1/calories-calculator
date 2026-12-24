@@ -6,6 +6,7 @@
 /* ---------- Icons ---------- */
 const svg = (d, w=1.9)=> `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON = {
+  play:svg('<circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.7v6.6l5.2-3.3z"/>'),
   mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>'),
   today: svg('<circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="5.4"/>'),
   foods: svg('<path d="M4 11h16a8 8 0 0 1-5 7.4V20H9v-1.6A8 8 0 0 1 4 11Z"/><path d="M9 7.5c0-1.6 1.6-1.6 1.6-3.2M13.6 7.5c0-1.6 1.6-1.6 1.6-3.2"/>'),
@@ -361,7 +362,7 @@ const bodyKg = ()=> latestKg() || 70;
 const REST = {compound:150,isolation:120,core:60}, TRAVEL = {compound:.5,isolation:.4,core:.25};
 const perHand = name=> /\bdb\b|dumb-?bell/i.test(name), ownWeight = name=> /pull-?\s?up|chin-?\s?up|\bdips?\b/i.test(name) ? .95 : /push-?\s?up/i.test(name) ? .65 : /squat|lunge|thrust|step-?\s?up/i.test(name) ? .6 : 0;
 /* Gentle and in-water parts of a workout burn less than running, so they aren't counted as if they were. */
-const cardioMet = n=> /stretch|posture|mobility/i.test(n) ? 2.3 : /swim/i.test(n) ? 5.8 : /\bwalk(?!ing lunge)|march|loosen|arm circles|practice/i.test(n) && !/\brun\b/i.test(n) ? 3.5 : LIFT.cardio[0];
+const cardioMet = n=> /yoga/i.test(n) ? 2.5 : /stretch|posture|mobility/i.test(n) ? 2.3 : /swim/i.test(n) ? 5.8 : /\bwalk(?!ing lunge)|march|loosen|arm circles|practice/i.test(n) && !/\brun\b/i.test(n) ? 3.5 : LIFT.cardio[0];
 function setKcal(e,kg,l){
   const met = e.kind === 'cardio' ? cardioMet(e.name) : LIFT[e.kind][0];
   if(e.kind === 'cardio') return moveKcal(l && l.rpe ? met*(.51+.07*l.rpe) : met, l && l.min || e.min||20, kg);
@@ -741,7 +742,7 @@ function sessionCard(s){
   return `<section class="card" style="padding-bottom:6px"><div class="head"><h2>${esc(s.name)}</h2>${done === all ? `<span class="donetag">${ICON.check} Done</span>` : ''}</div>
     <div class="big num" style="margin-top:12px">${nf(k)}<small>of ${nf(full)} kcal, ${done} of ${all} sets</small></div>${vol ? `<p class="mute num" style="margin-top:6px">${nf(showW(vol))} ${wUnit()} lifted in total</p>` : ''}<div class="track"><i style="width:${all ? done/all*100 : 0}%"></i></div>${restHtml()}
     <div style="margin:14px -16px 0">${s.ex.map((e,i)=>{ const all = e.done.every(Boolean), logs = (e.log||[]).filter((l,j)=> l && e.done[j]), prev = !logs.length && lastSets(e.name,date), next = (prev || e.at && !logs.length) && advice(e), k = exKcal(e,s.kg);
-      return `<div class="ex ${all ? 'all' : ''}"><div class="exh"><button class="exname" data-act="exnext" data-i="${i}"><b>${esc(e.name)}</b><i>${logs.length ? `<span class="lift num">${logs.map(l=> kgText(e,l)).join(', ')}</span>` : prev ? `Last time ${runs(prev.log.map(l=> kgText(e,l)))}${next ? `<span class="next num">Aim for ${goText(next)}</span>` : ''}` : e.kind === 'cardio' ? `${e.min} minutes` : `${e.sets} set${e.sets > 1 ? 's' : ''}${e.lo ? `, ${e.lo}${e.hi > e.lo ? `–${e.hi}` : ''} rep${e.hi > 1 ? 's' : ''}` : ''}${next ? `<span class="next num">Aim for ${goText(next)}</span>` : ''}`}${k ? ` · ${nf(k)} kcal` : ''}</i></button><button class="tick ${all ? 'on' : ''}" data-act="exall" data-i="${i}" ${pressed(all)} aria-label="${esc(e.name)}${all ? ': clear' : ': log next set'}">${ICON.check}</button></div>
+      return `<div class="ex ${all ? 'all' : ''}"><div class="exh"><button class="exname" data-act="exnext" data-i="${i}"><b>${esc(e.name)}</b><i>${logs.length ? `<span class="lift num">${logs.map(l=> kgText(e,l)).join(', ')}</span>` : prev ? `Last time ${runs(prev.log.map(l=> kgText(e,l)))}${next ? `<span class="next num">Aim for ${goText(next)}</span>` : ''}` : e.kind === 'cardio' ? `${e.min} minutes` : `${e.sets} set${e.sets > 1 ? 's' : ''}${e.lo ? `, ${e.lo}${e.hi > e.lo ? `–${e.hi}` : ''} rep${e.hi > 1 ? 's' : ''}` : ''}${next ? `<span class="next num">Aim for ${goText(next)}</span>` : ''}`}${k ? ` · ${nf(k)} kcal` : ''}</i></button>${watch(e.name)}<button class="tick ${all ? 'on' : ''}" data-act="exall" data-i="${i}" ${pressed(all)} aria-label="${esc(e.name)}${all ? ': clear' : ': log next set'}">${ICON.check}</button></div>
       ${e.sets > 1 ? `<div class="sets">${e.done.map((d,j)=> `<button class="${d ? 'on' : ''}" data-act="set" data-i="${i}" data-j="${j}" ${pressed(d)} aria-label="Set ${j+1}">${d ? ICON.check : j+1}</button>`).join('')}</div>` : ''}</div>`; }).join('')}</div></section>
     <div class="btns" style="margin-top:12px"><button class="btn" style="background:var(--card)" data-act="sreset" ${done ? '' : 'disabled'}>Reset ${date === today() ? 'today' : 'workout'}</button><button class="btn" style="background:var(--card)" data-act="schange">Change workout</button></div>`;
 }
@@ -777,7 +778,10 @@ function checkCard(){
     ${c.step ? `<div class="aim"><p style="color:inherit"><b>${c.step > 0 ? 'Eat a little more' : 'Eat a little less'}.</b> You’re hitting your target but your weight isn’t moving as planned. Try ${nf(c.to)} kcal a day instead of ${nf(STATE.goals.calorieGoal)}.</p>${locked ? '<p class="mute small" style="margin-top:6px">Your calorie target is locked. Unlock it in Profile to change it.</p>' : `<button class="btn main wide" style="margin-top:10px" data-act="calstep" data-v="${c.to}">Change to ${nf(c.to)} kcal</button>`}</div>` : ''}${c.care ? '<p class="mute small" style="margin-top:10px">Weight advice is off for you here. Your doctor is the right person for that.</p>' : ''}</section>`;
 }
 /* ---------- Programs ---------- */
-const exLine = e=> kv(esc(e.name),e.kind === 'cardio' ? `${e.min} min` : `${e.sets}${e.lo ? ` × ${e.lo}${e.hi > e.lo ? `–${e.hi}` : ''}` : e.sets === 1 ? ' set' : ' sets'}${e.at ? `, ${r1(showW(e.at))} ${wUnit()}` : ''}`);
+/* A search, not one chosen clip: nobody here has checked a particular video. It opens outside the app and needs internet. */
+const watchUrl = name=>{ const q = howTo(name); return q ? 'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' proper form'+(STATE.goals.lang === 'hi' ? ' hindi' : '')) : ''; };
+const watch = (name,words)=>{ const u = watchUrl(name); return u ? `<a class="${words ? 'link' : 'watch'}" href="${u}" target="_blank" rel="noopener" aria-label="Watch how to do ${esc(name)} on YouTube">${ICON.play}${words ? ' Watch how to do it' : ''}</a>` : ''; };
+const exLine = e=> kv(`<span class="wn">${esc(e.name)}${watch(e.name)}</span>`,e.kind === 'cardio' ? `${e.min} min` : `${e.sets}${e.lo ? ` × ${e.lo}${e.hi > e.lo ? `–${e.hi}` : ''}` : e.sets === 1 ? ' set' : ' sets'}${e.at ? `, ${r1(showW(e.at))} ${wUnit()}` : ''}`);
 const dayCard = (d,i,k)=> `<div class="card"><h3 style="font-size:calc(17px*var(--fs))">${WEEKDAYS[i]}${k ? `, ${shortDate(k)}` : ''}: ${esc(d.name)}</h3>${d.ex.map(exLine).join('')}<p class="mute small" style="margin-top:8px">${esc(d.note)}</p></div>`;
 const WEEKORDER = [1,2,3,4,5,6,0];
 function progNote(){ const d = !(STATE.diary[date] && STATE.diary[date].session) && STATE.prog && progDay(date); return d ? `<div class="note"><p><b>Week ${Math.floor(progDays(date)/7)+1}: ${esc(d.name)}.</b> ${esc(d.note)}</p></div>` : ''; }
@@ -798,6 +802,7 @@ function progCard(){
 function progStop(k){ const has = c=> STATE.conds.includes(c), age = STATE.profile.age;
   if(k === 'pl' && minor()) return ['stop','Testing your heaviest single lift isn’t advised under 18. The full body plan is a better start.'];
   if(k === 'r42' && minor()) return ['stop','Marathons are for adults. The 10 km and half marathon programs are open to you.'];
+  if(k === 'aerial' && !has('pregnant') && (has('bp') || has('heart'))) return ['stop','Aerial yoga isn’t advised with high blood pressure or a heart problem unless your doctor agrees. Try stretching or the home workouts.'];
   if(k === 'hs' && has('bp')) return ['warn','Being upside down raises blood pressure. Check with your doctor first, or choose the muscle-up.'];
   if(k === 'rehab') return has('pregnant') ? ['stop','In pregnancy, aches should be checked by your doctor or midwife first.'] : minor() ? ['warn','Under 18, have an ache checked by a doctor or physiotherapist first. Growing bones are different.'] : null;
   if(k === 'desk') return has('pregnant') ? ['warn','In pregnancy, skip anything lying flat on your back, and ask your doctor or midwife.'] : null;
@@ -903,8 +908,18 @@ function results(f,adding){
   if(!hits.length) return `<div class="list"><p>Nothing matches${q ? ` “${esc(q)}”` : ''}. Try another spelling, or one of these.</p>${more}<button class="btn" data-act="newfood">Enter it myself</button></div>`;
   return `<div class="list">${hits.slice(0,f.more).map(b=> foodRow(b,adding,0,mine && !link)).join('')}${hits.length > f.more ? `<button class="btn" data-act="more">Show more (${nf(hits.length-f.more)})</button>` : ''}${more}</div>`;
 }
+/* ---------- Recipes ---------- */
+let foodTab = 'foods', rxKind = '';
+const RX_KINDS = [['veg','Veg'],['protein','High protein'],['fibre','High fibre'],['quick','Under 20 min'],['light','Under 200 kcal']];
+const rxFood = r=> resolve({type:'db',id:r.id});
+const rxIs = (r,b,k)=> k === 'veg' ? b.diet === 'v' : k === 'protein' ? b.n.protein*4 >= b.n.kcal*.2 && b.n.protein >= 6 : k === 'fibre' ? b.n.fiber >= 5 : k === 'quick' ? r.min <= 20 : k === 'light' ? b.n.kcal <= 200 : true;
+function recipeList(){
+  const l = RECIPES.map(r=>({r,b:rxFood(r)})).filter(x=> x.b && rxIs(x.r,x.b,rxKind)).map(x=>({...x,v:fit(x.b,1)})).sort((a,b)=> (a.v ? LEVELS[a.v.level] : 0)-(b.v ? LEVELS[b.v.level] : 0) || a.r.min-b.r.min);
+  return `<div class="quick wrap">${RX_KINDS.map(([k,n])=> `<button class="chip" data-act="rxkind" data-v="${k}" ${pressed(rxKind === k)}>${n}</button>`).join('')}</div><div class="list" style="margin-top:12px">${l.map(({r,b,v})=> `<div class="row"><button data-act="rxopen" data-id="${r.id}">${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i class="wrap">${badge(v)}${r.min} min, ${Math.round(b.n.protein)} g protein</i></span><span class="kc num">${nf(b.n.kcal)}</span></button></div>`).join('') || '<p>No recipe matches.</p>'}</div>`;
+}
 function viewFoods(){
-  return barHtml('Foods') + searchBox(browse,'q') + filters(browse)
+  if(foodTab === 'recipes') return barHtml('Foods') + seg('foodtab',[['foods','Foods'],['recipes','Recipes']],foodTab) + recipeList();
+  return barHtml('Foods') + seg('foodtab',[['foods','Foods'],['recipes','Recipes']],foodTab) + searchBox(browse,'q') + filters(browse)
     + `<div id="res">${results(browse,false)}</div><div class="btns"><button class="btn" style="background:var(--card)" data-act="newfood">New food</button><button class="btn" style="background:var(--card)" data-act="newrecipe">New meal or recipe</button></div><button class="btn wide" style="background:var(--card);margin-top:10px" data-act="plan">Paste a diet plan</button>${STATE.customMeals.some(m=> !m.gone) ? '<button class="btn wide" style="background:var(--card);margin-top:10px" data-act="sharemeals">Share my meals</button>' : ''}`;
 }
 
@@ -1104,7 +1119,7 @@ const SHEETS = {
     const e = day(date).session.ex[s.i], prev = lastSets(e.name,date), cardio = e.kind === 'cardio', bw = ownWeight(e.name) > .6;
     const step = (id,label,by)=> `<div class="f"><label class="f-l" for="${id}">${label}</label><div class="amount"><button type="button" class="round" data-act="nudge" data-for="${id}" data-n="-${by}" aria-label="Less">${ICON.minus}</button><input id="${id}" type="number" inputmode="decimal" min="0" step="any" data-set="${id}" value="${s[id] == null ? '' : s[id]}" placeholder="0"><button type="button" class="round" data-act="nudge" data-for="${id}" data-n="${by}" aria-label="More">${ICON.plus}</button></div></div>`;
     const next = cardio ? null : advice(e), warm = !cardio && s.j === 0 && !e.done[0] && barbell(e.name) && s.kg > (imp() ? 90 : 40);
-    return {title:esc(e.name), body:`${restHtml()}<p class="mute">${cardio ? '' : `Set ${s.j+1} of ${e.sets}${e.lo ? `, ${e.lo}${e.hi > e.lo ? ` to ${e.hi}` : ''} reps` : ''}. `}${prev ? `Last time: ${runs(prev.log.map(l=> kgText(e,l)))}.` : ''}</p>${next ? `<div class="aim"><b class="num">Aim for ${goText(next)}</b><p>${next.why}</p></div>` : ''}
+    return {title:esc(e.name), body:`${restHtml()}${watch(e.name,true)}<p class="mute">${cardio ? '' : `Set ${s.j+1} of ${e.sets}${e.lo ? `, ${e.lo}${e.hi > e.lo ? ` to ${e.hi}` : ''} reps` : ''}. `}${prev ? `Last time: ${runs(prev.log.map(l=> kgText(e,l)))}.` : ''}</p>${next ? `<div class="aim"><b class="num">Aim for ${goText(next)}</b><p>${next.why}</p></div>` : ''}
       ${cardio ? step('min','Minutes',5) : step('kg',`${perHand(e.name) ? 'Weight of each dumbbell' : bw ? 'Added weight' : 'Weight'} (${wUnit()})`,imp() ? 5 : 2.5)+`<p class="mute small num" id="plates" style="margin-top:6px">${platesText(e.name,s.kg)}</p>`+step('reps','Reps',1)}
       ${warm ? `<details><summary>Warm-up sets</summary><p class="num">${[[.4,10],[.6,5],[.8,2]].map(([f,r])=>{ const st = imp() ? 5 : 2.5; return `${r1(Math.max(imp() ? 45 : 20,Math.round(s.kg*f/st)*st))} ${wUnit()} × ${r}`; }).join(', then ')}. Rest a minute between them.</p></details>` : ''}
       <div class="f"><span class="f-l">How hard did you push?</span><div class="rpe" role="group">${Array.from({length:10},(_,i)=> `<button type="button" data-act="rpe" data-v="${i+1}" ${pressed(s.rpe === i+1)}>${i+1}</button>`).join('')}</div><p class="mute small" id="rpe-t" style="margin-top:7px">${rpeText(s.rpe,cardio)}</p></div>
@@ -1159,6 +1174,12 @@ const SHEETS = {
     return {title:esc(m.name), focus:s.fresh ? 'mname' : '', body:`<label class="f" style="margin-top:4px"><span>Meal name</span><input id="mname" type="text" data-slot="${esc(m.id)}" value="${esc(m.name)}" maxlength="30"></label><div class="quick" style="margin-top:10px">${MEAL_NAMES.map(n=> `<button class="chip" data-act="mealname" data-id="${esc(m.id)}" data-v="${n}" ${pressed(m.name === n)}>${n}</button>`).join('')}</div><div class="f"><label class="f-l" for="mtime">Meal time</label><div class="hrow"><input id="mtime" type="time" data-mtime="${esc(m.id)}" value="${m.time||''}">${m.time ? '<button class="btn" data-act="notime">Clear</button>' : ''}</div></div>
       ${m.time ? `<button class="btn wide" style="margin-top:10px" data-act="tocal">Add alerts to my Calendar</button><p class="mute small" style="margin-top:8px">Your phone’s Calendar can alert you when Thali is closed. This adds a daily event for each meal with a time (${STATE.mealSlots.filter(z=> z.time).length}). If you change a time later, delete the old event in Calendar and add it again.</p>` : '<p class="mute small" style="margin-top:8px">Set a time for a countdown on Today, a reminder when Thali is open, and a daily alert through your Calendar.</p>'}<div class="list" style="margin-top:16px">
       <button class="btn" data-act="savemeal" ${list.length ? '' : 'disabled'}>Save these foods as my meal</button><button class="btn" data-act="copymeal" ${y && y[m.id] && y[m.id].length ? '' : 'disabled'}>Copy from yesterday</button><button class="btn" data-act="slotup" data-i="${i}" ${i ? '' : 'disabled'}>Move up</button><button class="btn" style="color:var(--chilli)" data-act="slotdel" data-i="${i}" ${STATE.mealSlots.length > 1 ? '' : 'disabled'}>Delete this meal</button></div>`, foot:`<button class="btn main" data-act="closeall">Done</button>`}; },
+  rx(s){ const r = RECIPES.find(x=> x.id === s.id), b = rxFood(r), hi = STATE.goals.lang === 'hi', v = fit(b,1);
+    return {title:esc(b.name), tall:true, body:`<p class="mute">${r.min} min · ${esc(b.label)}</p>${v && v.reasons.length ? `<p class="small" style="margin-top:8px">${badge(v)} ${esc(v.reasons[0].text)}</p>` : ''}
+      <div class="f"><span class="f-l">How many servings?</span>${seg('rxserve',[['1','1'],['2','2'],['4','4'],['6','6']],String(s.n))}</div>
+      <h3 class="title">Ingredients</h3><div class="card" style="margin-top:6px;padding:6px 16px">${r.ing.map(([k,g])=> kv(ING_NAME.get(k)[hi ? 'hi' : 'en'],ingText(k,g*s.n,hi))).join('')}</div>
+      <h3 class="title">Method</h3><ol class="steps rx">${r[hi ? 'hi' : 'en'].map(x=> `<li>${esc(x)}</li>`).join('')}</ol>
+      <h3 class="title">In one serving</h3><div class="card" style="margin-top:6px">${factsHtml(b.n)}</div>`, foot:`<button class="btn main" data-act="food" data-t="db" data-id="${esc(r.id)}">Add to my day</button>`}; },
   copies(x){ return {title:'Automatic copies', body:x.list.length ? `<p class="mute">One for each day you used Thali. They stay on this phone and go if the app is deleted.</p><div class="list" style="margin-top:12px">${x.list.map((c,i)=> `<div class="row"><button data-act="copyback" data-i="${i}"><span class="t"><b>${longDate(c.date)}</b><i>${c.n} day${c.n === 1 ? '' : 's'} of diary</i></span><span class="mute">${ICON.right}</span></button></div>`).join('')}</div>` : '<p class="mute">None yet. The first is made once you’ve logged something.</p>'}; },
   credits(){ return {title:'Photo credits', body:`<p class="mute">Food photos are from Wikimedia Commons, cropped and made smaller. Each keeps its own licence.</p><div class="card" style="margin-top:12px">${PHOTOS.map(p=>{ const f = FOOD_BY_ID.get(p[0]); return `<p class="small" style="padding:5px 0"><a href="${esc(p[1])}" target="_blank" rel="noopener">${esc(f ? f.name : p[0])}</a>, ${esc(p[2])}, ${esc(p[3])}</p>`; }).join('')}</div>`}; },
   savemeal(s){ return {title:'Save as my meal', focus:'smname', body:`<p class="mute">Next time, add all ${s.items.length} foods in one tap from My meals.</p><form id="f-savemeal"><label class="f"><span>Name</span><input id="smname" name="name" type="text" maxlength="80" required placeholder="Gym day breakfast"></label><button class="btn main wide" style="margin-top:16px">Save</button></form>`}; },
@@ -1756,6 +1777,7 @@ function updateBar(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
+  ['6.2',['32 healthy recipes in Foods, with steps in English and Hindi','Aerial yoga for beginners','Tap the play sign beside an exercise to see it on YouTube']],
   ['6.1',['A 50+ plan built from what you can do, how long, and how last week felt','Rehab plans for knee, back, shoulder, neck, ankle and elbow','Thali now updates itself when you open it']],
   ['6.0',['15 new workout programs, from calisthenics to Hyrox','Goal, target weight and pace on the first screen','A Done button in Profile']],
 ];
@@ -1939,6 +1961,7 @@ const ACT = {
   lang(d){ if(STATE.goals.lang === d.v) return; STATE.goals.lang = d.v; if(d.v === 'hi') STATE.goals.voice = 'hi'; save(); location.reload(); },
   speak(){ openSheet({type:'speak',text:'',items:[],unknown:[],meal:slotNow()}); }, saydel(d){ sheet.items.splice(+d.i,1); drawSheet(); }, sayqty(d){ const i = sheet.items[+d.i], q = i.q+(+d.n); if(q <= 0) sheet.items.splice(+d.i,1); else i.q = Math.min(20,q); drawSheet(); },
   credits(){ openSheet({type:'credits'}); },
+  foodtab(d){ foodTab = d.v; render(); }, rxkind(d){ rxKind = rxKind === d.v ? '' : d.v; render(); }, rxopen(d){ openSheet({type:'rx',id:d.id,n:2}); }, rxserve(d){ sheet.n = +d.v; drawSheet(); },
   sayfind(d){ const s = sheet, m = s.missed[+d.i], f = newFilter(); f.q = m.w; openSheet({type:'add',meal:s.meal,f,added:[],focus:true,sayFor:{s,miss:m}},true); },
   saypick(d){ const s = sheet; openSheet({type:'add',meal:s.meal,f:newFilter(),added:[],focus:true,sayFor:{s,i:+d.i}},true); },
   saysave(){ micStop(); const s = sheet, k = date, dd = day(k), added = []; let water = 0; s.items.forEach(i=>{ if(i.water){ water += i.water; return; } const m = spokenSlot(i,s), e = {ref:keep({...i.ref}),qty:i.q}; dd[m].push(e); added.push([m,e]); }); dd.water += water; save(); afterFirstLog(); closeSheet(true); toast(added.length ? `${added.length} food${added.length > 1 ? 's' : ''} added` : 'Water added',()=>{ added.forEach(([m,e])=>{ dd[m] = dd[m].filter(z=> z !== e); }); dd.water -= water; save(); render(); }); },

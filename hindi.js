@@ -313,6 +313,29 @@ Stay below the height that hurts, and raise it a little each week. Up to # out o
 Change position every # to # minutes. No posture is good for hours. Up to # out of # pain is fine if it settles by the next morning.|हर # से # मिनट में बैठने का ढंग बदलें। {4} में से {3} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
 Keep up the balance work for at least six weeks. That’s what lowers the chance of another sprain. Up to # out of # pain is fine if it settles by the next morning.|संतुलन का व्यायाम कम से कम छह हफ़्ते करें। इसी से दोबारा मोच का खतरा घटता है। {2} में से {1} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
 Lower the weight over # to # seconds. Lift with your palm up, or use the other hand to help. Up to # out of # pain is fine if it settles by the next morning.|वज़न # से # सेकंड में नीचे लाएँ। उठाते समय दूसरे हाथ से मदद लें। {4} में से {3} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
+Recipes|रेसिपी
+High protein|ज़्यादा प्रोटीन
+High fibre|ज़्यादा फाइबर
+Under # min|# मिनट से कम
+Under # kcal|# कैलोरी से कम
+No recipe matches.|कोई रेसिपी नहीं मिली।
+How many servings?|कितने लोगों के लिए?
+Ingredients|सामग्री
+Method|बनाने का तरीका
+In one serving|एक हिस्से में
+Add to my day|आज में जोड़ें
+# min, # g protein|# मिनट, # ग्राम प्रोटीन
+# healthy recipes in Foods, with steps in English and Hindi|खाना पेज पर # सेहतमंद रेसिपी, हिंदी और अंग्रेज़ी में
+Watch how to do it|वीडियो में देखें
+Aerial yoga for beginners|एरियल योगा की शुरुआत
+Tap the play sign beside an exercise to see it on YouTube|व्यायाम के पास प्ले निशान दबाकर उसे YouTube पर देखें
+Aerial yoga for beginners, # weeks|एरियल योगा की शुरुआत, # हफ़्ते
+Gentle yoga held by a hammock. Upside-down poses come only in the last weeks, with a teacher.|झूले के सहारे हल्का योग। उल्टे आसन सिर्फ़ आख़िरी हफ़्तों में, शिक्षक के साथ।
+Take your first classes with a teacher. At home, use a hammock made for aerial yoga, fixed to a beam by someone qualified, never to a door frame or plasterboard. Keep a thick mat below, check it before every use, and don’t practise alone. No rings, belts or a full stomach.|पहली क्लास शिक्षक के साथ करें। घर पर एरियल योगा वाला झूला ही लें, जिसे जानकार व्यक्ति ने बीम में लगाया हो, दरवाज़े की चौखट में कभी नहीं। नीचे मोटी मैट रखें, हर बार जाँचें, और अकेले न करें।
+Glaucoma, or eye surgery in the last few months|ग्लूकोमा (काला मोतिया), या हाल में आँख का ऑपरेशन
+High blood pressure, a heart problem, or a stroke|हाई बीपी, दिल की तकलीफ़, या स्ट्रोक
+Pregnancy or a recent birth|गर्भावस्था या हाल में प्रसव
+Vertigo, a recent head injury, a slipped disc or thin bones|चक्कर की बीमारी, सिर की हाल की चोट, स्लिप डिस्क या कमज़ोर हड्डियाँ
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

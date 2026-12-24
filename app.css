@@ -365,3 +365,5 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .donebar{position:sticky;bottom:calc(var(--tabs) + var(--bot) + 10px);z-index:4;margin-top:14px}.donebar .btn{box-shadow:0 0 0 6px var(--ground)}
 .quick.wrap{flex-wrap:wrap;overflow:visible}.feel{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}.feel .seg{margin-top:8px}.screen{border:2px solid var(--chilli)}.screen .incl{margin-top:8px}.news{padding:4px 16px}.news details{border:0;margin:0}.news summary{font-size:calc(19px*var(--fs));font-weight:650}.news .dots{padding-bottom:8px}
 .quick.wrap .chip{flex:0 1 auto;padding:0 14px}
+.steps.rx{margin-top:8px}.steps.rx li{padding:7px 0 7px 4px}
+.watch{display:inline-grid;place-items:center;width:40px;height:40px;margin:-10px 0;vertical-align:middle;color:var(--leaf);flex:none}.exh .watch{margin:0}.wn{display:inline}

@@ -35,6 +35,8 @@ and keeps everything on your phone: no account, no ads, no server.
 - Four ready-made plans, from three days at home to six days in the gym
 - Programs that build week by week: running, Hyrox (with or without the equipment), calisthenics, swimming, sport, home workouts of 15 to 60 minutes, stretching, powerlifting from your own best lifts, and one for
   50+ and sore joints that changes with what you tick
+- A way to look up every exercise's form on YouTube
+- Healthy recipes with steps in English and Hindi, scaled to the servings you need
 - A 50+ plan built from what someone can do, for how long, and how last week felt
 - Rehab plans for everyday aches, with warning signs first and pain setting the pace
 - Updates itself when opened, and says what's new
@@ -135,6 +137,7 @@ Thali gives estimates, not medical advice.
 | `programs.js` | Running, powerlifting and 50+ programs, worked out one week at a time |
 | `voice.js` | Understands spoken food and health problems in Hindi and English |
 | `hindi.js` | The Hindi text |
+| `recipes.js` | Recipes; the amounts must match `data/` |
 | `report.js` | Takes personal details out of a report, then matches results to tests, units and ranges; anything uncertain keeps the lab's own range |
 | `plan.js` | What an AI plan may contain, and fitting it to your targets |
 | `train.js` | Training rules: what to lift next, muscles, ready-made plans, pace, and their sources |
