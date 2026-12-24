@@ -73,6 +73,7 @@ egg-curry|अंडा करी|anda curry,ande sabji,egg curry
 chicken-curry|चिकन करी|chicken,chicken curry,murga
 fish-curry|मछली करी|fish,machhli,machli,fish curry
 mutton-curry|मटन करी|mutton,mutton curry,gosht
+macaroni-masala|मैकरोनी|macaroni,macroni,maicroni,makroni,maikaroni,pasta
 poha|पोहा|poha
 upma|उपमा|upma
 sooji-halwa|सूजी का हलवा|halwa,suji halwa,sooji halwa
@@ -144,8 +145,8 @@ const BREAKS = /^(aur|or|phir|fir|sath|saath|with|and|then|plus|evam|tatha|,)$/;
 const squash = w=> w.replace(/aa+/g,'a').replace(/ii+|ee+/g,'i').replace(/oo+|uu+/g,'u');
 /* dict: Map of folded phrase to {id or ref}. fold: the food search's own spelling folder. Returns foods in the order spoken. */
 function hearFood(text,dict,fold,guess){
-  const raw = toLatin(text).replace(/(\d)\s*(gm|gram|g|ml|kg)\b/g,'$1 $2').replace(/,/g,' , ').replace(/[^a-z0-9., ]+/g,' ').replace(/\.(?!\d)/g,' , ').split(/\s+/).filter(Boolean), items = [], unknown = [];
-  let qty = null, unit = null, when = null, junk = [], half = false, tiny = false; const flush = ()=>{ if(junk.length){ const g = guess && guess(junk.map(fold)); if(g) put(g); else if(junk.some(w=> w.length > 2)) unknown.push(junk.join(' ')); junk = []; } }, put = id=>{ items.push({id,qty,unit,tiny,when}); qty = unit = null; tiny = false; };
+  const raw = toLatin(text).replace(/(\d)\s*(gm|gram|g|ml|kg)\b/g,'$1 $2').replace(/,/g,' , ').replace(/[^a-z0-9., ]+/g,' ').replace(/\.(?!\d)/g,' , ').split(/\s+/).filter(Boolean), items = [], unknown = [], missed = [];
+  let qty = null, unit = null, when = null, junk = [], half = false, tiny = false; const flush = ()=>{ if(junk.length){ const g = guess && guess(junk.map(fold)); if(g) put(g); else if(junk.some(w=> w.length > 2)) { unknown.push(junk.join(' ')); missed.push({w:junk.join(' '),qty,unit,tiny,when}); } junk = []; } }, put = id=>{ items.push({id,qty,unit,tiny,when}); qty = unit = null; tiny = false; };
   for(let i = 0; i < raw.length; i++){
     const w = raw[i], s = squash(w); if(BREAKS.test(w)){ flush(); qty = unit = null; continue; }
     const u = UNITS.find(z=> z[0].test(s) || z[0].test(w)); if(u && !junk.length){ unit = {n:u[1],g:tiny && u[1] === 'spoon' ? 5 : u[2]}; continue; } if(s === 'sau' || s === 'hundred'){ qty = (qty||1)*100; continue; }
@@ -157,7 +158,7 @@ function hearFood(text,dict,fold,guess){
     if(NOISE.test(w) || NOISE.test(s)) continue; if(/^(pani|water)$/.test(s)){ flush(); put('water'); continue; }
     junk.push(w);
   }
-  flush(); return {items,unknown};
+  flush(); return {items,unknown,missed};
 }
 const own_ = (o,k)=> Object.prototype.hasOwnProperty.call(o,k);
 /* How many servings that is. label and grams describe one serving of the food. */

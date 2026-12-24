@@ -22,8 +22,8 @@ and keeps everything on your phone: no account, no ads, no server.
 - Barcode scanning, favourites, your own foods and recipes, and saved meals you can add in one tap
 - 49 nutrients, each with a page on what it does, the signs and causes of too little and too much, five vegetarian and
   five non-vegetarian sources, the recommended amount and the safe upper limit
-- A calendar with a green or red box for each day: calories eaten, and how far over or under target
-- Two styles for Today: a thali plate, or rings and bars
+- A calendar with a green or red box for each day: calories eaten, and how far over or under target. When losing weight, green means at or under
+- Two styles for Today, a choice of colours, and four text sizes
 - Paste a whole diet plan and get it back as ready-made meals
 - Optional AI lookup for foods that aren't listed, and for reading a photo of a label
 

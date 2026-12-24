@@ -1,6 +1,7 @@
 # Name|other names, spellings|type|serving label|serving g|raw ingredients in grams per serving
 # types: main bread rice dal veg meat snack sweet drink side breakfast
 @North India
+Macaroni, masala|macaroni, macroni, maicroni, makroni, desi pasta, masala pasta, indian macaroni, veg macaroni|main|1 bowl|250|pasta 60,onion 30,tomato 45,capsicum 25,peas 15,oil 9,mas 2,salt 1.4
 Dalia, vegetable|namkeen dalia, daliya, broken wheat porridge|breakfast|1 bowl|250|bulgur 45,carrot 20,peas 20,onion 20,oil 5,salt 1.2
 Dalia with milk|meetha dalia, doodh dalia, sweet broken wheat porridge|breakfast|1 bowl|250|bulgur 35,milk 180,sugar 10
 Aloo matar|aloo mutter, potato peas|veg|1 katori|180|potato 80,peas 45,gr 50,oil 7,mas 2,salt 1.2
