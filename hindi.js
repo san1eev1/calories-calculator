@@ -363,6 +363,7 @@ Sanju’s workout routine in Ready-made plans|बने-बनाए प्ल�
 Chest and triceps day, from the person who made Thali.|छाती और ट्राइसेप्स का दिन, थाली बनाने वाले की ओर से।
 Add to my workouts|मेरे व्यायाम में जोड़ें
 Added to your workouts|आपके व्यायाम में जुड़ गया
+Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

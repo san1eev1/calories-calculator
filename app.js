@@ -1788,23 +1788,27 @@ const VERSION = document.querySelector('meta[name=version]').content;
 let newer = false, lookedAt = 0;
 /* Safe to swap versions: nothing open, being typed, recorded, timed or written. */
 const busy = ()=> !!(sheet || mic || draft || rest || coach && coach.stage === 'load' || document.activeElement && document.activeElement.matches('input:not([type=button]),textarea,select'));
-let touched = false; ['pointerdown','keydown'].forEach(e=> addEventListener(e,()=>{ touched = true; },{capture:true}));
-async function lookForUpdate(back){
-  if(newer && !(back === true && !busy()) || !newer && Date.now()-lookedAt < (back === true ? 6e4 : 9e5) || !navigator.onLine || !('serviceWorker' in navigator) || window.Capacitor) return; lookedAt = Date.now();
+let lastTouch = 0, swapping = false, waiting = ''; ['pointerdown','keydown','scroll'].forEach(e=> addEventListener(e,()=>{ lastTouch = Date.now(); },{capture:true,passive:true}));
+/* Looks on every opening, every return and every few minutes, then installs by itself. Only something half-entered makes it wait. */
+async function lookForUpdate(){
+  if(swapping || Date.now()-lookedAt < 4000 || !navigator.onLine || !('serviceWorker' in navigator) || window.Capacitor) return; lookedAt = Date.now();
   try{ const reg = await navigator.serviceWorker.getRegistration(); if(!reg) return; const res = await fetch('sw.js',{cache:'no-store'}), m = res.ok && /thali-([0-9a-f]{12})/.exec(await res.text()); if(!m || m[1] === VERSION.split(' ').pop()) return;
-    const first = !newer; newer = true; if((back === true || !touched) && !busy() && await swapIn(reg,m[1])) return; if(!first) return; renderTabs(); if(view === 'health' && !sheet) render(); updateBar(); }catch(e){ lookedAt = 0; }
+    waiting = m[1]; if(!busy() && await swapIn(reg,waiting) || newer) return; newer = true; renderTabs(); if(view === 'health' && !sheet) render(); updateBar(); }catch(e){ lookedAt = 0; }
 }
-/* Fetches the new version, then reloads into it. Tried once per version, so a bad connection can't cause a loop. */
+/* A version that had to wait goes in as soon as nothing is open and the screen has been still for a few seconds. */
+setInterval(async()=>{ if(!waiting || swapping || busy() || document.hidden || Date.now()-lastTouch < 6000) return; try{ const reg = await navigator.serviceWorker.getRegistration(); if(reg) await swapIn(reg,waiting); }catch(e){} },3000);
+/* Fetches the new version, then reloads into it on the same page. A few tries per version, so a bad connection can't cause a loop. */
 async function swapIn(reg,v){
-  try{ if(sessionStorage.getItem('thali_tried') === v) return false; sessionStorage.setItem('thali_tried',v); }catch(e){ return false; }
-  await reg.update(); const w = reg.installing || reg.waiting; if(w && w.state !== 'activated') await new Promise(r=>{ w.addEventListener('statechange',()=>{ if(['activated','redundant'].includes(w.state)) r(); }); setTimeout(r,25000); });
-  if(!(await caches.has('thali-'+v)) || busy()) return false; save(); location.reload(); return true;
+  if(swapping) return false; const key = 'thali_try_'+v; let n = 0; try{ n = +sessionStorage.getItem(key)||0; if(n >= 4) return false; sessionStorage.setItem(key,n+1); }catch(e){ return false; }
+  swapping = true; try{ await reg.update(); const w = reg.installing || reg.waiting; if(w && w.state !== 'activated') await new Promise(r=>{ w.addEventListener('statechange',()=>{ if(['activated','redundant'].includes(w.state)) r(); }); setTimeout(r,25000); });
+    if(!(await caches.has('thali-'+v)) || busy()) return false; save(); try{ sessionStorage.setItem('thali_back',JSON.stringify({view,date,tab:foodTab,y:scrollY})); }catch(e){} location.reload(); return true; }finally{ swapping = false; }
 }
 function updateBar(){
   if(sheet){ setTimeout(updateBar,2000); return; } const el = document.createElement('div'); el.className = 'upbar'; el.setAttribute('role','status'); el.innerHTML = `<span>A new version of Thali is ready</span><button data-act="update">Update</button>`; document.body.append(el); setTimeout(()=>{ if(!el.querySelector('[disabled]')) el.remove(); else setTimeout(()=> el.remove(),40000); },10000);
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
+  ['6.7',['Updates install by themselves every time, and bring you back to the same page']],
   ['6.6',['Sanju’s workout routine in Ready-made plans']],
   ['6.5',['Paste steps, weight, heart rate and active energy from Apple Health in one go']],
   ['6.4',['Beginner, moderate and advanced levels in most workout plans','All ready-made plans in one list you can scroll']],
@@ -2254,9 +2258,10 @@ setInterval(()=>{ // countdowns on Today, and a nudge the moment a meal is due
 setInterval(()=>{ if(!STATE.fast || document.visibilityState !== 'visible') return; const e = $('fast-now'); if(e){ e.textContent = hrs(Date.now()-STATE.fast.start); $('fast-left').textContent = fastLeft(); $('fast-bar').style.width = clamp((Date.now()-STATE.fast.start)/(STATE.fast.hours*36e5),0,1)*100+'%'; } else if(!sheet && view === 'today') render(); },30000);
 
 if(!Object.keys(STATE.diary).some(logged) && !STATE.profile.age) newsRead();   // nothing is new to someone new
+try{ const b = JSON.parse(sessionStorage.getItem('thali_back')); sessionStorage.removeItem('thali_back'); if(b && ['today','workout','trends','foods','health','me','nutrients'].includes(b.view)){ view = b.view; if(DATE_RE.test(b.date) && b.date <= today()) date = b.date; if(b.tab === 'recipes') foodTab = b.tab; setTimeout(()=> scrollTo(0,+b.y||0),60); } }catch(e){}
 applyTheme(); render(true); setTimeout(loadPacks,400);
 if(!STATE.seen.welcome && !Object.keys(STATE.diary).some(logged) && !STATE.profile.age && !installNote()) openSheet({type:'welcome'});
 if('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor || /^(localhost|127\.)/.test(location.hostname) && 'serviceWorker' in navigator && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(()=>{});
 keepFace(); setTimeout(keepCopy,3000); document.addEventListener('visibilitychange',()=>{ if(document.hidden) keepCopy(); }); setInterval(keepCopy,6e5);
-setTimeout(lookForUpdate,1200); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) lookForUpdate(true); }); addEventListener('online',()=> lookForUpdate()); setInterval(()=>{ if(!document.hidden) lookForUpdate(); },18e5);
+setTimeout(lookForUpdate,600); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) lookForUpdate(); }); ['online','pageshow','focus'].forEach(e=> addEventListener(e,()=> lookForUpdate())); setInterval(()=>{ if(!document.hidden) lookForUpdate(); },3e5);
 })();
