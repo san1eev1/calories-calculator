@@ -3,7 +3,7 @@
    Text is swapped as it appears on screen, so anything not listed here simply stays in English. */
 const HI_TEXT = `Today|आज
 Workouts now add to your daily calories.|अब व्यायाम की कैलोरी आपके रोज़ के लक्ष्य में जुड़ती है।
-In Me, set Activity to describe your day without workouts, so exercise isn't counted twice.|“मेरी जानकारी” में गतिविधि ऐसे चुनें जैसे व्यायाम के बिना दिन होता है, ताकि व्यायाम दो बार न गिना जाए।
+In Profile, set Activity to describe your day without workouts, so exercise isn't counted twice.|“प्रोफ़ाइल” में गतिविधि ऐसे चुनें जैसे व्यायाम के बिना दिन होता है, ताकि व्यायाम दो बार न गिना जाए।
 Apple Health|ऐपल हेल्थ
 Yesterday|कल
 Tomorrow|आने वाला कल
@@ -12,7 +12,19 @@ Workout|व्यायाम
 Trends|प्रगति
 Foods|खाना
 Health|सेहत
-Me|मेरी जानकारी
+Profile|प्रोफ़ाइल
+Add photo|फ़ोटो लगाएँ
+Change photo|फ़ोटो बदलें
+Remove|हटाएँ
+Photo added|फ़ोटो लग गई
+Photo removed|फ़ोटो हटा दी
+Automatic copies|अपने आप बनी कॉपी
+Copy restored|कॉपी वापस आ गई
+Save a backup file.|बैकअप फ़ाइल सेव करें।
+It’s the only copy that survives if the app is deleted.|ऐप हट जाए तो सिर्फ़ यही कॉपी बचती है।
+Every change is saved on this phone as you make it. Thali also keeps a daily copy for the last # days you used it.|हर बदलाव उसी समय इस फ़ोन पर सेव हो जाता है। थाली पिछले # इस्तेमाल वाले दिनों की रोज़ एक कॉपी भी रखती है।
+One for each day you used Thali. They stay on this phone and go if the app is deleted.|जिस दिन थाली इस्तेमाल की, उस दिन की एक कॉपी। ये इसी फ़ोन पर रहती हैं और ऐप हटाने पर मिट जाती हैं।
+# days of diary|# दिन की डायरी
 kcal left|कैलोरी बाकी
 kcal over|कैलोरी ज़्यादा
 of #|# में से

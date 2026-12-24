@@ -56,7 +56,8 @@ and keeps everything on your phone: no account, no ads, no server.
 - Energy used, split into resting, daily movement, digestion and exercise
 - Weight trend and the date you're likely to reach your goal
 - Water, steps, sleep, fasting, body measurements, notes and a calendar
-- Separate profiles that never share data, each with its own export and delete
+- A copy of the diary kept every day on the phone, to undo mistakes
+- Separate profiles, each with its own photo, that never share data, each with its own export and delete
 
 ## Install it on an iPhone
 

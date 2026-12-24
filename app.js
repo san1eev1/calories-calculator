@@ -126,7 +126,8 @@ const MEAL_NAMES = ['Breakfast','Lunch','Snacks','Dinner'];
 /* A new meal takes the first everyday name that isn't used yet. */
 const nextMeal = ()=> MEAL_NAMES.find(n=> !STATE.mealSlots.some(m=> m.name.trim().toLowerCase() === n.toLowerCase()))||'New meal';
 const defaultMealSlots = ()=> [['meal-1','Breakfast'],['meal-2','Lunch'],['meal-3','Snacks'],['meal-4','Dinner']].map(([id,name])=>({id,name,emoji:''}));
-const defaultProfile = ()=>({name:'',sex:null,age:null,heightCm:null,heightUnit:'cm',activityLevel:'moderate',goalType:'maintain',weeklyRateKg:0.5});
+const PHOTO_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{100,60000}$/;
+const defaultProfile = ()=>({name:'',photo:'',sex:null,age:null,heightCm:null,heightUnit:'cm',activityLevel:'moderate',goalType:'maintain',weeklyRateKg:0.5});
 const clamp = (v,a,b)=> Math.max(a, Math.min(b, v));
 const REST_FOR = {compound:150,isolation:90,core:60};   // seconds between sets
 const LIFE = {text:'',diet:'',train:'3',place:'gym',days:'2'}, DIETS = {v:'Vegetarian',e:'Vegetarian and eggs',n:'Everything',vegan:'Vegan'}, PLACES = {gym:'Gym',home:'Home, with weights',none:'No equipment'};
@@ -189,7 +190,7 @@ function sanitize(p){
   if(isObj(p.fast) && finite(p.fast.start)) s.fast = {start:p.fast.start,hours:finite(p.fast.hours) ? clamp(p.fast.hours,1,72) : 16};
   if(Array.isArray(p.fasts)) s.fasts = p.fasts.filter(f=> isObj(f) && finite(f.s) && finite(f.e) && f.e > f.s).slice(-200).map(f=>({s:f.s,e:f.e}));
   s.profile = mergeKnown(defaultProfile(), p.profile);
-  s.profile.name = String(s.profile.name||'').slice(0,60);
+  s.profile.name = String(s.profile.name||'').slice(0,60); if(!PHOTO_RE.test(s.profile.photo)) s.profile.photo = '';
   if(!own(ACTIVITY, s.profile.activityLevel)) s.profile.activityLevel = 'moderate';
   if(isObj(p.seen)) Object.keys(p.seen).forEach(k=>{ if(/^\w{1,20}$/.test(k) && k !== '__proto__') s.seen[k] = !!p.seen[k]; });
   if(Array.isArray(p.weightLog)) s.weightLog = p.weightLog.filter(w=> isObj(w) && DATE_RE.test(w.date) && finite(w.kg) && w.kg > 0).map(w=>({date:w.date,kg:w.kg}));
@@ -233,14 +234,14 @@ const PROFILES_KEY = 'thali_profiles';
 const slot = id=> id === 'main' ? STORAGE_KEY : `${STORAGE_KEY}__${id}`;
 function loadProfiles(){
   let p = null; try{ p = JSON.parse(localStorage.getItem(PROFILES_KEY)); }catch(e){}
-  const seen = new Set(), list = isObj(p) && Array.isArray(p.list) ? p.list.filter(x=> isObj(x) && /^[a-z0-9]{1,20}$/.test(x.id) && !seen.has(x.id) && seen.add(x.id)).map(x=>({id:x.id,name:String(x.name||'').slice(0,60)})) : [];
+  const seen = new Set(), list = isObj(p) && Array.isArray(p.list) ? p.list.filter(x=> isObj(x) && /^[a-z0-9]{1,20}$/.test(x.id) && !seen.has(x.id) && seen.add(x.id)).map(x=>({id:x.id,name:String(x.name||'').slice(0,60),pic:PHOTO_RE.test(x.pic) ? x.pic : ''})) : [];
   if(!list.length) list.push({id:'main',name:''});
   return {list,cur:list.some(x=> x.id === (p||{}).cur) ? p.cur : list[0].id};
 }
 const PROFILES = loadProfiles();
 const saveProfiles = ()=>{ try{ localStorage.setItem(PROFILES_KEY,JSON.stringify(PROFILES)); return true; }catch(e){ return false; } };
 const here = ()=> PROFILES.list.find(x=> x.id === PROFILES.cur);
-const profileName = (x,i)=> x.name || (i ? `Profile ${i+1}` : 'Me');
+const profileName = (x,i)=> x.name || `Profile ${i+1}`;
 const nameOf = x=> profileName(x,PROFILES.list.indexOf(x));
 function loadState(){
   let raw = null;
@@ -404,7 +405,7 @@ const longDay = k=> dateOf(k).toLocaleDateString(LOC(),{day:'numeric',month:'lon
 function forecastText(f){
   const g = `${r1(showW(f.goal))} ${wUnit()}`;
   if(f.done) return `You've reached your goal of ${g}.`;
-  if(f.stuck) return f.stuck === 'trend' ? `Your weigh-ins over the last month aren't moving towards ${g} yet.` : f.known ? `Your calorie target won't move you towards ${g}. Check it in Me.` : `Add your age, height and weight in Me to see when you'll reach ${g}.`;
+  if(f.stuck) return f.stuck === 'trend' ? `Your weigh-ins over the last month aren't moving towards ${g} yet.` : f.known ? `Your calorie target won't move you towards ${g}. Check it in Profile.` : `Add your age, height and weight in Profile to see when you'll reach ${g}.`;
   if(!f.date) return `At this pace ${g} is more than five years away.`;
   return f.how === 'trend' ? `At your pace over the last month (${r1(showW(f.week))} ${wUnit()} a week), you'll reach ${g} around ${longDay(f.date)}.` : `If you keep to your calorie target, you'll reach ${g} around ${longDay(f.date)}.`;
 }
@@ -556,7 +557,10 @@ function render(enter){
   renderTabs();
 }
 const go = v=>{ view = v; chartPick = null; render(true); };
-const faceBtn = ()=> `<button class="face on me" data-act="go" data-v="me" ${view === 'me' ? 'aria-current="page"' : ''} aria-label="${esc(nameOf(here()))}: profile and settings">${STATE.profile.name.trim() ? esc(STATE.profile.name.trim().charAt(0).toUpperCase()) : ICON.me}</button>`;
+/* A profile's photo, or its first letter. The list keeps its own small copy so every profile can be shown at once. */
+const faceOf = x=>{ const pic = x === here() ? STATE.profile.photo : x.pic; return pic ? `<img src="${pic}" alt="">` : esc(nameOf(x).trim().charAt(0).toUpperCase()); };
+function keepFace(){ if((here().pic||'') !== STATE.profile.photo){ here().pic = STATE.profile.photo; saveProfiles(); } }
+const faceBtn = ()=> `<button class="face on me" data-act="go" data-v="me" ${view === 'me' ? 'aria-current="page"' : ''} aria-label="${esc(nameOf(here()))}: profile and settings">${STATE.profile.photo || STATE.profile.name.trim() ? faceOf(here()) : ICON.me}</button>`;
 const barHtml = (title,sub,right='',left='')=> `<div class="bar">${left||faceBtn()}<h1>${title}${sub ? `<span class="sub">${sub}</span>` : ''}</h1>${right}</div>`;
 const calIcon = svg('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>');
 const dateBar = (title,sub)=> barHtml(title || dayName(date), sub || (title ? dayName(date) : longDate(date)),
@@ -648,7 +652,7 @@ function moreCard(){
 }
 function viewToday(){
   const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), f = forecast(), sp = spent(date);
-  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + (g.look === 'rings' ? ringsHtml(t,sp) : `<section class="card plate">${thali(t)}<button class="mbs" data-act="go" data-v="nutrients" aria-label="Eaten ${nf(t.kcal)} of ${nf(budget(date))} calories, ${macroSay(t)}. Show all nutrients."><span class="mb" style="--c:var(--leaf)"><b>Eaten</b><span class="num">${nf(t.kcal)} / ${nf(budget(date))}</span><span class="track"><i style="width:${budget(date) > 0 ? clamp(t.kcal/budget(date),0,1)*100 : 0}%"></i></span></span>${macroBars(t,true)}</button></section>`) + `
+  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + backupNote() + (g.look === 'rings' ? ringsHtml(t,sp) : `<section class="card plate">${thali(t)}<button class="mbs" data-act="go" data-v="nutrients" aria-label="Eaten ${nf(t.kcal)} of ${nf(budget(date))} calories, ${macroSay(t)}. Show all nutrients."><span class="mb" style="--c:var(--leaf)"><b>Eaten</b><span class="num">${nf(t.kcal)} / ${nf(budget(date))}</span><span class="track"><i style="width:${budget(date) > 0 ? clamp(t.kcal/budget(date),0,1)*100 : 0}%"></i></span></span>${macroBars(t,true)}</button></section>`) + `
   <div class="btns trio"><button class="btn main" data-act="add">${ICON.plus} Add food</button><button class="btn" data-act="speak">${ICON.mic} Speak</button><button class="btn" data-act="go" data-v="nutrients">Nutrients</button></div>
   <div class="facts">${f && f.date && date === today() ? `<button data-act="go" data-v="trends">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}${sp ? `<button data-act="energy">Body uses <b class="num">${nf(sp.total)} kcal</b></button>` : ''}</div>`
   + waterCard() + activityCard() + STATE.mealSlots.map(mealCard).join('')
@@ -657,7 +661,7 @@ function viewToday(){
 /* People who set targets before workouts counted would otherwise have exercise added twice. */
 function burnNote(){
   if(STATE.seen.burn || !STATE.goals.addBurn || !STATE.profile.age || STATE.profile.activityLevel === 'sedentary') return '';
-  return `<div class="note"><p><b>Workouts now add to your daily calories.</b> In Me, set Activity to describe your day without workouts, so exercise isn't counted twice.</p><button class="round" data-act="seen" data-k="burn" aria-label="Dismiss">${ICON.x}</button></div>`;
+  return `<div class="note"><p><b>Workouts now add to your daily calories.</b> In Profile, set Activity to describe your day without workouts, so exercise isn't counted twice.</p><button class="round" data-act="seen" data-k="burn" aria-label="Dismiss">${ICON.x}</button></div>`;
 }
 
 /* ---------- Workout ---------- */
@@ -763,7 +767,7 @@ function strengthCard(){
 function checkCard(){
   const c = checkin(), good = c.rows.filter(r=> r.ok).length, known = c.rows.filter(r=> r.ok !== null).length, locked = STATE.locks.includes('calorieGoal');
   return `<section class="card"><div class="head"><h2>Weekly check-in</h2><span class="mute">${known ? `${good} of ${known} on track` : 'Last 7 days'}</span></div>${c.rows.map(r=> `<div class="chk"><span class="tag ${r.ok === null ? 'none' : r.ok ? 'ok' : 'mid'}">${r.ok === null ? 'No data' : r.ok ? 'Good' : 'Work on'}</span><div><b>${r.l}</b><span class="num">${r.v}</span><p>${r.tip}${r.src && !r.ok ? ` <a href="${TRAIN_SOURCES[r.src][1]}" target="_blank" rel="noopener">Source</a>` : ''}</p></div></div>`).join('')}
-    ${c.step ? `<div class="aim"><p style="color:inherit"><b>${c.step > 0 ? 'Eat a little more' : 'Eat a little less'}.</b> You’re hitting your target but your weight isn’t moving as planned. Try ${nf(c.to)} kcal a day instead of ${nf(STATE.goals.calorieGoal)}.</p>${locked ? '<p class="mute small" style="margin-top:6px">Your calorie target is locked. Unlock it in Me to change it.</p>' : `<button class="btn main wide" style="margin-top:10px" data-act="calstep" data-v="${c.to}">Change to ${nf(c.to)} kcal</button>`}</div>` : ''}${c.care ? '<p class="mute small" style="margin-top:10px">Weight advice is off for you here. Your doctor is the right person for that.</p>' : ''}</section>`;
+    ${c.step ? `<div class="aim"><p style="color:inherit"><b>${c.step > 0 ? 'Eat a little more' : 'Eat a little less'}.</b> You’re hitting your target but your weight isn’t moving as planned. Try ${nf(c.to)} kcal a day instead of ${nf(STATE.goals.calorieGoal)}.</p>${locked ? '<p class="mute small" style="margin-top:6px">Your calorie target is locked. Unlock it in Profile to change it.</p>' : `<button class="btn main wide" style="margin-top:10px" data-act="calstep" data-v="${c.to}">Change to ${nf(c.to)} kcal</button>`}</div>` : ''}${c.care ? '<p class="mute small" style="margin-top:10px">Weight advice is off for you here. Your doctor is the right person for that.</p>' : ''}</section>`;
 }
 /* ---------- Programs ---------- */
 const exLine = e=> kv(esc(e.name),e.kind === 'cardio' ? `${e.min} min` : `${e.sets}${e.lo ? ` × ${e.lo}${e.hi > e.lo ? `–${e.hi}` : ''}` : ' sets'}${e.at ? `, ${r1(showW(e.at))} ${wUnit()}` : ''}`);
@@ -926,7 +930,7 @@ function viewTrends(){
   const diff = cur != null && start != null ? showW(cur)-showW(start) : 0;
   return barHtml('Trends') + glance() + checkCard().replace('<section class="card"','<section id="t-check" class="card"') + strengthCard()
   + `<section class="card" id="t-cal"><div class="head"><h2>Calories</h2><span class="mute">Last 7 days</span></div><div class="big num" style="margin-top:12px">${ds.length ? nf(avg) : '—'}<small>${ds.length ? `kcal average, ${ds.length} full day${ds.length > 1 ? 's' : ''}` : 'needs one full day'}</small></div>${calorieChart()}</section>
-  <section class="card" id="t-avg"><h2 style="font-size:calc(19px*var(--fs));margin-bottom:10px">Averages</h2>${seg('trenddays',[['7','7 days'],['30','30 days'],['90','90 days']],String(trendDays))}<div style="margin-top:6px">${av.n ? kv('Eaten',nf(av.t.kcal)+' kcal')+kv('Used by your body',av.out ? nf(av.out)+' kcal' : 'Add your details in Me')+kv('Exercise in that',nf(av.burn)+' kcal')+(av.out ? kv(av.t.kcal > av.out ? 'Surplus' : 'Deficit',nf(Math.abs(av.out-av.t.kcal))+' kcal') : '')+kv(av.t.kcal > av.budget ? 'Over target' : 'Under target',nf(Math.abs(av.budget-av.t.kcal))+' kcal')+MACROS.map(([k,l,gk])=> kv(l,`${nf(av.t[k])} of ${nf(STATE.goals[gk])} g`)).join('') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>${low.length ? `<h3 style="font-size:calc(16px*var(--fs));margin-top:12px">Running low</h3>${low.map(x=> barRow(x.label,x.v,x.goal,x.unit,false,x.k)).join('')}` : ''}</section>
+  <section class="card" id="t-avg"><h2 style="font-size:calc(19px*var(--fs));margin-bottom:10px">Averages</h2>${seg('trenddays',[['7','7 days'],['30','30 days'],['90','90 days']],String(trendDays))}<div style="margin-top:6px">${av.n ? kv('Eaten',nf(av.t.kcal)+' kcal')+kv('Used by your body',av.out ? nf(av.out)+' kcal' : 'Add your details in Profile')+kv('Exercise in that',nf(av.burn)+' kcal')+(av.out ? kv(av.t.kcal > av.out ? 'Surplus' : 'Deficit',nf(Math.abs(av.out-av.t.kcal))+' kcal') : '')+kv(av.t.kcal > av.budget ? 'Over target' : 'Under target',nf(Math.abs(av.budget-av.t.kcal))+' kcal')+MACROS.map(([k,l,gk])=> kv(l,`${nf(av.t[k])} of ${nf(STATE.goals[gk])} g`)).join('') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>${low.length ? `<h3 style="font-size:calc(16px*var(--fs));margin-top:12px">Running low</h3>${low.map(x=> barRow(x.label,x.v,x.goal,x.unit,false,x.k)).join('')}` : ''}</section>
   <section class="card" id="t-weight"><div class="head"><h2>Weight</h2><button class="link" data-act="weigh" style="min-height:0">Log weight</button></div>
     <div class="big num" style="margin-top:12px">${cur != null ? r1(showW(cur)) : '—'}<small>${wUnit()}${Math.abs(diff) >= .1 ? `, ${r1(Math.abs(diff))} ${diff < 0 ? 'down' : 'up'} since you started` : ''}</small></div>${weightChart()}
     ${goal && fc ? `<p style="margin-top:10px">${forecastText(fc)}</p>` : `<button class="link" data-act="go" data-v="me">Set a goal weight</button>`}
@@ -962,7 +966,7 @@ const appCards = ()=>{ const g = STATE.goals; return `<h2 class="title">Thali ap
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Updates</h2><p class="mute num" style="margin-top:8px">Thali ${VERSION.split(' ')[0]}, build ${VERSION.split(' ')[1]}</p><button class="btn main wide" style="margin-top:12px" data-act="update">Update app</button></section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Share Thali</h2><p class="mute" style="margin-top:8px">Anyone with the link can install it, free. They start with an empty diary, and nobody can see yours.</p><button class="btn wide" style="margin-top:12px" data-act="share">Share the app</button>${PHOTOS.length ? '<button class="link" style="margin-top:6px" data-act="credits">Photo credits</button>' : ''}</section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Your data</h2><p class="mute" style="margin-top:8px">Everything stays on this phone: no account, no server. Some things go online when you use them: product lookup sends the barcode or name to Open Food Facts, AI features send what you approve to your AI, and speaking is turned into words by your phone’s speech service. Deleting the app deletes your diary, so save a backup now and then.</p>${storageOk ? '' : '<p style="color:var(--chilli);margin-top:8px">This browser is blocking storage, so nothing will be kept.</p>'}
-  <div class="btns"><button class="btn main" data-act="export">Save backup</button><button class="btn" data-act="import">Restore</button></div><input type="file" id="file" accept=".json,application/json" hidden>
+  <p class="mute" style="margin-top:8px">Every change is saved on this phone as you make it. Thali also keeps a daily copy for the last 14 days you used it.</p><div class="btns"><button class="btn main" data-act="export">Save backup</button><button class="btn" data-act="import">Restore</button></div><button class="btn wide" style="margin-top:10px" data-act="copies">Automatic copies</button><input type="file" id="file" accept=".json,application/json" hidden>
   <button class="link" style="color:var(--chilli);margin-top:10px" data-act="reset">Delete this profile</button></section>
   <p class="mute small" style="margin:18px 2px">Raw ingredients use lab values from the Indian Food Composition Tables 2017 (National Institute of Nutrition, Hyderabad). Most dishes are calculated from typical recipes; the rest are estimates. Packaged foods come from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> contributors (ODbL). Every food shows which. Thali is not medical advice.</p>`; };
 function viewHealth(){
@@ -1005,9 +1009,9 @@ function suggestHtml(){
 const startText = ()=>{ const s = suggested(); return s ? `Start with ${nf(s.calorieGoal)} kcal` : 'Start'; };
 function viewMe(){
   const g = STATE.goals;
-  return barHtml('Me')
-  + `<section class="card meal"><div class="head"><h2 style="font-size:calc(19px*var(--fs))">Profiles</h2></div>${PROFILES.list.map(x=>{ const on = x.id === PROFILES.cur; return `<div class="row"><button data-act="${on ? 'pinfo' : 'pgo'}" data-id="${x.id}" ${on ? 'aria-current="true"' : ''}><span class="face ${on ? 'on' : ''}">${esc(nameOf(x).trim().charAt(0).toUpperCase())}</span><span class="t"><b>${esc(nameOf(x))}</b><i>${on ? 'In use now' : 'Tap to switch'}</i></span></button><button class="round" data-act="pinfo" data-id="${x.id}" aria-label="${esc(nameOf(x))}: export or delete">${ICON.more}</button></div>`; }).join('')}<div class="row"><button data-act="padd"><span class="face">${ICON.plus}</span><span class="t"><b>Add a profile</b></span></button></div></section>
-  <section class="card"><h2 style="font-size:calc(19px*var(--fs))">About you</h2>${field('Name','type="text" data-bind="profile.name" maxlength="60" autocomplete="given-name" placeholder="Optional"',STATE.profile.name)}${bodyFields()}
+  return barHtml('Profile')
+  + `<section class="card meal"><div class="head"><h2 style="font-size:calc(19px*var(--fs))">Profiles</h2></div>${PROFILES.list.map(x=>{ const on = x.id === PROFILES.cur; return `<div class="row"><button data-act="${on ? 'pinfo' : 'pgo'}" data-id="${x.id}" ${on ? 'aria-current="true"' : ''}><span class="face ${on ? 'on' : ''}">${faceOf(x)}</span><span class="t"><b>${esc(nameOf(x))}</b><i>${on ? 'In use now' : 'Tap to switch'}</i></span></button><button class="round" data-act="pinfo" data-id="${x.id}" aria-label="${esc(nameOf(x))}: export or delete">${ICON.more}</button></div>`; }).join('')}<div class="row"><button data-act="padd"><span class="face">${ICON.plus}</span><span class="t"><b>Add a profile</b></span></button></div></section>
+  <section class="card"><h2 style="font-size:calc(19px*var(--fs))">About you</h2><div class="facerow"><span class="face on big">${STATE.profile.photo || STATE.profile.name.trim() ? faceOf(here()) : ICON.me}</span><div class="btns" style="margin:0"><button class="btn" data-act="facepick">${STATE.profile.photo ? 'Change photo' : 'Add photo'}</button>${STATE.profile.photo ? '<button class="btn" data-act="facedrop">Remove</button>' : ''}</div><input type="file" id="facefile" accept="image/*" hidden></div>${field('Name','type="text" data-bind="profile.name" maxlength="60" autocomplete="given-name" placeholder="Optional"',STATE.profile.name)}${bodyFields()}
   <div id="suggest">${suggestHtml()}</div></section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Daily targets</h2><div class="two">${TARGETS.map(([k,l,a,b,st])=>{ const on = STATE.locks.includes(k); return `<div class="lockf">${field(l,numAttr('goals.'+k,a,b,st),g[k])}<button class="${on ? 'on' : ''}" data-act="lock" data-k="${k}" ${pressed(on)} aria-label="Lock ${l}">${on ? ICON.lock : ICON.unlock}</button></div>`; }).join('')}</div><p class="mute small" style="margin-top:8px">Tap a lock to fix a number. Only you can change a locked one. Entering calories, protein, carbs or fat moves the unlocked ones among those four.</p>
   ${field(`Goal weight (${wUnit()})`,numAttr('goalweight',20,700,.1),g.weightGoalKg != null ? r1(showW(g.weightGoalKg)) : null)}
@@ -1124,7 +1128,7 @@ const SHEETS = {
   health(){ const d = day(date), b = burn(date);
     return {title:'Apple Health', body:`<p>${date === today() ? 'Today’s' : dayName(date)+'’s'} active energy, from your iPhone or Watch.</p><form id="f-health"><label class="f"><span>Active energy (kcal)</span><input id="hval" name="v" type="number" inputmode="decimal" min="0" max="15000" step="any" value="${d.active||''}"></label><div class="btns"><button type="button" class="btn" data-act="hpaste">Paste from Health</button><button class="btn main">Save</button></div></form>
       ${d.active ? `<div class="card">${kv('Active energy',nf(d.active)+' kcal')}${STATE.goals.healthAll ? '' : kv('Already in your target',nf(b.assumed)+' kcal')}${kv(STATE.goals.addBurn ? 'Added from Health' : 'Counted from Health',nf(b.health)+' kcal')}${b.moves+b.gym ? kv('Workouts you logged',nf(b.moves+b.gym)+' kcal') : ''}<p class="mute small">Workouts are added on top only when you log them here. If you wear an Apple Watch while you train, Health already includes that workout, so logging it too counts its calories twice.</p></div>
-      <div class="f"><span class="f-l">How much of Health to add</span>${seg('healthall',[['1','All of it'],['','Only the extra']],STATE.goals.healthAll ? '1' : '')}</div><p class="mute small" style="margin-top:7px">${STATE.goals.healthAll ? 'Best when Activity in Me is set to “Mostly sitting”, or you set your own calorie target.' : `Leaves out about ${nf(neat())} kcal of daily movement that your Activity setting already puts in your target.`}</p>` : ''}
+      <div class="f"><span class="f-l">How much of Health to add</span>${seg('healthall',[['1','All of it'],['','Only the extra']],STATE.goals.healthAll ? '1' : '')}</div><p class="mute small" style="margin-top:7px">${STATE.goals.healthAll ? 'Best when Activity in Profile is set to “Mostly sitting”, or you set your own calorie target.' : `Leaves out about ${nf(neat())} kcal of daily movement that your Activity setting already puts in your target.`}</p>` : ''}
       <details ${d.active ? '' : 'open'}><summary>Set up the shortcut, once</summary><div><p>iPhones don’t let web apps read Health directly, so a small shortcut copies the number for you.</p><ol class="steps"><li>Open Apple’s <b>Shortcuts</b> app and tap <b>+</b>.</li><li>Add <b>Find Health Samples</b>. Set Type to <b>Active Energy</b> and Start Date to <b>is today</b>.</li><li>Add <b>Calculate Statistics</b> and choose <b>Sum</b>.</li><li>Add <b>Copy to Clipboard</b>.</li><li>Name it <b>Active Energy</b> and add it to your home screen.</li></ol><p>Then: run the shortcut, open this page, and tap <b>Paste from Health</b>. You can also read the number off the Fitness app and type it in.</p></div></details>`}; },
   cal(s){ const cutting = aim() === 'cut' && !minor(), mark_ = (k,l)=>{ if(!l || k >= today()) return ''; return (cutting ? Math.round(totals(k).kcal-budget(k)) <= 0 : onDiet(k)) ? 'good' : 'bad'; }; const [y,m] = s.ym.split('-').map(Number), first = new Date(y,m-1,1), lead = (first.getDay()+6)%7, n = new Date(y,m,0).getDate(), t = today();
     return {title:first.toLocaleDateString(LOC(),{month:'long',year:'numeric'}), body:`<div class="calnav"><button class="round" data-act="calmove" data-n="-1" aria-label="Previous month">${ICON.left}</button><button class="btn" data-act="setday" data-d="${t}">Today</button><button class="round" data-act="calmove" data-n="1" ${s.ym >= t.slice(0,7) ? 'disabled' : ''} aria-label="Next month">${ICON.right}</button></div>
@@ -1133,6 +1137,7 @@ const SHEETS = {
     return {title:esc(m.name), focus:s.fresh ? 'mname' : '', body:`<label class="f" style="margin-top:4px"><span>Meal name</span><input id="mname" type="text" data-slot="${esc(m.id)}" value="${esc(m.name)}" maxlength="30"></label><div class="quick" style="margin-top:10px">${MEAL_NAMES.map(n=> `<button class="chip" data-act="mealname" data-id="${esc(m.id)}" data-v="${n}" ${pressed(m.name === n)}>${n}</button>`).join('')}</div><div class="f"><label class="f-l" for="mtime">Meal time</label><div class="hrow"><input id="mtime" type="time" data-mtime="${esc(m.id)}" value="${m.time||''}">${m.time ? '<button class="btn" data-act="notime">Clear</button>' : ''}</div></div>
       ${m.time ? `<button class="btn wide" style="margin-top:10px" data-act="tocal">Add alerts to my Calendar</button><p class="mute small" style="margin-top:8px">Your phone’s Calendar can alert you when Thali is closed. This adds a daily event for each meal with a time (${STATE.mealSlots.filter(z=> z.time).length}). If you change a time later, delete the old event in Calendar and add it again.</p>` : '<p class="mute small" style="margin-top:8px">Set a time for a countdown on Today, a reminder when Thali is open, and a daily alert through your Calendar.</p>'}<div class="list" style="margin-top:16px">
       <button class="btn" data-act="savemeal" ${list.length ? '' : 'disabled'}>Save these foods as my meal</button><button class="btn" data-act="copymeal" ${y && y[m.id] && y[m.id].length ? '' : 'disabled'}>Copy from yesterday</button><button class="btn" data-act="slotup" data-i="${i}" ${i ? '' : 'disabled'}>Move up</button><button class="btn" style="color:var(--chilli)" data-act="slotdel" data-i="${i}" ${STATE.mealSlots.length > 1 ? '' : 'disabled'}>Delete this meal</button></div>`, foot:`<button class="btn main" data-act="closeall">Done</button>`}; },
+  copies(x){ return {title:'Automatic copies', body:x.list.length ? `<p class="mute">One for each day you used Thali. They stay on this phone and go if the app is deleted.</p><div class="list" style="margin-top:12px">${x.list.map((c,i)=> `<div class="row"><button data-act="copyback" data-i="${i}"><span class="t"><b>${longDate(c.date)}</b><i>${c.n} day${c.n === 1 ? '' : 's'} of diary</i></span><span class="mute">${ICON.right}</span></button></div>`).join('')}</div>` : '<p class="mute">None yet. The first is made once you’ve logged something.</p>'}; },
   credits(){ return {title:'Photo credits', body:`<p class="mute">Food photos are from Wikimedia Commons, cropped and made smaller. Each keeps its own licence.</p><div class="card" style="margin-top:12px">${PHOTOS.map(p=>{ const f = FOOD_BY_ID.get(p[0]); return `<p class="small" style="padding:5px 0"><a href="${esc(p[1])}" target="_blank" rel="noopener">${esc(f ? f.name : p[0])}</a>, ${esc(p[2])}, ${esc(p[3])}</p>`; }).join('')}</div>`}; },
   savemeal(s){ return {title:'Save as my meal', focus:'smname', body:`<p class="mute">Next time, add all ${s.items.length} foods in one tap from My meals.</p><form id="f-savemeal"><label class="f"><span>Name</span><input id="smname" name="name" type="text" maxlength="80" required placeholder="Gym day breakfast"></label><button class="btn main wide" style="margin-top:16px">Save</button></form>`}; },
   water(){ return {title:'Add water', focus:'wml', body:`<div class="quick">${[150,330,500,750,1000].map(v=> `<button class="chip num" data-act="water" data-n="${v}" data-close="1">${v}</button>`).join('')}</div><form id="f-water"><label class="f"><span>Another amount (ml)</span><input id="wml" name="ml" type="number" inputmode="numeric" min="1" max="5000" required></label><button class="btn main wide" style="margin-top:16px">Add</button></form>`}; },
@@ -1735,7 +1740,7 @@ async function update(btn){
 /* ---------- Switching profiles ---------- */
 function enter(id){   // everything on screen, and any Undo still showing, belongs to the profile being left
   if(sheet) closeSheet(true); stopScan(); $('toasts').replaceChildren();
-  draft = covering = coach = null; PROFILES.cur = id; saveProfiles(); STATE = loadState(); date = today(); browse = newFilter(); stack = []; chartPick = null; folded.clear(); nutDays = 1; trendDays = 7;
+  draft = covering = coach = null; PROFILES.cur = id; saveProfiles(); STATE = loadState(); keepFace(); date = today(); setTimeout(keepCopy,1500); browse = newFilter(); stack = []; chartPick = null; folded.clear(); nutDays = 1; trendDays = 7;
   applyTheme(); go('today'); if(!STATE.seen.welcome && !STATE.profile.age && !Object.keys(STATE.diary).some(logged)) openSheet({type:'welcome'});
 }
 function addProfile(name,state){
@@ -1744,11 +1749,35 @@ function addProfile(name,state){
   PROFILES.list.push({id,name}); enter(id);
 }
 function dropProfile(id){
-  try{ localStorage.removeItem(slot(id)); localStorage.removeItem(slot(id)+'_unreadable'); }catch(e){}
+  try{ localStorage.removeItem(slot(id)); localStorage.removeItem(slot(id)+'_unreadable'); localStorage.removeItem('thali_backup_'+id); }catch(e){} dropCopies(id);
   PROFILES.list = PROFILES.list.filter(x=> x.id !== id);
   if(!PROFILES.list.length){ setAiKey(''); PROFILES.list.push({id:'main',name:''}); STATE = defaultState(); STATE.seen.welcome = STATE.seen.burn = true; PROFILES.cur = 'main'; save(); enter('main'); }
   else if(id === PROFILES.cur) enter(PROFILES.list[0].id); else { saveProfiles(); closeSheet(true); render(); }
 }
+
+/* ---------- Profile photo ---------- */
+async function setFace(file){
+  try{ const url = URL.createObjectURL(file), img = new Image(); await new Promise((ok,no)=>{ img.onload = ok; img.onerror = no; img.src = url; }); const n = Math.min(img.naturalWidth,img.naturalHeight), c = document.createElement('canvas'); c.width = c.height = 192; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,192,192); x.drawImage(img,(img.naturalWidth-n)/2,(img.naturalHeight-n)/2,n,n,0,0,192,192); URL.revokeObjectURL(url);
+    const d = c.toDataURL('image/jpeg',.82); if(!n || !PHOTO_RE.test(d)) throw 0; STATE.profile.photo = d; keepFace(); save(); render(); toast('Photo added'); }catch(e){ toast('That picture can’t be opened. Try another.'); }
+}
+
+/* ---------- Automatic copies ----------
+   Every change is saved at once in localStorage. On top of that, one copy a day goes into a separate store on the phone, so a
+   mistake can be undone later. Copies belong to one profile, are never sent anywhere, and go when that profile is deleted. */
+const COPIES = 14;
+const copyDb = ()=> new Promise((ok,no)=>{ const r = indexedDB.open('thali_copies',1); r.onupgradeneeded = ()=> r.result.createObjectStore('c',{keyPath:'key'}); r.onsuccess = ()=> ok(r.result); r.onerror = ()=> no(r.error); });
+async function copyDo(mode,fn){ const db = await copyDb(); try{ return await new Promise((ok,no)=>{ const t = db.transaction('c',mode), out = fn(t.objectStore('c')); t.oncomplete = ()=> ok(out && out.result); t.onerror = t.onabort = ()=> no(t.error); }); }finally{ db.close(); } }
+const copyRange = id=> IDBKeyRange.bound(id+'|',id+'|~');
+async function listCopies(id = PROFILES.cur){ try{ return (await copyDo('readonly',s=> s.getAll(copyRange(id)))||[]).sort((a,b)=> a.date < b.date ? 1 : -1); }catch(e){ return []; } }
+async function dropCopies(id){ try{ await copyDo('readwrite',s=> s.delete(copyRange(id))); }catch(e){} }
+async function keepCopy(){
+  const id = PROFILES.cur, n = Object.keys(STATE.diary).filter(logged).length, text = JSON.stringify(STATE), k = today(); if(!n && !STATE.weightLog.length) return;
+  try{ const have = await listCopies(id); if(!PROFILES.list.some(x=> x.id === id)) return; const now = have.find(c=> c.date === k); if(now && now.n > n+2) return;   // don't let a wiped diary replace a full one
+    if(!now || now.text !== text) await copyDo('readwrite',s=> s.put({key:id+'|'+k,date:k,n,at:Date.now(),text})); const old = have.filter(c=> c.date !== k).slice(COPIES-1); if(old.length) await copyDo('readwrite',s=>{ old.forEach(c=> s.delete(c.key)); }); }catch(e){}
+}
+/* A file outside the app is the only thing that survives deleting it, and only a person can save one, so ask now and then. */
+const backedUp = days=>{ try{ localStorage.setItem('thali_backup_'+PROFILES.cur,addDays(today(),days)); }catch(e){} };
+function backupNote(){ let next = ''; try{ next = localStorage.getItem('thali_backup_'+PROFILES.cur)||''; }catch(e){} if(date !== today() || next > today() || Object.keys(STATE.diary).filter(logged).length < 7) return ''; return `<div class="note"><p><b>Save a backup file.</b> It’s the only copy that survives if the app is deleted.</p><button class="link" data-act="export" style="min-height:0">Save</button><button class="round" data-act="backlater" aria-label="Remind me later">${ICON.x}</button></div>`; }
 
 /* ---------- Backup ---------- */
 async function exportData(id = PROFILES.cur){
@@ -1756,9 +1785,9 @@ async function exportData(id = PROFILES.cur){
   const who = nameOf(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'profile', name = `thali-${who}-${today()}.json`;
   try{
     const file = new File([text],name,{type:'application/json'});
-    if(/iPhone|iPad|Android/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); return; }
+    if(/iPhone|iPad|Android/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); if(id === PROFILES.cur){ backedUp(14); render(); } return; }
     if(window.Capacitor || standalone()) throw new Error('no downloads here');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(()=> URL.revokeObjectURL(a.href),4000); toast('Backup saved');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(()=> URL.revokeObjectURL(a.href),4000); if(id === PROFILES.cur){ backedUp(14); if(!sheet) render(); } toast('Backup saved');
   }catch(e){ if(e && e.name === 'AbortError') return; openSheet({type:'backup',text}); }
 }
 function importFile(file){
@@ -1862,7 +1891,7 @@ const ACT = {
   planuse(){ const p = PLANS.find(x=> x.id === sheet.id), was = [STATE.routines,STATE.week,STATE.prog], ids = {}; STATE.prog = null; STATE.routines = STATE.routines.slice(); Object.keys(p.r).forEach(k=>{ const [name,text] = p.r[k], ex = parseRoutine(text), old = STATE.routines.find(x=> x.name === name && routineText(x.ex) === routineText(ex)); ids[k] = old ? old.id : 'routine-'+uid()+k.toLowerCase(); if(!old) STATE.routines.push({id:ids[k],name,ex}); });
     STATE.week = Object.fromEntries([0,1,2,3,4,5,6].map(d=> [d,p.days[d] ? ids[p.days[d]] : 'rest'])); save(); closeSheet(true); toast('Plan added to your week',()=>{ [STATE.routines,STATE.week,STATE.prog] = was; save(); render(); }); },
   restby(d){ if(!rest) return; const n = clamp(STATE.rest[rest.kind]+(+d.n),15,600), by = n-STATE.rest[rest.kind]; STATE.rest[rest.kind] = n; rest.end += by*1000; save(); if(restLeft() <= 0) ACT.restend(); else restDraw(); }, restend(){ rest = null; document.querySelectorAll('[data-rest]').forEach(e=> e.remove()); },
-  calstep(d){ const g = STATE.goals, was = {...g}, locks = STATE.locks; g.calorieGoal = +d.v; STATE.locks = [...new Set([...locks,'proteinGoal'])]; const ok = fitTargets('calorieGoal',was); STATE.locks = locks; if(!ok){ Object.assign(g,was); toast('Your locked targets leave no room. Unlock carbs or fat in Me.'); return; } save(); render(); toast(`Target is now ${nf(g.calorieGoal)} kcal`,()=>{ Object.assign(g,was); save(); render(); }); },
+  calstep(d){ const g = STATE.goals, was = {...g}, locks = STATE.locks; g.calorieGoal = +d.v; STATE.locks = [...new Set([...locks,'proteinGoal'])]; const ok = fitTargets('calorieGoal',was); STATE.locks = locks; if(!ok){ Object.assign(g,was); toast('Your locked targets leave no room. Unlock carbs or fat in Profile.'); return; } save(); render(); toast(`Target is now ${nf(g.calorieGoal)} kcal`,()=>{ Object.assign(g,was); save(); render(); }); },
   mic(d){ const on = mic && mic.id === d.for; micStop(); if(!on) micStart(d.for); }, voice(d){ micStop(); STATE.goals.voice = d.v; save(); drawSheet(); },
   lang(d){ if(STATE.goals.lang === d.v) return; STATE.goals.lang = d.v; if(d.v === 'hi') STATE.goals.voice = 'hi'; save(); location.reload(); },
   speak(){ openSheet({type:'speak',text:'',items:[],unknown:[],meal:slotNow()}); }, saydel(d){ sheet.items.splice(+d.i,1); drawSheet(); }, sayqty(d){ const i = sheet.items[+d.i], q = i.q+(+d.n); if(q <= 0) sheet.items.splice(+d.i,1); else i.q = Math.min(20,q); drawSheet(); },
@@ -1969,7 +1998,11 @@ const ACT = {
   start(){ applySuggested(); STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); }, skip(){ STATE.seen.welcome = STATE.seen.burn = true; save(); closeSheet(true); },
   pinfo(d){ openSheet({type:'profile',id:d.id}); }, padd(){ openSheet({type:'newprofile'}); }, pgo(d){ save(); enter(d.id); toast(`Switched to ${nameOf(here())}`); }, puse(){ const id = sheet.id; save(); enter(id); toast(`Switched to ${nameOf(here())}`); },
   pexport(){ exportData(sheet.id); }, pdel(){ const x = PROFILES.list.find(p=> p.id === sheet.id), n = nameOf(x); confirmDo(`Delete ${n}?`,'Its diary, workouts, weights, meals and settings will be deleted from this phone. This cannot be undone, so export it first if you might want it.','Delete',()=> dropProfile(x.id)); },
-  restorenew(){ const s = sheet.s; s.seen.welcome = true; addProfile(s.profile.name||'Restored',s); toast('Backup added as a new profile'); }, restorehere(){ const s = sheet.s; closeSheet(true); $('toasts').replaceChildren(); STATE = s; if(s.profile.name){ here().name = s.profile.name; saveProfiles(); } save(); applyTheme(); go('today'); toast('Backup restored'); },
+  restorenew(){ const s = sheet.s; s.seen.welcome = true; addProfile(s.profile.name||'Restored',s); toast('Backup added as a new profile'); }, restorehere(){ const s = sheet.s; closeSheet(true); $('toasts').replaceChildren(); STATE = s; if(s.profile.name){ here().name = s.profile.name; saveProfiles(); } keepFace(); save(); applyTheme(); go('today'); toast('Backup restored'); },
+  facepick(){ $('facefile').click(); }, facedrop(){ const was = STATE.profile.photo; STATE.profile.photo = ''; keepFace(); save(); render(); toast('Photo removed',()=>{ STATE.profile.photo = was; keepFace(); save(); render(); }); },
+  async copies(){ openSheet({type:'copies',list:await listCopies()}); },
+  copyback(d){ const c = sheet.list[+d.i]; confirmDo(`Go back to ${shortDate(c.date)}?`,'Everything in this profile becomes what it was then. You can undo this straight away.','Go back',()=>{ const was = STATE, id = PROFILES.cur, use = z=>{ if(PROFILES.cur !== id) return; STATE = z; keepFace(); save(); applyTheme(); go('today'); }; let z; try{ z = sanitize(JSON.parse(c.text)); }catch(e){ toast('That copy can’t be read'); return; } stack = []; closeSheet(true); use(z); toast('Copy restored',()=> use(was)); }); },
+  backlater(){ backedUp(7); render(); },
   export(){ exportData(); }, import(){ $('file').click(); },
   copy(){ const t = $('btext'); t.select(); const ok = ()=> toast('Copied'); if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok,()=>{ if(document.execCommand('copy')) ok(); }); else if(document.execCommand('copy')) ok(); },
   reset(){ sheet || openSheet({type:'profile',id:PROFILES.cur}); ACT.pdel(); },
@@ -2082,6 +2115,7 @@ document.addEventListener('change', e=>{ const el = e.target;
   else if('repdate' in el.dataset){ if(draft){ draft.date = el.value; drawSheet(); } }
   else if(el.id === 'repfile' && el.files.length){ addReport([...el.files]); el.value = ''; }
   else if(el.id === 'photo' && el.files[0]){ readPhoto(el.files[0]); el.value = ''; }
+  else if(el.id === 'facefile' && el.files[0]){ setFace(el.files[0]); el.value = ''; }
   else if(el.id === 'file' && el.files[0]){ importFile(el.files[0]); el.value = ''; }
 });
 document.addEventListener('submit', e=>{ e.preventDefault(); if(SUBMIT[e.target.id]) SUBMIT[e.target.id](new FormData(e.target)); });
@@ -2113,5 +2147,6 @@ setInterval(()=>{ if(!STATE.fast || document.visibilityState !== 'visible') retu
 applyTheme(); render(true); setTimeout(loadPacks,400);
 if(!STATE.seen.welcome && !Object.keys(STATE.diary).some(logged) && !STATE.profile.age && !installNote()) openSheet({type:'welcome'});
 if('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor || /^(localhost|127\.)/.test(location.hostname) && 'serviceWorker' in navigator && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(()=>{});
+keepFace(); setTimeout(keepCopy,3000); document.addEventListener('visibilitychange',()=>{ if(document.hidden) keepCopy(); }); setInterval(keepCopy,6e5);
 setTimeout(lookForUpdate,2500); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) lookForUpdate(); }); addEventListener('online',lookForUpdate); setInterval(()=>{ if(!document.hidden) lookForUpdate(); },18e5);
 })();

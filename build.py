@@ -29,7 +29,7 @@ def build(out_dir):
     # not run. 'strict-dynamic' lets app.js load zxing.js, pdf.js and ocr.js. The only outside
     # hosts allowed are the two AI services (with the person's own key) Open Food Facts (labels by barcode or name) and PubMed (studies).
     csp = "; ".join(["default-src 'none'", f"script-src {hashes} 'strict-dynamic'", "style-src 'unsafe-inline'", "font-src data:",
-                     "img-src 'self'", "media-src 'self' blob:", "connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov", "manifest-src 'self'", "worker-src 'self'",
+                     "img-src 'self' data: blob:", "media-src 'self' blob:", "connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov", "manifest-src 'self'", "worker-src 'self'",
                      "object-src 'none'", "base-uri 'none'", "form-action 'none'"])
     html = read("shell.html")
     # One id for this build, in the page and in the service worker, so the app can tell whether it is current.
