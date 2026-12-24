@@ -19,7 +19,12 @@ const WORKS = [
   [/sled pull|skierg|^row,|dead hang|scapular|superman|snow angel/i,{Back:1}],
   [/burpee/i,{Chest:.5,Quads:.5}],
   [/climber|bear crawl|march|step touch/i,{Abs:.5}],
-  [/external rotation|wall angel/i,{Shoulders:1}],
+  [/external rotation|wall angel|wall slide|table slide|pendulum/i,{Shoulders:1}],
+  [/blade squeeze|shrug|suitcase|neck press/i,{Back:.5}],
+  [/grip squeeze|forearm|towel scrunch/i,{}],
+  [/hip extension|pelvic tilt|side steps/i,{Glutes:1}],
+  [/quad set|knee extension|heel slide/i,{Quads:1}],
+  [/knee lift/i,{Abs:1}],
   [/hamstring slide/i,{Hamstrings:1,Glutes:.5}],
   [/face ?pull|rear delt|rear fly|reverse (fly|pec|cable)/i,{Shoulders:1,Back:.5}],
   [/leg curl|hamstring|nordic/i,{Hamstrings:1}],
@@ -45,7 +50,7 @@ const WORKS = [
   [/bench|chest|\bfl(y|ye|yes|ies)\b|push-?\s?up|\bpec\b|incline|decline|press/i,{Chest:1,Triceps:.5,Shoulders:.5}],
 ];
 const works = e=>{ if(e.kind === 'cardio') return {}; const w = WORKS.find(x=> x[0].test(e.name)); if(!w) return null; return /\bfl(y|ye|yes|ies)\b|\bpec\b|cross-?over/i.test(e.name) && w[1].Chest ? {Chest:1} : w[1]; };
-const timed = name=> /^balance|bird ?dog|dead ?bug|plank|hold|hollow|wall ?sit|superman|snow angel|climber|bear crawl|march|step touch|dead ?hang|\bcarry/i.test(name);
+const timed = name=> /^balance|bird ?dog|dead ?bug|plank|hold(?!ing)|hollow|wall ?sit|superman|snow angel|climber|bear crawl|march|step touch|dead ?hang|\bcarry/i.test(name);
 const barbell = name=> !/\bdb\b|dumb|machine|cable|smith|goblet|bulgarian|split|sissy|hack|kettle|\bkb\b/i.test(name) && /barbell|\bbench press|\bsquat|deadlift|overhead press|military/i.test(name);
 const legLift = name=> /squat|deadlift|leg press|hip thrust/i.test(name) && !/split|goblet|pistol/i.test(name);
 

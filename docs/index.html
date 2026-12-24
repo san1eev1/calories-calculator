@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-k9DQB85TZaNd1klQ7dy3IBtaW24H6vibiLqfm4pr2mY=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-qRSohMBqAepKptQSSNz+fwe9R6Hut8RrSxtGmcSZJrs=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="6.0.1 5fe5f33ec4bc">
+<meta name="version" content="6.1.0 df00f6a62938">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -382,6 +382,8 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .face{overflow:hidden}.face img{width:100%;height:100%;object-fit:cover;display:block}.face.big{width:72px;height:72px;font-size:30px}.facerow{display:flex;align-items:center;gap:14px;margin-top:12px}
 .sheet .seg{background:color-mix(in srgb,var(--line) 75%,var(--ground))}
 .donebar{position:sticky;bottom:calc(var(--tabs) + var(--bot) + 10px);z-index:4;margin-top:14px}.donebar .btn{box-shadow:0 0 0 6px var(--ground)}
+.quick.wrap{flex-wrap:wrap;overflow:visible}.feel{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}.feel .seg{margin-top:8px}.screen{border:2px solid var(--chilli)}.screen .incl{margin-top:8px}.news{padding:4px 16px}.news details{border:0;margin:0}.news summary{font-size:calc(19px*var(--fs));font-weight:650}.news .dots{padding-bottom:8px}
+.quick.wrap .chip{flex:0 1 auto;padding:0 14px}
 
 </style>
 </head>
@@ -2191,7 +2193,12 @@ const WORKS = [
   [/sled pull|skierg|^row,|dead hang|scapular|superman|snow angel/i,{Back:1}],
   [/burpee/i,{Chest:.5,Quads:.5}],
   [/climber|bear crawl|march|step touch/i,{Abs:.5}],
-  [/external rotation|wall angel/i,{Shoulders:1}],
+  [/external rotation|wall angel|wall slide|table slide|pendulum/i,{Shoulders:1}],
+  [/blade squeeze|shrug|suitcase|neck press/i,{Back:.5}],
+  [/grip squeeze|forearm|towel scrunch/i,{}],
+  [/hip extension|pelvic tilt|side steps/i,{Glutes:1}],
+  [/quad set|knee extension|heel slide/i,{Quads:1}],
+  [/knee lift/i,{Abs:1}],
   [/hamstring slide/i,{Hamstrings:1,Glutes:.5}],
   [/face ?pull|rear delt|rear fly|reverse (fly|pec|cable)/i,{Shoulders:1,Back:.5}],
   [/leg curl|hamstring|nordic/i,{Hamstrings:1}],
@@ -2217,7 +2224,7 @@ const WORKS = [
   [/bench|chest|\bfl(y|ye|yes|ies)\b|push-?\s?up|\bpec\b|incline|decline|press/i,{Chest:1,Triceps:.5,Shoulders:.5}],
 ];
 const works = e=>{ if(e.kind === 'cardio') return {}; const w = WORKS.find(x=> x[0].test(e.name)); if(!w) return null; return /\bfl(y|ye|yes|ies)\b|\bpec\b|cross-?over/i.test(e.name) && w[1].Chest ? {Chest:1} : w[1]; };
-const timed = name=> /^balance|bird ?dog|dead ?bug|plank|hold|hollow|wall ?sit|superman|snow angel|climber|bear crawl|march|step touch|dead ?hang|\bcarry/i.test(name);
+const timed = name=> /^balance|bird ?dog|dead ?bug|plank|hold(?!ing)|hollow|wall ?sit|superman|snow angel|climber|bear crawl|march|step touch|dead ?hang|\bcarry/i.test(name);
 const barbell = name=> !/\bdb\b|dumb|machine|cable|smith|goblet|bulgarian|split|sissy|hack|kettle|\bkb\b/i.test(name) && /barbell|\bbench press|\bsquat|deadlift|overhead press|military/i.test(name);
 const legLift = name=> /squat|deadlift|leg press|hip thrust/i.test(name) && !/split|goblet|pistol/i.test(name);
 
@@ -2314,7 +2321,25 @@ function powerWeek(w,o){
 const JOINT_TICKS = [['knee','Knee pain','Where it hurts'],['hip','Hip pain','Where it hurts'],['back','Back pain','Where it hurts'],['shoulder','Shoulder pain','Where it hurts'],['foot','Foot or ankle pain','Where it hurts'],
   ['heavy','Well above a healthy weight','Your health'],['sugar','Diabetes or high sugar','Your health','Carry something sweet, and check your feet for blisters after walking.','glucose'],['insulin','I take insulin, or tablets such as glimepiride or gliclazide','Your health','These can drop your sugar during exercise. Check it first: below 90 mg/dL, eat 15 to 30 g of carbs and wait. If it’s very high and you feel unwell, or have ketones, don’t exercise.','glucose'],['thyroid','Thyroid problem','Your health','If you’re often exhausted, stay with the first weeks for longer. If your heart races at rest, see your doctor before you start.'],
   ['bp','High blood pressure','Your health','Breathe out as you push, and never hold your breath. Don’t exercise if your resting reading is above 180/110; call your doctor.'],['heart','Heart problem','Your health','Ask your doctor which effort is safe for you before week 1.'],['bones','Thin bones (osteoporosis)','Your health','Don’t bend forward or twist your back under load. Bend at the hips.','bones'],['unsteady','Unsteady, or had a fall','Your health','Keep a counter or heavy chair within reach for every standing exercise.']];
-function jointWeek(w,o){
+/* What someone says they can do. Their days are built from these, so nobody is told to do something they can't. */
+const CAN = [['walk','Walk at home'],['out','Walk outside'],['bike','Stationary cycling'],['pool','Swim or walk in water'],['stair','Climb stairs']];
+const FLOOR_FREE = {'Glute bridge':'Standing hip extension, holding a chair','Straight leg raise':'Seated knee extension','Dead bug':'Seated knee lift','Bird dog':'Seated knee lift'}, BAND_FREE = {'Band row':'Shoulder blade squeeze','Band pull-apart':'Wall angel'};
+/* How last week felt moves the next ones: sore goes back, easy skips ahead by one. */
+const FEEL = {sore:-2,ok:0,easy:1,low:0,mid:-1,high:-3};
+const feltWeek = (k,w,fb)=>{ let e = 0; for(let i = 0; i < w; i++) e = Math.max(0,Math.min(PROGS[k].weeks-1,e+1+(FEEL[(fb||{})[i]]||0))); return e; };
+function jointWeek(w,o){ return personal(jointBase(w,o),w,o); }
+function personal(d,w,o){
+  const h = k=> (o.t||[]).includes(k), low = h('knee') || h('hip') || h('foot') || h('heavy'), can = (o.can||[]).filter(c=> !(c === 'stair' && (low || h('heart') || h('unsteady')))), gym = o.place === 'gym';
+  const total = o.mins ? Math.round(Math.min(45,Math.max(5,o.mins*.7)*Math.pow(1.1,w))) : null, name = {walk:'Walk at home',out:'Flat walk outside',bike:'Stationary cycling, easy',pool:'Swim or walk in water',stair:'Climb stairs slowly'};
+  let turn = 0; Object.keys(d).forEach(i=>{ const x = d[i], move = /^Move/.test(x.name);
+    if((can.length || total) && move){ const old = x.ex.find(e=> e.kind === 'cardio' && !/^Warm/.test(e.name)), mins = total||old.min, two = can.length > 1 && mins >= 10, pick = can.length ? two ? [can[turn%can.length],can[(turn+1)%can.length]] : [can[turn%can.length]] : null, at = x.ex.indexOf(old); turn++;
+      const parts = pick ? pick.map(c=> cardio(low && !two && mins > 12 && /walk|out/.test(c) ? name[c]+', in two halves' : name[c],mins/pick.length)) : [{...old,min:mins}]; x.ex.splice(at,1,...parts); if(two) x.note = 'Do them one after the other, or one in the morning and one in the evening. You should be able to talk.'; }
+    if(!gym && can.includes('bike')) x.ex = x.ex.map(e=> /^Warm-up/.test(e.name) ? {...e,name:'Warm-up: easy cycling'} : e);
+    if(o.floor === 'n') x.ex = x.ex.map(e=> FLOOR_FREE[e.name] ? {...e,name:FLOOR_FREE[e.name],kind:'isolation',lo:8,hi:12} : e); if(o.band === 'n' && !gym) x.ex = x.ex.map(e=> BAND_FREE[e.name] ? {...e,name:BAND_FREE[e.name]} : e);
+    x.ex = x.ex.filter((e,j)=> x.ex.findIndex(z=> z.name === e.name) === j); });
+  return d;
+}
+function jointBase(w,o){
   const h = k=> (o.t||[]).includes(k), gym = o.place === 'gym', lv = +o.level||0, low = h('knee') || h('hip') || h('foot') || h('heavy'), sets = w < 2 ? lv ? 2 : 1 : w < 6 || !lv ? 2 : 3, sore = low || h('back') || h('shoulder'), lo = sore ? 10 : 8, hi = sore ? 15 : 12, mins = Math.round(Math.min(lv === 2 ? 45 : 35,[8,15,22][lv]+w*2.5)), L = (n,kind = 'isolation',s = sets)=> lift(n,kind,s,lo,hi), hold = n=>({name:n,kind:'core',sets:Math.max(2,sets),min:null});
   const move = i=> cardio(gym ? low ? i%2 && !h('foot') && !h('heavy') && !h('unsteady') ? 'Treadmill, flat walk' : 'Exercise bike' : i%2 ? 'Treadmill, slight incline walk' : 'Elliptical or bike' : h('unsteady') && lv === 0 ? 'Seated marching' : low && mins > 12 ? 'Flat walk, split in two if sore' : 'Flat walk',mins);
   const legs = gym ? h('knee') || h('hip') ? 'Leg press, short range' : 'Leg press' : low ? 'Sit to stand, high chair' : 'Sit to stand', core = hold(h('knee') || h('unsteady') ? 'Dead bug' : 'Bird dog'), bal = hold(h('unsteady') ? 'Balance: feet together, holding a counter' : h('foot') && w < 4 ? 'Balance: feet together, holding a counter' : w < 4 || h('foot') && w < 8 ? 'Balance: one leg, holding a chair' : 'Balance: heel-to-toe walk');
@@ -2322,7 +2347,7 @@ function jointWeek(w,o){
   const A = [cardio(gym ? 'Warm-up: easy marching or bike' : 'Warm-up: easy marching',5),...ankle,L(legs,'compound'),L(gym ? 'Seated cable row' : 'Band row','compound'),L(h('knee') ? 'Straight leg raise' : gym ? 'Seated leg curl' : 'Glute bridge'),L(h('shoulder') ? gym ? 'Chest press machine, light' : 'Wall push-up, small range' : gym ? 'Chest press machine' : 'Wall push-up','compound'),L(h('foot') ? 'Seated calf raise' : 'Calf raise, holding a chair'),bal];
   const B = [cardio(gym ? 'Warm-up: easy marching or bike' : 'Warm-up: easy marching',5),...ankle,L(h('back') || h('bones') || low || !gym ? 'Glute bridge' : 'Hip hinge with light dumbbells','compound'),L(gym ? h('shoulder') ? 'Seated cable row, light' : 'Lat pulldown' : 'Band pull-apart','compound'),L('Side leg raise, holding a chair'),L(gym && h('knee') ? 'Seated leg curl' : low || h('unsteady') || !gym ? legs : 'Step-up, low step',legs === 'Sit to stand' ? 'compound' : 'isolation'),core,bal];
   const note = h('knee') || h('hip') || h('back') || h('shoulder') || h('foot') ? 'Some discomfort is fine, up to about 5 out of 10, if it settles within 24 hours. More than that: fewer reps or a smaller movement next time.' : 'Finish feeling you could do a little more.', S = (x,name)=>({name,ex:x,note}), C = i=>({name:i%2 ? 'Move and balance' : 'Move',ex:i%2 ? [...ankle,move(i),bal] : [...ankle,move(i)],note:'You should be able to talk while you move. Pool walking or swimming is a great swap for any of these days.'});
-  const n = o.days||4; return n === 3 ? {1:S(A,'Strength A'),3:C(1),5:S(B,'Strength B')} : n === 5 ? {1:S(A,'Strength A'),2:C(0),3:C(1),5:S(B,'Strength B'),6:C(0)} : {1:S(A,'Strength A'),2:C(0),4:S(B,'Strength B'),6:C(1)};
+  const n = o.days||4; return n === 6 ? {1:S(A,'Strength A'),2:C(0),3:C(1),4:S(B,'Strength B'),5:C(0),6:C(1)} : n === 3 ? {1:S(A,'Strength A'),3:C(1),5:S(B,'Strength B')} : n === 5 ? {1:S(A,'Strength A'),2:C(0),3:C(1),5:S(B,'Strength B'),6:C(0)} : {1:S(A,'Strength A'),2:C(0),4:S(B,'Strength B'),6:C(1)};
 }
 /* Everyday advice to go with the plan. Fixed text: it never names a dose or tells anyone to stop a medicine. */
 function careTips(t,lose){
@@ -2427,6 +2452,37 @@ function fastWeek(w,o,km){
 /* Choices for these programs, checked against what is offered. */
 const progChoices = (k,o)=> Object.fromEntries((PROGS[k].opts||[]).map(([id,,v,d])=> [id,v.some(x=> x[0] === String((o||{})[id])) ? String(o[id]) : d]));
 const PROG_CATS = [['power','Strength and muscle'],['body','Bodyweight skills'],['run','Running'],['sport','Hyrox and sport'],['home','At home'],['joint','50+ and joint pain']];
+
+/* ---------- Rehab ----------
+   For everyday aches, not for a fresh injury. Each area starts with signs that need a doctor, then three stages of about
+   three weeks. Pain decides the pace: up to 3 out of 10 moves on, 4 to 5 repeats, 6 or more goes back a stage. */
+Object.assign(PROG_SOURCES,{
+  painmodel:['Silbernagel 2007, using pain as a guide in rehab','https://pmc.ncbi.nlm.nih.gov/articles/PMC10880378'],
+  ces:['NHS Scotland, back pain warning signs','https://rightdecisions.scot.nhs.uk/media/k0ujnxtt/ces-patient-info-leaflet.pdf'],
+  shoulder:['NHS, shoulder pain','https://www.nhs.uk/conditions/shoulder-pain/'],
+  sprain:['Balance training after an ankle sprain, 2008 review','https://pubmed.ncbi.nlm.nih.gov/18523567/'],
+  ottawa:['American Family Physician, ankle sprains','https://www.aafp.org/pubs/afp/issues/2006/1115/p1714.html'],
+  elbow:['NHS Scotland, tennis elbow exercises','https://rightdecisions.scot.nhs.uk/media/je5g5qzk/tennis-elbow-exercise-booklet.pdf'],
+});
+const REHAB = {
+  knee:{n:'Knee',s:['pain','painmodel'],stop:['You can’t put weight on it, or it locks or gives way','It’s hot, red or very swollen, or you have a fever','Your calf is swollen, warm and painful'],
+    p:['Quad set, leg straight 3x8-12; Straight leg raise 3x8-12; Seated knee extension 3x10-15; Heel slide 2x10-15; Glute bridge 2x8-12','Chair squat 3x8-12; Glute bridge 3x10-15; Side leg raise 3x10-15; Calf raise, holding a chair 3x10-15; Balance: one leg, holding a chair 2s','Step-up, low step 3x8-12; Bodyweight squat 3x8-12; Single-leg glute bridge 3x8-12; Wall sit 3s; Balance: one leg 3s'],move:['Stationary cycling, easy','Flat walk','Flat walk'],tip:'Work in the range that doesn’t pinch. Deeper comes later.'},
+  back:{n:'Lower back',s:['ces','painmodel'],stop:['Numbness between your legs or around your bottom, or new trouble passing urine or stool. This is an emergency: go to hospital now','Weakness in a leg, or pain running down both legs','It started with a fall or accident, or you have a fever, unexplained weight loss or a history of cancer'],
+    p:['Pelvic tilt 2x10-15; Glute bridge 2x8-12; Dead bug 2s; Stretch: knees to chest, one at a time 2m; Stretch: cat and cow 2m','Bird dog 3s; Glute bridge 3x10-15; Dead bug 3s; Side plank on knees 2s; Stretch: hip flexor 2m','Hip hinge with light dumbbells 3x8-12; Chair squat 3x8-12; Side plank 3s; Suitcase carry 3s; Bird dog 2s'],move:['Flat walk','Flat walk','Brisk walk'],tip:'Keep moving through the day. Long rest makes most back pain last longer.'},
+  shoulder:{n:'Shoulder',s:['shoulder','painmodel'],stop:['Pain in the chest, jaw or left arm, or breathlessness. This is an emergency: get help now','It started with a fall, looks out of shape, or you can’t lift the arm','It’s hot, red or swollen, or you have a fever'],
+    p:['Stretch: pendulum swings 2m; Table slide 2x8-12; Shoulder blade squeeze 3x10-15; External rotation hold against a wall 3s','Band external rotation 3x10-15; Wall slide 3x8-12; Band row 3x10-15; Shoulder blade squeeze 2x10-15','Wall push-up 3x8-15; Front raise, light, thumbs up 3x8-12; Band pull-apart 3x12-15; Band external rotation 3x12-15; Band shoulder press 2x8-12'],move:['Flat walk','Flat walk','Brisk walk'],tip:'Stay below the height that hurts, and raise it a little each week.'},
+  neck:{n:'Neck',s:['neck','painmodel'],stop:['It started with a fall or accident','Numbness, weakness or clumsiness in your arms or hands, or trouble walking','A sudden severe headache, dizziness, double vision, or a stiff neck with fever. Get help now'],
+    p:['Chin tuck 2x8-10; Shoulder blade squeeze 2x10-15; Stretch: turn your head side to side 1m; Stretch: neck, ear to shoulder 1m; Stretch: chest in a doorway 1m','Neck press into your hand, hold 3s; Chin tuck 2x10; Band row 3x10-15; Wall angel 2x8-12; Stretch: neck, ear to shoulder 1m','Band pull-apart 3x12-15; DB shrug 3x10-15; Band row 3x10-15; Neck press into your hand, hold 3s; Dead bug 2s'],move:['Flat walk','Flat walk','Brisk walk'],tip:'Change position every 30 to 45 minutes. No posture is good for hours.'},
+  ankle:{n:'Ankle, after a sprain',s:['sprain','ottawa'],stop:['You can’t take four steps on it, or pressing the ankle bones hurts a lot','It looks out of shape, or your foot is cold, blue or numb','Your calf is swollen, warm and painful'],
+    p:['Ankle up and down, seated 3x10-15; Ankle circles, seated 2x10; Towel scrunch with your toes 2x10-15; Stretch: calf with a towel 2m; Seated calf raise 2x10-15','Calf raise, holding a chair 3x8-12; Band ankle push, outward 3x10-15; Balance: one leg, holding a chair 3s; Chair squat 2x8-12','Single-leg calf raise 3x6-12; Balance: one leg 3s; Step-up, low step 3x8-12; Side steps with a band 3x10-12; Balance: one leg, turning your head 2s'],move:['Stationary cycling, easy','Flat walk','Brisk walk'],tip:'Keep up the balance work for at least six weeks. That’s what lowers the chance of another sprain.'},
+  elbow:{n:'Tennis elbow',s:['elbow','painmodel'],stop:['It started with a fall, or you can’t bend or straighten the elbow','It’s hot, red or very swollen, or you have a fever','Numbness or weakness in your hand'],
+    p:['Wrist extension hold, palm down 3s; Grip squeeze with a soft ball 3x10-15; Shoulder blade squeeze 2x10-15; Stretch: wrist, palm down 2m','Wrist extension, lowering slowly 3x10-15; Forearm turn with a light hammer 2x10; Band row 3x10-15; Stretch: wrist, palm down 2m','Wrist extension, lowering slowly 4x8-12; DB row 3x8-12; Farmers carry 3s; Push-up, hands raised 2x8-12; Stretch: wrist, palm down 1m'],move:['Flat walk','Flat walk','Brisk walk'],tip:'Lower the weight over 3 to 4 seconds. Lift with your palm up, or use the other hand to help.'},
+};
+PROGS.rehab = {n:'Rehab for an ache, 9 weeks',weeks:9,g:'rehab',w:'Knee, lower back, shoulder, neck, ankle or tennis elbow. Your pain each week decides how fast you move on.',s:['painmodel'],screen:o=> REHAB[o.area].stop,
+  opts:[['area','Where is it?',Object.keys(REHAB).map(k=> [k,REHAB[k].n]),'knee'],['days','Days a week',[['3','3'],['4','4'],['5','5']],'3']],src:o=> REHAB[o.area].s,
+  info:()=> 'For everyday aches, not a fresh injury, a fracture or after surgery. If it isn’t better in 6 weeks, see a doctor or physiotherapist.',
+  build:(w,o)=>{ const R = REHAB[o.area], st = Math.floor(w/3), more = w%3, up = e=> e.lo && more ? {...e,sets:Math.min(4,e.sets+(more === 2 ? 1 : 0)),hi:e.hi+(more === 1 ? 2 : 0)} : e, S = {name:`${R.n}: ${['calm it down','build strength','back to normal'][st]}`,ex:X(R.p[st]).map(up),note:R.tip+' Up to 3 out of 10 pain is fine if it settles by the next morning.'}, M = {name:'Easy movement',ex:[cardio(R.move[st],10+w*2)],note:'Comfortable pace. Stop or shorten it if your pain goes above 5.'}; return o.days === '3' ? {1:S,3:S,5:S} : o.days === '4' ? {1:S,3:S,5:S,6:M} : {1:S,2:M,3:S,5:S,6:M}; }};
+PROG_CATS.splice(5,0,['rehab','Aches and rehab']);
 
 /* ---------- Reading a lab report ----------
    The AI only copies text off the page. Everything it returns is untrusted: this code decides which test a line is, whether
@@ -2802,6 +2858,9 @@ function spokenQty(it,label,grams){
 /* Aches and conditions from a sentence, as the ticks used by the joint program and the food rules. Something said with "no" is left out. */
 const TROUBLE = [['knee',/ghutn|ghutan|\bknee/],['foot',/takhn|takhan|takhne|\bankle|\bedi|\bpair\b|\bpairon|\bpaon|\bpanv|\bfoot|\bfeet|\bheel/],['hip',/\bkul+h|\bhip/],['back',/\bkamar|\bpith\b|\bback/],['shoulder',/\bkandh|\bshoulder/],['thyroid',/th[aiy]*r[aoiy]*d/],['insulin',/insulin/],['sugar',/\bsugar|\bshugar|\bshugr|madhumeh|diab|da[iy]+[ae]?b/],['bp',/\bb ?p\b|\bbipi\b|\bbi pi\b|blood pres|blad pres|raktchap|raktachap/],['heart',/\bheart|\bhart\b|\bdil\b|hriday/],['heavy',/motap|\bmot[ai]\b|overweight|v[aj]+an (jyada|zyada|bad|bah)|\bobes/],['bones',/osteopor|haddi.{0,14}kam/],['unsteady',/chakkar|gir (jati|jata|gai|gaya|pad)|\bbalance|unstead/]];
 function hearTrouble(text){ const out = new Set(); toLatin(text).replace(/aa+/g,'a').split(/,|\.|\baur\b|\blekin\b|\bpar\b|\band\b|\bbut\b/).forEach(c=>{ if(/\bnahi|\bnahin|\bno\b|\bnot\b|\bnhi\b/.test(c)) return; TROUBLE.forEach(([k,re])=>{ if(re.test(c)) out.add(k); }); }); return [...out]; }
+/* What someone says they can do: kinds of movement, minutes, and getting down to the floor. */
+function hearCan(text){ const t = toLatin(text).replace(/aa+/g,'a'), can = [], out = {}; if(/\bbahar|\bpark\b|outside|\bsair/.test(t)) can.push('out'); if(/\b(chal|chl|walk|tahal|tehal|ghum)/.test(t) && (!can.length || /\bghar|\bhome|house/.test(t))) can.unshift('walk'); if(/sa[iy]?i?k[ai]?l|cycl|\bbike/.test(t)) can.push('bike'); if(/\btair|\btera|swim|\bpool/.test(t)) can.push('pool'); if(/sidh|\bsidi|stair/.test(t) && !/(sidh|sidi|stair)\S*.{0,25}(nahi|\bnot\b|can ?t|mushkil)/.test(t)) can.push('stair'); out.can = can;
+  const m = /(\S+)\s+min/.exec(t), tens = {pandrah:15,pandra:15,bis:20,bees:20,pachis:25,tis:30,tees:30,chalis:40,fifteen:15,twenty:20,thirty:30}, n = m && (/^\d+$/.test(m[1]) ? +m[1] : own_(tens,m[1]) ? tens[m[1]] : own_(NUMS,squash(m[1])) ? NUMS[squash(m[1])] : null); const v = /adha ghant|half (an )?hour/.test(t) ? 30 : n; if(v) out.mins = [5,10,15,20,30].reduce((a,b)=> Math.abs(b-v) < Math.abs(a-v) ? b : a); if(/(jamin|zamin|niche|neeche|farsh|floor).{0,30}(nahi|\bnot\b|can ?t|mushkil|dikkat)/.test(t)) out.floor = 'n'; return out; }
 /* A plain day of eating from foods someone likes. role(food) says what each is; gaps are filled from the everyday list. */
 const LAYOUT = {morning:['breakfast','fruit|dairy'],noon:['bread|rice','dal|protein','veg','salad','dairy'],snack:['fruit','nuts|snack|drink'],night:['bread','veg','dal|protein','salad']};
 const slotKind = (i,n)=> n < 2 ? 'noon' : i === 0 ? 'morning' : i === n-1 ? 'night' : i === 1 ? 'noon' : 'snack';
@@ -2988,6 +3047,143 @@ Now|अभी
 Suggested|सुझाव
 Keep mine|मेरे ही रखें
 Use new targets|नए लक्ष्य रखें
+#. What can you do?|#. आप क्या कर सकते हैं?
+Such as “I can walk at home and cycle for # minutes. I can’t sit on the floor.”|जैसे “घर पर चल सकती हूँ, # मिनट साइकिल चला सकती हूँ, ज़मीन पर नहीं बैठ सकती।”
+What can you do?|आप क्या कर सकते हैं?
+Walk at home|घर पर चलना
+Walk outside|बाहर चलना
+Stationary cycling|घर वाली साइकिल
+Swim or walk in water|तैरना या पानी में चलना
+Climb stairs|सीढ़ियाँ चढ़ना
+Minutes you can move before it hurts or tires you|दर्द या थकान से पहले कितने मिनट चल पाते हैं
+Can you get down to the floor and back up?|क्या ज़मीन पर बैठकर उठ पाते हैं?
+Yes|हाँ
+No|नहीं
+No, or it’s hard|नहीं, या मुश्किल है
+Do you have a resistance band?|क्या रेज़िस्टेंस बैंड है?
+How strong do you feel now?|अभी कितनी ताकत लगती है?
+Just starting|अभी शुरुआत
+Fairly|ठीक-ठाक
+Strong|अच्छी
+Walk at home, in two halves|घर पर चलना, दो बार में
+Flat walk outside|बाहर समतल जगह पर चलना
+Flat walk outside, in two halves|बाहर समतल जगह पर चलना, दो बार में
+Stationary cycling, easy|घर वाली साइकिल, आराम से
+Climb stairs slowly|धीरे-धीरे सीढ़ियाँ चढ़ना
+Warm-up: easy cycling|वार्म-अप: आराम से साइकिल
+Standing hip extension, holding a chair|कुर्सी पकड़कर पैर पीछे उठाना
+Seated knee extension|कुर्सी पर बैठकर पैर सीधा करना
+Seated knee lift|कुर्सी पर बैठकर घुटना उठाना
+Shoulder blade squeeze|कंधे पीछे खींचकर दबाना
+Wall angel|दीवार से पीठ लगाकर हाथ ऊपर-नीचे करना
+Do them one after the other, or one in the morning and one in the evening. You should be able to talk.|दोनों एक के बाद एक करें, या एक सुबह और एक शाम को। करते समय बात कर पाना चाहिए।
+How did this week feel?|यह हफ़्ता कैसा रहा?
+How did last week feel?|पिछला हफ़्ता कैसा रहा?
+Too sore|ज़्यादा दर्द
+About right|ठीक था
+Too easy|बहुत आसान
+Next week steps back, so your joints can settle.|अगला हफ़्ता हल्का रहेगा, ताकि जोड़ों को आराम मिले।
+Good. Next week adds a little.|अच्छा। अगले हफ़्ते थोड़ा बढ़ेगा।
+Next week skips ahead one step.|अगला हफ़्ता एक कदम आगे बढ़ेगा।
+Worst pain during exercise this week, out of #?|इस हफ़्ते व्यायाम में सबसे ज़्यादा दर्द, # में से?
+# or more|# या ज़्यादा
+Good. You move on as planned.|अच्छा। आप आगे बढ़ रहे हैं।
+You’ll repeat this step before moving on.|आगे बढ़ने से पहले यही दोहराएँगे।
+Next week goes back to easier work. If it stays this sore, see a doctor or physiotherapist.|अगला हफ़्ता आसान रहेगा। इतना दर्द बना रहे तो डॉक्टर या फ़िज़ियोथेरेपिस्ट को दिखाएँ।
+Aches and rehab|दर्द और आराम के व्यायाम
+Rehab for an ache, # weeks|दर्द के लिए व्यायाम, # हफ़्ते
+Knee, lower back, shoulder, neck, ankle or tennis elbow. Your pain each week decides how fast you move on.|घुटना, कमर, कंधा, गर्दन, टखना या कोहनी। हर हफ़्ते का दर्द तय करता है कि कितनी तेज़ी से आगे बढ़ें।
+For everyday aches, not a fresh injury, a fracture or after surgery. If it isn’t better in # weeks, see a doctor or physiotherapist.|यह रोज़ के दर्द के लिए है, ताज़ी चोट, टूटी हड्डी या ऑपरेशन के बाद के लिए नहीं। # हफ़्ते में आराम न हो तो डॉक्टर या फ़िज़ियोथेरेपिस्ट को दिखाएँ।
+Where is it?|दर्द कहाँ है?
+Knee|घुटना
+Lower back|कमर
+Shoulder|कंधा
+Neck|गर्दन
+Ankle, after a sprain|टखना, मोच के बाद
+Tennis elbow|कोहनी (टेनिस एल्बो)
+See a doctor first if any of these is true|इनमें से कुछ भी हो तो पहले डॉक्टर को दिखाएँ
+None of these is true for me|मुझे इनमें से कुछ नहीं है
+You can’t put weight on it, or it locks or gives way|उस पर वज़न नहीं डाल पाते, या वह अटकता या लड़खड़ाता है
+It’s hot, red or very swollen, or you have a fever|गरम, लाल या बहुत सूजा है, या बुखार है
+Your calf is swollen, warm and painful|पिंडली सूजी, गरम और दर्द वाली है
+Numbness between your legs or around your bottom, or new trouble passing urine or stool. This is an emergency: go to hospital now|टाँगों के बीच या पीछे सुन्नपन, या पेशाब या मल में नई दिक्कत। यह इमरजेंसी है: अभी अस्पताल जाएँ
+Weakness in a leg, or pain running down both legs|पैर में कमज़ोरी, या दोनों पैरों में उतरता दर्द
+It started with a fall or accident, or you have a fever, unexplained weight loss or a history of cancer|गिरने या दुर्घटना से शुरू हुआ, या बुखार, बिना वजह वज़न घटना, या पहले कैंसर रहा है
+Pain in the chest, jaw or left arm, or breathlessness. This is an emergency: get help now|सीने, जबड़े या बाएँ हाथ में दर्द, या साँस फूलना। यह इमरजेंसी है: अभी मदद लें
+It started with a fall, looks out of shape, or you can’t lift the arm|गिरने से शुरू हुआ, आकार बिगड़ा दिखता है, या हाथ नहीं उठता
+It’s hot, red or swollen, or you have a fever|गरम, लाल या सूजा है, या बुखार है
+It started with a fall or accident|गिरने या दुर्घटना से शुरू हुआ
+Numbness, weakness or clumsiness in your arms or hands, or trouble walking|हाथों में सुन्नपन, कमज़ोरी या पकड़ छूटना, या चलने में दिक्कत
+A sudden severe headache, dizziness, double vision, or a stiff neck with fever. Get help now|अचानक तेज़ सिरदर्द, चक्कर, दो-दो दिखना, या बुखार के साथ गर्दन अकड़ना। अभी मदद लें
+You can’t take four steps on it, or pressing the ankle bones hurts a lot|चार कदम नहीं चल पाते, या टखने की हड्डी दबाने पर बहुत दर्द है
+It looks out of shape, or your foot is cold, blue or numb|आकार बिगड़ा है, या पैर ठंडा, नीला या सुन्न है
+It started with a fall, or you can’t bend or straighten the elbow|गिरने से शुरू हुआ, या कोहनी मुड़ती या सीधी नहीं होती
+Numbness or weakness in your hand|हाथ में सुन्नपन या कमज़ोरी
+In pregnancy, aches should be checked by your doctor or midwife first.|गर्भावस्था में दर्द पहले डॉक्टर को दिखाएँ।
+Easy movement|हल्का चलना-फिरना
+What’s new in #|# में नया क्या है
+A #+ plan built from what you can do, how long, and how last week felt|#+ प्लान, जो इस पर बनता है कि आप क्या और कितनी देर कर सकते हैं, और पिछला हफ़्ता कैसा रहा
+Rehab plans for knee, back, shoulder, neck, ankle and elbow|घुटने, कमर, कंधे, गर्दन, टखने और कोहनी के दर्द के प्लान
+Thali now updates itself when you open it|थाली अब खुलने पर खुद अपडेट हो जाती है
+# new workout programs, from calisthenics to Hyrox|# नए व्यायाम प्रोग्राम
+Goal, target weight and pace on the first screen|पहले पेज पर लक्ष्य, लक्ष्य वज़न और रफ़्तार
+A Done button in Profile|प्रोफ़ाइल में “हो गया” बटन
+calm it down|दर्द कम करना
+build strength|ताकत बनाना
+back to normal|पहले जैसा होना
+Quad set, leg straight|पैर सीधा रखकर जाँघ कसना
+Heel slide|एड़ी सरकाकर घुटना मोड़ना
+Chair squat|कुर्सी तक बैठना-उठना
+Side leg raise|पैर बगल में उठाना
+Balance: one leg|संतुलन: एक पैर पर खड़े होना
+Balance: one leg, turning your head|संतुलन: एक पैर पर, सिर घुमाते हुए
+Step-up, low step|नीची सीढ़ी पर चढ़ना-उतरना
+Bodyweight squat|उठक-बैठक
+Single-leg glute bridge|एक पैर से ब्रिज
+Wall sit|दीवार के सहारे बैठना
+Pelvic tilt|लेटकर कमर ज़मीन से दबाना
+Side plank on knees|घुटनों पर साइड प्लैंक
+Side plank|साइड प्लैंक
+Hip hinge with light dumbbells|हल्के डंबल लेकर कूल्हों से झुकना
+Suitcase carry|एक हाथ में वज़न लेकर चलना
+Table slide|मेज़ पर हाथ आगे सरकाना
+External rotation hold against a wall|दीवार पर हाथ बाहर की ओर दबाना
+Band external rotation|बैंड से हाथ बाहर घुमाना
+Wall slide|दीवार पर हाथ ऊपर सरकाना
+Front raise, light, thumbs up|हल्का वज़न, अँगूठा ऊपर, हाथ आगे उठाना
+Band shoulder press|बैंड ऊपर की ओर दबाना
+Chin tuck|ठोड़ी पीछे खींचना
+Neck press into your hand, hold|हाथ पर सिर दबाकर रोकना
+DB shrug|डंबल लेकर कंधे उठाना
+Towel scrunch with your toes|पंजों से तौलिया समेटना
+Band ankle push, outward|बैंड से टखना बाहर दबाना
+Single-leg calf raise|एक पैर पर एड़ी उठाना
+Side steps with a band|बैंड के साथ बगल में चलना
+Wrist extension hold, palm down|हथेली नीचे, कलाई उठाकर रोकना
+Grip squeeze with a soft ball|नरम गेंद दबाना
+Wrist extension, lowering slowly|कलाई उठाकर धीरे नीचे लाना
+Forearm turn with a light hammer|हल्की हथौड़ी से बाज़ू घुमाना
+DB row|डंबल पीछे खींचना
+Farmers carry|दोनों हाथों में वज़न लेकर चलना
+Push-up, hands raised|हाथ ऊँचे रखकर पुश-अप
+Stretch|स्ट्रेच
+knees to chest, one at a time|एक-एक घुटना छाती तक
+cat and cow|बिल्ली-गाय
+hip flexor|कूल्हे के आगे का हिस्सा
+pendulum swings|हाथ लटकाकर झुलाना
+turn your head side to side|सिर दाएँ-बाएँ घुमाना
+neck, ear to shoulder|कान कंधे की ओर
+chest in a doorway|दरवाज़े में छाती खोलना
+calf with a towel|तौलिये से पिंडली
+wrist, palm down|हथेली नीचे, कलाई
+Brisk walk|तेज़ चलना
+Comfortable pace. Stop or shorten it if your pain goes above #.|आराम की रफ़्तार। दर्द # से ऊपर जाए तो रुकें या कम करें।
+Work in the range that doesn’t pinch. Deeper comes later. Up to # out of # pain is fine if it settles by the next morning.|उतना ही मोड़ें जितने में चुभन न हो। {2} में से {1} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
+Keep moving through the day. Long rest makes most back pain last longer. Up to # out of # pain is fine if it settles by the next morning.|दिन भर थोड़ा चलते-फिरते रहें। ज़्यादा लेटने से कमर दर्द लंबा चलता है। {2} में से {1} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
+Stay below the height that hurts, and raise it a little each week. Up to # out of # pain is fine if it settles by the next morning.|जहाँ दर्द हो उससे नीचे रहें, और हर हफ़्ते थोड़ा बढ़ाएँ। {2} में से {1} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
+Change position every # to # minutes. No posture is good for hours. Up to # out of # pain is fine if it settles by the next morning.|हर # से # मिनट में बैठने का ढंग बदलें। {4} में से {3} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
+Keep up the balance work for at least six weeks. That’s what lowers the chance of another sprain. Up to # out of # pain is fine if it settles by the next morning.|संतुलन का व्यायाम कम से कम छह हफ़्ते करें। इसी से दोबारा मोच का खतरा घटता है। {2} में से {1} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
+Lower the weight over # to # seconds. Lift with your palm up, or use the other hand to help. Up to # out of # pain is fine if it settles by the next morning.|वज़न # से # सेकंड में नीचे लाएँ। उठाते समय दूसरे हाथ से मदद लें। {4} में से {3} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -3679,8 +3875,9 @@ function mergeKnown(defaults, src){
 function cleanProg(p){
   if(!isObj(p) || !own(PROGS,p.k) || !DATE_RE.test(p.start)) return null; const o = isObj(p.o) ? p.o : {}, n = (v,a,b)=> finite(v) && v >= a && v <= b ? v : null, kind = PROGS[p.k].g;
   if(kind === 'power'){ const q = {sq:n(o.sq,1,1000),bp:n(o.bp,1,1000),dl:n(o.dl,1,1000)}; return q.sq && q.bp && q.dl ? {k:p.k,start:p.start,o:q} : null; }
-  if(PROGS[p.k].opts) return {k:p.k,start:p.start,o:progChoices(p.k,o)};
-  return {k:p.k,start:p.start,o:kind === 'run' ? {pace:n(o.pace,3,15)||7.5} : {t:JOINT_TICKS.map(t=> t[0]).filter(t=> Array.isArray(o.t) && o.t.includes(t)),place:o.place === 'gym' ? 'gym' : 'home',level:[0,1,2].includes(o.level) ? o.level : 0,days:[3,4,5].includes(o.days) ? o.days : 3}};
+  const fb = {}; if(isObj(p.fb)) Object.keys(p.fb).forEach(i=>{ if(/^\d{1,2}$/.test(i) && own(FEEL,p.fb[i])) fb[i] = p.fb[i]; });
+  if(PROGS[p.k].opts) return {k:p.k,start:p.start,o:progChoices(p.k,o),fb};
+  return {k:p.k,start:p.start,o:kind === 'run' ? {pace:n(o.pace,3,15)||7.5} : {t:JOINT_TICKS.map(t=> t[0]).filter(t=> Array.isArray(o.t) && o.t.includes(t)),place:o.place === 'gym' ? 'gym' : 'home',level:[0,1,2].includes(o.level) ? o.level : 0,days:[3,4,5,6].includes(o.days) ? o.days : 3,...(Array.isArray(o.can) ? {can:CAN.map(c=> c[0]).filter(c=> o.can.includes(c))} : {}),...([5,10,15,20,30].includes(o.mins) ? {mins:o.mins} : {}),floor:o.floor === 'n' ? 'n' : 'y',band:o.band === 'n' ? 'n' : 'y'},fb};
 }
 const cleanEx = a=> Array.isArray(a) ? a.filter(e=> isObj(e) && own(LIFT,e.kind)).slice(0,40).map(e=>({name:String(e.name||'Exercise').slice(0,140),kind:e.kind,sets:finite(e.sets) ? clamp(Math.round(e.sets),1,20) : 3,min:finite(e.min) ? clamp(e.min,1,600) : null,...(e.kind !== 'cardio' && finite(e.lo) && finite(e.hi) && e.lo >= 1 && e.hi >= e.lo && e.hi <= 100 ? {lo:Math.round(e.lo),hi:Math.round(e.hi)} : {}),...(e.kind !== 'cardio' && finite(e.at) && e.at > 0 && e.at <= 1000 ? {at:e.at} : {})})) : [];
 function cleanSession(s){
@@ -4068,7 +4265,7 @@ function toast(msg, undo){
 const TABS = [['workout','Workout','dumb'],['trends','Trends','trends'],['today','Today','today'],['foods','Foods','foods'],['health','Health','heart']];
 function renderTabs(){
   const cur = view === 'nutrients' ? 'today' : view;
-  $('tabs').innerHTML = TABS.map(([id,label,ic])=> `<button data-act="go" data-v="${id}" class="${id === 'today' ? 'mid' : ''}" ${cur === id ? 'aria-current="page"' : ''}><span class="i">${ICON[ic]}</span>${label}${id === 'health' && (newer || dueTests().length) ? `<em class="dot" aria-label="${newer ? 'update available' : 'retest due'}"></em>` : ''}</button>`).join('');
+  $('tabs').innerHTML = TABS.map(([id,label,ic])=> `<button data-act="go" data-v="${id}" class="${id === 'today' ? 'mid' : ''}" ${cur === id ? 'aria-current="page"' : ''}><span class="i">${ICON[ic]}</span>${label}${id === 'health' && (newer || unread() || dueTests().length) ? `<em class="dot" aria-label="${newer ? 'update available' : unread() ? 'what’s new' : 'retest due'}"></em>` : ''}</button>`).join('');
 }
 function render(enter){
   const el = $('view');
@@ -4079,7 +4276,7 @@ function render(enter){
 }
 /* What the details suggested when Profile was opened, so Done can tell whether they changed. */
 let meFrom = null, badAt = 0;
-const go = v=>{ if(v === 'me' && view !== 'me'){ const z = suggested(); meFrom = {sug:z && z.calorieGoal,goal:STATE.goals.calorieGoal}; } view = v; chartPick = null; render(true); };
+const go = v=>{ if(view === 'health' && v !== 'health') newsRead(); if(v === 'me' && view !== 'me'){ const z = suggested(); meFrom = {sug:z && z.calorieGoal,goal:STATE.goals.calorieGoal}; } view = v; chartPick = null; render(true); };
 /* A profile's photo, or its first letter. The list keeps its own small copy so every profile can be shown at once. */
 const faceOf = x=>{ const pic = x === here() ? STATE.profile.photo : x.pic; return pic ? `<img src="${pic}" alt="">` : esc(nameOf(x).trim().charAt(0).toUpperCase()); };
 function keepFace(){ if((here().pic||'') !== STATE.profile.photo){ here().pic = STATE.profile.photo; saveProfiles(); } }
@@ -4191,8 +4388,9 @@ function burnNote(){
 const routine = id=>{ if(/^prog:/.test(id)){ const d = STATE.prog && progDay(id.slice(5)); return d ? {id,...d} : undefined; } return STATE.routines.find(x=> x.id === id); };
 /* A running program decides its own days. When it ends or is stopped, the usual weekly plan is back. */
 const progDays = k=> Math.round((dateOf(k)-dateOf(STATE.prog.start))/864e5), progOn = k=>{ if(!STATE.prog) return false; const n = progDays(k); return n >= 0 && n < PROGS[STATE.prog.k].weeks*7; };
+const FEELS = p=> ['joint','rehab'].includes(PROGS[p.k].g);
 const progOpts = p=> p.k === 'pl' ? {...p.o,...(imp() ? {sq:kgToLb(p.o.sq),bp:kgToLb(p.o.bp),dl:kgToLb(p.o.dl),step:5} : {step:2.5})} : p.o;
-function progWeekOf(p,w){ const d = progWeek(p.k,w,progOpts(p)), out = {}; Object.keys(d).forEach(i=>{ const ex = d[i].ex.filter(e=> !STATE.noLift || e.kind === 'cardio').map(e=> e.at ? {...e,at:readW(e.at)} : e); if(ex.length) out[i] = {...d[i],ex}; }); return out; }
+function progWeekOf(p,w){ const d = progWeek(p.k,FEELS(p) ? feltWeek(p.k,w,p.fb) : w,progOpts(p)), out = {}; Object.keys(d).forEach(i=>{ const ex = d[i].ex.filter(e=> !STATE.noLift || e.kind === 'cardio').map(e=> e.at ? {...e,at:readW(e.at)} : e); if(ex.length) out[i] = {...d[i],ex}; }); return out; }
 const progDay = k=> progOn(k) ? progWeekOf(STATE.prog,Math.floor(progDays(k)/7))[dateOf(k).getDay()] || null : null;
 const planned = k=> progOn(k) ? progDay(k) ? 'prog:'+k : 'rest' : STATE.week[dateOf(k).getDay()];
 const thisWeek = ()=> Array.from({length:7},(_,i)=> addDays(today(),i-(dateOf(today()).getDay()+6)%7));
@@ -4297,18 +4495,25 @@ const exLine = e=> kv(esc(e.name),e.kind === 'cardio' ? `${e.min} min` : `${e.se
 const dayCard = (d,i,k)=> `<div class="card"><h3 style="font-size:calc(17px*var(--fs))">${WEEKDAYS[i]}${k ? `, ${shortDate(k)}` : ''}: ${esc(d.name)}</h3>${d.ex.map(exLine).join('')}<p class="mute small" style="margin-top:8px">${esc(d.note)}</p></div>`;
 const WEEKORDER = [1,2,3,4,5,6,0];
 function progNote(){ const d = !(STATE.diary[date] && STATE.diary[date].session) && STATE.prog && progDay(date); return d ? `<div class="note"><p><b>Week ${Math.floor(progDays(date)/7)+1}: ${esc(d.name)}.</b> ${esc(d.note)}</p></div>` : ''; }
+/* Once a week: how it felt decides what next week looks like. */
+function feelCard(p,w,day){
+  if(!FEELS(p)) return ''; const last = PROGS[p.k].weeks-1, ask = day >= 4 && w < last ? w : w > 0 && !(p.fb||{})[w-1] ? w-1 : day >= 4 ? null : null; if(ask === null) return ''; const rehab = PROGS[p.k].g === 'rehab', got = (p.fb||{})[ask], opts = rehab ? [['low','0–3'],['mid','4–5'],['high','6 or more']] : [['sore','Too sore'],['ok','About right'],['easy','Too easy']];
+  const say = {sore:'Next week steps back, so your joints can settle.',ok:'Good. Next week adds a little.',easy:'Next week skips ahead one step.',low:'Good. You move on as planned.',mid:'You’ll repeat this step before moving on.',high:'Next week goes back to easier work. If it stays this sore, see a doctor or physiotherapist.'}[got]||'';
+  return `<div class="feel"><p><b>${rehab ? 'Worst pain during exercise this week, out of 10?' : ask === w ? 'How did this week feel?' : 'How did last week feel?'}</b></p><div class="seg">${opts.map(([v,l])=> `<button data-act="feel" data-w="${ask}" data-v="${v}" ${pressed(got === v)}>${l}</button>`).join('')}</div>${say ? `<p class="mute small" style="margin-top:7px">${say}</p>` : ''}</div>`;
+}
 function progCard(){
   const p = STATE.prog; if(!p) return ''; const g = PROGS[p.k], n = progDays(today()), w = Math.floor(n/7), done = n >= g.weeks*7;
   if(n < 0) return `<section class="card"><h2 style="font-size:calc(19px*var(--fs))">${g.n}</h2><p style="margin-top:6px">Starts on ${longDate(p.start)}.</p><div class="btns" style="margin-top:12px"><button class="btn" data-act="progsee">See every week</button><button class="btn" data-act="progstop">Cancel</button></div></section>`;
   if(done) return `<section class="card"><h2 style="font-size:calc(19px*var(--fs))">You finished ${esc(g.n.charAt(0).toLowerCase()+g.n.slice(1))}</h2><p style="margin-top:6px">Take an easy week, then choose what’s next.</p><div class="btns" style="margin-top:12px"><button class="btn" data-act="progstop">Close it</button>${g.next && !(g.next === 'r42' && minor()) ? `<button class="btn main" data-act="progopen" data-k="${g.next}">Next: ${PROGS[g.next].n}</button>` : ''}</div></section>`;
   const mon = addDays(p.start,w*7), d = progWeekOf(p,w), ticked = j=>{ const x = STATE.diary[addDays(mon,j)], z = x && x.session; return !!z && /^prog:/.test(z.rid) && doneSets(z) > 0; }, hit = WEEKORDER.filter((i,j)=> d[i] && ticked(j)).length, tot = WEEKORDER.filter(i=> d[i]).length;
-  return `<section class="card"><div class="head"><h2 style="font-size:calc(19px*var(--fs))">${g.n}</h2><span class="mute" style="white-space:nowrap">Week ${w+1} of ${g.weeks}</span></div><div class="track" style="margin-top:12px"><i style="width:${(w+1)/g.weeks*100}%"></i></div><div style="margin-top:8px">${WEEKORDER.map((i,j)=> d[i] ? kv(WEEKDAYS[i],`${esc(d[i].name)}${ticked(j) ? ' ✓' : ''}`) : '').join('')}</div><p class="mute small" style="margin-top:8px">${hit} of ${tot} done this week. Missed a lot, or too sore? Repeat the week instead of catching up.</p><div class="btns" style="margin-top:12px"><button class="btn" data-act="progsee">Every week</button><button class="btn" data-act="progrepeat">Repeat week</button></div><button class="link" style="color:var(--chilli);margin-top:6px" data-act="progstop">Stop this program</button></section>`;
+  return `<section class="card"><div class="head"><h2 style="font-size:calc(19px*var(--fs))">${g.n}</h2><span class="mute" style="white-space:nowrap">Week ${w+1} of ${g.weeks}</span></div><div class="track" style="margin-top:12px"><i style="width:${(w+1)/g.weeks*100}%"></i></div><div style="margin-top:8px">${WEEKORDER.map((i,j)=> d[i] ? kv(WEEKDAYS[i],`${esc(d[i].name)}${ticked(j) ? ' ✓' : ''}`) : '').join('')}</div>${feelCard(p,w,n%7)}<p class="mute small" style="margin-top:8px">${hit} of ${tot} done this week. Missed a lot, or too sore? Repeat the week instead of catching up.</p><div class="btns" style="margin-top:12px"><button class="btn" data-act="progsee">Every week</button><button class="btn" data-act="progrepeat">Repeat week</button></div><button class="link" style="color:var(--chilli);margin-top:6px" data-act="progstop">Stop this program</button></section>`;
 }
 /* Reasons a program isn't offered, or a warning to show with it. */
 function progStop(k){ const has = c=> STATE.conds.includes(c), age = STATE.profile.age;
   if(k === 'pl' && minor()) return ['stop','Testing your heaviest single lift isn’t advised under 18. The full body plan is a better start.'];
   if(k === 'r42' && minor()) return ['stop','Marathons are for adults. The 10 km and half marathon programs are open to you.'];
   if(k === 'hs' && has('bp')) return ['warn','Being upside down raises blood pressure. Check with your doctor first, or choose the muscle-up.'];
+  if(k === 'rehab') return has('pregnant') ? ['stop','In pregnancy, aches should be checked by your doctor or midwife first.'] : minor() ? ['warn','Under 18, have an ache checked by a doctor or physiotherapist first. Growing bones are different.'] : null;
   if(k === 'desk') return has('pregnant') ? ['warn','In pregnancy, skip anything lying flat on your back, and ask your doctor or midwife.'] : null;
   if(has('pregnant') && k !== 'j50') return ['stop','In pregnancy, plan harder training with your doctor.'];
   if(k !== 'j50' && (has('heart') || has('kidney') || has('bp') && k === 'pl')) return ['warn','You’ve added a condition that hard training can affect. Ask your doctor before you start.'];
@@ -4316,7 +4521,7 @@ function progStop(k){ const has = c=> STATE.conds.includes(c), age = STATE.profi
 const nextMonday = ()=> addDays(today(),(8-dateOf(today()).getDay())%7||7), thisMonday = ()=> addDays(today(),-((dateOf(today()).getDay()+6)%7));
 function progForm(k){ // sensible starting answers from what the app already knows
   const L = lifts(), best = re=>{ const x = L.filter(l=> l.weighted && re.test(l.e.name)); return x.length ? r1(Math.max(...x.flatMap(l=> l.pts.map(p=> p.v)))) : null; }, has = c=> STATE.conds.includes(c), kg = latestKg(), h = STATE.profile.heightCm;
-  return {type:'prog',k,when:'next',o:PROGS[k].opts ? progChoices(k,{}) : PROGS[k].g === 'run' ? {pace:7.5} : k === 'pl' ? {sq:best(/^(back )?squat$|barbell squat/i),bp:best(/^(barbell |flat )?bench press$/i),dl:best(/^(conventional |sumo )?deadlift$/i)} : {t:[['sugar',has('diabetes') || has('sugar')],['thyroid',has('thyroid')],['bp',has('bp')],['heart',has('heart')],['heavy',kg && h && kg/(h/100)**2 >= 30]].filter(z=> z[1]).map(z=> z[0]),place:'home',level:0,days:4}};
+  return {type:'prog',k,when:'next',o:PROGS[k].opts ? progChoices(k,{}) : PROGS[k].g === 'run' ? {pace:7.5} : k === 'pl' ? {sq:best(/^(back )?squat$|barbell squat/i),bp:best(/^(barbell |flat )?bench press$/i),dl:best(/^(conventional |sumo )?deadlift$/i)} : {t:[['sugar',has('diabetes') || has('sugar')],['thyroid',has('thyroid')],['bp',has('bp')],['heart',has('heart')],['heavy',kg && h && kg/(h/100)**2 >= 30]].filter(z=> z[1]).map(z=> z[0]),place:'home',level:0,days:4,can:['walk'],mins:10,floor:'y',band:'y'}};
 }
 const progFrom = s=> cleanProg({k:s.k,start:s.when === 'this' ? thisMonday() : nextMonday(),o:s.k === 'pl' ? {sq:s.o.sq ? readW(s.o.sq) : null,bp:s.o.bp ? readW(s.o.bp) : null,dl:s.o.dl ? readW(s.o.dl) : null} : s.o});
 const progLinks = l=> l.map(k=> `<p style="padding:4px 0"><a href="${PROG_SOURCES[k][1]}" target="_blank" rel="noopener">${esc(PROG_SOURCES[k][0])}</a></p>`).join('');
@@ -4498,7 +4703,7 @@ function viewHealth(){
   const conds = STATE.conds, due = dueTests(), sug = condSuggest(), late = latestTests().map(t=>({t,s:testStatus(t,whoAmI())})).sort((a,b)=> (b.s.now-a.s.now) || ['doctor','retest','self','none','in'].indexOf(a.s.st)-['doctor','retest','self','none','in'].indexOf(b.s.st) || (a.t.name < b.t.name ? -1 : 1));
   const flagged = conds.length ? STATE.mealSlots.flatMap(m=> day(date)[m.id].map((e,i)=>{ const b = resolve(e.ref); return {m,i,b,v:fit(b,e.qty)}; })).filter(z=> z.v && LEVELS[z.v.level] >= LEVELS.watch).sort((a,b)=> LEVELS[b.v.level]-LEVELS[a.v.level]) : [];
   const eaten = STATE.mealSlots.some(m=> day(date)[m.id].length);
-  return barHtml('Health') + updateCard() + liftNote() + coachCard()
+  return barHtml('Health') + updateCard() + newsCard() + liftNote() + coachCard()
   + late.filter(z=> z.s.now).map(z=> `<div class="note stop"><p><b>${esc(z.t.name)} ${esc(valueText(z.t))}:</b> ${z.s.why}</p></div>`).join('')
   + (repToCheck() ? `<div class="note"><p><b>${repToCheck()} result${repToCheck() > 1 ? 's' : ''} to check</b> from your report. Nothing is saved until you do.</p><button class="link" data-act="report" style="min-height:0">Check</button></div>` : '')
   + (due.length === 1 ? due.map(t=> `<div class="note"><p><b>${dueText(t)}.</b> ${esc(t.name)}, last ${esc(valueText(t))} on ${shortDate(t.date)}.</p><button class="link" data-act="testadd" data-k="${t.k}" data-name="${esc(t.name)}" style="min-height:0">Add result</button></div>`).join('') : due.length ? `<div class="note"><p><b>${due.length} retests are due:</b> ${due.map(t=> `${esc(t.name)} (${shortDate(t.due)})`).join(', ')}.</p></div>` : '')
@@ -4632,19 +4837,20 @@ const SHEETS = {
     if(minor()) return {title:'Speak and make a plan', body:'<p>This plan is for adults. Under 18, use “Make my plan” instead.</p>'};
     return {title:'Speak and make a plan', body:`${voiceSeg()}<h3 class="title">1. What troubles you?</h3><p class="mute small">Pain or illness, such as knee pain, ankle pain, thyroid or sugar.</p>${micBtn('painbox')}<textarea id="painbox" data-easy="pain" class="saybox" placeholder="घुटने और टखने में दर्द, थायराइड">${esc(s.pain||'')}</textarea><p class="pills" id="painout">${painPills(s)}</p>
       <h3 class="title">2. What do you like to eat?</h3><p class="mute small">Name as many foods as you like. The plan is built from them.</p>${micBtn('likebox')}<textarea id="likebox" data-easy="like" class="saybox" placeholder="रोटी, मूंग दाल, लौकी, दही, पोहा, पपीता">${esc(s.like||'')}</textarea><p class="pills" id="likeout">${likePills(s)}</p>
-      <div class="f"><span class="f-l">What do you eat?</span>${seg('life-diet',[['v','Veg'],['e','Veg + egg'],['n','All'],['vegan','Vegan']],STATE.life.diet)}</div><div class="f"><span class="f-l">Where will you exercise?</span>${opt('place',[['home','At home'],['gym','Gym']],s.place||'home')}</div><div class="f"><span class="f-l">How active are you now?</span>${opt('level',[['0','Hardly'],['1','I walk a bit'],['2','Active']],s.level||0)}</div>
+      <div class="f"><span class="f-l">What do you eat?</span>${seg('life-diet',[['v','Veg'],['e','Veg + egg'],['n','All'],['vegan','Vegan']],STATE.life.diet)}</div><div class="f"><span class="f-l">Where will you exercise?</span>${opt('place',[['home','At home'],['gym','Gym']],s.place||'home')}</div><h3 class="title">3. What can you do?</h3><p class="mute small">Such as “I can walk at home and cycle for 10 minutes. I can’t sit on the floor.”</p>${micBtn('canbox')}<textarea id="canbox" data-easy="cansay" class="saybox" placeholder="घर पर चल सकती हूँ, साइकिल 10 मिनट, ज़मीन पर नहीं बैठ सकती">${esc(s.cansay||'')}</textarea><div id="canout">${canOut(s)}</div>
       <p class="mute small" style="margin-top:12px">Made on this phone, without AI. If you take medicine for sugar, thyroid, blood pressure or the heart, show the plan to your doctor before you start.</p>`, foot:'<button class="btn main" data-act="easygo">Make my plan</button>'}; },
   prog(s){ const p = PROGS[s.k], o = s.o, block = progStop(s.k), pr = progFrom(s), wk = pr && progWeekOf(pr,0), opt = (k,l,v)=> `<div class="f">${l ? `<span class="f-l">${l}</span>` : ''}${seg('popt-'+k,v,String(o[k]))}</div>`;
     if(block && block[0] === 'stop') return {title:p.n, body:`<p>${block[1]}</p>`};
     const lbl = {sq:'Squat',bp:'Bench press',dl:'Deadlift'}, ticks = g=> JOINT_TICKS.filter(t=> t[2] === g).map(t=>{ const on = p.g === 'joint' && o.t.includes(t[0]); return `<button class="incl" style="margin-top:0" data-act="ptick" data-k="${t[0]}" ${pressed(on)}><span class="box">${ICON.check}</span><span>${t[1]}</span></button>${on && t[3] ? `<p class="tip2">${t[3]}</p>` : ''}`; }).join('');
-    return {title:p.n, body:`<p>${p.w}</p>${block ? `<div class="note stop"><p>${block[1]}</p></div>` : ''}${p.opts ? p.opts.map(([id,l,v])=> `<div class="f"><span class="f-l">${l}</span><div class="seg">${v.map(([x,t])=> `<button data-act="popt" data-k="${id}" data-v="${x}" ${pressed(o[id] === x)}>${t}</button>`).join('')}</div></div>`).join('')+(p.info ? `<p class="mute small" style="margin-top:10px">${p.info(o)}</p>` : '') : ''}
+    return {title:p.n, body:`<p>${p.w}</p>${block ? `<div class="note stop"><p>${block[1]}</p></div>` : ''}${p.opts ? p.opts.map(([id,l,v])=> `<div class="f"><span class="f-l">${l}</span><div class="${v.length > 5 ? 'quick wrap' : 'seg'}">${v.map(([x,t])=> `<button ${v.length > 5 ? 'class="chip"' : ''} data-act="popt" data-k="${id}" data-v="${x}" ${pressed(o[id] === x)}>${t}</button>`).join('')}</div></div>`).join('')+(p.info ? `<p class="mute small" style="margin-top:10px">${p.info(o)}</p>` : '') : ''}
       ${p.g === 'run' && !p.opts ? opt('pace','Your easy pace, minutes for 1 km',[['6','6'],['7','7'],['7.5','7½'],['8.5','8½'],['10','10']])+'<p class="mute small" style="margin-top:7px">Easy means you can talk. Not sure? Leave it at 7½.</p>' : ''}
       ${s.k === 'pl' ? `<h3 class="title">The most you’ve lifted once (${wUnit()})</h3><div class="card" style="margin-top:6px">${['sq','bp','dl'].map(k=> `<label class="f"><span>${lbl[k]}</span><input type="number" inputmode="decimal" min="1" step="any" data-pl="${k}" value="${o[k]||''}"></label>`).join('')}<p class="mute small" style="margin-top:10px">Filled in from your logged sets where possible. If you’re unsure, go lower. Every weight is worked out from these.</p></div>` : ''}
-      ${p.g === 'joint' ? `<h3 class="title">Where it hurts</h3><div class="card" style="margin-top:6px;padding:6px 16px">${ticks('Where it hurts')}</div><h3 class="title">Your health</h3><div class="card" style="margin-top:6px;padding:6px 16px">${ticks('Your health')}</div>${opt('place','Where will you train?',[['home','At home'],['gym','Gym']])}${opt('level','How active are you now?',[['0','Hardly'],['1','I walk a bit'],['2','Active']])}${opt('days','Days a week',[['3','3'],['4','4'],['5','5']])}
+      ${p.g === 'joint' ? `<h3 class="title">Where it hurts</h3><div class="card" style="margin-top:6px;padding:6px 16px">${ticks('Where it hurts')}</div><h3 class="title">Your health</h3><div class="card" style="margin-top:6px;padding:6px 16px">${ticks('Your health')}</div>${opt('place','Where will you train?',[['home','At home'],['gym','Gym']])}${opt('level','How strong do you feel now?',[['0','Just starting'],['1','Fairly'],['2','Strong']])}${canPick(o.can)}${opt('mins','Minutes you can move before it hurts or tires you',MINS)}${opt('floor','Can you get down to the floor and back up?',[['y','Yes'],['n','No, or it’s hard']])}${o.place === 'home' ? opt('band','Do you have a resistance band?',[['y','Yes'],['n','No']]) : ''}${opt('days','Days a week',[['3','3'],['4','4'],['5','5'],['6','6']])}
         <div class="card"><h3 style="font-size:calc(17px*var(--fs))">For your weight</h3><p style="margin-top:6px">Losing even 5% of your weight noticeably eases knee and hip pain. This program burns some calories, but food does most of the work, so set a gentle target too.</p><button class="link" data-act="tome">Set my target</button></div><p class="mute small" style="margin-top:10px">At home you need a sturdy chair and a resistance band. If getting down to the floor is hard, do those exercises on a firm bed. Stop and get help for chest pain, fainting, or a joint that’s hot and swollen.</p>` : ''}
+      ${p.screen ? `<div class="card screen"><h3 style="font-size:calc(17px*var(--fs))">See a doctor first if any of these is true</h3><ul class="dots">${p.screen(o).map(x=> `<li>${x}</li>`).join('')}</ul><button class="incl" data-act="pclear" ${pressed(!!s.clear)}><span class="box">${ICON.check}</span><span>None of these is true for me</span></button></div>` : ''}
       <div class="f"><span class="f-l">Start</span>${seg('pwhen',[['this','This week'],['next','Next Monday']],s.when)}</div>
       ${wk ? `<h3 class="title">Your first week</h3>${WEEKORDER.map(i=> wk[i] ? dayCard(wk[i],i) : '').join('')}<button class="btn wide" style="margin-top:12px" data-act="progweeks">See all ${p.weeks} weeks</button>` : '<p class="mute" style="margin-top:14px">Enter all three lifts to see your first week.</p>'}
-      <h3 class="title">Based on</h3><div class="card" style="margin-top:6px">${progLinks(p.s)}<p class="mute small" style="margin-top:6px">Put together from this guidance. It hasn’t been checked by a coach or physiotherapist.</p></div>`, foot:`<button class="btn main" data-act="progstart" ${wk ? '' : 'disabled'}>Start this program</button>`}; },
+      <h3 class="title">Based on</h3><div class="card" style="margin-top:6px">${progLinks(p.src ? p.src(o) : p.s)}<p class="mute small" style="margin-top:6px">Put together from this guidance. It hasn’t been checked by a coach or physiotherapist.</p></div>`, foot:`<button class="btn main" data-act="progstart" ${wk && (!p.screen || s.clear) ? '' : 'disabled'}>Start this program</button>`}; },
   progall(s){ const p = s.p, g = PROGS[p.k], now = STATE.prog === p ? Math.floor(progDays(today())/7) : -1; return {title:g.n, body:Array.from({length:g.weeks},(_,w)=>{ const d = progWeekOf(p,w); return `<details ${w === Math.max(0,now) ? 'open' : ''}><summary>Week ${w+1}${w === now ? ', this week' : ''}${LONG_RUN[p.k] ? `: longest ${LONG_RUN[p.k][w]} km` : ''}</summary><div>${WEEKORDER.map((i,j)=> d[i] ? dayCard(d[i],i,addDays(p.start,w*7+j)) : '').join('')}</div></details>`; }).join('')}; },
   progday(s){ const d = progDay(s.d); return {title:d ? esc(d.name) : 'Rest day', body:d ? dayCard(d,dateOf(s.d).getDay(),s.d)+'<p class="mute small" style="margin-top:10px">Once you start it, you can log each part as usual.</p>' : ''}; },
   plans(x){ const cat = x.cat||'power', row = (act,k,n,w)=> `<div class="row"><button data-act="${act}" ${k}><span class="t"><b>${n}</b><i class="wrap">${w}</i></span><span class="mute">${ICON.right}</span></button></div>`;
@@ -5113,7 +5319,9 @@ function coachCard(){
     : pl ? `<p class="mute small" style="margin-top:4px">Approved on ${shortDate(pl.date)}. Meals are in My meals and workouts in your week.</p>${pl.meals.some(d=> d.length) ? `<div class="btns" style="margin-top:12px">${pl.meals.map((d,i)=> d.length ? `<button class="btn" data-act="planday" data-i="${i}">Add day ${i+1} to ${date === today() ? 'today' : shortDate(date)}</button>` : '').join('')}</div>` : ''}${pl.advice.length ? `<details><summary>Advice and sources</summary><div>${adviceHtml(pl.advice)}</div></details>` : ''}${pl.ask.length ? `<details><summary>Ask your doctor</summary><ul class="dots">${pl.ask.map(t=> `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}${STATE.prog && STATE.prog.k === 'j50' ? `<details><summary>Everyday advice</summary><div>${careHtml(STATE.prog.o.t,aim() === 'cut')}</div></details>` : ''}<button class="btn wide" style="margin-top:12px" data-act="coach">Make a new plan</button>`
     : '<p style="margin:8px 0 12px">The AI drafts meals and workouts from your targets, conditions and reports. Nothing is saved until you approve it.</p><button class="btn main wide" data-act="coach">Make my plan</button>'}${live ? '' : `<button class="btn wide" style="margin-top:10px" data-act="easy">${ICON.mic} Speak and make a simple plan</button>`}</section>`;
 }
+const MINS = [['5','5'],['10','10'],['15','15'],['20','20'],['30','30+']], canPick = l=> `<div class="f"><span class="f-l">What can you do?</span><div class="quick wrap">${CAN.map(([k,n])=> `<button class="chip" data-act="pcan" data-k="${k}" ${pressed(l.includes(k))}>${n}</button>`).join('')}</div></div>`;
 const painPills = s=> hearTrouble(s.pain||'').map(t=> `<span>${JOINT_TICKS.find(z=> z[0] === t)[1]}</span>`).join('') || ((s.pain||'').trim() ? '<i class="mute small">Nothing recognised yet. Try “knee pain” or “घुटने में दर्द”.</i>' : '');
+const canOut = s=> `${canPick(s.can||(s.can = ['walk']))}<div class="f"><span class="f-l">Minutes you can move before it hurts or tires you</span>${seg('easy-mins',MINS,String(s.mins||10))}</div><div class="f"><span class="f-l">Can you get down to the floor and back up?</span>${seg('easy-floor',[['y','Yes'],['n','No, or it’s hard']],s.floor||'y')}</div><div class="f"><span class="f-l">Do you have a resistance band?</span>${seg('easy-band',[['y','Yes'],['n','No']],s.band||'n')}</div>`;
 const likePills = s=>{ const h = hear(s.like||''); return [...new Set(h.items.map(i=> i.id))].filter(i=> i !== 'water').map(i=> `<span>${esc(FOOD_BY_ID.get(i).name)}</span>`).join('')+h.unknown.map(u=> `<span class="un">${esc(u)}</span>`).join(''); };
 function sayRows(s){ if(!(s.items||[]).length && !(s.unknown||[]).length) return '<p class="mute small" style="margin-top:10px">Say the food and how much, such as “two rotis and one bowl of dal”. Add “in the morning” or “for lunch” to choose the meal.</p>';
   return `${s.items.length ? `<div class="list" style="margin-top:12px">${s.items.map((i,n)=>{ if(i.water) return `<div class="row pf"><span class="main"><span class="t"><b>Water</b><i>${i.water} ml</i></span></span><button class="round" data-act="saydel" data-i="${n}" aria-label="Remove water">${ICON.x}</button></div>`; const b = resolve(i.ref), v = fit(b,i.q); return `<div class="row pf"><button data-act="saypick" data-i="${n}">${pic(i.ref)}<span class="t"><b>${esc(b.name)}</b><i class="wrap">${badge(v)}${fmt(i.q)} × ${esc(b.label)}, ${nf(b.n.kcal*i.q)} kcal · ${esc(slotName(spokenSlot(i,s)))}</i></span></button><button class="round" data-act="sayqty" data-i="${n}" data-n="-0.5" aria-label="Less ${esc(b.name)}">${ICON.minus}</button><button class="round" data-act="sayqty" data-i="${n}" data-n="0.5" aria-label="More ${esc(b.name)}">${ICON.plus}</button></div>`; }).join('')}</div>` : ''}${s.unknown.length ? `<div class="list" style="margin-top:12px">${(s.missed||[]).map((m,n)=> `<div class="row"><button data-act="sayfind" data-i="${n}"><span class="t"><b>“${esc(m.w)}”</b><i>Not sure what this is. Tap to find it</i></span><span class="mute">${ICON.search||ICON.right}</span></button></div>`).join('')}</div>` : ''}${s.items.length ? '<p class="mute small" style="margin-top:8px">Wrong food? Tap its name to change it.</p>' : ''}`; }
@@ -5192,7 +5400,7 @@ function easyPlan(s){
     const wrap = (ref,i)=>{ const b = resolve(ref); return {code:'f'+i,ref,name:b.name,label:`${b.label}${/\d ?g/.test(b.label) ? '' : `, ${Math.round(b.grams)} g`}`,kcal:b.n.kcal,protein:b.n.protein,carbs:b.n.carbs,fat:b.n.fat,fiber:b.n.fiber,b}; }, h = hear(s.like||''), cut = [], liked = [];
     [...new Set(h.items.map(i=> i.id))].filter(i=> i !== 'water').forEach((id,i)=>{ const f = wrap({type:'db',id},i+1); if(LEVELS[levelOf(f.ref,1)] >= LEVELS.limit || f.b.n.addedSugar >= 8 || /fried|bhature|jalebi|halwa|ladoo|samosa|pakora|\bpuri\b/i.test(f.name) && lose) cut.push(f.name); else liked.push(f); });
     const rest = menuFoods().map((f,i)=>({...f,b:resolve(f.ref),at:i})).filter(f=> !liked.some(z=> z.ref.id === f.ref.id) && !/^milk, whole|^(lentils|kidney beans|chickpeas|black beans),|matar paneer|kofta|\bfry\b|kebab|masala papad|ladoo|makhani|malai|pesarattu|gatte|sangri|haakh|bharwa|pasta|chia|flax|broccoli|avocado|kale|almond milk|quinoa|couscous|masiyal|bejad/i.test(f.name)).sort((a,b)=> filling(b)-filling(a)), days = likedDays(liked,rest,foodRole,STATE.mealSlots.map(m=> m.name).slice(0,6),2), goal = {kcal:g.calorieGoal,protein:g.proteinGoal,carbs:g.carbGoal,fat:g.fatGoal,push:2,most:mostOf}; days.forEach((d,i)=>{ const mine = new Set(liked.map(f=> f.ref.id)); fitDay(d,goal,levelOf,leastOf); trimDay(d,goal,mine); topUp(d,liked.concat(rest),goal,i,mine); });
-    const prog = cleanProg({k:'j50',start:nextMonday(),o:{t:ticks,place:s.place||'home',level:s.level||0,days:s.days||4}});
+    const prog = cleanProg({k:'j50',start:nextMonday(),o:{t:ticks,place:s.place||'home',level:s.level||0,days:s.days||(s.can||[]).length > 1 ? 5 : 4,can:(s.can||[]).length ? s.can : ['walk'],mins:s.mins||10,floor:s.floor||'y',band:s.band||'n'}});
     return {stage:'review',msg:'',local:{conds:STATE.conds,goal:g,rate:pace,lose,hold,ticks,prog,unknown:h.unknown,targets:goal},r:{days,work:[],advice:[],ask:[],cut,odd:0,dropped:0},tab:'food',day:0,food:true,work:true,change:''};
   } finally{ STATE.conds = was; }
 }
@@ -5243,13 +5451,31 @@ function readPlan(text){
 const VERSION = document.querySelector('meta[name=version]').content;
 /* A newer version is out: a bar for ten seconds, then a card in Health and a dot on its tab until it's installed. */
 let newer = false, lookedAt = 0;
-async function lookForUpdate(){
-  if(newer || Date.now()-lookedAt < 9e5 || !navigator.onLine || !('serviceWorker' in navigator) || window.Capacitor) return; lookedAt = Date.now();
-  try{ if(!await navigator.serviceWorker.getRegistration()) return; const res = await fetch('sw.js',{cache:'no-store'}), m = res.ok && /thali-([0-9a-f]{12})/.exec(await res.text()); if(!m || m[1] === VERSION.split(' ').pop() || newer) return; newer = true; renderTabs(); if(view === 'health' && !sheet) render(); updateBar(); }catch(e){ lookedAt = 0; }
+/* Safe to swap versions: nothing open, being typed, recorded, timed or written. */
+const busy = ()=> !!(sheet || mic || draft || rest || coach && coach.stage === 'load' || document.activeElement && document.activeElement.matches('input:not([type=button]),textarea,select'));
+let touched = false; ['pointerdown','keydown'].forEach(e=> addEventListener(e,()=>{ touched = true; },{capture:true}));
+async function lookForUpdate(back){
+  if(newer && !(back === true && !busy()) || !newer && Date.now()-lookedAt < (back === true ? 6e4 : 9e5) || !navigator.onLine || !('serviceWorker' in navigator) || window.Capacitor) return; lookedAt = Date.now();
+  try{ const reg = await navigator.serviceWorker.getRegistration(); if(!reg) return; const res = await fetch('sw.js',{cache:'no-store'}), m = res.ok && /thali-([0-9a-f]{12})/.exec(await res.text()); if(!m || m[1] === VERSION.split(' ').pop()) return;
+    const first = !newer; newer = true; if((back === true || !touched) && !busy() && await swapIn(reg,m[1])) return; if(!first) return; renderTabs(); if(view === 'health' && !sheet) render(); updateBar(); }catch(e){ lookedAt = 0; }
+}
+/* Fetches the new version, then reloads into it. Tried once per version, so a bad connection can't cause a loop. */
+async function swapIn(reg,v){
+  try{ if(sessionStorage.getItem('thali_tried') === v) return false; sessionStorage.setItem('thali_tried',v); }catch(e){ return false; }
+  await reg.update(); const w = reg.installing || reg.waiting; if(w && w.state !== 'activated') await new Promise(r=>{ w.addEventListener('statechange',()=>{ if(['activated','redundant'].includes(w.state)) r(); }); setTimeout(r,25000); });
+  if(!(await caches.has('thali-'+v)) || busy()) return false; save(); location.reload(); return true;
 }
 function updateBar(){
   if(sheet){ setTimeout(updateBar,2000); return; } const el = document.createElement('div'); el.className = 'upbar'; el.setAttribute('role','status'); el.innerHTML = `<span>A new version of Thali is ready</span><button data-act="update">Update</button>`; document.body.append(el); setTimeout(()=>{ if(!el.querySelector('[disabled]')) el.remove(); else setTimeout(()=> el.remove(),40000); },10000);
 }
+/* What changed, newest first. The first entry is always the version being released; a test checks that. */
+const NEWS = [
+  ['6.1',['A 50+ plan built from what you can do, how long, and how last week felt','Rehab plans for knee, back, shoulder, neck, ankle and elbow','Thali now updates itself when you open it']],
+  ['6.0',['15 new workout programs, from calisthenics to Hyrox','Goal, target weight and pace on the first screen','A Done button in Profile']],
+];
+const NEWS_KEY = 'thali_news', newsSeen = ()=>{ try{ return localStorage.getItem(NEWS_KEY); }catch(e){ return NEWS[0][0]; } }, newsRead = ()=>{ try{ localStorage.setItem(NEWS_KEY,NEWS[0][0]); }catch(e){} };
+const unread = ()=> newsSeen() !== NEWS[0][0];
+const newsCard = ()=> `<section class="card news"><details data-news ${unread() ? 'open' : ''}><summary>What’s new in ${NEWS[0][0]}</summary><ul class="dots">${NEWS[0][1].map(x=> `<li>${x}</li>`).join('')}</ul>${NEWS.slice(1).map(([v,l])=> `<p class="mute small" style="margin-top:12px"><b>${v}</b></p><ul class="dots">${l.map(x=> `<li>${x}</li>`).join('')}</ul>`).join('')}</details></section>`;
 const updateCard = ()=> newer ? `<section class="card upcard"><h2 style="font-size:calc(19px*var(--fs))">Update available</h2><p style="margin:6px 0 12px">A new version of Thali is ready. Your diary stays as it is.</p><button class="btn main wide" data-act="update">Update now</button></section>` : '';
 async function update(btn){
   const label = btn.textContent; btn.disabled = true; btn.textContent = 'Checking…';
@@ -5431,12 +5657,14 @@ const ACT = {
   saypick(d){ const s = sheet; openSheet({type:'add',meal:s.meal,f:newFilter(),added:[],focus:true,sayFor:{s,i:+d.i}},true); },
   saysave(){ micStop(); const s = sheet, k = date, dd = day(k), added = []; let water = 0; s.items.forEach(i=>{ if(i.water){ water += i.water; return; } const m = spokenSlot(i,s), e = {ref:keep({...i.ref}),qty:i.q}; dd[m].push(e); added.push([m,e]); }); dd.water += water; save(); afterFirstLog(); closeSheet(true); toast(added.length ? `${added.length} food${added.length > 1 ? 's' : ''} added` : 'Water added',()=>{ added.forEach(([m,e])=>{ dd[m] = dd[m].filter(z=> z !== e); }); dd.water -= water; save(); render(); }); },
   easy(){ const was = coach && coach.said; coach = null; openSheet({type:'easy',...(was||{pain:'',like:'',place:'home',level:0})}); }, 'easy-place'(d){ sheet.place = d.v; drawSheet(); }, 'easy-level'(d){ sheet.level = +d.v; drawSheet(); },
-  easygo(){ micStop(); const s = sheet; if(!STATE.life.diet){ toast('Choose what you eat'); return; } if(!hear(s.like||'').items.length){ toast('Name a few foods you like first'); return; } coach = easyPlan(s); coach.said = {pain:s.pain,like:s.like,place:s.place,level:s.level}; openSheet({type:'coach'}); },
+  easygo(){ micStop(); const s = sheet; if(!STATE.life.diet){ toast('Choose what you eat'); return; } if(!hear(s.like||'').items.length){ toast('Name a few foods you like first'); return; } coach = easyPlan(s); coach.said = {pain:s.pain,like:s.like,place:s.place,level:s.level,can:s.can,mins:s.mins,floor:s.floor,band:s.band,cansay:s.cansay}; openSheet({type:'coach'}); },
   progopen(d){ openSheet(progForm(d.k),!!sheet); }, ptick(d){ const t = sheet.o.t, i = t.indexOf(d.k); if(i < 0) t.push(d.k); else t.splice(i,1); drawSheet(); }, pwhen(d){ sheet.when = d.v; drawSheet(); },
-  popt(d){ sheet.o[d.k] = d.v; drawSheet(); }, plancat(d){ sheet.cat = d.v; drawSheet(true); },
+  popt(d){ sheet.o[d.k] = d.v; if(d.k === 'area') sheet.clear = false; drawSheet(); }, plancat(d){ sheet.cat = d.v; drawSheet(true); },
   'popt-pace'(d){ sheet.o.pace = +d.v; drawSheet(); }, 'popt-place'(d){ sheet.o.place = d.v; drawSheet(); }, 'popt-level'(d){ sheet.o.level = +d.v; drawSheet(); }, 'popt-days'(d){ sheet.o.days = +d.v; drawSheet(); },
   progweeks(){ openSheet({type:'progall',p:progFrom(sheet)},true); }, progsee(){ openSheet({type:'progall',p:STATE.prog}); },
   progstart(){ const p = progFrom(sheet), was = STATE.prog; if(!p) return; STATE.prog = p; save(); closeSheet(true); go('workout'); toast(p.start > today() ? `Starts on ${shortDate(p.start)}` : 'Program started',()=>{ STATE.prog = was; save(); render(); }); },
+  feel(d){ const p = STATE.prog; p.fb = {...(p.fb||{}),[d.w]:d.v}; save(); render(); },
+  pcan(d){ const c = sheet.o ? sheet.o.can : sheet.can, i = c.indexOf(d.k); if(i < 0) c.push(d.k); else c.splice(i,1); drawSheet(); }, 'popt-mins'(d){ sheet.o.mins = +d.v; drawSheet(); }, 'popt-floor'(d){ sheet.o.floor = d.v; drawSheet(); }, 'popt-band'(d){ sheet.o.band = d.v; drawSheet(); }, 'easy-mins'(d){ sheet.mins = +d.v; drawSheet(); }, 'easy-band'(d){ sheet.band = d.v; drawSheet(); }, 'easy-floor'(d){ sheet.floor = d.v; drawSheet(); }, pclear(){ sheet.clear = !sheet.clear; drawSheet(); },
   progrepeat(){ const p = STATE.prog, was = p.start; p.start = addDays(was,7); save(); render(); toast('This week starts again',()=>{ p.start = was; save(); render(); }); },
   progstop(){ const was = STATE.prog; STATE.prog = null; save(); render(); toast('Program stopped',()=>{ STATE.prog = was; save(); render(); }); },
   routine(d){ if(/^prog:/.test(d.id||'')){ openSheet({type:'progday',d:d.id.slice(5)}); return; } const x = d.id && routine(d.id); openSheet({type:'routine',id:x ? x.id : '',name:x ? x.name : '',text:x ? routineText(x.ex) : ''}); },
@@ -5623,7 +5851,7 @@ document.addEventListener('input', e=>{ const el = e.target;
   else if(el.id === 'cq'){ sheet.q = el.value; const h = SHEETS.conds(sheet).body, m = document.createElement('div'); m.innerHTML = h; $('cres').replaceWith(m.firstChild); }
   else if(el.dataset.pl){ const v = parseFloat(el.value); sheet.o[el.dataset.pl] = v > 0 ? v : null; }
   else if('say' in el.dataset){ sheet.text = el.value; heard(sheet); $('sayout').innerHTML = sayRows(sheet); const n = sheet.items.length; $('saygo').disabled = !n; $('saysum').innerHTML = n ? `<b>${nf(sheet.items.reduce((t,i)=> t+(i.ref ? resolve(i.ref).n.kcal*i.q : 0),0))}</b> kcal` : ''; }
-  else if(el.dataset.easy){ sheet[el.dataset.easy] = el.value; $('painout').innerHTML = painPills(sheet); $('likeout').innerHTML = likePills(sheet); }
+  else if(el.dataset.easy){ sheet[el.dataset.easy] = el.value; $('painout').innerHTML = painPills(sheet); $('likeout').innerHTML = likePills(sheet); if(el.dataset.easy === 'cansay'){ const c = hearCan(el.value); if(c.can.length) sheet.can = c.can; if(c.mins) sheet.mins = c.mins; if(c.floor) sheet.floor = c.floor; $('canout').innerHTML = canOut(sheet); } }
   else if('reptext' in el.dataset){ draft.text = el.value; }
   else if(el.dataset.life){ STATE.life[el.dataset.life] = el.value; save(); }
   else if('coachchg' in el.dataset){ coach.change = el.value; }
@@ -5680,11 +5908,12 @@ setInterval(()=>{ // countdowns on Today, and a nudge the moment a meal is due
 },20000);
 setInterval(()=>{ if(!STATE.fast || document.visibilityState !== 'visible') return; const e = $('fast-now'); if(e){ e.textContent = hrs(Date.now()-STATE.fast.start); $('fast-left').textContent = fastLeft(); $('fast-bar').style.width = clamp((Date.now()-STATE.fast.start)/(STATE.fast.hours*36e5),0,1)*100+'%'; } else if(!sheet && view === 'today') render(); },30000);
 
+if(!Object.keys(STATE.diary).some(logged) && !STATE.profile.age) newsRead();   // nothing is new to someone new
 applyTheme(); render(true); setTimeout(loadPacks,400);
 if(!STATE.seen.welcome && !Object.keys(STATE.diary).some(logged) && !STATE.profile.age && !installNote()) openSheet({type:'welcome'});
 if('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor || /^(localhost|127\.)/.test(location.hostname) && 'serviceWorker' in navigator && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(()=>{});
 keepFace(); setTimeout(keepCopy,3000); document.addEventListener('visibilitychange',()=>{ if(document.hidden) keepCopy(); }); setInterval(keepCopy,6e5);
-setTimeout(lookForUpdate,2500); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) lookForUpdate(); }); addEventListener('online',lookForUpdate); setInterval(()=>{ if(!document.hidden) lookForUpdate(); },18e5);
+setTimeout(lookForUpdate,1200); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) lookForUpdate(true); }); addEventListener('online',()=> lookForUpdate()); setInterval(()=>{ if(!document.hidden) lookForUpdate(); },18e5);
 })();
 
 </script>

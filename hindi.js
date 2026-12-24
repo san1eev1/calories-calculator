@@ -176,6 +176,143 @@ Now|अभी
 Suggested|सुझाव
 Keep mine|मेरे ही रखें
 Use new targets|नए लक्ष्य रखें
+#. What can you do?|#. आप क्या कर सकते हैं?
+Such as “I can walk at home and cycle for # minutes. I can’t sit on the floor.”|जैसे “घर पर चल सकती हूँ, # मिनट साइकिल चला सकती हूँ, ज़मीन पर नहीं बैठ सकती।”
+What can you do?|आप क्या कर सकते हैं?
+Walk at home|घर पर चलना
+Walk outside|बाहर चलना
+Stationary cycling|घर वाली साइकिल
+Swim or walk in water|तैरना या पानी में चलना
+Climb stairs|सीढ़ियाँ चढ़ना
+Minutes you can move before it hurts or tires you|दर्द या थकान से पहले कितने मिनट चल पाते हैं
+Can you get down to the floor and back up?|क्या ज़मीन पर बैठकर उठ पाते हैं?
+Yes|हाँ
+No|नहीं
+No, or it’s hard|नहीं, या मुश्किल है
+Do you have a resistance band?|क्या रेज़िस्टेंस बैंड है?
+How strong do you feel now?|अभी कितनी ताकत लगती है?
+Just starting|अभी शुरुआत
+Fairly|ठीक-ठाक
+Strong|अच्छी
+Walk at home, in two halves|घर पर चलना, दो बार में
+Flat walk outside|बाहर समतल जगह पर चलना
+Flat walk outside, in two halves|बाहर समतल जगह पर चलना, दो बार में
+Stationary cycling, easy|घर वाली साइकिल, आराम से
+Climb stairs slowly|धीरे-धीरे सीढ़ियाँ चढ़ना
+Warm-up: easy cycling|वार्म-अप: आराम से साइकिल
+Standing hip extension, holding a chair|कुर्सी पकड़कर पैर पीछे उठाना
+Seated knee extension|कुर्सी पर बैठकर पैर सीधा करना
+Seated knee lift|कुर्सी पर बैठकर घुटना उठाना
+Shoulder blade squeeze|कंधे पीछे खींचकर दबाना
+Wall angel|दीवार से पीठ लगाकर हाथ ऊपर-नीचे करना
+Do them one after the other, or one in the morning and one in the evening. You should be able to talk.|दोनों एक के बाद एक करें, या एक सुबह और एक शाम को। करते समय बात कर पाना चाहिए।
+How did this week feel?|यह हफ़्ता कैसा रहा?
+How did last week feel?|पिछला हफ़्ता कैसा रहा?
+Too sore|ज़्यादा दर्द
+About right|ठीक था
+Too easy|बहुत आसान
+Next week steps back, so your joints can settle.|अगला हफ़्ता हल्का रहेगा, ताकि जोड़ों को आराम मिले।
+Good. Next week adds a little.|अच्छा। अगले हफ़्ते थोड़ा बढ़ेगा।
+Next week skips ahead one step.|अगला हफ़्ता एक कदम आगे बढ़ेगा।
+Worst pain during exercise this week, out of #?|इस हफ़्ते व्यायाम में सबसे ज़्यादा दर्द, # में से?
+# or more|# या ज़्यादा
+Good. You move on as planned.|अच्छा। आप आगे बढ़ रहे हैं।
+You’ll repeat this step before moving on.|आगे बढ़ने से पहले यही दोहराएँगे।
+Next week goes back to easier work. If it stays this sore, see a doctor or physiotherapist.|अगला हफ़्ता आसान रहेगा। इतना दर्द बना रहे तो डॉक्टर या फ़िज़ियोथेरेपिस्ट को दिखाएँ।
+Aches and rehab|दर्द और आराम के व्यायाम
+Rehab for an ache, # weeks|दर्द के लिए व्यायाम, # हफ़्ते
+Knee, lower back, shoulder, neck, ankle or tennis elbow. Your pain each week decides how fast you move on.|घुटना, कमर, कंधा, गर्दन, टखना या कोहनी। हर हफ़्ते का दर्द तय करता है कि कितनी तेज़ी से आगे बढ़ें।
+For everyday aches, not a fresh injury, a fracture or after surgery. If it isn’t better in # weeks, see a doctor or physiotherapist.|यह रोज़ के दर्द के लिए है, ताज़ी चोट, टूटी हड्डी या ऑपरेशन के बाद के लिए नहीं। # हफ़्ते में आराम न हो तो डॉक्टर या फ़िज़ियोथेरेपिस्ट को दिखाएँ।
+Where is it?|दर्द कहाँ है?
+Knee|घुटना
+Lower back|कमर
+Shoulder|कंधा
+Neck|गर्दन
+Ankle, after a sprain|टखना, मोच के बाद
+Tennis elbow|कोहनी (टेनिस एल्बो)
+See a doctor first if any of these is true|इनमें से कुछ भी हो तो पहले डॉक्टर को दिखाएँ
+None of these is true for me|मुझे इनमें से कुछ नहीं है
+You can’t put weight on it, or it locks or gives way|उस पर वज़न नहीं डाल पाते, या वह अटकता या लड़खड़ाता है
+It’s hot, red or very swollen, or you have a fever|गरम, लाल या बहुत सूजा है, या बुखार है
+Your calf is swollen, warm and painful|पिंडली सूजी, गरम और दर्द वाली है
+Numbness between your legs or around your bottom, or new trouble passing urine or stool. This is an emergency: go to hospital now|टाँगों के बीच या पीछे सुन्नपन, या पेशाब या मल में नई दिक्कत। यह इमरजेंसी है: अभी अस्पताल जाएँ
+Weakness in a leg, or pain running down both legs|पैर में कमज़ोरी, या दोनों पैरों में उतरता दर्द
+It started with a fall or accident, or you have a fever, unexplained weight loss or a history of cancer|गिरने या दुर्घटना से शुरू हुआ, या बुखार, बिना वजह वज़न घटना, या पहले कैंसर रहा है
+Pain in the chest, jaw or left arm, or breathlessness. This is an emergency: get help now|सीने, जबड़े या बाएँ हाथ में दर्द, या साँस फूलना। यह इमरजेंसी है: अभी मदद लें
+It started with a fall, looks out of shape, or you can’t lift the arm|गिरने से शुरू हुआ, आकार बिगड़ा दिखता है, या हाथ नहीं उठता
+It’s hot, red or swollen, or you have a fever|गरम, लाल या सूजा है, या बुखार है
+It started with a fall or accident|गिरने या दुर्घटना से शुरू हुआ
+Numbness, weakness or clumsiness in your arms or hands, or trouble walking|हाथों में सुन्नपन, कमज़ोरी या पकड़ छूटना, या चलने में दिक्कत
+A sudden severe headache, dizziness, double vision, or a stiff neck with fever. Get help now|अचानक तेज़ सिरदर्द, चक्कर, दो-दो दिखना, या बुखार के साथ गर्दन अकड़ना। अभी मदद लें
+You can’t take four steps on it, or pressing the ankle bones hurts a lot|चार कदम नहीं चल पाते, या टखने की हड्डी दबाने पर बहुत दर्द है
+It looks out of shape, or your foot is cold, blue or numb|आकार बिगड़ा है, या पैर ठंडा, नीला या सुन्न है
+It started with a fall, or you can’t bend or straighten the elbow|गिरने से शुरू हुआ, या कोहनी मुड़ती या सीधी नहीं होती
+Numbness or weakness in your hand|हाथ में सुन्नपन या कमज़ोरी
+In pregnancy, aches should be checked by your doctor or midwife first.|गर्भावस्था में दर्द पहले डॉक्टर को दिखाएँ।
+Easy movement|हल्का चलना-फिरना
+What’s new in #|# में नया क्या है
+A #+ plan built from what you can do, how long, and how last week felt|#+ प्लान, जो इस पर बनता है कि आप क्या और कितनी देर कर सकते हैं, और पिछला हफ़्ता कैसा रहा
+Rehab plans for knee, back, shoulder, neck, ankle and elbow|घुटने, कमर, कंधे, गर्दन, टखने और कोहनी के दर्द के प्लान
+Thali now updates itself when you open it|थाली अब खुलने पर खुद अपडेट हो जाती है
+# new workout programs, from calisthenics to Hyrox|# नए व्यायाम प्रोग्राम
+Goal, target weight and pace on the first screen|पहले पेज पर लक्ष्य, लक्ष्य वज़न और रफ़्तार
+A Done button in Profile|प्रोफ़ाइल में “हो गया” बटन
+calm it down|दर्द कम करना
+build strength|ताकत बनाना
+back to normal|पहले जैसा होना
+Quad set, leg straight|पैर सीधा रखकर जाँघ कसना
+Heel slide|एड़ी सरकाकर घुटना मोड़ना
+Chair squat|कुर्सी तक बैठना-उठना
+Side leg raise|पैर बगल में उठाना
+Balance: one leg|संतुलन: एक पैर पर खड़े होना
+Balance: one leg, turning your head|संतुलन: एक पैर पर, सिर घुमाते हुए
+Step-up, low step|नीची सीढ़ी पर चढ़ना-उतरना
+Bodyweight squat|उठक-बैठक
+Single-leg glute bridge|एक पैर से ब्रिज
+Wall sit|दीवार के सहारे बैठना
+Pelvic tilt|लेटकर कमर ज़मीन से दबाना
+Side plank on knees|घुटनों पर साइड प्लैंक
+Side plank|साइड प्लैंक
+Hip hinge with light dumbbells|हल्के डंबल लेकर कूल्हों से झुकना
+Suitcase carry|एक हाथ में वज़न लेकर चलना
+Table slide|मेज़ पर हाथ आगे सरकाना
+External rotation hold against a wall|दीवार पर हाथ बाहर की ओर दबाना
+Band external rotation|बैंड से हाथ बाहर घुमाना
+Wall slide|दीवार पर हाथ ऊपर सरकाना
+Front raise, light, thumbs up|हल्का वज़न, अँगूठा ऊपर, हाथ आगे उठाना
+Band shoulder press|बैंड ऊपर की ओर दबाना
+Chin tuck|ठोड़ी पीछे खींचना
+Neck press into your hand, hold|हाथ पर सिर दबाकर रोकना
+DB shrug|डंबल लेकर कंधे उठाना
+Towel scrunch with your toes|पंजों से तौलिया समेटना
+Band ankle push, outward|बैंड से टखना बाहर दबाना
+Single-leg calf raise|एक पैर पर एड़ी उठाना
+Side steps with a band|बैंड के साथ बगल में चलना
+Wrist extension hold, palm down|हथेली नीचे, कलाई उठाकर रोकना
+Grip squeeze with a soft ball|नरम गेंद दबाना
+Wrist extension, lowering slowly|कलाई उठाकर धीरे नीचे लाना
+Forearm turn with a light hammer|हल्की हथौड़ी से बाज़ू घुमाना
+DB row|डंबल पीछे खींचना
+Farmers carry|दोनों हाथों में वज़न लेकर चलना
+Push-up, hands raised|हाथ ऊँचे रखकर पुश-अप
+Stretch|स्ट्रेच
+knees to chest, one at a time|एक-एक घुटना छाती तक
+cat and cow|बिल्ली-गाय
+hip flexor|कूल्हे के आगे का हिस्सा
+pendulum swings|हाथ लटकाकर झुलाना
+turn your head side to side|सिर दाएँ-बाएँ घुमाना
+neck, ear to shoulder|कान कंधे की ओर
+chest in a doorway|दरवाज़े में छाती खोलना
+calf with a towel|तौलिये से पिंडली
+wrist, palm down|हथेली नीचे, कलाई
+Brisk walk|तेज़ चलना
+Comfortable pace. Stop or shorten it if your pain goes above #.|आराम की रफ़्तार। दर्द # से ऊपर जाए तो रुकें या कम करें।
+Work in the range that doesn’t pinch. Deeper comes later. Up to # out of # pain is fine if it settles by the next morning.|उतना ही मोड़ें जितने में चुभन न हो। {2} में से {1} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
+Keep moving through the day. Long rest makes most back pain last longer. Up to # out of # pain is fine if it settles by the next morning.|दिन भर थोड़ा चलते-फिरते रहें। ज़्यादा लेटने से कमर दर्द लंबा चलता है। {2} में से {1} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
+Stay below the height that hurts, and raise it a little each week. Up to # out of # pain is fine if it settles by the next morning.|जहाँ दर्द हो उससे नीचे रहें, और हर हफ़्ते थोड़ा बढ़ाएँ। {2} में से {1} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
+Change position every # to # minutes. No posture is good for hours. Up to # out of # pain is fine if it settles by the next morning.|हर # से # मिनट में बैठने का ढंग बदलें। {4} में से {3} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
+Keep up the balance work for at least six weeks. That’s what lowers the chance of another sprain. Up to # out of # pain is fine if it settles by the next morning.|संतुलन का व्यायाम कम से कम छह हफ़्ते करें। इसी से दोबारा मोच का खतरा घटता है। {2} में से {1} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
+Lower the weight over # to # seconds. Lift with your palm up, or use the other hand to help. Up to # out of # pain is fine if it settles by the next morning.|वज़न # से # सेकंड में नीचे लाएँ। उठाते समय दूसरे हाथ से मदद लें। {4} में से {3} तक दर्द ठीक है, अगर अगली सुबह तक कम हो जाए।
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

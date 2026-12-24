@@ -24,7 +24,6 @@ and keeps everything on your phone: no account, no ads, no server.
   five non-vegetarian sources, the recommended amount and the safe upper limit
 - A calendar with a green or red box for each day: calories eaten, and how far over or under target. When losing weight, green means at or under
 - Two styles for Today, a choice of colours, and four text sizes
-- Tells you when a new version is ready
 - Paste a whole diet plan and get it back as ready-made meals
 - Optional AI lookup for foods that aren't listed, and for reading a photo of a label
 
@@ -36,6 +35,9 @@ and keeps everything on your phone: no account, no ads, no server.
 - Four ready-made plans, from three days at home to six days in the gym
 - Programs that build week by week: running, Hyrox (with or without the equipment), calisthenics, swimming, sport, home workouts of 15 to 60 minutes, stretching, powerlifting from your own best lifts, and one for
   50+ and sore joints that changes with what you tick
+- A 50+ plan built from what someone can do, for how long, and how last week felt
+- Rehab plans for everyday aches, with warning signs first and pain setting the pace
+- Updates itself when opened, and says what's new
 - Calories burned for each set, plus 47 other activities from cricket to surya namaskar
 
 **Health**
