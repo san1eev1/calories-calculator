@@ -264,7 +264,6 @@ details>div{padding-bottom:14px}
 .track{height:7px;border-radius:4px;background:var(--well);margin-top:6px;overflow:hidden}
 .track i{display:block;height:100%;border-radius:4px;background:var(--leaf)}
 .track i.over{background:var(--chilli)}
-.nut .track i:not(.over){background:var(--good)}
 button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650;margin-left:7px;font-size:calc(13.5px*var(--fs))}
 .gauge{position:relative;height:14px;border-radius:7px;background:var(--well);margin:18px 0 6px}.gauge i{display:block;height:100%;border-radius:7px;background:var(--fiber);min-width:3px}.gauge i.over{background:var(--chilli)}
 .gauge em{position:absolute;top:-4px;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}.gauge em.max{background:var(--chilli)}
@@ -368,3 +367,7 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .steps.rx{margin-top:8px}.steps.rx li{padding:7px 0 7px 4px}
 .watch{display:inline-grid;place-items:center;width:40px;height:40px;margin:-10px 0;vertical-align:middle;color:var(--leaf);flex:none}.exh .watch{margin:0}.wn{display:inline}
 .row .t i.lv{color:var(--leaf);font-weight:550}
+
+/* One rhythm: the first thing under a page title, and anything after a note, sits the same distance away. */
+.bar+*{margin-top:4px}.note+.card,.note+.rings,.note+.plate{margin-top:12px}.seg+.search{margin-top:10px}
+#view>.seg{background:color-mix(in srgb,var(--line) 75%,var(--ground))}.incl .mute{font-weight:450}

@@ -33,7 +33,7 @@ const APPLE_RE = ()=> new RegExp(`<Record type="HK(?:Quantity|Category)TypeIdent
 async function readApple(stream,from,tick){
   const book = dayBook(), rings = {}, bp = {}, dec = new TextDecoder(), rd = stream.getReader(), get = (s,k)=>{ const i = s.indexOf(' '+k+'="'); if(i < 0) return ''; const a = i+k.length+3; return s.slice(a,s.indexOf('"',a)); }, when = s=> Date.parse(s.replace(/^(\S+) (\S+) ([+-]\d\d)(\d\d)$/,'$1T$2$3:$4')); let left = '', real = false, seen = 0;
   for(;;){ const {value,done} = await rd.read(); left += done ? dec.decode() : dec.decode(value,{stream:true}); if(value){ seen += value.length; tick(seen); } if(!real && /<HealthData|<Record |<ActivitySummary /.test(left)) real = true;
-    const cut = done ? left.length : left.lastIndexOf('<'), text = left.slice(0,Math.max(0,cut)); left = left.slice(Math.max(0,cut));
+    const cut = done ? left.length : left.lastIndexOf('<'), text = left.slice(0,Math.max(0,cut)); left = left.slice(Math.max(0,cut)); if(left.length > 5e6) throw Error('kind');
     for(const m of text.matchAll(APPLE_RE())){
       if(m[3]){ const s = ' '+m[3], day = get(s,'dateComponents'), v = parseFloat(get(s,'activeEnergyBurned')); if(day >= from && v > 0) rings[day] = /kj/i.test(get(s,'activeEnergyBurnedUnit')) ? v/4.184 : v; continue; }
       const k = APPLE[m[1]], s = m[2], a = get(s,'startDate'), day = a.slice(0,10); if(!(day >= from) || day.length !== 10) continue; const u = get(s,'unit').toLowerCase(), src = get(s,'sourceName'); let v = parseFloat(get(s,'value'));
@@ -72,7 +72,7 @@ function readConnect(buf,from){
 }
 /* Any of the four: either zip, or the file inside it. */
 async function readPhoneFile(f,from,tick){
-  const head = new TextDecoder().decode(await f.slice(0,400).arrayBuffer()), all = async s=> new Response(s).arrayBuffer();
+  const head = new TextDecoder().decode(await f.slice(0,400).arrayBuffer()), all = async s=>{ const rd = s.getReader(), got = []; let n = 0; for(;;){ const {value,done} = await rd.read(); if(done) break; n += value.length; if(n > 7e8){ rd.cancel(); throw Error('big'); } got.push(value); } const out = new Uint8Array(n); let o = 0; got.forEach(x=>{ out.set(x,o); o += x.length; }); return out.buffer; };   // counts what really comes out, whatever the zip claims
   if(head.startsWith('SQLite format 3')) return {from:'android',days:readConnect(await all(f.stream()),from)};
   if(!head.startsWith('PK')){ if(!/<\?xml|<HealthData/.test(head)) throw Error('kind'); return {from:'apple',days:await readApple(f.stream(),from,n=> tick(n/f.size))}; }
   const list = await zipList(f), db = list.find(x=> /\.(db|sqlite3?)$/i.test(x.name)), xml = list.filter(x=> /\.xml$/i.test(x.name) && !/cda/i.test(x.name)).sort((a,b)=> b.size-a.size)[0];

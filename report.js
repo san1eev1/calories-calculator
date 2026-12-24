@@ -63,7 +63,7 @@ function readRange(text,unit){
 const tidy = (s,n)=> String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]+/g,' ').replace(/\s{2,}/g,' ').trim().slice(0,n);
 /* Why a value can't be ticked as it stands, or ''. The same check runs on results typed in by hand. */
 function badResult(s){
-  const t = TEST[s.k]; if(!t && !tidy(s.name,60)) return 'Give the test a name'; if(!(s.v >= 0) || t && t.two && !(s.v2 > 0)) return 'Enter the result'; if(t && !unitsOf(t).includes(s.unit)) return 'Choose the unit';
+  const t = TEST[s.k]; if(!t && !tidy(s.name,60)) return 'Give the test a name'; if(!Number.isFinite(s.v) || s.v < 0 || t && t.two && !(s.v2 > 0)) return 'Enter the result'; if(t && !unitsOf(t).includes(s.unit)) return 'Choose the unit';
   if(s.lo != null && s.hi != null && s.lo > s.hi) return 'The range is the wrong way round';
   if(t){ const v = toBase(t,s.v,s.unit); if(v < t.ok[0] || v > t.ok[1] || t.two && (s.v2 < t.ok2[0] || s.v2 > t.ok2[1] || s.v2 >= s.v)) return 'That value doesn’t look possible. Check the number and the unit.'; } return '';
 }

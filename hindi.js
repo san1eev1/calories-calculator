@@ -357,7 +357,6 @@ Most Android phones count steps by themselves. To see the number, use the phone�
 Android doesn’t let a web app like Thali read the count, so type it in at the end of the day, or bring in the Health Connect file.|एंड्रॉइड थाली जैसे वेब ऐप को यह गिनती पढ़ने नहीं देता, इसलिए दिन के अंत में खुद लिखें या Health Connect की फ़ाइल लाएँ।
 Paste steps, weight, heart rate and active energy from Apple Health in one go|ऐपल हेल्थ से कदम, वज़न, धड़कन और सक्रिय ऊर्जा एक बार में लाएँ
 Paste from Health|हेल्थ से पेस्ट करें
-From Apple Health|ऐपल हेल्थ से
 Add these numbers|ये जोड़ें
 Sanju’s workout routine|संजू का वर्कआउट रूटीन
 Sanju’s workout routine in Ready-made plans|बने-बनाए प्लान में संजू का वर्कआउट रूटीन
@@ -366,12 +365,7 @@ Sanju’s workout routine now has all three days|संजू के वर्�
 Add to my workouts|मेरे व्यायाम में जोड़ें
 Added to your workouts|आपके व्यायाम में जुड़ गया
 Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं
-Bring in everything from a file|फ़ाइल से सब कुछ लाएँ
-Everything from Health Connect|Health Connect से सब कुछ
-Everything from Apple Health|Apple Health से सब कुछ
-From Health Connect|Health Connect से
 Bring in the steps, sleep, weight and heart numbers your phone has recorded.|फ़ोन में दर्ज कदम, नींद, वज़न और दिल के आँकड़े यहाँ लाएँ।
-Bring in from a file|फ़ाइल से लाएँ
 Choose the file|फ़ाइल चुनें
 Health Connect is where Android keeps what your phone, watch and health apps record. It can save all of it as one file, and Thali reads that file here on your phone.|आपका फ़ोन, घड़ी और सेहत वाले ऐप जो दर्ज करते हैं, एंड्रॉइड उसे Health Connect में रखता है। वह सब एक फ़ाइल में सेव हो सकता है, और थाली उसे यहीं आपके फ़ोन पर पढ़ती है।
 Your iPhone can save all your Health data as one file, and Thali reads that file here on your phone.|आपका आईफ़ोन सेहत का सारा डेटा एक फ़ाइल में सेव कर सकता है, और थाली उसे यहीं आपके फ़ोन पर पढ़ती है।
@@ -387,9 +381,6 @@ How far back|कितने पुराने तक
 # days, latest|# दिन, सबसे नया
 # day, latest|# दिन, सबसे नया
 Nothing in this time|इस समय में कुछ नहीं
-Bring these in|ये लाएँ
-# days brought in|# दिन का डेटा आ गया
-# day brought in|# दिन का डेटा आ गया
 Walking distance|चलने की दूरी
 Heart rate variability|धड़कन का उतार-चढ़ाव
 Cardio fitness (VO₂ max)|दिल की फ़िटनेस (VO₂ max)
@@ -426,9 +417,17 @@ Tick “I wear a smartwatch or Fitbit” in Activity and workout calories come o
 Your phone|आपका फ़ोन
 iPhone|आईफ़ोन
 Android|एंड्रॉइड
-Bring in from Google Health or a watch|गूगल हेल्थ या घड़ी से लाएँ
 No Backup and restore there? Update your phone, or type your steps in.|Backup and restore नहीं दिख रहा? फ़ोन अपडेट करें, या कदम खुद लिखें।
 Choose iPhone or Android, and Thali shows only the steps for your phone|आईफ़ोन या एंड्रॉइड चुनें, और थाली सिर्फ़ आपके फ़ोन के तरीके दिखाएगी
+Bring in health data|सेहत का डेटा लाएँ
+Check your health data|सेहत का डेटा जाँचें
+Look and language|रूप और भाषा
+Updates install by themselves.|अपडेट अपने आप लग जाते हैं।
+Check for an update|अपडेट देखें
+# days added|# दिन जुड़े
+# day added|# दिन जुड़ा
+A safety check of the whole app: backup files are checked more strictly before they open|पूरे ऐप की सुरक्षा जाँच: बैकअप फ़ाइलें खुलने से पहले और सख़्ती से जाँची जाती हैं
+Cleaner, more consistent screens, and one name for bringing in health data everywhere|साफ़ और एक जैसी स्क्रीन, और सेहत का डेटा लाने का हर जगह एक ही नाम
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -676,7 +675,6 @@ The AI drafts meals and workouts from your targets, conditions and reports. Noth
 Left of #|# में से बाकी
 All nutrients|सभी पोषक तत्व
 Body uses|शरीर का खर्च
-Theme|थीम
 Units and meals|इकाई और भोजन
 Make my plan|मेरा प्लान बनाएँ
 Speak and make a simple plan|बोलकर आसान प्लान बनाएँ
@@ -880,7 +878,6 @@ Kilograms|किलो
 Pounds|पाउंड
 Edit meals|भोजन के समय बदलें
 Updates|अपडेट
-Update app|ऐप अपडेट करें
 Share Thali|थाली शेयर करें
 Share the app|ऐप शेयर करें
 Your data|आपकी जानकारी
@@ -957,7 +954,7 @@ AI food search|AI से खाना खोजना
 Looks up foods that aren’t in the app. Needs a free key, once.|जो खाना ऐप में नहीं है उसे खोजता है। एक बार मुफ़्त key चाहिए।
 Set up|चालू करें
 Anyone with the link can install it, free. They start with an empty diary, and nobody can see yours.|लिंक से कोई भी इसे मुफ़्त में लगा सकता है। उनकी डायरी खाली शुरू होती है, और आपकी कोई नहीं देख सकता।
-Everything stays on this phone: no account, no server. Some things go online when you use them: product lookup sends the barcode or name to Open Food Facts, AI features send what you approve to your AI, and speaking is turned into words by your phone’s speech service. Deleting the app deletes your diary, so save a backup now and then.|सब कुछ इसी फ़ोन पर रहता है: कोई खाता नहीं, कोई सर्वर नहीं। कुछ चीज़ें इस्तेमाल करने पर ही इंटरनेट पर जाती हैं: पैकेट खोजने पर बारकोड या नाम, AI में आपकी मंज़ूर की हुई बात, और बोलने पर आपकी आवाज़ फ़ोन की बोली पहचानने वाली सेवा को। ऐप हटाने पर डायरी मिट जाती है, इसलिए बीच-बीच में बैकअप सेव करें।
+Everything stays on this phone: no account, no server. Some things go online when you use them: product lookup sends the barcode or name to Open Food Facts, AI features send what you approve to your AI, an AI plan looks up studies for your conditions on PubMed without saying who you are, and speaking is turned into words by your phone’s speech service. Deleting the app deletes your diary, so save a backup now and then.|सब कुछ इसी फ़ोन पर रहता है: कोई खाता नहीं, कोई सर्वर नहीं। कुछ चीज़ें इस्तेमाल करने पर ही इंटरनेट पर जाती हैं: पैकेट खोजने पर बारकोड या नाम, AI में आपकी मंज़ूर की हुई बात, और बोलने पर आपकी आवाज़ फ़ोन की बोली पहचानने वाली सेवा को। एआई प्लान बनाते समय आपकी बीमारियों पर शोध PubMed में खोजे जाते हैं, आपकी पहचान बताए बिना। ऐप हटाने पर डायरी मिट जाती है, इसलिए बीच-बीच में बैकअप सेव करें।
 # of # a day|रोज़ {2} में से {1}
 # over on a usual day.|आम दिन में # ज़्यादा।
 # short on a usual day.|आम दिन में # कम।

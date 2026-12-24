@@ -5,6 +5,9 @@ on:
     branches: [ main, claude/friendly-davinci-kz02xp ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,7 +32,7 @@ jobs:
           sdkmanager "build-tools;35.0.0" "platforms;android-35" "platform-tools" || true
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci --ignore-scripts
 
       - name: Build web app
         run: npm run build
