@@ -34,7 +34,7 @@ and keeps everything on your phone: no account, no ads, no server.
 - Personal bests and a strength chart for every exercise
 - Weekly sets for each muscle, done and planned, against the 10 to 20 that research supports
 - Four ready-made plans, from three days at home to six days in the gym
-- Programs that build week by week: running from zero to a marathon, powerlifting from your own best lifts, and one for
+- Programs that build week by week: running, Hyrox (with or without the equipment), calisthenics, swimming, sport, home workouts of 15 to 60 minutes, stretching, powerlifting from your own best lifts, and one for
   50+ and sore joints that changes with what you tick
 - Calories burned for each set, plus 47 other activities from cricket to surya namaskar
 

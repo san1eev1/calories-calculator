@@ -12,7 +12,15 @@ const TRAIN_SOURCES = {
 const MUSCLES = ['Chest','Back','Shoulders','Biceps','Triceps','Quads','Hamstrings','Glutes','Calves','Abs'], BIG_MUSCLES = ['Chest','Back','Shoulders','Quads','Hamstrings'];
 /* First match wins. A muscle that only helps counts as half a set. */
 const WORKS = [
-  [/wrist|forearm|farmer/i,{}],
+  [/wrist|forearm|farmer|\bcarry\b|chin tuck|footwork/i,{}],
+  [/handstand|wall walk/i,{Shoulders:1,Triceps:.5}],
+  [/muscle-?\s?up/i,{Back:1,Chest:.5,Triceps:.5}],
+  [/wall sit|sled push|wall ball/i,{Quads:1,Glutes:.5}],
+  [/sled pull|skierg|^row,|dead hang|scapular|superman|snow angel/i,{Back:1}],
+  [/burpee/i,{Chest:.5,Quads:.5}],
+  [/climber|bear crawl|march|step touch/i,{Abs:.5}],
+  [/external rotation|wall angel/i,{Shoulders:1}],
+  [/hamstring slide/i,{Hamstrings:1,Glutes:.5}],
   [/face ?pull|rear delt|rear fly|reverse (fly|pec|cable)/i,{Shoulders:1,Back:.5}],
   [/leg curl|hamstring|nordic/i,{Hamstrings:1}],
   [/sit to stand|step-?\s?up, low/i,{Quads:1,Glutes:.5}],
@@ -20,7 +28,7 @@ const WORKS = [
   [/side leg raise|clam|hip hinge/i,{Glutes:1}],
   [/^balance/i,{}],
   [/pull-?apart/i,{Shoulders:1,Back:.5}],
-  [/leg raise|knee raise|bird ?dog|crunch|plank|\babs?\b|\bcore\b|twist|sit-?\s?up|roll-?\s?out|woodchop|dead ?bug|hollow/i,{Abs:1}],
+  [/leg raise|knee raise|bird ?dog|crunch|plank|\babs?\b|\bcore\b|twist|sit-?\s?up|roll-?\s?out|woodchop|dead ?bug|hollow|l-sit hold/i,{Abs:1}],
   [/calf|calves|ankle/i,{Calves:1}],
   [/leg extension/i,{Quads:1}],
   [/hip thrust|glute|hip abduct/i,{Glutes:1,Hamstrings:.5}],
@@ -37,7 +45,7 @@ const WORKS = [
   [/bench|chest|\bfl(y|ye|yes|ies)\b|push-?\s?up|\bpec\b|incline|decline|press/i,{Chest:1,Triceps:.5,Shoulders:.5}],
 ];
 const works = e=>{ if(e.kind === 'cardio') return {}; const w = WORKS.find(x=> x[0].test(e.name)); if(!w) return null; return /\bfl(y|ye|yes|ies)\b|\bpec\b|cross-?over/i.test(e.name) && w[1].Chest ? {Chest:1} : w[1]; };
-const timed = name=> /^balance|bird ?dog|dead ?bug|plank|hold|hollow|wall ?sit|dead ?hang|\bcarry/i.test(name);
+const timed = name=> /^balance|bird ?dog|dead ?bug|plank|hold|hollow|wall ?sit|superman|snow angel|climber|bear crawl|march|step touch|dead ?hang|\bcarry/i.test(name);
 const barbell = name=> !/\bdb\b|dumb|machine|cable|smith|goblet|bulgarian|split|sissy|hack|kettle|\bkb\b/i.test(name) && /barbell|\bbench press|\bsquat|deadlift|overhead press|military/i.test(name);
 const legLift = name=> /squat|deadlift|leg press|hip thrust/i.test(name) && !/split|goblet|pistol/i.test(name);
 

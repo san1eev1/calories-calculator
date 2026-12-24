@@ -168,6 +168,52 @@ Past days are compared with the targets you have now. In each box: the date, cal
 Not sure what this is. Tap to find it|यह समझ नहीं आया। खोजने के लिए दबाएँ
 A new version of Thali is ready|थाली का नया अपडेट आ गया है
 Update|अपडेट करें
+Target weight (kg)|लक्ष्य वज़न (किलो)
+Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
+To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
+To gain weight, choose a target above what you weigh now.|वज़न बढ़ाने के लिए अभी के वज़न से ज़्यादा लक्ष्य चुनें।
+That’s below a healthy weight for your height. Aim for at least # kg.|यह आपकी लंबाई के हिसाब से स्वस्थ वज़न से कम है। कम से कम # किलो रखें।
+Bodyweight skills|बिना वज़न के व्यायाम
+Hyrox and sport|हाइरॉक्स और खेल
+Beginner barbell strength, # weeks|बारबेल से ताकत, शुरुआत, # हफ़्ते
+New to the barbell, with a rack at your gym. Three days a week, five main lifts.|बारबेल नया है और जिम में रैक है। हफ़्ते में तीन दिन, पाँच मुख्य व्यायाम।
+Dumbbells only, # weeks|सिर्फ़ डंबल, # हफ़्ते
+One pair of dumbbells, at home or in a small gym. Heavier or adjustable ones last longer.|डंबल की एक जोड़ी, घर पर या छोटे जिम में।
+Resistance bands only, # weeks|सिर्फ़ रेज़िस्टेंस बैंड, # हफ़्ते
+Bands and a door anchor. Good for home and travel.|बैंड और दरवाज़े पर लगाने वाला हुक। घर और सफ़र के लिए अच्छा।
+Glutes and legs, # weeks|कूल्हे और पैर, # हफ़्ते
+Three lower-body days, with a little upper body so nothing is left out.|तीन दिन पैरों और कूल्हों के, साथ में थोड़ा ऊपरी शरीर।
+Calisthenics, # weeks|कैलिस्थेनिक्स, # हफ़्ते
+Strength with your own body, from the first push-up to pistols and archer pull-ups. You need a bar.|अपने शरीर के वज़न से ताकत, पहले पुश-अप से मुश्किल व्यायाम तक। एक बार (डंडा) चाहिए।
+First pull-up, # weeks|पहला पुल-अप, # हफ़्ते
+You can’t do one yet, or only one. Three short sessions a week with a bar and a band.|अभी एक भी नहीं होता, या सिर्फ़ एक। हफ़्ते में तीन छोटे सत्र, बार और बैंड के साथ।
+Push-ups, up to #|पुश-अप, # तक
+Three short sessions a week, built from what you can do now. Repeat a week whenever you need to.|हफ़्ते में तीन छोटे सत्र, अभी जितना होता है उसी से शुरू। ज़रूरत हो तो हफ़्ता दोहराएँ।
+Handstand or muscle-up, # weeks|हैंडस्टैंड या मसल-अप, # हफ़्ते
+Faster # km, # weeks|तेज़ # किमी, # हफ़्ते
+Hyrox, # weeks|हाइरॉक्स, # हफ़्ते
+Swimming for beginners, # weeks|तैराकी की शुरुआत, # हफ़्ते
+Football, cricket or badminton, # weeks|फ़ुटबॉल, क्रिकेट या बैडमिंटन, # हफ़्ते
+Speed, strength and fewer injuries, on top of playing. Leave a day between these and a match.|खेल के साथ रफ़्तार, ताकत और कम चोट। मैच से एक दिन का फ़ासला रखें।
+Home workouts, # to # minutes|घर पर व्यायाम, # से # मिनट
+No equipment. Pick how long you have, and how hard.|कोई सामान नहीं चाहिए। समय और कठिनाई चुनें।
+Fat-loss circuits, no jumping|चर्बी घटाने के व्यायाम, बिना कूदे
+Gets you out of breath without a single jump, so it’s kind to knees and neighbours. No equipment.|बिना कूदे साँस तेज़ होती है, इसलिए घुटनों के लिए आसान। कोई सामान नहीं चाहिए।
+Stretching and posture for desk days|स्ट्रेचिंग और सही बैठना
+Stretch what sitting tightens, and strengthen the neck and upper back.|बैठने से जो अकड़ता है उसे खोलें, और गर्दन व ऊपरी पीठ मज़बूत करें।
+How long?|कितनी देर?
+How hard?|कितना कठिन?
+Easy|आसान
+Medium|मध्यम
+Hard|कठिन
+Your level|आपका स्तर
+Beginner|शुरुआत
+Middle|बीच का
+Advanced|आगे का
+Normal gym|आम जिम
+Hyrox equipment|हाइरॉक्स का सामान
+Your equipment|आपका सामान
+Not sure? Take the one with the days you can keep every week.|पक्का नहीं? वही चुनें जिसके दिन आप हर हफ़्ते निभा सकें।
 Thali app|थाली ऐप
 Update available|नया अपडेट
 A new version of Thali is ready. Your diary stays as it is.|थाली का नया अपडेट आ गया है। आपकी डायरी वैसी ही रहेगी।
@@ -577,7 +623,7 @@ Save backup|बैकअप सेव करें
 Restore|वापस लाएँ
 Delete this profile|यह प्रोफ़ाइल हटाएँ
 Welcome to Thali|थाली में आपका स्वागत है
-A few details give you a sensible daily target. They stay on this phone, and you can change them later.|थोड़ी सी जानकारी से रोज़ का सही लक्ष्य बनेगा। यह इसी फ़ोन पर रहती है, और बाद में बदली जा सकती है।
+A few details give you a sensible daily target. They stay on this phone, and you can change them later in Profile.|थोड़ी सी जानकारी से रोज़ का सही लक्ष्य बनेगा। यह इसी फ़ोन पर रहती है, और बाद में प्रोफ़ाइल में बदली जा सकती है।
 Skip|छोड़ें
 Add your age, sex, height and weight first. The plan is built around them.|पहले अपनी उम्र, लिंग, लंबाई और वज़न भरें। प्लान उन्हीं से बनता है।
 Add my details|मेरी जानकारी भरें
