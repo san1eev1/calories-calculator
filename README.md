@@ -19,7 +19,9 @@ and keeps everything on your phone: no account, no ads, no server.
 - Search that forgives spelling: *bhindi* or *bindi*, *chole* or *chhole*, *daal* or *dal*
 - Meals you can rename, minimise and give a time, with a daily alert through your phone's calendar
 - Barcode scanning, favourites, your own foods and recipes, and saved meals you can add in one tap
-- 49 nutrients, each with a page on what it does, its top natural sources, the recommended amount and the safe upper limit
+- 49 nutrients, each with a page on what it does, the signs and causes of too little and too much, five vegetarian and
+  five non-vegetarian sources, the recommended amount and the safe upper limit
+- A calendar that shows green for days close to your plan and red for the others
 - Paste a whole diet plan and get it back as ready-made meals
 - Optional AI lookup for foods that aren't listed, and for reading a photo of a label
 
