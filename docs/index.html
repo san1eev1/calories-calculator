@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-dkIn2I4NRXDDX8MjtqAgb3gYO4kQWf5UYanhKPMsR/s=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-2zyd+Xso6VothLZMIDbTGiYmv1A5lyC57n5u7arbg7g=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="2.7.0 055ec139dc41">
+<meta name="version" content="2.7.0 7d3bcb813d61">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4061,6 +4061,7 @@ Workout is shorter, with tabs for Today, Plans and Progress|व्याया�
 Choose a plan|प्लान चुनें
 # plans|# प्लान
 # plan|# प्लान
+See all plans|सारे प्लान देखें
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -5772,7 +5773,7 @@ const progLinks = l=> l.map(k=> `<p style="padding:4px 0"><a href="${PROG_SOURCE
 /* The page has three tabs: what to do now, choosing what to do, and how it's going. */
 let wTab = 'now', wAll = false;
 /* Ready-made plans by type, each opening the full list at that place. */
-const planTypes = ()=> `<h2 class="title">Ready-made plans</h2><div class="list" style="margin-top:6px">${older() ? '<div class="row"><button data-act="progopen" data-k="j50"><span class="t"><b>A 50+ plan for you</b><i class="wrap">Gentle on the joints, and built from what you can do.</i></span><span class="mute">'+ICON.right+'</span></button></div>' : ''}${progCats().map(([g,h])=>{ const n = Object.keys(PROGS).filter(k=> PROGS[k].g === g && progFor(k,female())).length+(g === 'power' ? PLANS.length : 0); return `<div class="row"><button data-act="planscat" data-v="${g}"><span class="t"><b>${h}</b><i>${n} plan${n === 1 ? '' : 's'}</i></span><span class="mute">${ICON.right}</span></button></div>`; }).join('')}</div>`;
+const planTypes = ()=> `<h2 class="title">Ready-made plans</h2><div class="list" style="margin-top:6px">${older() && !STATE.prog ? '<div class="row"><button data-act="progopen" data-k="j50"><span class="t"><b>A 50+ plan for you</b><i class="wrap">Gentle on the joints, and built from what you can do.</i></span><span class="mute">'+ICON.right+'</span></button></div>' : ''}${progCats().map(([g,h])=>{ const n = Object.keys(PROGS).filter(k=> PROGS[k].g === g && progFor(k,female())).length+(g === 'power' ? PLANS.length : 0); return `<div class="row"><button data-act="planscat" data-v="${g}"><span class="t"><b>${h}</b><i>${n} plan${n === 1 ? '' : 's'}</i></span><span class="mute">${ICON.right}</span></button></div>`; }).join('')}<button class="btn" data-act="plans">See all plans</button></div>`;
 /* On a hard day of the cycle, an easier choice is offered, never forced. */
 function easeNote(s){ if(!hasCycle() || date !== today() || s && doneSets(s)) return ''; const d = STATE.cycle.days[today()], on = d && d.f > 0; return on || d && d.s.some(k=> ['cramps','tired','back'].includes(k)) ? `<div class="list" style="margin-bottom:12px"><div class="row"><button data-act="progopen" data-k="wdesk"><span class="t"><b>${on ? 'Period today? Go easy if you want' : 'Not feeling great? Go easy'}</b><i class="wrap">Training is fine if you feel well. If not, try gentle stretches.</i></span><span class="mute">${ICON.right}</span></button></div></div>` : ''; }
 function viewWorkout(){

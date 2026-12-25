@@ -905,6 +905,7 @@ Workout is shorter, with tabs for Today, Plans and Progress|व्याया�
 Choose a plan|प्लान चुनें
 # plans|# प्लान
 # plan|# प्लान
+See all plans|सारे प्लान देखें
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
