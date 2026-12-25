@@ -383,17 +383,17 @@ Blood pressure|बीपी
 # hours|# घंटे
 # km|# किमी
 Health data|सेहत का डेटा
-From Apple Health, a watch or Fitbit|ऐपल हेल्थ, घड़ी या फ़िटबिट से
+From Apple Health, a watch or band|ऐपल हेल्थ, घड़ी या बैंड से
 Paste from Apple Health|Apple Health से पेस्ट करें
 Workouts you logged|आपके लिखे व्यायाम
 Using a Fitbit?|फ़िटबिट है?
 In the Google Health app (it used to be called Fitbit), let it share with Apple Health first.|पहले Google Health ऐप (जो पहले फ़िटबिट था) में ऐपल हेल्थ के साथ शेयर चालू करें।
-I wear a smartwatch or Fitbit|मैं स्मार्टवॉच या फ़िटबिट पहनता/पहनती हूँ
+I wear a smartwatch or smart band|मैं स्मार्टवॉच या स्मार्ट बैंड पहनता/पहनती हूँ
 Then workout calories come only from your watch.|तब व्यायाम की कैलोरी सिर्फ़ घड़ी से आएगी।
 Calories come only from your watch.|कैलोरी सिर्फ़ आपकी घड़ी से आ रही है।
 No watch data for this day yet, so Thali estimates your workouts.|इस दिन का घड़ी का डेटा नहीं है, इसलिए थाली व्यायाम का अंदाज़ा लगाती है।
 Calories come only from your watch. Workouts you log in Thali still save your sets and weights.|कैलोरी सिर्फ़ आपकी घड़ी से आती है। थाली में लिखे व्यायाम के सेट और वज़न सेव रहते हैं।
-If your watch or Fitbit already records your workouts, tick “I wear a smartwatch or Fitbit” in Activity, so their calories don’t count twice.|अगर घड़ी या फ़िटबिट आपके व्यायाम दर्ज करती है, तो गतिविधि में “स्मार्टवॉच या फ़िटबिट” पर टिक करें, ताकि कैलोरी दो बार न जुड़े।
+If your watch or band already records your workouts, tick “I wear a smartwatch or smart band” in Activity, so their calories don’t count twice.|अगर घड़ी या बैंड आपके व्यायाम दर्ज करती है, तो गतिविधि में “स्मार्टवॉच या स्मार्ट बैंड” पर टिक करें, ताकि कैलोरी दो बार न जुड़े।
 Your phone|आपका फ़ोन
 iPhone|आईफ़ोन
 Android|एंड्रॉइड
@@ -506,7 +506,7 @@ Cleaner, more consistent screens, and one name for bringing in health data every
 On Android, copy your steps from Google Health and paste them in|एंड्रॉइड पर गूगल हेल्थ से कदम कॉपी करके पेस्ट करें
 Weight and blood pressure are in Body measurements too|वज़न और बीपी अब शरीर का नाप में भी हैं
 Bring in everything your iPhone has recorded, from one Apple Health file|आईफ़ोन में दर्ज सारा डेटा ऐपल हेल्थ की एक फ़ाइल से लाएँ
-Tick “I wear a smartwatch or Fitbit” in Activity and workout calories come only from your watch|गतिविधि में “स्मार्टवॉच या फ़िटबिट” पर टिक करें और व्यायाम की कैलोरी सिर्फ़ घड़ी से आएगी
+Tick “I wear a smartwatch or smart band” in Activity and workout calories come only from your watch|गतिविधि में “स्मार्टवॉच या स्मार्ट बैंड” पर टिक करें और व्यायाम की कैलोरी सिर्फ़ घड़ी से आएगी
 Choose iPhone or Android, and Thali shows only the steps for your phone|आईफ़ोन या एंड्रॉइड चुनें, और थाली सिर्फ़ आपके फ़ोन के तरीके दिखाएगी
 Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं
 Sanju’s workout routine now has all three days|संजू के वर्कआउट रूटीन में अब तीनों दिन हैं
@@ -543,9 +543,7 @@ Open Apple’s Shortcuts app and tap +. Name the shortcut exactly Thali.|Shortcu
 Add Find Health Samples with the type Active Energy and Start Date is today. Under it, add Calculate Statistics and choose Sum.|Find Health Samples जोड़ें: Type में Active Energy, Start Date में is today। उसके नीचे Calculate Statistics जोड़ें और Sum चुनें।
 Do step 2 again for Steps, and again for Walking + Running Distance.|चरण 2 को Steps के लिए, फिर Walking + Running Distance के लिए दोहराएँ।
 In the Google Health app, open your profile, then Partner apps, and connect Apple Health. Its numbers then come through the same shortcut.|गूगल हेल्थ ऐप में अपनी प्रोफ़ाइल, फिर Partner apps खोलें और ऐपल हेल्थ जोड़ें। फिर उसके नंबर इसी शॉर्टकट से आएँगे।
-Bring in the day’s numbers from Apple Health. A watch or Fitbit adds more, and anything your phone doesn’t have stays blank.|ऐपल हेल्थ से दिन के नंबर लाएँ। घड़ी या फ़िटबिट से ज़्यादा चीज़ें आती हैं, और जो फ़ोन में नहीं है वह खाली रहता है।
 Set up the shortcut, once|शॉर्टकट एक बार बनाएँ
-One shortcut copies everything, with or without a watch. It copies as it goes, so whatever your phone doesn’t have just stays blank.|एक ही शॉर्टकट सब कुछ कॉपी करता है, घड़ी हो या न हो। वह एक-एक करके कॉपी करता है, इसलिए जो फ़ोन में नहीं है वह बस खाली रहता है।
 For sleep, add Find Health Samples with the type Sleep and Start Date in the last 1 day. Add two filters: Value is not Awake, and Value is not In Bed. Then add Calculate Statistics: Sum of Duration.|नींद के लिए Find Health Samples जोड़ें: Type में Sleep, Start Date में in the last 1 day। दो फ़िल्टर लगाएँ: Value is not Awake और Value is not In Bed। फिर Calculate Statistics जोड़ें: Duration का Sum।
 Add a Text action, paste this into it, and put each Sum after its name. Then add Copy to Clipboard.|Text जोड़ें, उसमें यह पेस्ट करें और हर Sum को उसके नाम के आगे रखें। फिर Copy to Clipboard जोड़ें।
 For each line below, in this order, add three actions: Find Health Samples (today, latest first, limit 1), Text, and Copy to Clipboard. In each Text, put the Text before it at the top, then the word shown with the sample after it. Skip any you never record.|नीचे की हर लाइन के लिए, इसी क्रम में, तीन चीज़ें जोड़ें: Find Health Samples (आज, सबसे नया पहले, limit 1), Text और Copy to Clipboard। हर Text में सबसे ऊपर पिछला Text रखें, फिर दिखाया शब्द और उसके आगे नंबर। जो आप कभी दर्ज नहीं करते उसे छोड़ दें।
@@ -557,6 +555,13 @@ The shortcut stops there, but everything above that item is already copied, so c
 Something missing?|कुछ छूट गया?
 The last thing your shortcut copied was|शॉर्टकट ने आख़िर में यह कॉपी किया:
 If a popup stopped it, open the shortcut and delete the next Find Health Samples block after that one, but keep its Text. You only do this once, and the rest will then come through.|अगर पॉपअप ने उसे रोका, तो शॉर्टकट खोलें और इसके बाद वाला Find Health Samples हटा दें, पर उसका Text रहने दें। यह एक ही बार करना है, फिर बाकी सब आने लगेगा।
+Bring in the day’s numbers from Apple Health. Anything your phone doesn’t have stays blank.|ऐपल हेल्थ से दिन के नंबर लाएँ। जो फ़ोन में नहीं है वह खाली रहता है।
+This is the full shortcut, for everything a watch or band records.|यह पूरा शॉर्टकट है, घड़ी या बैंड जो भी दर्ज करता है उसके लिए।
+This is the short one, for what a phone records by itself. Tick the box above to see the full one.|यह छोटा शॉर्टकट है, जो फ़ोन खुद दर्ज करता है उसके लिए। पूरा देखने के लिए ऊपर टिक करें।
+Your phone doesn’t record that item. Delete its Find Health Samples and Calculate Statistics blocks, but keep the Text. Its line then stays blank.|फ़ोन वह चीज़ दर्ज नहीं करता। उसके Find Health Samples और Calculate Statistics हटा दें, पर Text रहने दें। वह लाइन खाली रहेगी।
+Already made the long one?|लंबा वाला पहले से बना है?
+Delete everything after the first Copy to Clipboard.|पहले Copy to Clipboard के बाद का सब हटा दें।
+Two Apple Health shortcuts: a short one for a phone alone, and a full one if you wear a smartwatch or smart band|ऐपल हेल्थ के दो शॉर्टकट: सिर्फ़ फ़ोन के लिए छोटा, और घड़ी या बैंड पहनने वालों के लिए पूरा
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
