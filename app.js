@@ -464,17 +464,18 @@ const EVERYDAY = /roasted chana|makhana|sprout|sundal|chaas|coconut water|^apple
 const STAND_IN = {Sweets:['Fruits','Snacks'],Snacks:['Fruits','Nuts & seeds'],Drinks:[],Meals:['Breakfast','Dals','Rice'],Packaged:['Snacks','Fruits','Nuts & seeds'],Breads:['Rice'],Rice:['Breads'],Sides:['Sides'],'Oils & fats':['Oils & fats'],'Meat, fish & egg':['Dals'],'Dairy & eggs':['Drinks','Dairy & eggs']};
 /* Everyday food in a North Indian home, in the order it's shown when nothing is typed. A food can lead more than one kind: aloo paratha is a bread, and breakfast. */
 const DAILY = Object.fromEntries(Object.entries({
-  Breakfast:'aloo-paratha paratha-plain poha gobi-paratha paneer-paratha besan-chilla moong-dal-chilla upma dalia-with-milk dalia-vegetable aloo-puri oatmeal-cooked bread-white bread-whole-wheat omelette-indian-style-2-eggs egg-boiled egg-bhurji corn-flakes-cereal chole-bhature veg-sandwich egg-sandwich mooli-paratha methi-paratha idli masala-dosa',
+  Breakfast:'aloo-paratha paratha-plain poha gobi-paratha paneer-paratha besan-chilla moong-dal-chilla upma dalia-with-milk dalia-vegetable aloo-puri oatmeal-cooked bread-white bread-whole-wheat omelette-indian-style-2-eggs egg-boiled egg-bhurji corn-flakes-cereal chole-bhature idli dosa-plain masala-dosa vada-medu mooli-paratha methi-paratha',
   Breads:'roti-chapati-whole-wheat paratha-plain aloo-paratha puri tandoori-roti naan missi-roti makki-di-roti gobi-paratha paneer-paratha methi-paratha mooli-paratha bajra-roti-pearl-millet jowar-roti-sorghum bread-whole-wheat bread-white butter-naan laccha-paratha bhatura amritsari-kulcha',
   Rice:'rice-cooked-white jeera-rice khichdi matar-pulao vegetable-pulao vegetable-biryani rice-cooked-brown tahri paneer-pulao egg-biryani chicken-biryani mutton-biryani curd-rice',
   Dals:'dal-tadka-toor moong-dal rajma chana-masala-chole masoor-dal dal-fry kadhi-pakora kadhi chana-dal dal-makhani kala-chana-curry lobia-masala urad-dal-white panchmel-dal dal-palak lauki-chana-dal sambar',
   Vegetables:'aloo-gobi bhindi-masala aloo-matar matar-paneer jeera-aloo palak-paneer lauki-sabzi baingan-bharta mixed-vegetable-curry gajar-matar aloo-methi aloo-palak patta-gobhi-sabzi shimla-mirch-aloo karela-sabzi turai-sabzi tinda-masala kaddu-ki-sabzi arbi-masala shahi-paneer paneer-bhurji kadai-paneer sarson-ka-saag soya-chunk-curry mushroom-masala gobi-matar paneer-butter-masala',
   'Meat, fish & egg':'egg-boiled omelette-indian-style-2-eggs egg-curry egg-bhurji chicken-curry butter-chicken fish-curry mutton-curry keema-mince-curry chicken-tikka tandoori-chicken kadai-chicken saag-chicken egg-white',
   Meals:'rajma-chawal kadhi-chawal chole-chawal chole-bhature aloo-puri chole-kulche khichdi',
-  Snacks:'samosa roasted-chana pakora-mixed-vegetable sprout-vegetable-chaat aloo-tikki bread-pakora namak-pare mathri kachori aloo-chaat papdi-chaat dahi-vada paneer-tikka pani-puri-6-pieces momos-vegetable-6-pc masala-peanuts aloo-bhujia marie-biscuits-branded-4-pc chana-jor-garam veg-sandwich',
+  Snacks:'samosa roasted-chana pakora-mixed-vegetable sprout-vegetable-chaat aloo-tikki bread-pakora namak-pare mathri kachori aloo-chaat papdi-chaat dahi-vada paneer-tikka pani-puri-6-pieces momos-vegetable-6-pc masala-peanuts aloo-bhujia marie-biscuits-branded-4-pc chana-jor-garam',
   Sweets:'kheer gajar-ka-halwa sooji-halwa besan-ladoo gulab-jamun jalebi seviyan-kheer kaju-barfi milk-cake peda motichoor-ladoo moong-dal-halwa rabri gajak kulfi',
   Drinks:'masala-chai-with-milk-sugar milk-toned-packaged-3-fat buttermilk-chaas lassi-sweet lassi-salted nimbu-pani-lemonade-sweetened tea-black-no-sugar green-tea coffee-black haldi-doodh shikanji coconut-water-raw-nariyal-pani jaljeera aam-panna',
   Sides:'curd-dahi-plain kachumber-salad raita boondi-raita cucumber-raita green-chutney-mint-coriander papad-roasted pickle-achar-mixed mango-pickle sprouts-salad lemon-pickle tamarind-chutney'}).map(([k,l])=> [k,l.split(' ')]));
+const HOME_FOOD = ['North India','Pan-India'];
 /* The same idea for a whole meal: what usually goes on the table at that time. */
 const TABLE = [[/break|nasht|नाश्त|morning/i,['masala-chai-with-milk-sugar',...DAILY.Breakfast,'milk-toned-packaged-3-fat','banana','curd-dahi-plain']],[/snack|tea|evening|स्नैक|शाम/i,['masala-chai-with-milk-sugar',...DAILY.Snacks,'banana','apple']],[/./,'roti-chapati-whole-wheat rice-cooked-white dal-tadka-toor aloo-gobi curd-dahi-plain kachumber-salad rajma chana-masala-chole matar-paneer bhindi-masala moong-dal jeera-aloo palak-paneer egg-curry chicken-curry lauki-sabzi kadhi-pakora khichdi raita aloo-matar paratha-plain jeera-rice masoor-dal mixed-vegetable-curry baingan-bharta fish-curry mutton-curry papad-roasted buttermilk-chaas'.split(' ')]];
 const tableFor = ()=>{ const m = sheet && sheet.type === 'add' && STATE.mealSlots.find(z=> z.id === sheet.meal); return TABLE.find(t=> t[0].test(m ? m.name : 'lunch'))[1]; };
@@ -565,19 +566,21 @@ const RAW = 'Ingredients';
 function find(f){
   const wantRaw = f.region === RAW, q = foldAll(f.q), plain = words(f.q).join(' ');
   const packs = f.region ? [] : [...PACKS.values()].filter(x=> (!f.diet || x.diet === f.diet) && (q.length || eats(x.diet,x.name)) && (!f.kind || f.kind === 'Packaged')).map(x=>({x,ix:x.ix}));
-  const ok = b=> (!f.diet || b.diet === f.diet) && (q.length || b.ref || eats(b.diet,b.name)) && (!f.kind || b.kind === f.kind) && (!f.region || b.sub === f.region || b.region === f.region);
+  const ok = b=> (!f.diet || b.diet === f.diet) && (q.length || b.ref || eats(b.diet,b.name)) && (!f.kind || b.kind === f.kind || q.length && DISH_KINDS.includes(f.kind) && !wantRaw) && (!f.region || b.sub === f.region || b.region === f.region);
   if(f.kind === 'Favourites'){ const l = favourites().filter(b=> (!f.diet || b.diet === f.diet) && !(b.ref.type === 'meal' && sheet && sheet.recipe)).map(b=>({b,ix:indexOf(b.name,b.sub)})); return (q.length ? l.map(p=>({p,s:score(p.ix,q,plain,true)})).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s).map(x=> x.p) : l).map(p=> p.b); }
   const noMeals = sheet && sheet.recipe;
   let pool = f.region || (f.kind && !/^My /.test(f.kind)) ? [] : myFoods().filter(b=> !(noMeals && b.ref.type === 'meal')).map(b=>({b,ix:indexOf(b.name,'')}));
   pool = pool.concat(f.kind === 'Packaged' ? [] : FOODS.map(x=>({f:x,ix:x.ix}))).filter(p=> ok(p.b || p.f)).concat(packs);
   const out = p=> p.b || resolve(p.x ? {type:'pack',id:p.x.code} : {type:'db',id:p.f.id});
   if(!q.length){
-    const first = f.region || /^My /.test(f.kind) ? [] : f.kind ? DAILY[f.kind]||[] : tableFor(), at = new Map(first.map((id,i)=> [id,i])), lead = first.map(id=> FOOD_BY_ID.get(id)).filter(x=> x && (!f.diet || x.diet === f.diet) && eats(x.diet,x.name)).map(x=>({f:x}));
-    const rest = pool.filter(p=> !(p.f && at.has(p.f.id)) && (f.region || f.kind || (p.x ? false : p.f ? p.f.region !== RAW : true))), mine = rest.filter(p=> p.b), others = rest.filter(p=> !p.b), near = p=> p.f && ['Pan-India','North India'].includes(p.f.region) ? 0 : 1;
-    return mine.concat(lead,f.region ? others : others.map((p,i)=> [near(p),i,p]).sort((a,b)=> a[0]-b[0] || a[1]-b[1]).map(z=> z[2])).slice(0,1500).map(out);
+    if(f.region) return pool.filter(p=> !p.x).slice(0,1500).map(out);
+    if(f.kind === 'Packaged') return pool.slice(0,1500).map(out);
+    // Menus hold North Indian food, and what every Indian home eats, such as poha and idli. Everything else is a search, or a cuisine, away.
+    const first = /^My /.test(f.kind) ? [] : f.kind ? DAILY[f.kind]||[] : tableFor(), had = new Set(first), lead = first.map(id=> FOOD_BY_ID.get(id)).filter(x=> x && (!f.diet || x.diet === f.diet) && eats(x.diet,x.name)).map(x=>({f:x}));
+    return pool.filter(p=> p.b).concat(lead,pool.filter(p=> p.f && !had.has(p.f.id) && HOME_FOOD.includes(p.f.region))).slice(0,1500).map(out);
   }
   const loved = new Set(STATE.favs.map(x=> x.type+x.id));
-  const run = fz=> pool.map(p=>{ let s = score(p.ix,q,plain,fz); if(s > 0){ if(p.b) s += 3; if(p.x) s -= 1.4; if(loved.has(p.b ? p.b.ref.type+p.b.ref.id : p.x ? 'pack'+p.x.code : 'db'+p.f.id)) s += 3; if(p.f && p.f.region === 'Pan-India') s += .6; if(p.f && !wantRaw && p.f.region === RAW) s -= .8; if(p.f && !eats(p.f.diet,p.f.name)) s -= 1.5; } return {p,s}; }).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s);
+  const run = fz=> pool.map(p=>{ let s = score(p.ix,q,plain,fz); if(s > 0){ if(p.b) s += 3; if(p.x) s -= 1.4; if(loved.has(p.b ? p.b.ref.type+p.b.ref.id : p.x ? 'pack'+p.x.code : 'db'+p.f.id)) s += 3; if(p.f && p.f.region === 'Pan-India') s += .6; if(p.f && !wantRaw && p.f.region === RAW) s -= .8; if(p.f && !eats(p.f.diet,p.f.name)) s -= 1.5; if(f.kind && p.f && p.f.kind === f.kind) s += 1.5; } return {p,s}; }).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s);
   let hits = run(false); if(hits.length < 3) { const had = new Set(hits.map(h=> h.p)); hits = hits.concat(run(true).filter(x=> !had.has(x.p))); }
   return hits.map(x=> out(x.p));
 }
@@ -974,7 +977,7 @@ function results(f,adding){
   const hits = find(f), q = f.q.trim(), mine = /^My /.test(f.kind), link = sheet && sheet.link;
   const more = q.length > 1 && !(sheet && (sheet.recipe || link)) ? `<button class="btn" data-act="online">Search more packaged foods</button><button class="btn" data-act="ai">Ask AI about “${esc(q)}”</button><button class="btn" data-act="label">${ICON.cam} Photograph the label</button>` : '';
   if(!hits.length) return `<div class="list"><p>Nothing matches${q ? ` “${esc(q)}”` : ''}. Try another spelling, or one of these.</p>${more}<button class="btn" data-act="newfood">Enter it myself</button></div>`;
-  return `<div class="list">${hits.slice(0,f.more).map(b=> foodRow(b,adding,0,mine && !link)).join('')}${hits.length > f.more ? `<button class="btn" data-act="more">Show more (${nf(hits.length-f.more)})</button>` : ''}${more}</div>`;
+  return `<div class="list">${hits.slice(0,f.more).map(b=> foodRow(b,adding,0,mine && !link)).join('')}${hits.length > f.more ? `<button class="btn" data-act="more">Show more (${nf(hits.length-f.more)})</button>` : ''}${more}</div>${!q && !f.region && !/^(My |Fav|Packaged)/.test(f.kind) && hits.length <= f.more ? '<p class="mute small" style="margin:10px 2px">Food from other places: search for it, or pick one in All cuisines.</p>' : ''}`;
 }
 /* ---------- Recipes ---------- */
 let foodTab = 'foods', rxKind = '';
@@ -1871,7 +1874,7 @@ function askProfile(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['7.2',['The cuisine button is smaller, with a cross to clear it','Paste Apple Health as plain text. Lines with NA or nothing are skipped','Everyday North Indian food comes first in every list, chosen for the meal you’re adding to','A short reminder when something is missing from your profile','Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
+  ['7.2',['Menus show North Indian and everyday Indian food. Search or pick a cuisine for the rest','The cuisine button is smaller, with a cross to clear it','Paste Apple Health as plain text. Lines with NA or nothing are skipped','Everyday food comes first, chosen for the meal you’re adding to','A short reminder when something is missing from your profile','Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
   ['7.1',['Photos beside common foods when you search','“Eaten” is now “Calories consumed”']],
   ['7.0',['For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan','PCOS / PCOD in Conditions, with what to eat and food checks']],
   ['6.9',['A safety check of the whole app: backup files are checked more strictly before they open','Cleaner, more consistent screens, and one name for bringing in health data everywhere','On Android, copy your steps from Google Health and paste them in','Weight and blood pressure are in Body measurements too']],
