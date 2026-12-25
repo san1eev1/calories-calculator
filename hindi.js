@@ -981,6 +981,33 @@ No recipe fits what you eat and this filter.|आपके खाने और �
 Show every recipe|सारी रेसिपी दिखाएँ
 For women: iron and calcium for the week in Trends, and a pregnancy and after-birth guide in Health|महिलाओं के लिए: प्रगति में हफ़्ते का आयरन और कैल्शियम, और सेहत में गर्भावस्था और जन्म के बाद की जानकारी
 A smaller, faster download|डाउनलोड छोटा और तेज़
+Watch data|घड़ी का डेटा
+Open Google Health and take a screenshot of the Today page.|Google Health खोलें और Today वाले पेज का स्क्रीनशॉट लें।
+Do the same on the Health page, for heart rate, oxygen and breathing.|Health वाले पेज का भी लें, धड़कन, ऑक्सीजन और साँस के लिए।
+Come back here and pick both pictures.|यहाँ लौटकर दोनों तस्वीरें चुनें।
+Read my screenshots|मेरे स्क्रीनशॉट पढ़ें
+Getting ready…|तैयार हो रहा है…
+Reading picture # of #…|{2} में से तस्वीर {1} पढ़ी जा रही है…
+They’re read on this phone and not kept. The first time downloads about # MB.|ये इसी फ़ोन पर पढ़े जाते हैं और रखे नहीं जाते। पहली बार लगभग # MB डाउनलोड होता है।
+Check the numbers, or type them|नंबर जाँचें, या खुद लिखें
+Calories burned|खर्च हुई कैलोरी
+Those calories are|ये कैलोरी हैं
+The whole day’s total|पूरे दिन की कुल
+Only active|सिर्फ़ चलने-फिरने की
+Sleep, hours|नींद, घंटे
+and minutes|और मिनट
+Heart rate variability (ms)|धड़कन का उतार-चढ़ाव (ms)
+Blood oxygen (%)|ऑक्सीजन (%)
+Distance (km)|दूरी (किमी)
+Leave anything you don’t have empty.|जो न हो उसे खाली छोड़ दें।
+Found # numbers. Check them, then tap Save.|# नंबर मिले। जाँचें, फिर सेव करें दबाएँ।
+Found # number. Check them, then tap Save.|# नंबर मिला। जाँचें, फिर सेव करें दबाएँ।
+No numbers were found. Use a screenshot of the Today or Health page, or type them below.|कोई नंबर नहीं मिला। Today या Health वाले पेज का स्क्रीनशॉट लें, या नीचे खुद लिखें।
+Those pictures couldn’t be read. Check your internet the first time, or type the numbers below.|तस्वीरें पढ़ी नहीं जा सकीं। पहली बार इंटरनेट जाँचें, या नीचे नंबर लिखें।
+Add your age, height and weight in Profile first, or choose Only active|पहले प्रोफ़ाइल में उम्र, लंबाई और वज़न भरें, या सिर्फ़ चलने-फिरने की चुनें
+From Google Health, by screenshot|Google Health से, स्क्रीनशॉट द्वारा
+Read steps, calories, sleep and heart numbers from screenshots of Google Health.|Google Health के स्क्रीनशॉट से कदम, कैलोरी, नींद और दिल के नंबर पढ़ें।
+On Android with a watch or band: take screenshots of Google Health, and Thali reads the numbers|एंड्रॉइड पर घड़ी या बैंड के साथ: Google Health के स्क्रीनशॉट लें, थाली नंबर पढ़ लेगी
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
