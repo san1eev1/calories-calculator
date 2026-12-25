@@ -495,6 +495,8 @@ Say if you’re veg, eggetarian, non-veg or vegan, and Add food follows it|ब�
 Workout plans for every level, with a full set made for women|हर स्तर के व्यायाम प्लान, और महिलाओं के लिए अलग से पूरे प्लान
 Checks for conditions such as thyroid, diabetes, blood pressure and PCOS / PCOD|थायराइड, डायबिटीज़, बीपी और पीसीओएस / पीसीओडी जैसी बीमारियों के लिए जाँच
 Apple Health and Google Health steps, and a tick box if you wear a watch or Fitbit|ऐपल हेल्थ और गूगल हेल्थ के कदम, और घड़ी या फ़िटबिट पहनने वालों के लिए टिक
+A popup says there are no samples?|"no samples" वाला पॉपअप आ रहा है?
+The shortcut is asking for something your phone doesn’t record, such as heart rate without a watch. Open the shortcut, delete that Find Health Samples block, and write NA on its line. You can type weight and sleep under Body measurements on Today.|शॉर्टकट वह चीज़ माँग रहा है जो फ़ोन दर्ज नहीं करता, जैसे बिना घड़ी के धड़कन। शॉर्टकट खोलें, वह Find Health Samples वाला हिस्सा हटाएँ और उसकी लाइन पर NA लिखें। वज़न और नींद आज वाले पेज पर शरीर का नाप में लिख सकते हैं।
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
