@@ -531,23 +531,10 @@ A daily reminder to back up, the first time you open Thali, for 5 seconds. One t
 Choose another photo|दूसरी फ़ोटो चुनें
 Go back|वापस जाएँ
 Only the picture in the circle is kept, without its location, captions or keywords.|सिर्फ़ गोले वाली तस्वीर रखी जाती है, उसकी जगह, कैप्शन या कीवर्ड नहीं।
-Save without being asked where|हर बार जगह पूछे बिना सेव करें
-Open Apple’s Shortcuts app, tap + and give the new shortcut this name:|Shortcuts ऐप खोलें, + दबाएँ और नए शॉर्टकट को यह नाम दें:
-Add the action Save File. Tap the word File in it, and choose Shortcut Input.|Save File जोड़ें। उसमें File शब्द दबाएँ और Shortcut Input चुनें।
-Tap the arrow on that action and turn off Ask Where to Save. Then pick your folder, such as iCloud Drive.|उसका तीर दबाएँ और Ask Where to Save बंद करें। फिर अपना फ़ोल्डर चुनें, जैसे iCloud Drive।
-In Subpath, put this:|Subpath में यह लिखें:
-Turn on Overwrite If File Exists, then tap Done.|Overwrite If File Exists चालू करें, फिर Done दबाएँ।
-Come back here and tap Test it. If the iPhone asks for permission, choose Always Allow. Then look for the file in the Files app.|यहाँ लौटकर जाँचें दबाएँ। आईफ़ोन अनुमति माँगे तो Always Allow चुनें। फिर Files ऐप में फ़ाइल देखें।
-Test it|जाँचें
-Stop using the shortcut|शॉर्टकट का इस्तेमाल बंद करें
-The file is there|फ़ाइल मिल गई
-From now on, one tap saves your backup|अब से एक बार दबाने पर बैकअप सेव होगा
-Sent to your shortcut|शॉर्टकट को भेज दिया
 Copy|कॉपी करें
 Replace your fuller backup?|ज़्यादा दिनों वाला बैकअप बदलें?
 This diary has fewer days than the backup file you saved last. Saving now replaces that file.|इस डायरी में पिछली बैकअप फ़ाइल से कम दिन हैं। अभी सेव करने से वह फ़ाइल बदल जाएगी।
 Replace it|बदल दें
-On iPhone, a one-time shortcut saves the backup to the same place and replaces the old file|आईफ़ोन पर एक बार बनाया शॉर्टकट बैकअप उसी जगह सेव करता है और पुरानी फ़ाइल बदल देता है
 Get today’s numbers|आज के नंबर लाएँ
 This starts your shortcut named Thali. When it’s done, come back and tap Paste.|यह Thali नाम का शॉर्टकट चलाता है। पूरा होने पर लौटकर पेस्ट दबाएँ।
 Now tap Paste from Apple Health|अब ऐपल हेल्थ से पेस्ट करें दबाएँ
@@ -558,12 +545,6 @@ Do step 2 again for Steps, and again for Walking + Running Distance.|चरण 2
 In the Google Health app, open your profile, then Partner apps, and connect Apple Health. Its numbers then come through the same shortcut.|गूगल हेल्थ ऐप में अपनी प्रोफ़ाइल, फिर Partner apps खोलें और ऐपल हेल्थ जोड़ें। फिर उसके नंबर इसी शॉर्टकट से आएँगे।
 Bring in the day’s numbers from Apple Health. A watch or Fitbit adds more, and anything your phone doesn’t have stays blank.|ऐपल हेल्थ से दिन के नंबर लाएँ। घड़ी या फ़िटबिट से ज़्यादा चीज़ें आती हैं, और जो फ़ोन में नहीं है वह खाली रहता है।
 Set up the shortcut, once|शॉर्टकट एक बार बनाएँ
-Choose where to save|जगह चुनकर सेव करें
-To save now, tap Choose where to save. Your iPhone will ask each time.|अभी सेव करने के लिए जगह चुनकर सेव करें दबाएँ। आईफ़ोन हर बार पूछेगा।
-To be asked only once, make this shortcut. It saves to the same place and replaces the old file.|सिर्फ़ एक बार पूछा जाए, इसके लिए यह शॉर्टकट बनाएँ। यह उसी जगह सेव करता है और पुरानी फ़ाइल बदल देता है।
-It goes to the folder you picked in your shortcut, as|यह शॉर्टकट में चुने फ़ोल्डर में इस नाम से जाती है:
-Last sent to your shortcut:|शॉर्टकट को पिछली बार भेजा:
-Didn’t save|सेव नहीं हुआ
 One shortcut copies everything, with or without a watch. It copies as it goes, so whatever your phone doesn’t have just stays blank.|एक ही शॉर्टकट सब कुछ कॉपी करता है, घड़ी हो या न हो। वह एक-एक करके कॉपी करता है, इसलिए जो फ़ोन में नहीं है वह बस खाली रहता है।
 For sleep, add Find Health Samples with the type Sleep and Start Date in the last 1 day. Add two filters: Value is not Awake, and Value is not In Bed. Then add Calculate Statistics: Sum of Duration.|नींद के लिए Find Health Samples जोड़ें: Type में Sleep, Start Date में in the last 1 day। दो फ़िल्टर लगाएँ: Value is not Awake और Value is not In Bed। फिर Calculate Statistics जोड़ें: Duration का Sum।
 Add a Text action, paste this into it, and put each Sum after its name. Then add Copy to Clipboard.|Text जोड़ें, उसमें यह पेस्ट करें और हर Sum को उसके नाम के आगे रखें। फिर Copy to Clipboard जोड़ें।
@@ -571,6 +552,7 @@ For each line below, in this order, add three actions: Find Health Samples (toda
 Your phone has never recorded that item. Everything above it is already copied, so come back and paste. Delete that item from the shortcut, and the ones after it will come too.|फ़ोन ने वह चीज़ कभी दर्ज नहीं की। उससे ऊपर का सब कॉपी हो चुका है, इसलिए लौटकर पेस्ट करें। उस चीज़ को शॉर्टकट से हटा दें, तो उसके बाद वाली भी आने लगेंगी।
 Don’t want to make a shortcut? Bring in health data reads everything from one Apple Health file.|शॉर्टकट नहीं बनाना? सेहत का डेटा लाएँ ऐपल हेल्थ की एक फ़ाइल से सब कुछ पढ़ लेता है।
 On iPhone, one button starts your Apple Health shortcut. It now also takes sleep, distance, heart rate variability, breathing, blood oxygen, cardio fitness, body fat, waist and blood pressure|आईफ़ोन पर एक बटन आपका ऐपल हेल्थ शॉर्टकट चलाता है। अब नींद, दूरी, धड़कन का उतार-चढ़ाव, साँस, ऑक्सीजन, कार्डियो फ़िटनेस, शरीर की चर्बी, कमर और बीपी भी आते हैं
+On Android, backups go to the same file each time, once you’ve chosen the place|एंड्रॉइड पर एक बार जगह चुनने के बाद बैकअप हर बार उसी फ़ाइल में जाता है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
