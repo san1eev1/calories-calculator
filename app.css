@@ -417,3 +417,4 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .addline{display:flex;gap:10px;align-items:flex-end}.addline .f{flex:1;min-width:0}
 button[data-act="nut"]{min-height:44px}
 input,textarea,select{font-size:max(16px,1rem,calc(16px*var(--fs)))!important}#lock input{font-size:26px!important}
+.wn .ssl{display:block;font-style:normal;font-size:calc(13.5px*var(--fs))}

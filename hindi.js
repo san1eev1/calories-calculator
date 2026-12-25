@@ -509,8 +509,6 @@ Bring in everything your iPhone has recorded, from one Apple Health file|आई�
 Tick “I wear a smartwatch or smart band” in Activity and workout calories come only from your watch|गतिविधि में “स्मार्टवॉच या स्मार्ट बैंड” पर टिक करें और व्यायाम की कैलोरी सिर्फ़ घड़ी से आएगी
 Choose iPhone or Android, and Thali shows only the steps for your phone|आईफ़ोन या एंड्रॉइड चुनें, और थाली सिर्फ़ आपके फ़ोन के तरीके दिखाएगी
 Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं
-Sanju’s workout routine now has all three days|संजू के वर्कआउट रूटीन में अब तीनों दिन हैं
-Sanju’s workout routine in Ready-made plans|बने-बनाए प्लान में संजू का वर्कआउट रूटीन
 Paste steps, weight, heart rate and active energy from Apple Health in one go|ऐपल हेल्थ से कदम, वज़न, धड़कन और सक्रिय ऊर्जा एक बार में लाएँ
 Beginner, moderate and advanced levels in most workout plans|ज़्यादातर व्यायाम प्लान में तीन स्तर
 All ready-made plans in one list you can scroll|सभी प्लान एक ही सूची में
@@ -919,7 +917,8 @@ Choose a plan|प्लान चुनें
 # plan|# प्लान
 See all plans|सारे प्लान देखें
 Text is now XS by default. Change it any time in Health, under App|अक्षर अब XS साइज़ में हैं। सेहत में ऐप वाले हिस्से से कभी भी बदलें
-Sanju’s workout routine is updated. If you added it and never edited it, yours updates by itself|संजू का वर्कआउट रूटीन अपडेट हुआ। जोड़ा था और बदला नहीं, तो आपका भी अपने आप अपडेट होगा
+Superset with the one above|ऊपर वाले के साथ सुपरसेट
+A new workout plan in Ready-made plans|बने-बनाए प्लान में एक नया वर्कआउट
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
