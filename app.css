@@ -422,3 +422,4 @@ input,textarea,select{font-size:max(16px,1rem,calc(16px*var(--fs)))!important}#l
 .htabs button{font-size:calc(15.5px*var(--fs))}
 .planbar{position:sticky;top:64px;z-index:4;margin-top:0;padding-top:4px;padding-bottom:10px;background:var(--ground)}
 .cyc.edit button:disabled{opacity:.35}
+.four .mb .num{font-stretch:88%}@media (max-width:350px){.mbs.four{gap:6px}.four .mb .num{font-stretch:75%;font-size:calc(11.5px*var(--fs));letter-spacing:-.01em}}

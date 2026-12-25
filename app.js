@@ -301,6 +301,8 @@ const pressed = b=> `aria-pressed="${!!b}"`;
 
 /* ---------- Nutrition ---------- */
 const zero = ()=>{ const o = {}; NUTRIENT_KEYS.forEach(k=> o[k] = 0); return o; };
+/* Grams on screen: one decimal, everywhere, so what is shown adds up. */
+const gm = n=> r1(n).toLocaleString('en-IN',{maximumFractionDigits:1}), grams = n=> n >= 10 ? gm(n) : fmt(n);
 const scale = (n,q)=>{ const o = {}; NUTRIENT_KEYS.forEach(k=> o[k] = (n[k]||0)*q); return o; };
 const plus = (a,b)=>{ const o = {}; NUTRIENT_KEYS.forEach(k=> o[k] = (a[k]||0)+(b[k]||0)); return o; };
 const sameRef = (a,b)=> a.type === b.type && a.id === b.id;
@@ -315,7 +317,12 @@ function resolve(ref){
   const k = 1/(m.serves||1);
   return {ref,name:m.name,label:'1 serving',grams:g*k,n:scale(n,k),diet:diets.includes('n') ? 'n' : diets.includes('') ? '' : diets.includes('e') ? 'e' : diets.length ? 'v' : '',sub:m.items.length > 1 ? `${m.items.length} foods` : 'My meal',kind:'My meals',src:'c',parts:m.items.map(it=> resolve(it.ref)).filter(Boolean)};
 }
-const entryN = e=>{ const b = resolve(e.ref); return b ? scale(b.n,e.qty) : zero(); };
+/* Calories that protein, carbs and fat don't explain: one of them is probably missing. Drinks with alcohol have calories of their own. */
+const gapIn = (n,name)=> n.kcal > 30 && !/\b(beer|wine|whisky|whiskey|rum|vodka|gin|brandy|toddy|feni|cocktail)\b/i.test(name) && n.kcal-(n.protein*4+n.carbs*4+n.fat*9) > Math.max(25,n.kcal*.3);
+/* Each food in the diary is rounded once, to what its own page shows. Meals, days and every other total are sums of those,
+   so adding up the numbers on screen always gives the total on screen. */
+const SHOWN = ['protein','carbs','fat','fiber'];
+const entryN = e=>{ const b = resolve(e.ref); if(!b) return zero(); const n = scale(b.n,e.qty); n.kcal = Math.round(n.kcal); SHOWN.forEach(k=> n[k] = r1(n[k])); return n; };
 function day(k){
   const d = STATE.diary[k] || (STATE.diary[k] = {water:0,workouts:[]});
   STATE.mealSlots.forEach(s=>{ if(!Array.isArray(d[s.id])) d[s.id] = []; });
@@ -672,7 +679,7 @@ function thali(t){
   const katoris = MACROS.map(([k,,goal],i)=>{
     const a = (-162+i*48)*Math.PI/180, x = c+98*Math.cos(a), y = c+98*Math.sin(a), p = g[goal] > 0 ? clamp(t[k]/g[goal],0,1) : 0;
     return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="37" fill="url(#rimg)"/><circle r="32" fill="var(--steel-4)"/><circle class="fill" r="${(p ? 6+26*Math.sqrt(p)*.999 : 0).toFixed(1)}" fill="var(--${k})" opacity=".42"/><circle r="32" fill="none" stroke="var(--steel-3)" stroke-width="1"/></g>`; }).join('');
-  return `<button class="thali" data-act="energy" aria-label="${over ? nf(-left)+' calories over' : nf(left)+' of '+nf(all)+' calories left'}. ${MACROS.map(([k,l,gk])=> `${l} ${nf(t[k])} of ${g[gk]} grams`).join(', ')}. Show the breakdown.">
+  return `<button class="thali" data-act="energy" aria-label="${over ? nf(-left)+' calories over' : nf(left)+' of '+nf(all)+' calories left'}. ${MACROS.map(([k,l,gk])=> `${l} ${gm(t[k])} of ${g[gk]} grams`).join(', ')}. Show the breakdown.">
   <svg viewBox="0 0 344 344" aria-hidden="true"><defs>
     <radialGradient id="plate" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="var(--steel-1)"/><stop offset=".72" stop-color="var(--steel-2)"/><stop offset="1" stop-color="var(--steel-3)"/></radialGradient>
     <linearGradient id="rimg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--steel-1)"/><stop offset=".55" stop-color="var(--steel-3)"/><stop offset="1" stop-color="var(--steel-1)"/></linearGradient></defs>
@@ -688,9 +695,9 @@ function ringsHtml(t,sp){
   const ring = (v,share,label,c)=> `<span class="rg"><span class="rc"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/>${share > 0 ? `<circle cx="50" cy="50" r="42" fill="none" stroke="var(--${c})" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*clamp(share,.004,1)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>` : ''}</svg><b class="num">${nf(v)}</b></span><i>${label}</i></span>`;
   return `<section class="card rings"><button class="rgb" data-act="energy" aria-label="${nf(t.kcal)} calories consumed, ${nf(out)} burned, ${nf(Math.abs(left))} ${over ? 'over' : 'left'} of ${nf(all)}. Show the breakdown."><span class="rgs">${ring(t.kcal,all > 0 ? t.kcal/all : 0,'Calories consumed','leaf')}${ring(out,out > 0 ? 1 : 0,'Burned','water')}${ring(Math.abs(left),over ? 1 : all > 0 ? left/all : 0,over ? 'Over' : `Left of ${nf(all)}`,over ? 'chilli' : 'good')}</span></button><button class="mbs four" data-act="go" data-v="nutrients" aria-label="${macroSay(t)}. Show all nutrients.">${macroBars(t,false)}</button></section>`;
 }
-const macroSay = t=> MACROS.map(([k,l,gk])=> `${l} ${nf(t[k])} of ${nf(STATE.goals[gk])} grams`).join(', ');
-const macroBars = (t,unit)=> MACROS.map(([k,l,gk])=>{ const goal = STATE.goals[gk]; return `<span class="mb" style="--c:var(--${k})"><b>${l}</b><span class="num">${nf(t[k])} / ${nf(goal)}${unit ? ' g' : ''}</span><span class="track"><i style="width:${goal > 0 ? clamp(t[k]/goal,0,1)*100 : 0}%"></i></span></span>`; }).join('');
-const macroLine = t=> `<p class="mline num">${MACROS.map(([k,l])=> `<span style="--c:var(--${k})"><i></i>${l} ${nf(t[k])} g</span>`).join('')}</p>`;
+const macroSay = t=> MACROS.map(([k,l,gk])=> `${l} ${gm(t[k])} of ${nf(STATE.goals[gk])} grams`).join(', ');
+const macroBars = (t,unit)=> MACROS.map(([k,l,gk])=>{ const goal = STATE.goals[gk]; return `<span class="mb" style="--c:var(--${k})"><b>${l}</b><span class="num">${gm(t[k])} / ${nf(goal)}${unit ? ' g' : ''}</span><span class="track"><i style="width:${goal > 0 ? clamp(t[k]/goal,0,1)*100 : 0}%"></i></span></span>`; }).join('');
+const macroLine = t=> `<p class="mline num">${MACROS.map(([k,l])=> `<span style="--c:var(--${k})"><i></i>${l} ${gm(t[k])} g</span>`).join('')}</p>`;
 /* ---------- Meal times ---------- */
 const minutesOf = t=> { const [h,m] = t.split(':').map(Number); return h*60+m; }, minuteNow = ()=>{ const d = new Date(); return d.getHours()*60+d.getMinutes(); };
 const clockText = t=>{ const [h,m] = t.split(':').map(Number); return `${h%12||12}:${pad(m)} ${h < 12 ? 'am' : 'pm'}`; };
@@ -976,7 +983,7 @@ const fromPills = k=>{ const ks = daysShown(); return ks.length ? ks.reduce((n,d
 const overUl = (k,val)=>{ const ul = ulOf(k); return !!ul && (NUTRIENTS[k].only ? fromPills(k) : val) >= ul; };
 const barRow = (label,val,goal,unit,limit,k)=>{
   const p = goal ? val/goal : 0, red = limit ? p > 1 : k ? overUl(k,val) : false, tag = k && NUTRIENTS[k] ? `button data-act="nut" data-k="${k}"` : 'div';
-  return `<${tag} class="nut"><div><span>${label}</span><span class="num">${fmt(val)}${goal ? ` ${limit ? 'of max' : '/'} ${fmt(goal)}` : ''} ${unit}${red && !limit ? '<b class="ul">over limit</b>' : ''}</span></div>${goal ? `<div class="track"><i class="${red ? 'over' : ''}" style="width:${clamp(p,0,1)*100}%"></i></div>` : ''}</${tag.split(' ')[0]}>`;
+  return `<${tag} class="nut"><div><span>${label}</span><span class="num">${unit === 'g' ? grams(val) : fmt(val)}${goal ? ` ${limit ? 'of max' : '/'} ${fmt(goal)}` : ''} ${unit}${red && !limit ? '<b class="ul">over limit</b>' : ''}</span></div>${goal ? `<div class="track"><i class="${red ? 'over' : ''}" style="width:${clamp(p,0,1)*100}%"></i></div>` : ''}</${tag.split(' ')[0]}>`;
 };
 /* Up to five for vegetarians (plants and dairy) or five with egg, fish and meat, ranked by a usual helping. Traces don't count as a source. */
 function naturalSources(k,veg){
@@ -1001,7 +1008,7 @@ function energyHtml(page){
     return `<div class="card">${kv('Target',nf(g.calorieGoal)+' kcal')}${kv('Added by exercise',nf(burn(date).total)+' kcal')}${kv('Calories consumed',nf(t.kcal)+' kcal')}${kv(d < 0 ? 'Over' : 'Left',nf(Math.abs(d))+' kcal')}</div>
       <h3 class="title">What your body uses</h3><div class="card" style="margin-top:6px">${x ? kv('At rest (BMR)',nf(x.bmr)+' kcal')+kv('Daily movement (NEAT)',nf(x.neat)+' kcal')+kv('Digesting food (TEF)',nf(x.tef)+' kcal')+kv(x.active ? 'Workouts and extra activity' : 'Workouts and exercise',nf(x.ex)+' kcal')+kv('Total for the day',nf(x.total)+' kcal')+(t.kcal ? kv(gap < 0 ? 'Deficit' : 'Surplus',nf(Math.abs(gap))+' kcal') : '')+`<p class="mute small">${date === today() ? 'This is for the full day, so the deficit shrinks as you eat. ' : ''}Digestion is worked out from what you ate: protein costs about 25% of its calories, carbs 8% and fat 2%.</p>` : '<p>Add your age, height and weight to see how much you burn.</p><button class="btn main wide" style="margin-top:12px" data-act="tome">Add my details</button>'}</div>
       ${m ? `<div class="card">${kv('Measured from your own data',nf(m.kcal)+' kcal')}<p class="mute small">What your body really uses, from ${m.days} days of food and your change in weight. Trust this over any formula, as long as you log everything.</p></div>` : x ? '<p class="mute small" style="margin:10px 2px">After two weeks of logging food and four weigh-ins, Thali can measure this from your own data.</p>' : ''}
-      ${page ? '' : `<h3 class="title">Where they came from</h3><div class="card" style="margin-top:6px">${[['protein','Protein',4],['carbs','Carbs',4],['fat','Fat',9]].map(([k,l,m])=>{ const tot = t.protein*4+t.carbs*4+t.fat*9; return `<div class="nut"><div><span>${l}</span><span class="num">${nf(t[k])} g, ${tot ? Math.round(t[k]*m/tot*100) : 0}%</span></div><div class="track"><i style="width:${tot ? t[k]*m/tot*100 : 0}%;background:var(--${k})"></i></div></div>`; }).join('')}</div>`}`;
+      ${page ? '' : `<h3 class="title">Where they came from</h3><div class="card" style="margin-top:6px">${[['protein','Protein',4],['carbs','Carbs',4],['fat','Fat',9]].map(([k,l,m])=>{ const tot = t.protein*4+t.carbs*4+t.fat*9; return `<div class="nut"><div><span>${l}</span><span class="num">${gm(t[k])} g, ${tot ? Math.round(t[k]*m/tot*100) : 0}%</span></div><div class="track"><i style="width:${tot ? t[k]*m/tot*100 : 0}%;background:var(--${k})"></i></div></div>`; }).join('')}</div>`}`;
 }
 function viewNutrients(){
   const t = totals(date);
@@ -1274,7 +1281,7 @@ const SHEETS = {
       ${(ph=> `<div class="look ${ph ? '' : 'solo'}">${ph ? `<figure><span class="shot" role="img" aria-label="Photo of ${esc(b.name)}" style="--x:${ph.i%10};--y:${Math.floor(ph.i/10)};--rows:${Math.ceil(PHOTOS.length/10)}"></span>${ph.own ? '' : '<figcaption>A similar dish</figcaption>'}</figure>` : ''}<div class="card size"><div class="amount"><button class="round" data-act="step" data-n="-1" aria-label="Less">${ICON.minus}</button><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="${Math.round(s.amt*100)/100}" aria-label="Amount"><button class="round" data-act="step" data-n="1" aria-label="More">${ICON.plus}</button></div>
         <p class="mute" id="amt-note">${amtNote(s,b)}</p>${byWeight(b) ? '' : seg('unit2',[['s',esc(b.label)],['g','Grams']],s.unit)}</div></div>`)(photoOf(b))}
       <div class="quick sizes">${(s.unit === 'g' ? [50,100,150,200] : [.5,1,1.5,2,3]).map(v=> `<button class="chip num" data-act="amt" data-v="${v}" ${pressed(Math.abs(s.amt-v) < .001)}>${v === .5 ? '½' : v === 1.5 ? '1½' : v}</button>`).join('')}</div>
-      <div class="card" id="facts">${factsHtml(n)}</div>
+      <div class="card" id="facts">${factsHtml(n)}</div>${s.ref.type === 'custom' && gapIn(b.n,b.name) ? '<div class="note stop"><p>Protein, carbs and fat don’t account for these calories, so one may be missing. Tap Edit name and numbers to fix it.</p></div>' : ''}
       ${s.ref.type === 'meal' && !s.pickFor ? `<h3 class="title">What’s in it</h3><div class="card" style="margin-top:6px;padding:4px 16px">${(STATE.customMeals.find(m=> m.id === s.ref.id)||{items:[]}).items.map(i=>{ const x = resolve(i.ref); return x ? kv(esc(x.name),`${Math.round(x.grams*i.qty)} g`) : ''; }).join('')}</div>` : ''}
       ${s.pickFor ? '' : mealSelect(s.meal)}
       <details><summary>All nutrients in this amount</summary><div id="allnut">${allNut(n)}</div></details>
@@ -1426,7 +1433,7 @@ const SHEETS = {
   online(s){ return {title:`“${esc(s.q)}”`, tall:true, body: s.state === 'load' ? '<div class="card" style="text-align:center;padding:34px 16px"><div class="spin"></div><p style="margin-top:14px" class="mute">Searching packaged foods sold in India…</p></div>'
       : s.state === 'off' ? '<div class="card"><p>The product database didn’t answer. It gets busy, so try again in a minute, or ask AI.</p><div class="btns"><button class="btn main" data-act="online">Try again</button><button class="btn" data-act="ai">Ask AI</button></div></div>'
       : `<div class="list">${s.hits.map(r=> foodRow(resolve(r),false)).join('') || '<p>No packaged food with a complete, sensible label matches that.</p>'}<button class="btn" data-act="ai">Ask AI about “${esc(s.q)}”</button><button class="btn" data-act="label">${ICON.cam} Photograph the label</button></div>${s.bad ? `<p class="mute small" style="margin:12px 2px">${s.bad} more left out because their numbers don’t add up.</p>` : ''}<p class="mute small" style="margin:12px 2px">Labels from Open Food Facts.</p>`}; },
-  plan(s){ const p = s.p; return p && p.meals.length ? {title:'Your diet plan', body:`<p class="mute">${p.meals.length} meals, <b class="num">${nf(p.meals.reduce((n,m)=> n+m.items.reduce((k,i)=> k+i.food.kcal*i.qty,0),0))} kcal</b> a day. They’ll be saved in My meals, ready to add in one tap.</p>${(()=>{ const f = p.meals.flatMap(m=> m.items).map(i=> [i,planFit(i)]).filter(z=> z[1] && LEVELS[z[1].level] >= LEVELS.watch); return STATE.conds.length ? f.length ? `<div class="card fit mid"><h3>${f.length} food${f.length > 1 ? 's' : ''} to look at</h3>${f.slice(0,8).map(([i,v])=> `<p><b>${esc(i.food.name)}:</b> ${esc(v.reasons[0].text)}</p>`).join('')}</div>` : '<div class="card fit ok"><h3>No warnings</h3><p>Nothing in this plan goes against your food rules. Foods without full labels couldn’t be fully checked.</p></div>' : ''; })()}${p.meals.map(m=> `<h3 class="title">${esc(m.name)}</h3><div class="list" style="margin-top:6px">${m.items.map(i=> `<div class="row"><span class="main"><span class="t"><b>${esc(i.food.name)}</b><i>${badge(planFit(i))}${esc(i.text)}</i></span><span class="kc num">${nf(i.food.kcal*i.qty)}</span></span></div>`).join('')}</div>`).join('')}`, foot:`<button class="btn" data-act="planback">Back</button><button class="btn main" data-act="plansave">Save ${p.meals.length} meals</button>`}
+  plan(s){ const p = s.p; return p && p.meals.length ? {title:'Your diet plan', body:`<p class="mute">${p.meals.length} meals, <b class="num">${nf(p.meals.reduce((n,m)=> n+m.items.reduce((k,i)=> k+i.food.kcal*i.qty,0),0))} kcal</b> and <b class="num">${gm(p.meals.reduce((n,m)=> n+m.items.reduce((k,i)=> k+i.food.protein*i.qty,0),0))} g protein</b> a day. They’ll be saved in My meals, ready to add in one tap.</p>${(l=> l.length ? `<div class="note stop"><p><b>${l.map(esc).join(', ')}:</b> protein, carbs or fat may be missing. Check the text you pasted.</p></div>` : '')([...new Set(p.meals.flatMap(m=> m.items).filter(i=> gapIn(i.food,i.food.name)).map(i=> i.food.name))])}${(()=>{ const f = p.meals.flatMap(m=> m.items).map(i=> [i,planFit(i)]).filter(z=> z[1] && LEVELS[z[1].level] >= LEVELS.watch); return STATE.conds.length ? f.length ? `<div class="card fit mid"><h3>${f.length} food${f.length > 1 ? 's' : ''} to look at</h3>${f.slice(0,8).map(([i,v])=> `<p><b>${esc(i.food.name)}:</b> ${esc(v.reasons[0].text)}</p>`).join('')}</div>` : '<div class="card fit ok"><h3>No warnings</h3><p>Nothing in this plan goes against your food rules. Foods without full labels couldn’t be fully checked.</p></div>' : ''; })()}${p.meals.map(m=> `<h3 class="title">${esc(m.name)}</h3><div class="list" style="margin-top:6px">${m.items.map(i=> `<div class="row"><span class="main"><span class="t"><b>${esc(i.food.name)}</b><i>${badge(planFit(i))}${esc(i.text)}</i></span><span class="kc num">${nf(i.food.kcal*i.qty)}</span></span></div>`).join('')}</div>`).join('')}`, foot:`<button class="btn" data-act="planback">Back</button><button class="btn main" data-act="plansave">Save ${p.meals.length} meals</button>`}
       : {title:'Paste a diet plan', body:`<p>Paste the whole plan. Each food needs a line like <b>Banana - 120 g</b>, with its numbers below: <b>Kcal 105, Protein 1.3g, Carbs 27g, Fat 0.4g</b>. Lines starting with == name the meals.</p><label class="f"><span class="sr">Plan</span><textarea id="plantext" style="height:260px" placeholder="== MEAL 1 ==&#10;Banana - 120 g&#10;Kcal 105, Protein 1.3g, Carbs 27g, Fat 0.4g">${esc(s.text||'')}</textarea></label>`, foot:`<button class="btn main" data-act="planread">Read plan</button>`}; },
   backup(s){ return {title:'Backup', body:`<p>Copy this text and keep it somewhere safe.</p><label class="f"><span class="sr">Backup</span><textarea id="btext" readonly>${esc(s.text)}</textarea></label><button class="btn main wide" style="margin-top:12px" data-act="copy">Copy</button>`}; },
   restore(x){ const n = Object.keys(x.s.diary).length, who = x.s.profile.name; return {title:'Restore a backup', body:`<p>${who ? `This backup is ${esc(who)}’s. ` : ''}It has ${n} day${n === 1 ? '' : 's'} of diary.</p><button class="btn main wide" style="margin-top:16px" data-act="restorenew">Add as a new profile</button><button class="btn warn wide" style="margin-top:10px" data-act="restorehere">Replace everything in ${esc(nameOf(here()))}</button>`}; },
@@ -1519,7 +1526,7 @@ const SHEETS = {
 const countText = s=>{ const n = s.added.length, k = s.added.reduce((t,e)=> t+entryN(e).kcal, 0); return n ? `<b>${n} added</b>, <span class="num">${nf(k)} kcal</span>` : '<span class="mute">Tap + to add a serving</span>'; };
 const recipeSum = (s,n)=> `<b class="num">${nf(n.kcal/(s.serves||1))} kcal</b> a serving`;
 const amtNote = (s,b)=> byWeight(b) ? 'grams' : s.unit === 'g' ? `grams (${r1(s.amt/(b.grams||1))} × ${esc(b.label)})` : /\d ?(g|ml)\b/.test(b.label) ? esc(b.label) : `${esc(b.label)} is ${Math.round(b.grams)} g`;
-const factsHtml = n=> `<div class="big num">${nf(n.kcal)}<small>kcal</small></div><div class="macros" style="margin-top:14px">${MACROS.map(([k,l])=> `<div style="--c:var(--${k})"><b>${l}</b><span class="num">${fmt(n[k])} g</span></div>`).join('')}</div>`;
+const factsHtml = n=> `<div class="big num">${nf(n.kcal)}<small>kcal</small></div><div class="macros" style="margin-top:14px">${MACROS.map(([k,l])=> `<div style="--c:var(--${k})"><b>${l}</b><span class="num">${grams(n[k])} g</span></div>`).join('')}</div>`;
 const allNut = n=> NUTRIENT_GROUPS.map(g=> g.rows.filter(r=> n[r[0]] > 0).map(r=> kv(r[1],`${fmt(n[r[0]])} ${r[2]}`)).join('')).join('');
 function platesText(name,kg){ if(!barbell(name) || !kg) return ''; const bar = imp() ? 45 : 20, p = plates(kg,bar,imp() ? [45,35,25,10,5,2.5] : [25,20,15,10,5,2.5,1.25]); return p ? p.length ? `Each side of a ${bar} ${wUnit()} bar: ${p.join(' + ')}` : `Just the ${bar} ${wUnit()} bar` : ''; }
 const metric = k=> STATE.metrics.filter(m=> m.k === k).sort((a,b)=> a.date < b.date ? -1 : 1);
@@ -1930,7 +1937,7 @@ const PLAN_KEYS = {kcal:'kcal',calories:'kcal',protein:'protein',carbs:'carbs',f
 const UNIT_OF = Object.fromEntries(NUTRIENT_GROUPS.flatMap(g=> g.rows).map(r=> [r[0],r[2]]).concat([['kcal','']])), GRAMS = {g:1,mg:1e-3,mcg:1e-6,'µg':1e-6};
 function planValues(line,f){
   const minerals = /^\s*minerals/i.test(line), body = line.replace(/^\s*[A-Za-z ]+:\s*/,m=> /^\s*(macros|fats|vitamins|minerals|amino|other)\s*:/i.test(m) ? '' : m); let n = 0;
-  body.split(/,\s+/).forEach(t=>{ const m = /^\s*([A-Za-z][A-Za-z0-9-]*)\s*:?\s+([\d.]+)\s*(kcal|mcg|µg|mg|g)?\b/.exec(t); if(!m) return; const w = m[1].toLowerCase(), k = w === 'k' ? minerals ? 'potassium' : 'vitK' : own(PLAN_KEYS,w) ? PLAN_KEYS[w] : null, v = parseFloat(m[2]); if(!k || !Number.isFinite(v)) return;
+  body.replace(/(\d),(?=\d{3}(?!\d))/g,'$1').split(/\s*[,;|•·]\s*(?=[A-Za-z])/).forEach(t=>{ const m = /^\s*([A-Za-z][A-Za-z0-9-]*)\s*(?:\((?:g|mg|mcg|kcal)\))?\s*(?:[:=–-]\s*|\s+)([\d.]+)\s*(kcal|mcg|µg|mg|g)?\b/.exec(t); if(!m) return; const w = m[1].toLowerCase(), k = w === 'k' ? minerals ? 'potassium' : 'vitK' : own(PLAN_KEYS,w) ? PLAN_KEYS[w] : null, v = parseFloat(m[2]); if(!k || !Number.isFinite(v)) return;
     const want = UNIT_OF[k]; f[k] = want && m[3] && own(GRAMS,m[3]) && own(GRAMS,want) ? v*GRAMS[m[3]]/GRAMS[want] : v; n++; });
   return n;
 }
@@ -1941,13 +1948,13 @@ function readPlan(text){
   String(text).split('\n').forEach(raw=>{
     const l = raw.trim(); if(!l) return; let m;
     if(m = /^=+\s*(.+?)\s*=+$/.exec(l) || /^((?:meal|breakfast|lunch|dinner|snacks?)\b[^,:-]{0,20}):?$/i.exec(l)){ cur = null; meal = null; if(!/total/i.test(m[1])){ meal = {name:titleCase(m[1]).slice(0,60),items:[]}; meals.push(meal); } else meal = {name:'',items:[]}; return; }
-    if(/^(macros|fats|vitamins|minerals|amino|kcal|calories)\b/i.test(l)){ if(cur) planValues(l,cur.v); return; }
+    if(/^(macros|fats|vitamins|minerals|amino)\b/i.test(l) || /^(kcal|calories|protein|carbs|fat|fibre|fiber|sugar)\s*(\((g|kcal)\))?\s*[:=–-]?\s*[\d.]+\s*(kcal|g)?\s*([,;|•·]|$)/i.test(l)){ if(cur) planValues(l,cur.v); return; }
     if(m = /^(.+?)\s+-\s+((?:about\s*)?[\d.]+\s*[A-Za-z].*)$/.exec(l)){ start(m[1],m[2]); return; }
     if(meal && (m = /^([^:]{3,60}):\s*(.+)$/.exec(l))){ const v = {}; const none = /no calories/i.test(m[2]); if(planValues(m[2],v) || none){ start(m[1],'1 dose'); cur.v = v; const c = /creatine\s+([\d.]+)\s*g/i.exec(m[1]); if(c) cur.v.creatine = c[1]*1000; cur = null; } }
   });
   // The same food at two amounts is one food; the second just gets a different quantity.
   const out = meals.filter(m=> m.items.some(i=> Object.keys(i.v).length)).map(m=>({name:m.name,items:m.items.filter(i=> Object.keys(i.v).length).map(i=>{
-    const near_ = (a,b)=> Math.abs(a-b) <= Math.max(.03*Math.max(a,b),.6), old = i.g && foods.find(f=> f.name === i.name && f.g && near_((f.v.kcal||0)*i.g/f.g,i.v.kcal||0)); let base = old;
+    const near_ = (a,b)=> Math.abs(a-b) <= Math.max(.03*Math.max(a,b),.6), old = i.g && foods.find(f=> f.name === i.name && f.g && ['kcal','protein','carbs','fat'].every(k=> near_((f.v[k]||0)*i.g/f.g,i.v[k]||0))); let base = old;
     if(!base){ base = {...i,food:{name:i.name,servingLabel:i.g ? `${Math.round(i.g*10)/10} g` : i.text.split(' · ')[0].slice(0,30),servingGrams:i.g||(i.v.protein||0)+(i.v.carbs||0)+(i.v.fat||0)||1}}; NUTRIENT_KEYS.forEach(k=> base.food[k] = i.v[k]||0); foods.push(base); }
     return {food:base.food,text:i.text,qty:old ? i.g/old.g : 1}; })}));
   return {meals:out};
@@ -1987,6 +1994,7 @@ function askProfile(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
+  ['3.1',['Protein, carbs, fat and fibre show one decimal, and always add up exactly: food to meal, meal to day','Pasted diet plans: protein on its own line, or with other separators, is now read']],
   ['3.0',['“Log your last period” opens a calendar to choose the days','Workout tabs: Today with your progress below, Ready-made plans with every plan on one page, and My plan with your workouts and week']],
   ['2.13',['Periods: limits checked against NHS and ACOG advice, heavy bleeding and clots to log, and what can help','Aged 50 or over: a 50+ page in Trends with your activity, strength days, protein and calcium']],
   ['2.12',['Small panels such as Water and Activity stay small when the keyboard opens']],

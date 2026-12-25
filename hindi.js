@@ -1098,6 +1098,10 @@ Now tap the last day. Tap an earlier day to move the first one.|अब आख़
 First day|पहला दिन
 Last day|आख़िरी दिन
 Length|कितने दिन
+Protein, carbs, fat and fibre show one decimal, and always add up exactly: food to meal, meal to day|प्रोटीन, कार्ब, फैट और फाइबर एक दशमलव तक दिखते हैं और हमेशा सही जुड़ते हैं: खाने से भोजन, भोजन से दिन
+Protein, carbs and fat don’t account for these calories, so one may be missing. Tap Edit name and numbers to fix it.|प्रोटीन, कार्ब और फैट से इतनी कैलोरी नहीं बनती, इसलिए कोई नंबर छूटा हो सकता है। ठीक करने के लिए नाम और नंबर बदलें दबाएँ।
+Pasted diet plans: protein on its own line, or with other separators, is now read|चिपकाए गए डाइट प्लान: अलग लाइन में या दूसरे चिह्नों के साथ लिखा प्रोटीन भी अब पढ़ा जाता है
+g protein|ग्राम प्रोटीन
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
