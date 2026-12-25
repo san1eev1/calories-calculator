@@ -396,3 +396,5 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .keys .sheet>footer{padding-bottom:12px}.keys .sheet>.body:last-child{padding-bottom:20px}.keys .tabs{visibility:hidden}
 .keys .toasts{bottom:auto;top:calc(var(--vvt,0px) + var(--top) + 12px)}
 .hlist{margin-top:6px}.hlist .copyrow b{font-weight:550}.hlist .btn{flex:none}
+.htabs{margin:0 0 12px}.htabs button{position:relative}.htabs .dot{top:6px;left:auto;right:8px}[data-pane][hidden]{display:none}.usual .t b{font-weight:600}.first .head{margin-bottom:8px}.first .track{display:block}
+.first{margin-bottom:12px}.first .head{align-items:center}

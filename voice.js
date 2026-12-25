@@ -152,7 +152,7 @@ function hearFood(text,dict,fold,guess){
     const u = UNITS.find(z=> z[0].test(s) || z[0].test(w)); if(u && !junk.length){ unit = {n:u[1],g:tiny && u[1] === 'spoon' ? 5 : u[2]}; continue; } if(s === 'sau' || s === 'hundred'){ qty = (qty||1)*100; continue; }
     // the longest known name starting here, skipping words like "ki" in the middle
     let best = null; const parts = []; for(let j = i, n = 0; j < raw.length && n < 4 && !BREAKS.test(raw[j]); j++){ if(j > i && /^(ki|ka|ke|di|wali|vali|vale|vala)$/.test(squash(raw[j]))) continue; parts.push(fold(raw[j])); n++; const id = dict.get(parts.join(' ')); if(id) best = {id,j}; }
-    if(best && !(NUMS[s] && best.j === i)){ flush(); put(best.id); i = best.j; continue; }
+    if(best && !/^\d/.test(w) && !(NUMS[s] && best.j === i)){ flush(); put(best.id); i = best.j; continue; }
     if(s === 'sadhe'){ half = true; continue; } const num = /^\d+(\.\d+)?$/.test(w) ? +w : own_(NUMS,s) ? NUMS[s] : null; if(num !== null){ if(s === 'a' && qty !== null) continue; flush(); if(qty !== null && items.length && unit === null && !junk.length){} qty = num+(half ? .5 : 0); half = false; unit = null; continue; }
     const t = WHEN.find(z=> z[0].test(s)); if(t){ flush(); when = t[1]; continue; } if(/^(chhoti|chhota|tea)$/.test(w) && /^ch?ammach|^chamach|^spoon/.test(raw[i+1]||'')){ tiny = true; continue; }
     if(NOISE.test(w) || NOISE.test(s)) continue; if(/^(pani|water)$/.test(s)){ flush(); put('water'); continue; }
@@ -177,4 +177,27 @@ const slotKind = (i,n)=> n < 2 ? 'noon' : i === 0 ? 'morning' : i === n-1 ? 'nig
 function likedDays(liked,rest,role,meals,days){
   const used = new Map(), take = (roles,day)=>{ for(const r of roles.split('|')){ const l = liked.filter(f=> role(f) === r); if(l.length) return l.reduce((a,b)=> (used.get(b)||0) < (used.get(a)||0) ? b : a); } for(const r of roles.split('|')){ const l = rest.filter(f=> role(f) === r); if(l.length) return l.slice(0,4).reduce((a,b)=> (used.get(b)||0) < (used.get(a)||0) ? b : a); } return null; };
   return Array.from({length:days},(_,d)=>({meals:meals.map((meal,i)=>{ const items = []; LAYOUT[slotKind(i,meals.length)].forEach(r=>{ const f = take(r,d); if(f && !items.some(z=> z.f === f)){ items.push({f,q:/bread/.test(role(f)) ? 2 : 1}); used.set(f,(used.get(f)||0)+1); } }); return {meal,items}; }).filter(m=> m.items.length)}));
+}
+
+/* Movement said in the same breath as food: "walked 30 minutes and ate two rotis", "बीस मिनट वॉक की और दो रोटी खाई". Returns what was
+   done, with minutes, and the words that are left for the food. The last number is minutes for one kilometre. */
+const MOVED = [['Walking, brisk',/^(walk|walks|walked|walking|vok|vak|chala|chali|chale|chalna|chalne|tahla|tahli|tahle|tahalna|tahalne|tehla|tehli|tehalna|sair|ghuma|ghumi|ghume|ghumne|ghumna|paidal|stroll)$/,12],['Running, 8 km/h',/^(run|ran|running|raning|jog|jogged|jogging|joging|dauda|daudi|daude|daudna|daudne|daud)$/,7.5],['Cycling, easy',/^(cycle|cycled|cycling|bicycle|saikil|saikal|saikling|cykil|cykle)$/,4],['Surya namaskar',/^(namaskar|suryanamaskar)$/],['Yoga',/^(yoga|yog|yogasan|asan)$/],['Swimming, easy',/^(swim|swam|swimming|tairaki|taira|tairi|tairna|sviming)$/,40],['Stair climbing',/^(stairs|sidhi|sidhiyan|sidiyan|sidhiya)$/],['Skipping rope',/^(skipping|rassi|skiping)$/],['Badminton',/^(badminton|baidmintan)$/],['Cricket',/^(cricket|kriket|criket)$/],['Football',/^(football|futbol|futbal)$/],['Zumba or aerobics',/^(zumba|jumba|aerobics)$/],['Bollywood dancing',/^(dance|danced|dancing|dans|nacha|nachi|nachna)$/],['Weight training, general',/^(gym|jim|weights|workout|varkaut|kasrat)$/],['Stretching',/^(stretching|stretches|stretched|streching)$/],['Housework',/^(jhadu|pochha|pocha|housework|cleaning|safai)$/],['Gardening',/^(gardening|bagvani|garden)$/]];
+const VAGUE = /^(chala|chali|chale|ghuma|ghumi|ghume|garden|run)$/, TENS = {pandrah:15,pandra:15,bis:20,bees:20,pachchis:25,pachis:25,tis:30,tees:30,paintis:35,chalis:40,paintalis:45,pachas:50,fifteen:15,twenty:20,thirty:30,forty:40,fifty:50,sixty:60};
+function hearMoves(text){
+  const t = toLatin(text).replace(/(\d)\s*(minutes?|mins?|hours?|hrs?|km|steps?)\b/g,'$1 $2').replace(/(\d),(\d{3})\b/g,'$1$2').replace(/,/g,' , ').replace(/[^a-z0-9., ]+/g,' ').replace(/\.(?!\d)/g,' , ').replace(/\b(one|ek|1) and a half (hours?|ghant\w*)|\bdedh ghant\w*/g,' 90 min ').replace(/\b(half (an )?hours?|aa?dha? ghant\w*|aa?dhe ghant\w*|a?adhaa ghant\w*)/g,' 30 min ').replace(/\ban hour\b/g,' 60 min ');
+  const raw = t.split(/\s+/).filter(Boolean), clauses = [[]]; raw.forEach(w=>{ if(BREAKS.test(w)) clauses.push([]); else clauses[clauses.length-1].push(w); });
+  const numOf = w=>{ if(w === undefined) return null; if(/^\d+(\.\d+)?$/.test(w)) return +w; const s = squash(w); return own_(TENS,s) ? TENS[s] : own_(NUMS,s) && s !== 'a' ? NUMS[s] : null; }, moves = [], rest = []; let open = null;
+  clauses.forEach(c=>{
+    const time = [], act = [], used = new Set();
+    c.forEach((w,i)=>{ const n = numOf(c[i-1]), s = squash(w); let m = null; if(n !== null){ if(/^(min|mins|minute|minutes|minat|minut|mint)$/.test(s)) m = {min:n}; else if(/^(hour|hours|hr|hrs|ghanta|ghante)$/.test(s)) m = {min:n*60}; else if(/^(km|kilomitar|kilometer|kilometers|kilometre|kilometres)$/.test(s)) m = {km:n}; else if(/^(step|steps|kadam)$/.test(s) || s === 'hajar' && /^(step|steps|kadam)$/.test(squash(c[i+1]||''))) m = {steps:n*(s === 'hajar' ? 1000 : 1)}; } if(m){ time.push({...m,at:[i-1,i].concat(s === 'hajar' ? [i+1] : [])}); return; } const a = MOVED.find(z=> z[1].test(s) || z[1].test(w)); if(a && !act.some(z=> z.a === a)) act.push({a,i,s}); else if(a) used.add(i); });
+    time.forEach(z=>{ if(z.steps && !act.length) act.push({a:MOVED[0],i:-1,s:'steps'}); });
+    const add = (a,z)=>{ const min = z ? z.min || (z.km ? z.km*(a[2]||12) : z.steps/100) : null, m = {name:a[0],min:min ? Math.max(1,Math.min(600,Math.round(min))) : 30,guess:!min}; moves.push(m); return m; };
+    if(act.length && c.some(w=> /^(nahi|nahin|nhi|not|didnt|didn|no|never)$/.test(squash(w)))){ act.forEach(x=> used.add(x.i)); time.forEach(z=> z.at.forEach(i=> used.add(i))); rest.push(c.filter((w,i)=> !used.has(i) && !/^(did|didn|not|no|t|ki+|kiya+)$/.test(w)).join(' ')); return; }
+    if(act.length){ let hit = false; act.forEach((x,n)=>{ const z = time[n] || (act.length > 1 && time.length === 1 && n ? null : time[0]); if(!z && VAGUE.test(x.s)) return; hit = true; used.add(x.i); if(z) z.at.forEach(i=> used.add(i)); const m = add(x.a,z); open = z ? null : m; });
+      if(!hit){ rest.push(c.join(' ')); return; }
+      rest.push(c.filter((w,i)=> !used.has(i) && !/^(kiy?a+|kiye|ki|kari|karke|karne|did|went|go|going|gaya+|gayi|gai|for|after|before|baad|surya?|minutes?|outside|around|about|lagbhag|played|play|khela+|kheli|lagaya+|hui|hua+|climbed|to|office|home|ghar)$/.test(w)).join(' ')); return; }
+    if(time.length && open && c.every((w,i)=> time.some(z=> z.at.includes(i)) || NOISE.test(w))){ const z = time[0]; open.min = Math.round(z.min || (z.km ? z.km*12 : z.steps/100)); open.guess = false; open = null; return; }
+    rest.push(c.join(' '));
+  });
+  return moves.length || clauses.some(c=> c.some(w=> /^(nahi|nahin|nhi|not|didn)$/.test(w)) && c.some(w=> MOVED.some(z=> z[1].test(squash(w))))) ? {moves,rest:rest.filter(Boolean).join(' , ')} : {moves:[],rest:text};
 }

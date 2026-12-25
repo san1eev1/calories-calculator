@@ -566,6 +566,61 @@ A 50+ plan for you|आपके लिए 50+ प्लान
 Gentle on the joints, and built from what you can do.|जोड़ों पर हल्का, और आप जो कर सकते हैं उसी से बना।
 If you’re 50 or over, the 50+ plan comes first in Workout|50 या उससे ज़्यादा उम्र हो तो व्यायाम में 50+ प्लान सबसे पहले दिखता है
 Photos for 37 more everyday foods|37 और रोज़ के खानों की फ़ोटो
+How experienced are you with exercise?|व्यायाम का कितना अनुभव है?
+New|नए हैं
+Some|थोड़ा
+Experienced|अनुभवी
+New: Thali explains more and starts you gently.|नए हैं: थाली ज़्यादा समझाएगी और हल्की शुरुआत कराएगी।
+Some: you’ve trained for a few months or more.|थोड़ा: आप कुछ महीनों से व्यायाम कर रहे हैं।
+Experienced: you’ve trained for years and know the main lifts.|अनुभवी: आप सालों से व्यायाम कर रहे हैं और मुख्य व्यायाम जानते हैं।
+Plans and tips are chosen to match.|प्लान और सुझाव इसी के हिसाब से चुने जाते हैं।
+Your exercise experience|व्यायाम का अनुभव
+Choose your exercise experience|व्यायाम का अनुभव चुनें
+Good for your level|आपके स्तर के लिए सही
+Add what you ate today|आज जो खाया वह जोड़ें
+Even one food is a good start.|एक चीज़ से भी अच्छी शुरुआत है।
+Learn what calories mean|कैलोरी का मतलब जानें
+A one-minute read.|एक मिनट में पढ़ें।
+Tap + on Water after a glass|एक गिलास पानी पीकर + दबाएँ
+Do it once and it’s a habit.|एक बार करें, आदत बन जाएगी।
+Learn what protein does|प्रोटीन क्या करता है, जानें
+And which everyday foods have it.|और रोज़ की किन चीज़ों में होता है।
+Take a 10 minute walk|10 मिनट टहलें
+Then add it with the button.|फिर बटन से जोड़ें।
+Log food on three days|तीन दिन खाना लिखें
+You’ll start to see a pattern.|आपको आदतें दिखने लगेंगी।
+Weigh yourself a second time|दूसरी बार वज़न लें
+Once a week is enough.|हफ़्ते में एक बार काफ़ी है।
+Read it|पढ़ें
+Add a glass|एक गिलास जोड़ें
+# of # done|{2} में से {1} पूरे
+Your usual|आपका रोज़ वाला
+Same as last time|पिछली बार जैसा
+Repeat another day|किसी और दिन का खाना दोहराएँ
+Repeat a day|दिन दोहराएँ
+What protein does|प्रोटीन क्या करता है
+Protein repairs your body and keeps your muscles strong. It also keeps you full for longer.|प्रोटीन शरीर की मरम्मत करता है और मांसपेशियाँ मज़बूत रखता है। इससे पेट भी देर तक भरा रहता है।
+Your target is|आपका लक्ष्य है
+a day. Try to have some at every meal.|रोज़। हर बार खाने में थोड़ा लें।
+Where to find it|किसमें मिलता है
+Got it|समझ गए
+What calories mean|कैलोरी का मतलब
+A calorie measures the energy in food. Your body uses energy all day, even when you’re resting.|कैलोरी खाने की ऊर्जा नापती है। शरीर दिन भर ऊर्जा खर्च करता है, आराम करते समय भी।
+Eat about as much as you use, and your weight stays the same. Eat a little less, and you slowly lose weight. Eat a little more, and you gain.|जितना खर्च करते हैं उतना खाएँ तो वज़न वैसा ही रहता है। थोड़ा कम खाएँ तो धीरे-धीरे घटता है। थोड़ा ज़्यादा खाएँ तो बढ़ता है।
+a day. You don’t have to hit it exactly. Being close on most days is what counts.|रोज़। बिल्कुल उतना ही होना ज़रूरी नहीं। ज़्यादातर दिन आसपास रहना ही मायने रखता है।
+Say what you ate or did|बोलिए, क्या खाया या किया
+Say food and movement together, such as “walked 30 minutes and ate two rotis and dal”. Or say them one by one: tap the mic again to add more. “In the morning” or “for lunch” chooses the meal.|खाना और चलना साथ में बोलें, जैसे “तीस मिनट टहला और दो रोटी, दाल खाई”। या एक-एक करके बोलें: और जोड़ने के लिए माइक फिर दबाएँ। “सुबह” या “दोपहर में” बोलने से सही खाना चुना जाता है।
+# minutes, # kcal used|# मिनट, # कैलोरी खर्च
+# minutes, # kcal used. Set the minutes|# मिनट, # कैलोरी खर्च। मिनट ठीक करें
+Food and activity added|खाना और गतिविधि जुड़ गई
+Activity added|गतिविधि जुड़ गई
+My health|मेरी सेहत
+My data|मेरा डेटा
+Tell Thali how experienced you are, and plans start at your level|बताएँ कि व्यायाम का कितना अनुभव है, प्लान उसी स्तर से शुरू होंगे
+New to fitness? A gentle first week on Today, one step at a time|शुरुआत कर रहे हैं? आज वाले पेज पर पहला हफ़्ता, एक-एक कदम करके
+One tap adds your usual meal, or repeats a whole day|एक बार दबाकर रोज़ वाला खाना जोड़ें, या पूरा दिन दोहराएँ
+Speak food and movement together: “walked 30 minutes and ate two rotis”|खाना और चलना साथ में बोलें: “तीस मिनट टहला और दो रोटी खाई”
+Health is shorter, with tabs for My health, App and My data|सेहत वाला पेज छोटा हुआ, तीन हिस्सों में: मेरी सेहत, ऐप और मेरा डेटा
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
