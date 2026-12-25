@@ -40,15 +40,101 @@ const PLATES = [['Office canteen, veg','roti-chapati-whole-wheat 2,rice-cooked-w
 const VRAT = 'sabudana-khichdi samak-rice kuttu-ki-puri rajgira-puri sabudana-vada sabudana-thalipeeth roasted-makhana-fox-nuts-branded makhana-kheer sabudana-kheer sweet-potato-baked potato-boiled curd-dahi-plain paneer-raw buttermilk-chaas milk-whole banana apple almonds'.split(' ');
 const CHEAP = 'soya-chunk-curry roasted-chana peanuts-roasted dal-tadka-toor moong-dal kala-chana-curry chana-masala-chole rajma lobia-masala sattu-sharbat sprouts-salad curd-dahi-plain milk-toned-packaged-3-fat egg-boiled egg-bhurji'.split(' ');
 const plateItems = t=> t.split(',').map(x=>{ const [id,q] = x.split(' '); return {ref:{type:'db',id},qty:+q}; }), IDEAS = [['plates','Eating out'],['vrat','Vrat'],['cheap','Low-cost protein'],['cook','Cook with what I have'],['shop','Shopping list']];
-let idea = 'plates', pantry = [];
+/* Kitchen items: id, name, Hindi, other names people type, and how the item shows up in dish names. Ids that match a recipe ingredient also find recipes. */
+const KITCHEN = `onion|Onion|प्याज़|pyaz pyaaz kanda|onion|pyaz
+tomato|Tomato|टमाटर|tamatar|tomato|tamatar
+potato|Potato|आलू|aloo alu|\\baloo\\b|^potato
+gobi|Cauliflower|फूलगोभी|gobhi gobi phool|\\bgobi\\b|cauliflower
+cabbage|Cabbage|पत्ता गोभी|patta gobhi band|cabbage|patta gobhi
+okra|Bhindi|भिंडी|okra ladies finger|bhindi
+baingan|Baingan|बैंगन|brinjal aubergine eggplant|baingan
+lauki|Lauki|लौकी|ghiya doodhi bottle gourd|lauki
+turai|Turai|तोरी|tori ridge gourd|turai
+karela|Karela|करेला|bitter gourd|karela
+kaddu|Pumpkin|कद्दू|kaddu sitaphal|kaddu|pumpkin
+tinda|Tinda|टिंडा|apple gourd|tinda
+arbi|Arbi|अरबी|colocasia taro|\\barbi\\b
+spinach|Spinach|पालक|palak saag|palak|spinach|\\bsaag\\b
+methi|Methi|मेथी|fenugreek|methi
+mooli|Radish|मूली|mooli|mooli
+carrot|Carrot|गाजर|gajar|gajar|carrot
+peas|Peas|मटर|matar|matar|\\bpeas\\b
+beans|Beans|बीन्स|french beans fali|\\bbeans\\b
+capsicum|Capsicum|शिमला मिर्च|shimla mirch bell pepper|capsicum|shimla
+mushroom|Mushrooms|मशरूम|khumbi|mushroom
+beet|Beetroot|चुकंदर|chukandar|beetroot
+cucumber|Cucumber|खीरा|kheera kakdi|cucumber|kachumber
+shakarkand|Sweet potato|शकरकंद|shakarkandi|sweet potato
+chilli|Green chilli|हरी मिर्च|hari mirch|mirchi
+limejuice|Lemon|नींबू|nimbu lime|lemon rice|nimbu|shikanji
+chutney|Green chutney|हरी चटनी|hari dhaniya|green chutney
+lettuce|Lettuce|सलाद पत्ता|salad|lettuce
+atta|Atta|आटा|gehu wheat flour roti chapati|\\broti\\b|paratha|chapati
+rice|Rice|चावल|chawal|\\brice\\b|chawal|pulao|khichdi
+poha|Poha|पोहा|chivda flattened|\\bpoha\\b
+sooji|Sooji|सूजी|rava semolina suji|sooji|rava|upma
+besan|Besan|बेसन|gram flour|besan|kadhi|pakora
+bulgur|Dalia|दलिया|broken wheat|dalia
+oats|Oats|ओट्स|oatmeal|\\boats?\\b|oatmeal
+vermicelli|Seviyan|सेवइयाँ|vermicelli semiya|seviyan|semiya
+bajra|Bajra|बाजरा|pearl millet|bajra
+jowar|Jowar|ज्वार|sorghum|jowar
+ragi|Ragi|रागी|finger millet nachni|ragi
+makki|Makki atta|मक्की का आटा|makka maize corn flour|makki
+sabudana|Sabudana|साबूदाना|sago|sabudana
+bread|Bread|ब्रेड|double roti|\\bbread\\b|sandwich
+toor|Toor dal|अरहर दाल|arhar tuvar|dal tadka|dal fry|arhar
+moong|Moong dal|मूंग दाल|mung|moong
+moongw|Whole moong|साबुत मूंग|sabut green gram sprouts|sabut moong|sprout
+masoor|Masoor dal|मसूर दाल|red lentil|masoor
+chanadal|Chana dal|चना दाल|split chickpea|chana dal
+urad|Urad dal|उड़द दाल|black gram|urad|dal makhani
+rajma|Rajma|राजमा|kidney beans|rajma
+kabuli|Chole|छोले|kabuli chana chickpeas|chole|chana masala
+chana|Kala chana|काला चना|black chickpeas|kala chana
+lobia|Lobia|लोबिया|black eyed beans|lobia
+soyachunk|Soya chunks|सोया चंक्स|nutri badi soyabean|soya
+sattu|Sattu|सत्तू||sattu
+paneer|Paneer|पनीर|cottage cheese|paneer
+curd|Curd|दही|dahi yogurt|\\bcurd\\b|raita|lassi|kadhi|chaas
+milk|Milk|दूध|doodh|\\bmilk\\b|kheer|\\bchai\\b
+cream|Cream|क्रीम|malai|malai
+cheese|Cheese|चीज़|cheez|cheese
+egg|Eggs|अंडे|anda ande|\\begg\\b|omelette
+chicken|Chicken|चिकन|murgh murga|chicken|murgh
+rohu|Fish|मछली|machli rohu|\\bfish\\b|machh
+mutton|Mutton|मटन|gosht keema|mutton|keema
+prawn|Prawns|झींगा|jhinga shrimp|prawn
+peanut|Peanuts|मूंगफली|moongphali|peanut
+cashew|Cashews|काजू|kaju|kaju
+makhana|Makhana|मखाना|fox nuts|makhana
+coconut|Coconut|नारियल|nariyal|coconut
+banana|Banana|केला|kela|banana
+mango|Mango|आम|aam|mango|\\baam
+apple|Apple|सेब|seb|\\bapple\\b`.split('\n').map(l=>{ const [id,en,hi,say,...re] = l.split('|'); return {id,en,hi,find:(en+' '+hi+' '+say).toLowerCase(),re:new RegExp(re.join('|'),'i')}; });
+const NOT_VEG = {egg:'e',chicken:'n',rohu:'n',mutton:'n',prawn:'n'};
+let idea = 'plates', kitQ = '', kitAll = false;
+const kitItem = k=> KITCHEN.find(x=> x.id === k), kitName = k=>{ const x = kitItem(k); return STATE.goals.lang === 'hi' ? x.hi : x.en; };
+function kitChips(){
+  const q = kitQ.trim().toLowerCase(), chip = x=> `<button class="chip" data-act="pantry" data-k="${x.id}" ${pressed(STATE.pantry.includes(x.id))}>${kitName(x.id)}</button>`, mine = STATE.pantry.map(kitItem), found = KITCHEN.filter(x=> eats(NOT_VEG[x.id]||'v',x.en) || STATE.life.diet === 'e' && x.id === 'egg').filter(x=> !STATE.pantry.includes(x.id) && x.find.split(' ').some(w=> w.startsWith(q)) || q && !STATE.pantry.includes(x.id) && x.find.includes(q)), rest = q || kitAll || !mine.length ? found : found.slice(0,12);
+  return `${mine.length ? `<p class="f-l" style="margin-top:14px">You have</p><div class="quick wrap" style="margin-top:6px">${mine.map(chip).join('')}</div>` : ''}<p class="f-l" style="margin-top:14px">${q ? 'Found' : 'Tap what you have'}</p><div class="quick wrap kit" style="margin-top:6px">${rest.map(chip).join('')||'<p class="mute">Nothing by that name. Try another word for it.</p>'}</div>${rest.length < found.length ? `<button class="link" data-act="kitall">Show all ${found.length}</button>` : ''}`;
+}
+/* Dishes from the food list whose name shows they use what's in the kitchen, most matches first. */
+function kitDishes(){
+  const home = ['Pan-India','North India','West India','South India','East India'], no = new Set([RAW,'Packaged']), had = new Set(RECIPES.map(r=> r.id)), my = STATE.pantry.map(kitItem);
+  return FOODS.filter(f=> home.includes(f.region) && !no.has(f.region) && !/\(branded\)|, raw/i.test(f.name) && f.kind !== 'Drinks' && !had.has(f.id) && eats(f.diet,f.name)).map(f=>({f,n:my.filter(x=> x.re.test(f.name)).length})).filter(x=> x.n).sort((a,b)=> b.n-a.n || (HOME_FOOD.includes(b.f.region)-HOME_FOOD.includes(a.f.region))).slice(0,12).map(x=> resolve({type:'db',id:x.f.id})).filter(Boolean);
+}
 function ideasView(){
   const chips = `<div class="quick wrap">${IDEAS.map(([k,l])=> `<button class="chip" data-act="idea" data-v="${k}" ${pressed(idea === k)}>${l}</button>`).join('')}</div>`, foods = (ids,by)=> `<div class="list" style="margin-top:12px">${ids.map(id=> resolve({type:'db',id})).filter(b=> b && eats(b.diet,b.name)).sort(by||(()=> 0)).map(b=> `<div class="row"><button data-act="food" data-t="db" data-id="${b.ref.id}">${pic(b.ref)}${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i class="wrap">${badge(fit(b,1))}${r1(b.n.protein)} g protein, ${esc(b.label)}</i></span><span class="kc num">${nf(b.n.kcal)}</span></button></div>`).join('')}</div>`, hi = STATE.goals.lang === 'hi';
   if(idea === 'plates') return chips+`<p class="mute small" style="margin:12px 2px 0">Typical plates when you eat out. Tap one, change what’s different, then add it.</p><div class="list" style="margin-top:8px">${PLATES.map(([n,t],i)=>({n,i,l:plateItems(t)})).filter(x=> x.l.every(e=>{ const b = resolve(e.ref); return b && eats(b.diet,b.name); })).map(x=> `<div class="row"><button data-act="plate" data-i="${x.i}"><span class="t"><b>${x.n}</b><i class="wrap">${foodNames(x.l)}</i></span><span class="kc num">${nf(sumEntries(x.l).kcal)}</span></button></div>`).join('')}</div>`;
   if(idea === 'vrat') return chips+'<p class="mute small" style="margin:12px 2px 0">Foods many people eat during a fast. Family customs differ, so follow yours. If you have diabetes, are pregnant or take medicines, ask your doctor before fasting.</p>'+foods(VRAT);
   if(idea === 'cheap') return chips+'<p class="mute small" style="margin:12px 2px 0">Everyday foods that usually give a lot of protein for the money, most protein first.</p>'+foods(CHEAP,(a,b)=> b.n.protein-a.n.protein);
   if(idea === 'shop') return chips+`<section class="card" style="margin-top:12px"><h2>Shopping list</h2><form id="f-shop"><div class="addline"><label class="f"><span>Add something</span><input name="n" type="text" maxlength="60" autocomplete="off"></label><button class="btn main">Add</button></div></form>${STATE.shop.length ? `<div style="margin:10px -16px 0">${STATE.shop.map((x,i)=> `<div class="row"><button class="incl" style="margin:0" data-act="shoptick" data-i="${i}" ${pressed(x.done)}><span class="box">${ICON.check}</span><span class="${x.done ? 'struck' : ''}">${esc(x.n)}</span></button><button class="round" data-act="shopdel" data-i="${i}" aria-label="Remove ${esc(x.n)}">${ICON.x}</button></div>`).join('')}</div><div class="btns"><button class="btn" data-act="shopshare">Share list</button><button class="btn" data-act="shopclear" ${STATE.shop.some(x=> x.done) ? '' : 'disabled'}>Clear ticked</button></div>` : '<p class="mute" style="margin-top:12px">Nothing on it yet. Open a recipe and tap Add to shopping list, or type something above.</p>'}</section>`;
-  const basic = new Set(['salt', 'oil', 'ghee', 'sugar', 'gr', 'mas']), use = new Map(); RECIPES.forEach(r=>{ const b = rxFood(r); if(b && eats(b.diet,b.name)) r.ing.forEach(([k])=>{ if(!basic.has(k)) use.set(k,(use.get(k)||0)+1); }); }); const l = pantry.length ? RECIPES.map(r=>({r,b:rxFood(r),miss:r.ing.filter(([k])=> !basic.has(k) && !pantry.includes(k)),hit:r.ing.filter(([k])=> pantry.includes(k)).length})).filter(x=> x.b && eats(x.b.diet,x.b.name) && x.hit).sort((a,b)=> a.miss.length-b.miss.length || b.hit-a.hit).slice(0,8) : [];
-  return chips+`<section class="card" style="margin-top:12px"><h2>What’s in your kitchen?</h2><div class="quick wrap" style="margin-top:10px">${[...use].sort((a,b)=> b[1]-a[1]).slice(0,18).map(([k])=> `<button class="chip" data-act="pantry" data-k="${k}" ${pressed(pantry.includes(k))}>${ING_NAME.get(k)[hi ? 'hi' : 'en']}</button>`).join('')}</div></section>${l.length ? `<div class="list" style="margin-top:12px">${l.map(({r,b,miss})=> `<div class="row"><button data-act="rxopen" data-id="${r.id}">${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i class="wrap">${miss.length ? `${hi ? 'और चाहिए' : 'Also needs'}: ${miss.map(([k])=> ING_NAME.get(k)[hi ? 'hi' : 'en']).join(', ')}` : 'You have everything'}</i></span><span class="mute">${ICON.right}</span></button></div>`).join('')}</div>` : '<p class="mute small" style="margin:12px 2px">Tap what you have, and matching recipes appear here.</p>'}`;
+  const basic = new Set(['salt','oil','oliveoil','ghee','sugar','gr','mas','chilli','limejuice']), have = STATE.pantry, name = k=> ING_NAME.get(k)[hi ? 'hi' : 'en'].replace(/, .*/,''), ok = r=>{ const b = rxFood(r); return b && eats(b.diet,b.name); };
+  const need = r=> r.ing.map(([k])=> k === 'chickenbreast' ? 'chicken' : k).filter(k=> !basic.has(k)), l = have.length ? RECIPES.filter(ok).map(r=>({r,b:rxFood(r),miss:need(r).filter(k=> !have.includes(k)),hit:need(r).filter(k=> have.includes(k)).length})).filter(x=> x.hit).sort((a,b)=> a.miss.length-b.miss.length || b.hit-a.hit).slice(0,10) : [], more = have.length ? kitDishes() : [];
+  return chips+`<section class="card" style="margin-top:12px"><h2>What’s in your kitchen?</h2><label class="f"><span>Search, such as bhindi or paneer</span><input id="kitq" type="search" value="${esc(kitQ)}" autocomplete="off" maxlength="30"></label><div id="kitchips">${kitChips()}</div>${have.length ? '<button class="link" data-act="pantryclear">Clear all</button>' : ''}</section>`
+  + (l.length ? `<h2 class="title">Recipes with steps</h2><div class="list" style="margin-top:6px">${l.map(({r,b,miss})=> `<div class="row"><button data-act="rxopen" data-id="${r.id}">${pic(b.ref)}${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i class="wrap">${miss.length ? `${hi ? 'और चाहिए' : 'Also needs'}: ${miss.map(name).join(', ')}` : 'You have everything'}</i></span><span class="mute">${ICON.right}</span></button></div>`).join('')}</div>` : '')
+  + (more.length ? `<h2 class="title">Other dishes you could make</h2><div class="list" style="margin-top:6px">${more.map(b=> `<div class="row"><button data-act="food" data-t="db" data-id="${b.ref.id}">${pic(b.ref)}${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i class="wrap">${badge(fit(b,1))}${r1(b.n.protein)} g protein, ${esc(b.label)}</i></span><span class="kc num">${nf(b.n.kcal)}</span></button></div>`).join('')}</div>` : have.length && !l.length ? '<p class="mute small" style="margin:12px 2px">Nothing matches yet. Add one more thing you have.</p>' : '');
 }
 /* ---------- Simple mode and reading aloud ---------- */
 function todayAloud(){ const t = totals(date), left = Math.round(budget(date)-t.kcal), hi = STATE.goals.lang === 'hi', w = day(date).water, took = tabsDue(date).filter(r=> !(day(date).tabs||[]).includes(r.id)); return hi ? `आज आपने ${Math.round(t.kcal)} कैलोरी ली है। ${left >= 0 ? `${left} बाकी हैं।` : `लक्ष्य से ${-left} ज़्यादा।`} प्रोटीन ${Math.round(t.protein)} ग्राम। पानी ${w} मिली।${took.length ? ` ${took.length} दवा बाकी है: ${took.map(r=> r.name).join(', ')}।` : ''}` : `Today you’ve had ${Math.round(t.kcal)} calories. ${left >= 0 ? `${left} are left.` : `That’s ${-left} over your target.`} Protein, ${Math.round(t.protein)} grams. Water, ${w} millilitres.${took.length ? ` ${took.length === 1 ? 'One tablet is' : `${took.length} tablets are`} left to take: ${took.map(r=> r.name).join(', ')}.` : ''}`; }
@@ -103,9 +189,9 @@ Object.assign(ACT,{
   rems(){ openSheet({type:'rems',kind:'tab'}); }, remkind(d){ sheet.kind = d.v; drawSheet(); }, remdel(d){ const i = STATE.rems.findIndex(x=> x.id === d.id), [x] = STATE.rems.splice(i,1); save(); drawSheet(); render(); toast('Deleted',()=>{ STATE.rems.splice(i,0,x); save(); if(sheet) drawSheet(); render(); }); }, remcal(){ shareFile(new File([remCalendar()],'thali-reminders.ics',{type:'text/calendar'}),'Open the file to add it to your calendar'); },
   taken(d){ const x = day(date), l = x.tabs||(x.tabs = []), i = l.indexOf(d.id); if(i < 0) l.push(d.id); else l.splice(i,1); save(); render(); }, checkdone(d){ const r = STATE.rems.find(x=> x.id === d.id), was = r.last; r.last = today(); save(); render(); toast(`Next one: ${shortDate(checkDue(r))}`,()=>{ r.last = was; save(); render(); }); },
   idea(d){ idea = d.v; render(); }, plate(d){ openSheet({type:'plate',i:+d.i,l:plateItems(PLATES[+d.i][1]),meal:slotNow().id||slotNow()}); }, plqty(d){ const e = sheet.l[+d.i]; e.qty += +d.n; if(e.qty <= 0) sheet.l.splice(+d.i,1); drawSheet(); }, pladd(){ const l = day(date)[sheet.meal], add = sheet.l; add.forEach(e=> l.push(e)); save(); closeSheet(true); toast(`${add.length} food${add.length > 1 ? 's' : ''} added`,()=>{ add.forEach(e=> l.splice(l.indexOf(e),1)); save(); render(); }); },
-  pantry(d){ const i = pantry.indexOf(d.k); if(i < 0) pantry.push(d.k); else pantry.splice(i,1); render(); }, shoptick(d){ STATE.shop[+d.i].done = !STATE.shop[+d.i].done; save(); render(); }, shopdel(d){ const [x] = STATE.shop.splice(+d.i,1); save(); render(); toast('Removed',()=>{ STATE.shop.splice(+d.i,0,x); save(); render(); }); }, shopclear(){ const was = STATE.shop; STATE.shop = was.filter(x=> !x.done); save(); render(); toast('Cleared',()=>{ STATE.shop = was; save(); render(); }); }, shopshare(){ shareOut({text:STATE.shop.filter(x=> !x.done).map(x=> '• '+x.n).join('\n')}); },
+  kitall(){ kitAll = true; $('kitchips').innerHTML = kitChips(); }, pantry(d){ const l = STATE.pantry, i = l.indexOf(d.k); if(i < 0) l.push(d.k); else l.splice(i,1); kitQ = ''; save(); render(); }, pantryclear(){ const was = STATE.pantry; STATE.pantry = []; save(); render(); toast('Cleared',()=>{ STATE.pantry = was; save(); render(); }); }, shoptick(d){ STATE.shop[+d.i].done = !STATE.shop[+d.i].done; save(); render(); }, shopdel(d){ const [x] = STATE.shop.splice(+d.i,1); save(); render(); toast('Removed',()=>{ STATE.shop.splice(+d.i,0,x); save(); render(); }); }, shopclear(){ const was = STATE.shop; STATE.shop = was.filter(x=> !x.done); save(); render(); toast('Cleared',()=>{ STATE.shop = was; save(); render(); }); }, shopshare(){ shareOut({text:STATE.shop.filter(x=> !x.done).map(x=> '• '+x.n).join('\n')}); },
   rxshop(){ const r = RECIPES.find(x=> x.id === sheet.id), hi = STATE.goals.lang === 'hi', add = r.ing.filter(([k])=> k !== 'salt').map(([k,g])=> `${ING_NAME.get(k)[hi ? 'hi' : 'en']}, ${ingText(k,g*sheet.n,hi)}`).filter(n=> !STATE.shop.some(x=> x.n === n)); add.forEach(n=> STATE.shop.push({n:n.slice(0,60),done:false})); save(); toast(add.length ? 'Added to your shopping list' : 'Already on your list'); },
-  rxread(){ const r = RECIPES.find(x=> x.id === sheet.id); sayAloud(r[STATE.goals.lang === 'hi' ? 'hi' : 'en'].join(' ')); }, aloud(){ sayAloud(todayAloud()); }, simple(d){ STATE.goals.simple = d.v === '1'; if(STATE.goals.simple) STATE.goals.size = 'l'; save(); applyTheme(); if(STATE.goals.simple) go('today'); else render(); }, simpleoff(){ STATE.goals.simple = false; STATE.goals.size = 'm'; save(); applyTheme(); render(); },
+  rxread(){ const r = RECIPES.find(x=> x.id === sheet.id); sayAloud(r[STATE.goals.lang === 'hi' ? 'hi' : 'en'].join(' ')); }, aloud(){ sayAloud(todayAloud()); }, simple(d){ STATE.goals.simple = d.v === '1'; STATE.goals.size = STATE.goals.simple ? 'l' : 'xs'; save(); applyTheme(); if(STATE.goals.simple) go('today'); else render(); }, simpleoff(){ STATE.goals.simple = false; STATE.goals.size = 'xs'; save(); applyTheme(); render(); },
   walk10(){ const w = {name:MOVES[1][0],duration:10,kcal:moveNow(1,10)}, l = day(date).workouts; l.push(w); save(); render(); toast('10 minute walk added',()=>{ l.splice(l.indexOf(w),1); save(); render(); }); },
   easyweek(){ const was = STATE.easy; STATE.easy = easyOn(today()) ? '' : today(); save(); render(); toast(STATE.easy ? 'Easy week started' : 'Easy week ended',()=>{ STATE.easy = was; save(); render(); }); }, lowok(){ lsSet('thali_low_'+PROFILES.cur,addDays(today(),7)); render(); },
   privacy(){ openSheet({type:'privacy'},!!sheet); }, help(){ openSheet({type:'help'}); }, pinset(){ openSheet({type:'pinset'}); }, pinoff(){ try{ localStorage.removeItem(LOCK); }catch(e){} closeSheet(true); render(); toast('App lock is off'); },
@@ -121,3 +207,4 @@ Object.assign(SUBMIT,{
 });
 if(lockGet()) lockDraw();
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) hidAt = Date.now(); else if(lockGet() && hidAt && Date.now()-hidAt > 12e4 && !$('lock')) lockDraw(); });
+document.addEventListener('input',e=>{ if(e.target.id === 'kitq'){ kitQ = e.target.value; $('kitchips').innerHTML = kitChips(); } });
