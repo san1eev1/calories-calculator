@@ -315,7 +315,6 @@ High protein|ज़्यादा प्रोटीन
 High fibre|ज़्यादा फाइबर
 Under # min|# मिनट से कम
 Under # kcal|# कैलोरी से कम
-No recipe matches.|कोई रेसिपी नहीं मिली।
 How many servings?|कितने लोगों के लिए?
 Ingredients|सामग्री
 Method|बनाने का तरीका
@@ -919,6 +918,69 @@ See all plans|सारे प्लान देखें
 Text is now XS by default. Change it any time in Health, under App|अक्षर अब XS साइज़ में हैं। सेहत में ऐप वाले हिस्से से कभी भी बदलें
 Superset with the one above|ऊपर वाले के साथ सुपरसेट
 A new workout plan in Ready-made plans|बने-बनाए प्लान में एक नया वर्कआउट
+Pregnancy and after birth|गर्भावस्था और जन्म के बाद
+Up to # weeks|# हफ़्ते तक
+# to # weeks|# से # हफ़्ते
+# weeks to birth|# हफ़्ते से जन्म तक
+First # weeks after birth|जन्म के बाद पहले # हफ़्ते
+# weeks to # months|# हफ़्ते से # महीने
+Eating|खाना-पीना
+Moving|चलना-फिरना
+Call a doctor straight away for|इनमें तुरंत डॉक्टर को बुलाएँ
+I’m pregnant: check my food for it|मैं गर्भवती हूँ: मेरा खाना इसके हिसाब से जाँचें
+Added to your conditions|आपकी बीमारियों की सूची में जुड़ गया
+General guidance. Your own doctor’s advice comes first.|यह आम सलाह है। आपके अपने डॉक्टर की सलाह पहले है।
+You don’t need extra food yet. If you feel sick, try small, dry snacks often, and keep sipping water.|अभी ज़्यादा खाने की ज़रूरत नहीं। जी मिचलाए तो थोड़ा-थोड़ा सूखा नाश्ता लें और पानी पीती रहें।
+Take the folic acid your doctor gives you.|डॉक्टर का दिया फ़ोलिक एसिड लें।
+Avoid alcohol, liver, raw or undercooked meat, fish and eggs, and unpasteurised milk. Keep caffeine low.|शराब, कलेजी, कच्चा या अधपका मांस, मछली, अंडा और बिना उबला दूध न लें। चाय-कॉफ़ी कम रखें।
+Keep doing what you’re used to, if you feel well.|ठीक लगे तो जो करती आई हैं वह करती रहें।
+You should be able to talk while you move. If you can’t, slow down.|चलते-फिरते बात कर पाना चाहिए। न कर पाएँ तो धीमा करें।
+Leave out anything where you could fall or be hit in the stomach.|ऐसा कुछ न करें जिसमें गिरने या पेट पर चोट का डर हो।
+You need a little more now, about # kcal a day. A bowl of dal with a roti and some curd is close.|अब रोज़ थोड़ा ज़्यादा चाहिए, लगभग # कैलोरी। एक कटोरी दाल, एक रोटी और थोड़ा दही लगभग इतना है।
+Have dal, curd, paneer, eggs or fish at each meal, and green vegetables every day.|हर खाने में दाल, दही, पनीर, अंडा या मछली लें, और रोज़ हरी सब्ज़ी खाएँ।
+Take the iron, folic acid and calcium your doctor gives you.|डॉक्टर का दिया आयरन, फ़ोलिक एसिड और कैल्शियम लें।
+Walking, swimming and light strength work suit most people.|टहलना, तैरना और हल्का व्यायाम ज़्यादातर के लिए ठीक है।
+Don’t lie flat on your back for more than a few minutes.|कुछ मिनट से ज़्यादा पीठ के बल सीधी न लेटें।
+Do your pelvic floor exercises every day.|पेल्विक फ़्लोर के व्यायाम रोज़ करें।
+Still about # kcal a day extra. Smaller meals more often are easier on the stomach.|अब भी रोज़ लगभग # कैलोरी ज़्यादा। थोड़ा-थोड़ा करके कई बार खाना आसान रहता है।
+Keep up iron-rich food such as dal, greens and dates, with lemon or amla to help you take it in.|दाल, हरी सब्ज़ी और खजूर जैसी आयरन वाली चीज़ें लेती रहें, साथ में नींबू या आँवला।
+Drink water through the day.|दिन भर पानी पिएँ।
+Shorter, gentler sessions are fine. Rest when you need to.|छोटे और हल्के व्यायाम ठीक हैं। ज़रूरत हो तो आराम करें।
+Know how your baby usually moves. If the movement slows or changes, call your doctor or hospital straight away.|जानें कि बच्चा आम तौर पर कैसे हिलता है। हलचल कम हो या बदले तो तुरंत डॉक्टर या अस्पताल को फ़ोन करें।
+If you’re breastfeeding you need about # kcal a day more than usual, so this isn’t the time to cut calories.|दूध पिला रही हैं तो रोज़ लगभग # कैलोरी ज़्यादा चाहिए, इसलिए अभी खाना कम न करें।
+Eat dal, curd, eggs or paneer, greens and fruit, and drink when you’re thirsty.|दाल, दही, अंडा या पनीर, हरी सब्ज़ी और फल खाएँ, और प्यास लगने पर पानी पिएँ।
+Take the tablets your doctor has asked you to continue.|डॉक्टर ने जो दवाएँ जारी रखने को कहा है वे लें।
+After a straightforward birth you can start with walking, gentle stretches and pelvic floor exercises when you feel ready.|सामान्य प्रसव के बाद जब ठीक लगे तब टहलना, हल्की स्ट्रेचिंग और पेल्विक फ़्लोर के व्यायाम शुरू कर सकती हैं।
+After a caesarean or a difficult birth, ask your doctor before you start.|सिज़ेरियन या मुश्किल प्रसव के बाद शुरू करने से पहले डॉक्टर से पूछें।
+No running, jumping or heavy lifting yet.|अभी दौड़ना, कूदना या भारी उठाना नहीं।
+While you’re breastfeeding, still about # kcal a day extra.|दूध पिलाते समय अब भी रोज़ लगभग # कैलोरी ज़्यादा।
+If you want to lose weight, go slowly and only once feeding is going well.|वज़न घटाना हो तो धीरे-धीरे, और तभी जब दूध पिलाना ठीक चल रहा हो।
+Wait for your #-week check before harder exercise.|मुश्किल व्यायाम से पहले # हफ़्ते वाली जाँच का इंतज़ार करें।
+Leave running until at least # weeks, and only with no leaking, heaviness or pain.|कम से कम # हफ़्ते तक दौड़ें नहीं, और तभी दौड़ें जब पेशाब रिसना, भारीपन या दर्द न हो।
+Build back from light weights. Your joints can stay looser for months.|हल्के वज़न से शुरू करें। जोड़ महीनों तक ढीले रह सकते हैं।
+Bleeding from the vagina, or fluid leaking.|योनि से खून या पानी आना।
+A bad headache, blurred vision, or sudden swelling of the face or hands.|तेज़ सिरदर्द, धुंधला दिखना, या चेहरे-हाथों पर अचानक सूजन।
+Your baby moving less than usual.|बच्चे का आम से कम हिलना।
+Strong stomach pain, fever, or burning when you pass urine.|पेट में तेज़ दर्द, बुखार, या पेशाब में जलन।
+Chest pain, trouble breathing, or fainting.|सीने में दर्द, साँस में दिक्कत, या बेहोशी।
+Heavy bleeding that soaks a pad in an hour, or large clots.|इतना खून कि एक घंटे में पैड भीग जाए, या बड़े थक्के।
+Chest pain, trouble breathing, or a painful, swollen leg.|सीने में दर्द, साँस में दिक्कत, या पैर में दर्द और सूजन।
+Fever, or a wound that is red, hot or leaking.|बुखार, या घाव लाल, गरम या रिसता हुआ।
+A bad headache or blurred vision.|तेज़ सिरदर्द या धुंधला दिखना।
+Feeling very low, hopeless, or unable to care for yourself or your baby. This is common and can be treated.|बहुत उदासी, निराशा, या अपना या बच्चे का ध्यान न रख पाना। यह आम है और इसका इलाज है।
+How big is a katori?|कटोरी कितनी बड़ी है?
+Thali counts one katori as a medium steel bowl, about # to # g of cooked food. If yours is smaller, use half, or tap grams and type the weight.|थाली एक कटोरी को मध्यम स्टील की कटोरी मानती है, लगभग # से # ग्राम पका खाना। आपकी छोटी हो तो आधी चुनें, या ग्राम दबाकर वज़न लिखें।
+Iron and calcium|आयरन और कैल्शियम
+Your average over the last # days.|पिछले # दिन का औसत।
+Both are low. Greens, dal and til help with both, and curd or milk adds calcium.|दोनों कम हैं। हरी सब्ज़ी, दाल और तिल से दोनों मिलते हैं, और दही या दूध से कैल्शियम।
+Iron is low. Try dal, chana, greens and dates, with lemon or amla. Keep tea away from meals.|आयरन कम है। दाल, चना, हरी सब्ज़ी और खजूर लें, साथ में नींबू या आँवला। चाय खाने के साथ न लें।
+Calcium is low. Try curd, milk, paneer, ragi or til.|कैल्शियम कम है। दही, दूध, पनीर, रागी या तिल लें।
+Both look good this week.|इस हफ़्ते दोनों ठीक हैं।
+Log a full day of food and your averages show up here.|एक पूरे दिन का खाना लिखें, औसत यहाँ दिखेगा।
+No recipe fits what you eat and this filter.|आपके खाने और इस छँटाई में कोई रेसिपी नहीं बैठती।
+Show every recipe|सारी रेसिपी दिखाएँ
+For women: iron and calcium for the week in Trends, and a pregnancy and after-birth guide in Health|महिलाओं के लिए: प्रगति में हफ़्ते का आयरन और कैल्शियम, और सेहत में गर्भावस्था और जन्म के बाद की जानकारी
+A smaller, faster download|डाउनलोड छोटा और तेज़
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
