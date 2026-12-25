@@ -926,7 +926,8 @@ const RAW_KINDS = KINDS.filter(k=> !DISH_KINDS.includes(k)).concat('Vegetables')
 const searchHint = ()=> `Search ${nf(FOODS.length+PACKS.size)} foods`;
 const searchBox = (f,id)=> `<div class="search">${ICON.search}<input id="${id}" type="search" placeholder="${searchHint()}" value="${esc(f.q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search foods"><button class="round" data-act="scan" aria-label="Scan a barcode">${ICON.scan}</button></div>`;
 const filters = f=>{ const kinds = (f.region === RAW ? RAW_KINDS : DISH_KINDS).filter(k=> k !== 'Meat, fish & egg' || !['v','vegan'].includes(STATE.life.diet));
-  return `<div class="chips">${({v:[],vegan:[],e:['v','e']}[STATE.life.diet] || ['v','e','n']).map(d=> `<button class="chip" data-act="diet" data-v="${d}" ${pressed(f.diet === d)}>${mark(d)} ${{v:'Veg',e:'Egg',n:'Non-veg'}[d]}</button>`).join('')}
+  const diets = {v:[],vegan:[],e:['v','e']}[STATE.life.diet] || ['v','e','n'];
+  return `${diets.length ? `<div class="seg diets">${['',...diets].map(d=> `<button data-act="diet" data-v="${d}" ${pressed(f.diet === d)}>${mark(d)}${{'':'All',v:'Veg',e:'Egg',n:'Non-veg'}[d]}</button>`).join('')}</div>` : ''}<div class="chips">
   <select class="chip ${f.region ? 'on' : ''}" data-chg="region" aria-label="Cuisine"><option value="">All cuisines</option>${REGIONS.map(r=> `<option ${f.region === r ? 'selected' : ''} value="${esc(r)}">${r === RAW ? 'Raw ingredients' : esc(r)}</option>`).join('')}</select>
   ${(favourites().length ? ['Favourites'] : []).concat(STATE.customMeals.some(m=> !m.gone) && !(sheet && sheet.recipe) ? ['My meals'] : []).concat(STATE.customFoods.some(m=> !m.gone) ? ['My foods'] : [],kinds).map(k=> `<button class="chip" data-act="kind" data-k="${esc(k)}" ${pressed(f.kind === k)}>${esc(k)}</button>`).join('')}</div>`; };
 const starBtn = (ref,name,cls)=> `<button class="${cls} star" data-act="fav" data-t="${ref.type}" data-id="${esc(ref.id)}" ${pressed(isFav(ref))} aria-label="Favourite: ${esc(name)}">${ICON.star}</button>`;
@@ -1839,7 +1840,7 @@ function updateBar(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['7.2',['Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
+  ['7.2',['Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
   ['7.1',['Photos beside common foods when you search','“Eaten” is now “Calories consumed”']],
   ['7.0',['For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan','PCOS / PCOD in Conditions, with what to eat and food checks']],
   ['6.9',['A safety check of the whole app: backup files are checked more strictly before they open','Cleaner, more consistent screens, and one name for bringing in health data everywhere','On Android, copy your steps from Google Health and paste them in','Weight and blood pressure are in Body measurements too']],
