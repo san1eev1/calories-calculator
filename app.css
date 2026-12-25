@@ -392,7 +392,8 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .upbar .shut{background:none;color:inherit;padding:0;width:40px;display:grid;place-items:center}.profbar .ask{flex:1}
 .copyrow{display:flex;align-items:center;gap:10px;margin:8px 0 4px}.copyrow b{flex:1;min-width:0;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 /* The keyboard is up: a sheet fills exactly what can be seen, and the bottom menu steps aside. */
-.keys .sheet,.keys .sheet.tall{top:calc(var(--vvt,0px) + var(--top) + 6px);bottom:auto;height:calc(var(--vvh,100dvh) - var(--top) - 6px);max-height:none}
+.keys .sheet:not(.tall){top:calc(var(--vvt,0px) + var(--vvh,100dvh));translate:0 -100%;bottom:auto;max-height:calc(var(--vvh,100dvh) - var(--top) - 6px)}
+.keys .sheet.tall{top:calc(var(--vvt,0px) + var(--top) + 6px);bottom:auto;height:calc(var(--vvh,100dvh) - var(--top) - 6px);max-height:none}
 .keys .sheet>footer{padding-bottom:12px}.keys .sheet>.body:last-child{padding-bottom:20px}.keys .tabs{visibility:hidden}
 .keys .toasts{bottom:auto;top:calc(var(--vvt,0px) + var(--top) + 12px)}
 .hlist{margin-top:6px}.hlist .copyrow b{font-weight:550}.hlist .btn{flex:none}

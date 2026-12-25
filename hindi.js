@@ -1041,6 +1041,7 @@ Add several tablets in one go|कई गोलियाँ एक साथ ज�
 Do you go to a gym?|क्या आप जिम जाते हैं?
 Whether you go to a gym|जिम जाते हैं या नहीं
 Anything missing in About you is asked for five seconds each time you open the app|आपके बारे में जो जानकारी बाकी है, वह ऐप खोलने पर हर बार पाँच सेकंड के लिए पूछी जाती है
+Small panels such as Water and Activity stay small when the keyboard opens|पानी और व्यायाम जैसे छोटे पैनल कीबोर्ड खुलने पर छोटे ही रहते हैं
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
