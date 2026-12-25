@@ -918,7 +918,6 @@ See all plans|सारे प्लान देखें
 Text is now XS by default. Change it any time in Health, under App|अक्षर अब XS साइज़ में हैं। सेहत में ऐप वाले हिस्से से कभी भी बदलें
 Superset with the one above|ऊपर वाले के साथ सुपरसेट
 A new workout plan in Ready-made plans|बने-बनाए प्लान में एक नया वर्कआउट
-Pregnancy and after birth|गर्भावस्था और जन्म के बाद
 Up to # weeks|# हफ़्ते तक
 # to # weeks|# से # हफ़्ते
 # weeks to birth|# हफ़्ते से जन्म तक
@@ -927,8 +926,6 @@ First # weeks after birth|जन्म के बाद पहले # हफ़
 Eating|खाना-पीना
 Moving|चलना-फिरना
 Call a doctor straight away for|इनमें तुरंत डॉक्टर को बुलाएँ
-I’m pregnant: check my food for it|मैं गर्भवती हूँ: मेरा खाना इसके हिसाब से जाँचें
-Added to your conditions|आपकी बीमारियों की सूची में जुड़ गया
 General guidance. Your own doctor’s advice comes first.|यह आम सलाह है। आपके अपने डॉक्टर की सलाह पहले है।
 You don’t need extra food yet. If you feel sick, try small, dry snacks often, and keep sipping water.|अभी ज़्यादा खाने की ज़रूरत नहीं। जी मिचलाए तो थोड़ा-थोड़ा सूखा नाश्ता लें और पानी पीती रहें।
 Take the folic acid your doctor gives you.|डॉक्टर का दिया फ़ोलिक एसिड लें।
@@ -979,7 +976,6 @@ Both look good this week.|इस हफ़्ते दोनों ठीक �
 Log a full day of food and your averages show up here.|एक पूरे दिन का खाना लिखें, औसत यहाँ दिखेगा।
 No recipe fits what you eat and this filter.|आपके खाने और इस छँटाई में कोई रेसिपी नहीं बैठती।
 Show every recipe|सारी रेसिपी दिखाएँ
-For women: iron and calcium for the week in Trends, and a pregnancy and after-birth guide in Health|महिलाओं के लिए: प्रगति में हफ़्ते का आयरन और कैल्शियम, और सेहत में गर्भावस्था और जन्म के बाद की जानकारी
 A smaller, faster download|डाउनलोड छोटा और तेज़
 Watch data|घड़ी का डेटा
 Open Google Health and take a screenshot of the Today page.|Google Health खोलें और Today वाले पेज का स्क्रीनशॉट लें।
@@ -1008,6 +1004,18 @@ Add your age, height and weight in Profile first, or choose Only active|पह�
 From Google Health, by screenshot|Google Health से, स्क्रीनशॉट द्वारा
 Read steps, calories, sleep and heart numbers from screenshots of Google Health.|Google Health के स्क्रीनशॉट से कदम, कैलोरी, नींद और दिल के नंबर पढ़ें।
 On Android with a watch or band: take screenshots of Google Health, and Thali reads the numbers|एंड्रॉइड पर घड़ी या बैंड के साथ: Google Health के स्क्रीनशॉट लें, थाली नंबर पढ़ लेगी
+I’m pregnant|मैं गर्भवती हूँ
+Shows a pregnancy page in Trends, checks food for it, and pauses the period log.|प्रगति में गर्भावस्था का पेज दिखाता है, खाना उसके हिसाब से जाँचता है, और पीरियड लॉग रोकता है।
+My baby is born|मेरा बच्चा हो गया है
+Swaps to the after-birth guide.|जन्म के बाद की जानकारी दिखाता है।
+After birth|जन्म के बाद
+Losing or gaining on purpose is off while you’re pregnant. Your target keeps you at the calories you use, before the extra your doctor advises.|गर्भावस्था में वज़न घटाना या बढ़ाना बंद है। लक्ष्य उतनी कैलोरी का है जितनी आप खर्च करती हैं, डॉक्टर की बताई अतिरिक्त कैलोरी इसके ऊपर है।
+I go to a gym|मैं जिम जाता/जाती हूँ
+Gym plans come first in Ready-made plans.|बने-बनाए प्लान में जिम के प्लान पहले आते हैं।
+Home workouts come first in Ready-made plans, then running.|बने-बनाए प्लान में पहले घर के व्यायाम, फिर दौड़ना।
+Profile: tick whether you go to a gym. If you don’t, home workouts and running come first|प्रोफ़ाइल: बताएँ कि आप जिम जाते हैं या नहीं। न जाते हों तो घर के व्यायाम और दौड़ना पहले आते हैं
+For women: tick “I’m pregnant” in Profile for a pregnancy page in Trends, then one for after birth|महिलाओं के लिए: प्रोफ़ाइल में “मैं गर्भवती हूँ” चुनें, प्रगति में गर्भावस्था का और फिर जन्म के बाद का पेज दिखेगा
+For women: iron and calcium for the week in Trends|महिलाओं के लिए: प्रगति में हफ़्ते का आयरन और कैल्शियम
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
