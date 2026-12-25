@@ -19,7 +19,7 @@ async function page(o={}){ const c = await browser.newContext({viewport:{width:o
   if(o.state !== null){ await p.evaluate(([k,s])=> localStorage.setItem(k,JSON.stringify(s)),[KEY,{seen:{welcome:true},...o.state}]); if(!o.ask) await p.evaluate(()=>{ const d = new Date(); localStorage.setItem('thali_asked_main',d.toLocaleDateString('en-CA')); }); await p.reload(); }
   p.state = ()=> p.evaluate(k=> JSON.parse(localStorage.getItem(k)),KEY); tabbed(p); p.act = (a,scope='body')=> p.click(`${scope} [data-act="${a}"] >> nth=0`); return p; }
 // Health is split into tabs, so a click on something in another tab opens that tab first
-function tabbed(p){ const click = p.click.bind(p); p.click = async(q,o)=>{ const l = p.locator(q).first(); if(/data-act/.test(q) && await l.count()){ const k = await l.evaluate(e=>{ const z = e.closest('[data-pane][hidden]'); return z && z.dataset.pane; }).catch(()=> null); if(k) await click(`[data-act=htab][data-v=${k}]`); } return click(q,o); }; return p; }
+function tabbed(p){ const click = p.click.bind(p); p.click = async(q,o)=>{ const l = p.locator(q).first(); if(/data-act/.test(q) && await l.count()){ const k = await l.evaluate(e=>{ const z = e.closest('[data-pane][hidden]'); return z && z.dataset.pane; }).catch(()=> null); if(k) await click(`[data-tab="${k}"]`); } return click(q,o); }; return p; }
 const only = process.argv[2] && new RegExp(process.argv[2]);
 let busy = 0; const queue = [];
 const turn = async()=>{ if(busy >= 5) await new Promise(ok=> queue.push(ok)); busy++; }, done = ()=>{ busy--; const n = queue.shift(); if(n) n(); };

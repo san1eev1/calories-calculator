@@ -707,6 +707,33 @@ hours a night, target #|घंटे हर रात, लक्ष्य #
 Log sleep|नींद लिखें
 Trends is simpler: tap a box to open its own page|प्रगति आसान हुई: किसी डिब्बे को दबाएँ और उसका अपना पेज खुलेगा
 For women: a cycle calendar with periods, fertile days, ovulation and how you feel. It stays on this phone|महिलाओं के लिए: पीरियड, फ़र्टाइल दिन, ओव्यूलेशन और महसूस होने वाली बातों का कैलेंडर। यह इसी फ़ोन में रहता है
+Plans|प्लान
+Build muscle|मांसपेशियाँ बनाना
+Get stronger|ताकत बढ़ाना
+Lose fat|चर्बी घटाना
+Get fitter|फ़िट होना
+Stretch and ease|स्ट्रेच और आराम
+Find a plan|प्लान खोजें
+I want to|मुझे चाहिए
+Where|कहाँ
+Best matches|आपके लिए सबसे सही
+Nothing fits all three. Change one, or see every plan.|तीनों के हिसाब से कुछ नहीं मिला। कोई एक बदलें, या सारे प्लान देखें।
+See all plans|सारे प्लान देखें
+Period today? Go easy if you want|पीरियड है? चाहें तो हल्का करें
+Not feeling great? Go easy|ठीक नहीं लग रहा? हल्का करें
+Training is fine if you feel well. If not, try gentle stretches.|ठीक लगे तो व्यायाम कर सकती हैं। नहीं तो हल्की स्ट्रेचिंग करें।
+What would you like to do?|आज क्या करना चाहेंगे?
+Show fewer|कम दिखाएँ
+Do a different workout|कोई और व्यायाम करें
+Show # more|# और दिखाएँ
+Just 15 minutes at home|घर पर बस 15 मिनट
+No equipment, no gym.|न सामान, न जिम।
+Nothing here yet|अभी यहाँ कुछ नहीं
+Finish a workout, and your muscles, strength and best lifts show up here.|एक व्यायाम पूरा करें, फिर मांसपेशियाँ, ताकत और सबसे अच्छे रिकॉर्ड यहाँ दिखेंगे।
+Go to today’s workout|आज के व्यायाम पर जाएँ
+How calories are worked out|कैलोरी कैसे निकलती है
+Workout is shorter, with tabs for Today, Plans and Progress|व्यायाम वाला पेज छोटा हुआ, तीन हिस्सों में: आज, प्लान और प्रगति
+Find a plan: say what you want, where and how often, and see the three that fit best|प्लान खोजें: क्या चाहिए, कहाँ और कितने दिन बताएँ, और तीन सबसे सही प्लान देखें
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
