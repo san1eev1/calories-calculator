@@ -495,7 +495,7 @@ Speed and strength, with landing and hip work every session, because knee ligame
 No equipment. Lower body and core lead, with push-ups at your level. Pick how long you have.|कोई सामान नहीं चाहिए। पैर, कूल्हे और पेट पर ज़ोर, पुश-अप आपके स्तर के। जितना समय हो उतना चुनें।
 Gets you out of breath without a jump, so it’s kind to knees, pelvic floor and neighbours. No equipment.|बिना कूदे साँस फुलाता है, इसलिए घुटनों, पेल्विक फ़्लोर और पड़ोसियों के लिए ठीक। कोई सामान नहीं चाहिए।
 Loosens hips, lower back and neck, and strengthens the upper back. Gentle enough for period days.|कूल्हे, कमर और गर्दन खोलता है और ऊपरी पीठ मज़बूत करता है। पीरियड के दिनों में भी आराम से कर सकती हैं।
-Open a food to see its photo, and a drawing of your portion that fills as you change the amount|कोई खाना खोलें तो उसकी फ़ोटो और मात्रा का चित्र दिखेगा, जो मात्रा बदलने पर भरता है
+Open a food to see its photo, with the size right beside it|कोई खाना खोलें तो उसकी फ़ोटो दिखेगी, और मात्रा ठीक उसके बगल में
 Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything|बताएँ कि आप वेज, अंडा, नॉन-वेज या वीगन हैं, और खाना जोड़ते समय वही दिखेगा। खोजने पर सब मिलता है
 Women now have their own version of every kind of plan|महिलाओं के लिए अब हर तरह के प्लान का अपना रूप है
 Target weight (kg)|लक्ष्य वज़न (किलो)

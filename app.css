@@ -376,8 +376,8 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .plate .mbs{gap:5px}.plate .mb .cc{line-height:1.12}.rg i{font-stretch:82%}
 @media (max-width:350px){.plate .mb .cc{font-stretch:78%}.plate .mb:first-child{gap:0 4px}.plate .mb:first-child .num{font-size:calc(12px*var(--fs));font-stretch:88%}}
 
-/* A food's photo beside its portion. Both are the same square, so neither jumps when the amount changes. */
-.look{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}.look.solo{grid-template-columns:1fr}.look figure{position:relative;margin:0}
+/* A food's photo, with its size beside it. */
+.look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;margin:10px 0}.look.solo{grid-template-columns:1fr}.look figure{position:relative;margin:0;align-self:center}
 .shot{display:block;aspect-ratio:1;border-radius:var(--r);background:var(--well) url(foods.webp) calc(var(--x)*100%/9) calc(var(--y)*100%/(var(--rows) - 1))/1000% auto no-repeat}.look figcaption{position:absolute;left:8px;bottom:8px;background:var(--card);color:var(--ink);border-radius:8px;padding:3px 8px;font-size:calc(13px*var(--fs))}
-.portion{background:var(--card);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;min-width:0;aspect-ratio:1}.solo .portion{aspect-ratio:auto;height:150px}.portion svg{flex:1;min-height:0;width:100%}.portion .num{font-size:calc(15px*var(--fs));color:var(--ink-2)}.portion b{color:var(--ink)}
-.pv{fill:var(--well)}.pl{fill:none;stroke:var(--ink-2);stroke-width:3.5}.pl.thin{stroke-width:1.5;opacity:.5}.ph{fill:none;stroke:var(--ink-2);stroke-width:8;stroke-linecap:round}
+.look .size{margin:0;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}.look:not(.solo) .amount{gap:4px}.look .amount input{min-width:0}.look .size p{margin:0;text-align:center;font-size:calc(14px*var(--fs));line-height:1.3}.look:not(.solo) .seg button{padding:0 4px;font-size:calc(14px*var(--fs))}.quick.sizes{margin:0 0 12px}
+@media (max-width:374px){.look:not(.solo){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px}.look:not(.solo) .size{padding:10px 6px}.look:not(.solo) .amount .round{width:44px;height:44px}}

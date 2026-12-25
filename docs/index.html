@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-dZg1jVg0zlQ15EtUOqC8T3ZXDvepl5dF7WgOkuip5hY=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-GgEbggE77p+GutF7GdYB03B7miuR7iqMkhKgmGooOpY=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="7.2.1 53cb13924d57">
+<meta name="version" content="7.2.2 a4c892c30a27">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -395,11 +395,11 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .plate .mbs{gap:5px}.plate .mb .cc{line-height:1.12}.rg i{font-stretch:82%}
 @media (max-width:350px){.plate .mb .cc{font-stretch:78%}.plate .mb:first-child{gap:0 4px}.plate .mb:first-child .num{font-size:calc(12px*var(--fs));font-stretch:88%}}
 
-/* A food's photo beside its portion. Both are the same square, so neither jumps when the amount changes. */
-.look{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}.look.solo{grid-template-columns:1fr}.look figure{position:relative;margin:0}
+/* A food's photo, with its size beside it. */
+.look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;margin:10px 0}.look.solo{grid-template-columns:1fr}.look figure{position:relative;margin:0;align-self:center}
 .shot{display:block;aspect-ratio:1;border-radius:var(--r);background:var(--well) url(foods.webp) calc(var(--x)*100%/9) calc(var(--y)*100%/(var(--rows) - 1))/1000% auto no-repeat}.look figcaption{position:absolute;left:8px;bottom:8px;background:var(--card);color:var(--ink);border-radius:8px;padding:3px 8px;font-size:calc(13px*var(--fs))}
-.portion{background:var(--card);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;min-width:0;aspect-ratio:1}.solo .portion{aspect-ratio:auto;height:150px}.portion svg{flex:1;min-height:0;width:100%}.portion .num{font-size:calc(15px*var(--fs));color:var(--ink-2)}.portion b{color:var(--ink)}
-.pv{fill:var(--well)}.pl{fill:none;stroke:var(--ink-2);stroke-width:3.5}.pl.thin{stroke-width:1.5;opacity:.5}.ph{fill:none;stroke:var(--ink-2);stroke-width:8;stroke-linecap:round}
+.look .size{margin:0;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}.look:not(.solo) .amount{gap:4px}.look .amount input{min-width:0}.look .size p{margin:0;text-align:center;font-size:calc(14px*var(--fs));line-height:1.3}.look:not(.solo) .seg button{padding:0 4px;font-size:calc(14px*var(--fs))}.quick.sizes{margin:0 0 12px}
+@media (max-width:374px){.look:not(.solo){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px}.look:not(.solo) .size{padding:10px 6px}.look:not(.solo) .amount .round{width:44px;height:44px}}
 
 </style>
 </head>
@@ -3594,7 +3594,7 @@ Speed and strength, with landing and hip work every session, because knee ligame
 No equipment. Lower body and core lead, with push-ups at your level. Pick how long you have.|कोई सामान नहीं चाहिए। पैर, कूल्हे और पेट पर ज़ोर, पुश-अप आपके स्तर के। जितना समय हो उतना चुनें।
 Gets you out of breath without a jump, so it’s kind to knees, pelvic floor and neighbours. No equipment.|बिना कूदे साँस फुलाता है, इसलिए घुटनों, पेल्विक फ़्लोर और पड़ोसियों के लिए ठीक। कोई सामान नहीं चाहिए।
 Loosens hips, lower back and neck, and strengthens the upper back. Gentle enough for period days.|कूल्हे, कमर और गर्दन खोलता है और ऊपरी पीठ मज़बूत करता है। पीरियड के दिनों में भी आराम से कर सकती हैं।
-Open a food to see its photo, and a drawing of your portion that fills as you change the amount|कोई खाना खोलें तो उसकी फ़ोटो और मात्रा का चित्र दिखेगा, जो मात्रा बदलने पर भरता है
+Open a food to see its photo, with the size right beside it|कोई खाना खोलें तो उसकी फ़ोटो दिखेगी, और मात्रा ठीक उसके बगल में
 Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything|बताएँ कि आप वेज, अंडा, नॉन-वेज या वीगन हैं, और खाना जोड़ते समय वही दिखेगा। खोजने पर सब मिलता है
 Women now have their own version of every kind of plan|महिलाओं के लिए अब हर तरह के प्लान का अपना रूप है
 Target weight (kg)|लक्ष्य वज़न (किलो)
@@ -4183,50 +4183,49 @@ function toHindi(text,food){
   for(const sep of [' · ',': ',', ']){ if(!t.includes(sep)) continue; const p = t.split(sep), r = p.map(q=> one(q) || (sep !== ', ' && q.includes(', ') ? toHindi(q,food) : null)); if(sep === ' · ' || t.length < 90 ? r.some(Boolean) : r.every(Boolean)) return p.map((q,i)=> r[i]||q).join(sep); } return null;
 }
 
-/* Food photos, in the order they sit in web/foods.webp (ten to a row): food id, page on Wikimedia Commons, who took it, licence,
-   and the food's own colour, used to draw its portion. */
+/* Food photos, in the order they sit in web/foods.webp (ten to a row): food id, page on Wikimedia Commons, who took it, licence. */
 const PHOTOS = [
-  ["aloo-paratha", "https://commons.wikimedia.org/wiki/File:Aloo_Paratha_2.jpg", "Affaf Ali", "CC BY-SA 4.0", "#D8B086"],
-  ["baingan-bharta", "https://commons.wikimedia.org/wiki/File:Baigan_Bharta.jpg", "Richa1808", "CC BY-SA 4.0", "#BB9C4E"],
-  ["banana", "https://commons.wikimedia.org/wiki/File:27_cm_banana.JPG", "BrokenSphere", "CC BY-SA 3.0", "#B59441"],
-  ["besan-ladoo", "https://commons.wikimedia.org/wiki/File:Besan_Laddu_cropped.jpg", "Tinkesh ; cropped by Off-shell", "CC BY-SA 4.0", "#D17D1B"],
-  ["buttermilk-chaas", "https://commons.wikimedia.org/wiki/File:Buttermilk_glass.jpg", "Dr. Satish Upalkar", "CC BY-SA 4.0", "#989FA3"],
-  ["chana-masala-chole", "https://commons.wikimedia.org/wiki/File:Chanamasala.jpg", "Monali.mishra", "CC BY-SA 4.0", "#C57116"],
-  ["chole-bhature", "https://commons.wikimedia.org/wiki/File:Bikaner_chole_bhature.jpg", "Aleemk72", "CC BY-SA 4.0", "#99663E"],
-  ["coffee-black", "https://commons.wikimedia.org/wiki/File:Black_coffee(hot)_offered_in_Dezhou_city,_China.jpg", "Suginami", "CC BY-SA 4.0", "#7A6548"],
-  ["dhokla", "https://commons.wikimedia.org/wiki/File:Dhokla_5.jpg", "Yakshitha", "CC BY-SA 4.0", "#C89739"],
-  ["egg-boiled", "https://commons.wikimedia.org/wiki/File:Boiled_Chicken_Eggs_-_Kolkata_2011-03-28_2077.JPG", "Biswarup Ganguly", "CC BY 3.0", "#DDDBCA"],
-  ["egg-curry", "https://commons.wikimedia.org/wiki/File:Egg_curry_pic.jpg", "Ekabhishek", "CC BY-SA 4.0", "#CD7A09"],
-  ["fish-curry", "https://commons.wikimedia.org/wiki/File:Fish_Curry.JPG", "Miansari66", "Public domain", "#DD6A00"],
-  ["gajar-ka-halwa", "https://commons.wikimedia.org/wiki/File:Gajar_halwa.JPG", "Manish Ricku", "CC BY-SA 4.0", "#B68A58"],
-  ["grapes", "https://commons.wikimedia.org/wiki/File:A_bunch_of_grapes_a.jpg", "Vijay Kumar Soren", "CC BY-SA 4.0", "#A19F26"],
-  ["marie-biscuits-branded-4-pc", "https://commons.wikimedia.org/wiki/File:Morinaga_marie_biscuit_2014-2.jpg", "Kentin", "CC BY-SA 4.0", "#D09A4D"],
-  ["masala-chai-with-milk-sugar", "https://commons.wikimedia.org/wiki/File:Masala_Chai.jpg", "Ganesh Mohan T", "CC BY-SA 4.0", "#E5A155"],
-  ["matar-paneer", "https://commons.wikimedia.org/wiki/File:Matar-Paneer.JPG", "Mdsmds0", "CC BY-SA 4.0", "#C24000"],
-  ["oatmeal-cooked", "https://commons.wikimedia.org/wiki/File:Fruit_and_Honey_French_Oatmeal_2.jpg", "Bajinra", "CC0", "#B49C7A"],
-  ["paneer-raw", "https://commons.wikimedia.org/wiki/File:Surati_Paneer.jpg", "RonalLee", "CC0", "#F0E7C2"],
-  ["raita", "https://commons.wikimedia.org/wiki/File:Aloo_Ka_Raita.JPG", "Miansari66", "CC0", "#E7CEA1"],
-  ["rajma", "https://commons.wikimedia.org/wiki/File:Rajma_dal.JPG", "Nithyasrm", "CC BY-SA 4.0", "#CB9146"],
-  ["uttapam", "https://commons.wikimedia.org/wiki/File:Mixed_Uttapam.jpg", "Sudiptorana", "CC BY-SA 4.0", "#B09E3E"],
-  ["vegetable-biryani", "https://commons.wikimedia.org/wiki/File:Achari_Biryani.JPG", "Miansari66", "CC0", "#BC7C0C"],
-  ["palak-paneer", "https://commons.wikimedia.org/wiki/File:Palakpaneer.jpg", "The original uploader was Leningrad at English Wikipedia.", "CC BY-SA 3.0", "#768F64"],
-  ["jalebi", "https://commons.wikimedia.org/wiki/File:COVID19Jalebi.jpg", "ABHINAVKUMARSAHAI", "CC BY-SA 4.0", "#AD7D23"],
-  ["papad-roasted", "https://commons.wikimedia.org/wiki/File:Chutney,_papadum_(2283727823).jpg", "stu_spivack", "CC BY-SA 2.0", "#C8550C"],
-  ["walnuts", "https://commons.wikimedia.org/wiki/File:3_walnuts.jpg", "J.Dncsn", "CC BY-SA 3.0", "#A3591E"],
-  ["bhindi-masala", "https://commons.wikimedia.org/wiki/File:Bhindi_Masala.jpg", "Monali.mishra", "CC BY-SA 4.0", "#B6640C"],
-  ["sambar", "https://commons.wikimedia.org/wiki/File:Chilled_Sambar.JPG", "Harshadpp", "CC BY-SA 4.0", "#D78900"],
-  ["ghee", "https://commons.wikimedia.org/wiki/File:Desi_ghee.JPG", "Hartej.hundal", "CC BY-SA 4.0", "#DDA718"],
-  ["pickle-achar-mixed", "https://commons.wikimedia.org/wiki/File:CARROT_PICKLE.JPG", "Miansari66", "CC0", "#C23300"],
-  ["pomegranate-raw-anar", "https://commons.wikimedia.org/wiki/File:Egyptian_Pomegranates.jpg", "Ashashyou", "CC BY-SA 4.0", "#C73B3F"],
-  ["orange", "https://commons.wikimedia.org/wiki/File:A_Green_yellow_Orange.jpg", "V.Thamaraiselvi", "CC BY-SA 4.0", "#E1E335"],
-  ["dosa-plain", "https://commons.wikimedia.org/wiki/File:A_Crispy_Dosa.jpg", "Smart Specky", "CC BY-SA 4.0", "#BEA886"],
-  ["kadhi", "https://commons.wikimedia.org/wiki/File:Andhra_Kadhi_-_Its_a_buttermilk_based_stew_which_is_a_Telugu_people_food._Vegetables_are_cooked_in_it..jpg", "Srivatsava Sabniveesu", "CC BY-SA 4.0", "#BDB9A9"],
-  ["omelette-indian-style-2-eggs", "https://commons.wikimedia.org/wiki/File:06211jfPulilan_Calumpit_Bulacan_Roadfvf_01.JPG", "Judgefloro", "Public domain", "#C79419"],
-  ["paratha-plain", "https://commons.wikimedia.org/wiki/File:An_aestheticTandoori_Parata.jpg", "Thamizhpparithi Maari", "CC BY-SA 4.0", "#F2C8A3"],
-  ["poha", "https://commons.wikimedia.org/wiki/File:Aloo_Poha_with_Sing.jpg", "Kumawat10", "CC BY-SA 4.0", "#C4A125"],
-  ["puri", "https://commons.wikimedia.org/wiki/File:A_set_of_puries.jpg", "Thamizhpparithi Maari", "CC BY-SA 4.0", "#BA8E49"],
-  ["rice-cooked-white", "https://commons.wikimedia.org/wiki/File:09703jfCuisine_Foods_Fruits_Philippines_Baliuag_Bulacanfvf_30.jpg", "Judgefloro", "CC0", "#BEBEB4"],
-  ["roti-chapati-whole-wheat", "https://commons.wikimedia.org/wiki/File:2020-05-08_19_39_03_Chapati_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg", "Famartin", "CC BY-SA 4.0", "#AC8855"],
+  ["aloo-paratha", "https://commons.wikimedia.org/wiki/File:Aloo_Paratha_2.jpg", "Affaf Ali", "CC BY-SA 4.0"],
+  ["baingan-bharta", "https://commons.wikimedia.org/wiki/File:Baigan_Bharta.jpg", "Richa1808", "CC BY-SA 4.0"],
+  ["banana", "https://commons.wikimedia.org/wiki/File:27_cm_banana.JPG", "BrokenSphere", "CC BY-SA 3.0"],
+  ["besan-ladoo", "https://commons.wikimedia.org/wiki/File:Besan_Laddu_cropped.jpg", "Tinkesh ; cropped by Off-shell", "CC BY-SA 4.0"],
+  ["buttermilk-chaas", "https://commons.wikimedia.org/wiki/File:Buttermilk_glass.jpg", "Dr. Satish Upalkar", "CC BY-SA 4.0"],
+  ["chana-masala-chole", "https://commons.wikimedia.org/wiki/File:Chanamasala.jpg", "Monali.mishra", "CC BY-SA 4.0"],
+  ["chole-bhature", "https://commons.wikimedia.org/wiki/File:Bikaner_chole_bhature.jpg", "Aleemk72", "CC BY-SA 4.0"],
+  ["coffee-black", "https://commons.wikimedia.org/wiki/File:Black_coffee(hot)_offered_in_Dezhou_city,_China.jpg", "Suginami", "CC BY-SA 4.0"],
+  ["dhokla", "https://commons.wikimedia.org/wiki/File:Dhokla_5.jpg", "Yakshitha", "CC BY-SA 4.0"],
+  ["egg-boiled", "https://commons.wikimedia.org/wiki/File:Boiled_Chicken_Eggs_-_Kolkata_2011-03-28_2077.JPG", "Biswarup Ganguly", "CC BY 3.0"],
+  ["egg-curry", "https://commons.wikimedia.org/wiki/File:Egg_curry_pic.jpg", "Ekabhishek", "CC BY-SA 4.0"],
+  ["fish-curry", "https://commons.wikimedia.org/wiki/File:Fish_Curry.JPG", "Miansari66", "Public domain"],
+  ["gajar-ka-halwa", "https://commons.wikimedia.org/wiki/File:Gajar_halwa.JPG", "Manish Ricku", "CC BY-SA 4.0"],
+  ["grapes", "https://commons.wikimedia.org/wiki/File:A_bunch_of_grapes_a.jpg", "Vijay Kumar Soren", "CC BY-SA 4.0"],
+  ["marie-biscuits-branded-4-pc", "https://commons.wikimedia.org/wiki/File:Morinaga_marie_biscuit_2014-2.jpg", "Kentin", "CC BY-SA 4.0"],
+  ["masala-chai-with-milk-sugar", "https://commons.wikimedia.org/wiki/File:Masala_Chai.jpg", "Ganesh Mohan T", "CC BY-SA 4.0"],
+  ["matar-paneer", "https://commons.wikimedia.org/wiki/File:Matar-Paneer.JPG", "Mdsmds0", "CC BY-SA 4.0"],
+  ["oatmeal-cooked", "https://commons.wikimedia.org/wiki/File:Fruit_and_Honey_French_Oatmeal_2.jpg", "Bajinra", "CC0"],
+  ["paneer-raw", "https://commons.wikimedia.org/wiki/File:Surati_Paneer.jpg", "RonalLee", "CC0"],
+  ["raita", "https://commons.wikimedia.org/wiki/File:Aloo_Ka_Raita.JPG", "Miansari66", "CC0"],
+  ["rajma", "https://commons.wikimedia.org/wiki/File:Rajma_dal.JPG", "Nithyasrm", "CC BY-SA 4.0"],
+  ["uttapam", "https://commons.wikimedia.org/wiki/File:Mixed_Uttapam.jpg", "Sudiptorana", "CC BY-SA 4.0"],
+  ["vegetable-biryani", "https://commons.wikimedia.org/wiki/File:Achari_Biryani.JPG", "Miansari66", "CC0"],
+  ["palak-paneer", "https://commons.wikimedia.org/wiki/File:Palakpaneer.jpg", "The original uploader was Leningrad at English Wikipedia.", "CC BY-SA 3.0"],
+  ["jalebi", "https://commons.wikimedia.org/wiki/File:COVID19Jalebi.jpg", "ABHINAVKUMARSAHAI", "CC BY-SA 4.0"],
+  ["papad-roasted", "https://commons.wikimedia.org/wiki/File:Chutney,_papadum_(2283727823).jpg", "stu_spivack", "CC BY-SA 2.0"],
+  ["walnuts", "https://commons.wikimedia.org/wiki/File:3_walnuts.jpg", "J.Dncsn", "CC BY-SA 3.0"],
+  ["bhindi-masala", "https://commons.wikimedia.org/wiki/File:Bhindi_Masala.jpg", "Monali.mishra", "CC BY-SA 4.0"],
+  ["sambar", "https://commons.wikimedia.org/wiki/File:Chilled_Sambar.JPG", "Harshadpp", "CC BY-SA 4.0"],
+  ["ghee", "https://commons.wikimedia.org/wiki/File:Desi_ghee.JPG", "Hartej.hundal", "CC BY-SA 4.0"],
+  ["pickle-achar-mixed", "https://commons.wikimedia.org/wiki/File:CARROT_PICKLE.JPG", "Miansari66", "CC0"],
+  ["pomegranate-raw-anar", "https://commons.wikimedia.org/wiki/File:Egyptian_Pomegranates.jpg", "Ashashyou", "CC BY-SA 4.0"],
+  ["orange", "https://commons.wikimedia.org/wiki/File:A_Green_yellow_Orange.jpg", "V.Thamaraiselvi", "CC BY-SA 4.0"],
+  ["dosa-plain", "https://commons.wikimedia.org/wiki/File:A_Crispy_Dosa.jpg", "Smart Specky", "CC BY-SA 4.0"],
+  ["kadhi", "https://commons.wikimedia.org/wiki/File:Andhra_Kadhi_-_Its_a_buttermilk_based_stew_which_is_a_Telugu_people_food._Vegetables_are_cooked_in_it..jpg", "Srivatsava Sabniveesu", "CC BY-SA 4.0"],
+  ["omelette-indian-style-2-eggs", "https://commons.wikimedia.org/wiki/File:06211jfPulilan_Calumpit_Bulacan_Roadfvf_01.JPG", "Judgefloro", "Public domain"],
+  ["paratha-plain", "https://commons.wikimedia.org/wiki/File:An_aestheticTandoori_Parata.jpg", "Thamizhpparithi Maari", "CC BY-SA 4.0"],
+  ["poha", "https://commons.wikimedia.org/wiki/File:Aloo_Poha_with_Sing.jpg", "Kumawat10", "CC BY-SA 4.0"],
+  ["puri", "https://commons.wikimedia.org/wiki/File:A_set_of_puries.jpg", "Thamizhpparithi Maari", "CC BY-SA 4.0"],
+  ["rice-cooked-white", "https://commons.wikimedia.org/wiki/File:09703jfCuisine_Foods_Fruits_Philippines_Baliuag_Bulacanfvf_30.jpg", "Judgefloro", "CC0"],
+  ["roti-chapati-whole-wheat", "https://commons.wikimedia.org/wiki/File:2020-05-08_19_39_03_Chapati_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg", "Famartin", "CC BY-SA 4.0"],
 ];
 
 /* ---------- Recipes ----------
@@ -5254,18 +5253,6 @@ function pic(ref){ if(!PHOTOS.length) return ''; const i = ref.type === 'db' ? P
 /* Foods without a photo of their own borrow a close relative's, and the screen says so. Never across veg, egg and non-veg. */
 const LIKE = [[/(aloo|gobi|paneer|methi|mooli|pyaz|onion|dal|palak|sattu).* paratha/i,'aloo-paratha'],[/paratha/i,'paratha-plain'],[/uttapam/i,'uttapam'],[/dosa\b/i,'dosa-plain'],[/biryani|pulao|tehri/i,'vegetable-biryani'],[/dhokla/i,'dhokla'],[/raita/i,'raita'],[/chole bhature/i,'chole-bhature'],[/chole|chana masala/i,'chana-masala-chole'],[/rajma(?! chawal)/i,'rajma'],[/kadhi(?! chawal)/i,'kadhi'],[/egg curry|anda curry/i,'egg-curry'],[/fish curry|macher jhol|meen (curry|moilee)/i,'fish-curry'],[/ladd?oo?|laddu/i,'besan-ladoo'],[/gajar.*halwa/i,'gajar-ka-halwa'],[/(steamed|jeera|plain|basmati|cooked).*rice|rice.*(steamed|cooked)/i,'rice-cooked-white'],[/(palak|saag) paneer/i,'palak-paneer'],[/(shahi|kadai|matar|butter|masala).* paneer|paneer (butter|masala|makhani|lababdar)/i,'matar-paneer'],[/\broti\b|phulka|chapati/i,'roti-chapati-whole-wheat'],[/poha/i,'poha'],[/\bpuri\b|poori|bhatura/i,'puri'],[/chaas|buttermilk/i,'buttermilk-chaas'],[/(masala|adrak|ginger|elaichi) (chai|tea)/i,'masala-chai-with-milk-sugar'],[/omelette/i,'omelette-indian-style-2-eggs'],[/boiled egg|egg.*boiled/i,'egg-boiled'],[/oat(s|meal).*cooked|porridge/i,'oatmeal-cooked'],[/papad/i,'papad-roasted'],[/jalebi/i,'jalebi']];
 function photoOf(b){ if(!PHOTOS.length) return null; const id = b.ref.type === 'db' ? b.ref.id : '', own_ = PIC_AT.get(id); if(own_ !== undefined) return {i:own_,own:true}; if(!id || b.sub === RAW || /\b(raw|mix|dry|powder|flour|frozen|batter|jowar|bajra|ragi|makki)\b/i.test(b.name)) return null; const l = LIKE.find(x=> x[0].test(b.name)), f = l && FOOD_BY_ID.get(l[1]); return f && f.diet === b.diet && PIC_AT.has(l[1]) ? {i:PIC_AT.get(l[1]),own:false} : null; }
-/* The portion, drawn: bowls, glasses, plates, spoons or pieces that fill up as the amount changes. */
-const KIND_COLOUR = [[/palak|spinach|saag|green|mint|pudina|methi|broccoli|cucumber|lettuce/i,'#5E8F3A'],[/milk|curd|dahi|raita|lassi|chaas|kheer|idli|coconut|paneer|rice|cream|egg white/i,'#EFE3C8'],[/tomato|watermelon|strawberr|beet|carrot|gajar|papaya/i,'#D9502F'],[/coffee|chocolate|cola/i,'#6B4226']], KIND_HUE = {Rice:'#EFE3C8',Breads:'#D9A35B',Dals:'#E0A52E',Vegetables:'#6E9A45','Meat, fish & egg':'#B5532E',Snacks:'#D98A3D',Sweets:'#D9772F',Drinks:'#D9A066',Fruits:'#E8843C'};
-const leadNum = t=>{ const m = /^\s*(\d+)?\s*([½¼¾])|^\s*(\d+)\/(\d+)|^\s*(\d+(?:\.\d+)?)/.exec(t); return !m ? 1 : m[2] ? (+m[1]||0)+{'½':.5,'¼':.25,'¾':.75}[m[2]] : m[3] ? m[3]/m[4] : +m[5]; };
-function portionHtml(b,q){
-  q = finite(q) && q > 0 ? q : 0; const l = b.label.toLowerCase(), g = byWeight(b), type = g ? 'bowl' : /glass|mug|bottle|\bcan\b/.test(l) || b.kind === 'Drinks' ? 'glass' : /tbsp|tsp|pinch|spoon/.test(l) ? 'spoon' : /plate/.test(l) ? 'plate' : /katori|bowl|cup|scoop|serving|handful/.test(l) ? 'bowl' : 'piece', lead = /\/|[½¼¾]/.test(l.slice(0,5)) || type === 'piece' ? leadNum(l) : 1;
-  const units = g ? q*b.grams/200 : q*lead, n = clamp(Math.ceil(units-.02),1,4), ph = photoOf(b), c = ph ? PHOTOS[ph.i][4] : (KIND_COLOUR.find(x=> x[0].test(b.name))||[])[1] || KIND_HUE[b.kind] || '#C98B4B';
-  const pie = (f,r)=> f >= .995 ? `<circle cx="50" cy="50" r="${r}" fill="${c}"/>` : f <= .01 ? '' : `<path d="M50 50V${50-r}A${r} ${r} 0 ${f > .5 ? 1 : 0} 1 ${(50+r*Math.sin(f*2*Math.PI)).toFixed(1)} ${(50-r*Math.cos(f*2*Math.PI)).toFixed(1)}z" fill="${c}"/>`;
-  const one = (f,i)=>{ const id = 'pv'+i, level = (top,bot,shape)=> `<clipPath id="${id}"><path d="${shape}"/></clipPath><path d="${shape}" class="pv"/><rect x="0" y="${(bot-(bot-top)*f).toFixed(1)}" width="100" height="100" fill="${c}" clip-path="url(#${id})"/><path d="${shape}" class="pl"/>`;
-    return type === 'bowl' ? level(40,84,'M8 38H92C92 66 74 84 50 84S8 66 8 38z') : type === 'glass' ? level(20,90,'M24 12H76L69 90H31z') : type === 'spoon' ? `<path d="M50 56V94" class="ph"/>`+level(10,60,'M50 8C66 8 73 24 73 36S64 61 50 61 27 48 27 36 34 8 50 8z') : type === 'plate' ? `<circle cx="50" cy="50" r="44" class="pv"/>${pie(f,33)}<circle cx="50" cy="50" r="44" class="pl"/><circle cx="50" cy="50" r="33" class="pl thin"/>` : `<circle cx="50" cy="50" r="38" class="pv"/>${pie(f,38)}<circle cx="50" cy="50" r="38" class="pl"/>`; };
-  const size = n === 1 ? 100 : n === 2 ? 72 : 60, at = n === 1 ? [[0,0]] : n === 2 ? [[0,0],[76,0]] : n === 3 ? [[0,0],[64,0],[32,62]] : [[0,0],[64,0],[0,62],[64,62]], w = n === 1 ? 100 : n === 2 ? 148 : 124, h = n < 3 ? size : 122, grams = Math.round((b.grams||0)*q);
-  return `<svg viewBox="-2 -2 ${w+4} ${h+4}" role="img" aria-label="Portion: ${grams} g">${at.map(([x,y],i)=> `<g transform="translate(${x} ${y}) scale(${size/100})">${one(clamp(units-i,0,1),i)}</g>`).join('')}</svg><span class="num">${units > 4.02 ? `<b>× ${fmt(units)}</b> ` : ''}${nf(grams)} g</span>`;
-}
 function foodRow(b,adding,qty,del){
   const q = qty||1, sub = `${b.sub === RAW ? 'Raw ingredient' : b.sub}, ${qty ? qtyText(b,qty) : b.label}`;
   const vb = sheet && (sheet.recipe || sheet.link) ? '' : badge(fit(b,q));
@@ -5471,12 +5458,11 @@ const SHEETS = {
   food(s){
     const b = resolve(s.ref), q = s.unit === 'g' ? s.amt/(b.grams||1) : s.amt, n = scale(b.n, finite(q) ? q : 0), edit = s.edit, mine = s.ref.type === 'custom' || s.ref.type === 'meal', pack = s.ref.type === 'pack';
     return {title:esc(b.name), body:`<p class="facts">${mark(b.diet)}<span>${esc(b.sub === RAW ? 'Raw ingredient' : b.sub)}, ${esc(b.kind)}</span>${starBtn(b.ref,b.name,'round')}</p>
-      ${(ph=> `<div class="look ${ph ? '' : 'solo'}">${ph ? `<figure><span class="shot" role="img" aria-label="Photo of ${esc(b.name)}" style="--x:${ph.i%10};--y:${Math.floor(ph.i/10)};--rows:${Math.ceil(PHOTOS.length/10)}"></span>${ph.own ? '' : '<figcaption>A similar dish</figcaption>'}</figure>` : ''}<div class="portion" id="portion">${portionHtml(b,q)}</div></div>`)(photoOf(b))}
       ${mine && (!s.pickFor || s.ref.type === 'custom') ? `<button class="btn wide" style="margin-top:10px" data-act="editmine">${ICON.edit} ${s.ref.type === 'meal' ? 'Edit name and foods' : 'Edit name and numbers'}</button>` : ''}
       <div id="fit">${fitHtml(b,q,s)}</div>
-      <div class="card"><div class="amount"><button class="round" data-act="step" data-n="-1" aria-label="Less">${ICON.minus}</button><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="${Math.round(s.amt*100)/100}" aria-label="Amount"><button class="round" data-act="step" data-n="1" aria-label="More">${ICON.plus}</button></div>
-        <p class="mute" id="amt-note">${amtNote(s,b)}</p>${byWeight(b) ? '' : `<div style="margin-top:12px">${seg('unit2',[['s',esc(b.label)],['g','Grams']],s.unit)}</div>`}
-        <div class="quick">${(s.unit === 'g' ? [50,100,150,200] : [.5,1,1.5,2,3]).map(v=> `<button class="chip num" data-act="amt" data-v="${v}" ${pressed(Math.abs(s.amt-v) < .001)}>${v === .5 ? '½' : v === 1.5 ? '1½' : v}</button>`).join('')}</div></div>
+      ${(ph=> `<div class="look ${ph ? '' : 'solo'}">${ph ? `<figure><span class="shot" role="img" aria-label="Photo of ${esc(b.name)}" style="--x:${ph.i%10};--y:${Math.floor(ph.i/10)};--rows:${Math.ceil(PHOTOS.length/10)}"></span>${ph.own ? '' : '<figcaption>A similar dish</figcaption>'}</figure>` : ''}<div class="card size"><div class="amount"><button class="round" data-act="step" data-n="-1" aria-label="Less">${ICON.minus}</button><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="${Math.round(s.amt*100)/100}" aria-label="Amount"><button class="round" data-act="step" data-n="1" aria-label="More">${ICON.plus}</button></div>
+        <p class="mute" id="amt-note">${amtNote(s,b)}</p>${byWeight(b) ? '' : seg('unit2',[['s',esc(b.label)],['g','Grams']],s.unit)}</div></div>`)(photoOf(b))}
+      <div class="quick sizes">${(s.unit === 'g' ? [50,100,150,200] : [.5,1,1.5,2,3]).map(v=> `<button class="chip num" data-act="amt" data-v="${v}" ${pressed(Math.abs(s.amt-v) < .001)}>${v === .5 ? '½' : v === 1.5 ? '1½' : v}</button>`).join('')}</div>
       <div class="card" id="facts">${factsHtml(n)}</div>
       ${s.ref.type === 'meal' && !s.pickFor ? `<h3 class="title">What’s in it</h3><div class="card" style="margin-top:6px;padding:4px 16px">${(STATE.customMeals.find(m=> m.id === s.ref.id)||{items:[]}).items.map(i=>{ const x = resolve(i.ref); return x ? kv(esc(x.name),`${Math.round(x.grams*i.qty)} g`) : ''; }).join('')}</div>` : ''}
       ${s.pickFor ? '' : mealSelect(s.meal)}
@@ -5741,7 +5727,7 @@ function foodSheet(ref,extra){
 /* redraw numbers without touching the focused input */
 function refreshAmount(){
   const b = resolve(sheet.ref), q = sheet.unit === 'g' ? sheet.amt/(b.grams||1) : sheet.amt, n = scale(b.n,q);
-  $('fit').innerHTML = fitHtml(b,q,sheet); $('facts').innerHTML = factsHtml(n); $('allnut').innerHTML = allNut(n); $('portion').innerHTML = portionHtml(b,q); $('amt-note').innerHTML = amtNote(sheet,b);
+  $('fit').innerHTML = fitHtml(b,q,sheet); $('facts').innerHTML = factsHtml(n); $('allnut').innerHTML = allNut(n); $('amt-note').innerHTML = amtNote(sheet,b);
   document.querySelectorAll('.quick .chip').forEach(c=> c.setAttribute('aria-pressed', Math.abs(+c.dataset.v-sheet.amt) < .001));
 }
 function afterFirstLog(){ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }
@@ -6170,7 +6156,7 @@ function updateBar(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['7.2',['Open a food to see its photo, and a drawing of your portion that fills as you change the amount','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
+  ['7.2',['Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
   ['7.1',['Photos beside common foods when you search','“Eaten” is now “Calories consumed”']],
   ['7.0',['For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan','PCOS / PCOD in Conditions, with what to eat and food checks']],
   ['6.9',['A safety check of the whole app: backup files are checked more strictly before they open','Cleaner, more consistent screens, and one name for bringing in health data everywhere','On Android, copy your steps from Google Health and paste them in','Weight and blood pressure are in Body measurements too']],
