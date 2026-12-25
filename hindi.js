@@ -490,7 +490,7 @@ Use this photo|यह फ़ोटो लगाएँ
 Photo changed|फ़ोटो बदल गई
 Move and zoom your profile photo to choose what shows|प्रोफ़ाइल फ़ोटो को खिसकाकर और बड़ा करके चुनें कि क्या दिखे
 A popup says there are no samples?|"no samples" वाला पॉपअप आ रहा है?
-The shortcut is asking for something your phone doesn’t record, such as heart rate without a watch. Open the shortcut, delete that Find Health Samples block, and write NA on its line. You can type weight and sleep under Body measurements on Today.|शॉर्टकट वह चीज़ माँग रहा है जो फ़ोन दर्ज नहीं करता, जैसे बिना घड़ी के धड़कन। शॉर्टकट खोलें, वह Find Health Samples वाला हिस्सा हटाएँ और उसकी लाइन पर NA लिखें। वज़न और नींद आज वाले पेज पर शरीर का नाप में लिख सकते हैं।
+That only means your phone has nothing for that item today, such as heart rate without a watch. Close it and carry on; Thali leaves it blank. If the shortcut stops there, or the popup bothers you, delete that block from the shortcut.|इसका मतलब बस इतना है कि फ़ोन में आज उस चीज़ का डेटा नहीं है, जैसे बिना घड़ी के धड़कन। उसे बंद करके आगे बढ़ें, थाली उसे खाली छोड़ देगी। शॉर्टकट वहीं रुक जाए या पॉपअप परेशान करे, तो शॉर्टकट से वह हिस्सा हटा दें।
 Menus show North Indian and everyday Indian food. Search or pick a cuisine for the rest|सूचियों में उत्तर भारतीय और रोज़ का भारतीय खाना है। बाकी खोजें या जगह चुनें
 The cuisine button is smaller, with a cross to clear it|खाने की जगह चुनने का बटन छोटा है, और हटाने के लिए क्रॉस है
 Paste Apple Health as plain text. Lines with NA or nothing are skipped|ऐपल हेल्थ को सीधे टेक्स्ट में पेस्ट करें। NA या खाली लाइनें छोड़ दी जाती हैं
