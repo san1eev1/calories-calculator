@@ -488,7 +488,6 @@ Use this photo|यह फ़ोटो लगाएँ
 Photo changed|फ़ोटो बदल गई
 Move and zoom your profile photo to choose what shows|प्रोफ़ाइल फ़ोटो को खिसकाकर और बड़ा करके चुनें कि क्या दिखे
 A popup says there are no samples?|"no samples" वाला पॉपअप आ रहा है?
-That only means your phone has nothing for that item today, such as heart rate without a watch. Close it and carry on; Thali leaves it blank. If the shortcut stops there, or the popup bothers you, delete that block from the shortcut.|इसका मतलब बस इतना है कि फ़ोन में आज उस चीज़ का डेटा नहीं है, जैसे बिना घड़ी के धड़कन। उसे बंद करके आगे बढ़ें, थाली उसे खाली छोड़ देगी। शॉर्टकट वहीं रुक जाए या पॉपअप परेशान करे, तो शॉर्टकट से वह हिस्सा हटा दें।
 Menus show North Indian and everyday Indian food. Search or pick a cuisine for the rest|सूचियों में उत्तर भारतीय और रोज़ का भारतीय खाना है। बाकी खोजें या जगह चुनें
 The cuisine button is smaller, with a cross to clear it|खाने की जगह चुनने का बटन छोटा है, और हटाने के लिए क्रॉस है
 Paste Apple Health as plain text. Lines with NA or nothing are skipped|ऐपल हेल्थ को सीधे टेक्स्ट में पेस्ट करें। NA या खाली लाइनें छोड़ दी जाती हैं
@@ -551,13 +550,26 @@ Replace your fuller backup?|ज़्यादा दिनों वाला �
 This diary has fewer days than the backup file you saved last. Saving now replaces that file.|इस डायरी में पिछली बैकअप फ़ाइल से कम दिन हैं। अभी सेव करने से वह फ़ाइल बदल जाएगी।
 Replace it|बदल दें
 On iPhone, a one-time shortcut saves the backup to the same place and replaces the old file|आईफ़ोन पर एक बार बनाया शॉर्टकट बैकअप उसी जगह सेव करता है और पुरानी फ़ाइल बदल देता है
-On iPhone, Thali can start your Apple Health shortcut for you|आईफ़ोन पर थाली आपका ऐपल हेल्थ शॉर्टकट खुद चला सकती है
 Get today’s numbers|आज के नंबर लाएँ
 This starts your shortcut named Thali. When it’s done, come back and tap Paste.|यह Thali नाम का शॉर्टकट चलाता है। पूरा होने पर लौटकर पेस्ट दबाएँ।
 Now tap Paste from Apple Health|अब ऐपल हेल्थ से पेस्ट करें दबाएँ
 Each day: open this page, tap Get today’s numbers, come back and tap Paste from Apple Health. The first time, allow Shortcuts to read Health.|हर दिन: यह पेज खोलें, आज के नंबर लाएँ दबाएँ, लौटकर ऐपल हेल्थ से पेस्ट करें दबाएँ। पहली बार Shortcuts को हेल्थ पढ़ने की अनुमति दें।
-Name it exactly|इसका नाम ठीक यही रखें:
-, so the button above can find it.|, ताकि ऊपर का बटन इसे ढूँढ सके।
+One shortcut works for everyone, with or without a watch. It copies as it goes: first what every phone has, then what a watch adds.|एक ही शॉर्टकट सबके लिए है, घड़ी हो या न हो। पहले वह कॉपी होता है जो हर फ़ोन में है, फिर घड़ी वाली चीज़ें।
+Open Apple’s Shortcuts app and tap +. Name the shortcut exactly Thali.|Shortcuts ऐप खोलें और + दबाएँ। शॉर्टकट का नाम ठीक Thali रखें।
+Add Find Health Samples with the type Active Energy and Start Date is today. Under it, add Calculate Statistics and choose Sum.|Find Health Samples जोड़ें: Type में Active Energy, Start Date में is today। उसके नीचे Calculate Statistics जोड़ें और Sum चुनें।
+Do step 2 again for Steps, and again for Walking + Running Distance.|चरण 2 को Steps के लिए, फिर Walking + Running Distance के लिए दोहराएँ।
+Add a Text action, paste this into it, and put each Sum after its name.|Text जोड़ें, उसमें यह पेस्ट करें और हर Sum को उसके नाम के आगे रखें।
+Add Copy to Clipboard with that text.|उस टेक्स्ट के साथ Copy to Clipboard जोड़ें।
+For the watch numbers, add Find Health Samples for Resting Heart Rate, Heart Rate Variability, Respiratory Rate and Blood Oxygen. Set each to today, latest first, limit 1.|घड़ी की चीज़ों के लिए Resting Heart Rate, Heart Rate Variability, Respiratory Rate और Blood Oxygen के Find Health Samples जोड़ें। हर एक में आज, सबसे नया पहले, limit 1।
+Add another Text. Put the first Text at the top, paste this below it, and put each sample after its name.|एक और Text जोड़ें। सबसे ऊपर पहला Text रखें, नीचे यह पेस्ट करें और हर नंबर उसके नाम के आगे रखें।
+Then add Copy to Clipboard again.|फिर Copy to Clipboard दोबारा जोड़ें।
+Do the same once more for Weight and Cardio Fitness, with the second Text at the top.|यही Weight और Cardio Fitness के लिए करें, सबसे ऊपर दूसरा Text रखकर।
+That’s normal without a watch. Close it, come back and paste: what your phone has is already copied, and the rest stays blank.|घड़ी न हो तो यह सामान्य है। उसे बंद करें, लौटकर पेस्ट करें: फ़ोन में जो है वह कॉपी हो चुका है, बाकी खाली रहेगा।
+In the Google Health app, open your profile, then Partner apps, and connect Apple Health. Its numbers then come through the same shortcut.|गूगल हेल्थ ऐप में अपनी प्रोफ़ाइल, फिर Partner apps खोलें और ऐपल हेल्थ जोड़ें। फिर उसके नंबर इसी शॉर्टकट से आएँगे।
+Sleep isn’t in the shortcut. Type it here, or use Bring in health data for everything at once.|नींद शॉर्टकट में नहीं है। उसे यहाँ लिखें, या सब कुछ एक साथ लाने के लिए सेहत का डेटा लाएँ चुनें।
+On iPhone, one button starts your Apple Health shortcut. It now also takes distance, heart rate variability, breathing, blood oxygen and cardio fitness|आईफ़ोन पर एक बटन आपका ऐपल हेल्थ शॉर्टकट चलाता है। अब दूरी, धड़कन का उतार-चढ़ाव, साँस, ऑक्सीजन और कार्डियो फ़िटनेस भी आते हैं
+Bring in the day’s numbers from Apple Health. A watch or Fitbit adds more, and anything your phone doesn’t have stays blank.|ऐपल हेल्थ से दिन के नंबर लाएँ। घड़ी या फ़िटबिट से ज़्यादा चीज़ें आती हैं, और जो फ़ोन में नहीं है वह खाली रहता है।
+Set up the shortcut, once|शॉर्टकट एक बार बनाएँ
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
