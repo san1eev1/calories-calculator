@@ -162,8 +162,6 @@ Calories|कैलोरी
 Target|लक्ष्य
 Target #|लक्ष्य #
 Calories consumed|कैलोरी ली
-Photos beside common foods when you search|खोजने पर आम खानों के साथ उनकी फ़ोटो
-“Eaten” is now “Calories consumed”|“खाया” की जगह अब “कैलोरी ली” लिखा है
 Burned|खर्च
 low P|प्रो. कम
 very low|बहुत कम
@@ -257,11 +255,7 @@ In pregnancy, aches should be checked by your doctor or midwife first.|गर्
 Easy movement|हल्का चलना-फिरना
 What’s new in #|# में नया क्या है
 A #+ plan built from what you can do, how long, and how last week felt|#+ प्लान, जो इस पर बनता है कि आप क्या और कितनी देर कर सकते हैं, और पिछला हफ़्ता कैसा रहा
-Rehab plans for knee, back, shoulder, neck, ankle and elbow|घुटने, कमर, कंधे, गर्दन, टखने और कोहनी के दर्द के प्लान
-Thali now updates itself when you open it|थाली अब खुलने पर खुद अपडेट हो जाती है
 # new workout programs, from calisthenics to Hyrox|# नए व्यायाम प्रोग्राम
-Goal, target weight and pace on the first screen|पहले पेज पर लक्ष्य, लक्ष्य वज़न और रफ़्तार
-A Done button in Profile|प्रोफ़ाइल में “हो गया” बटन
 calm it down|दर्द कम करना
 build strength|ताकत बनाना
 back to normal|पहले जैसा होना
@@ -332,8 +326,6 @@ Add to my day|आज में जोड़ें
 # min, # g protein|# मिनट, # ग्राम प्रोटीन
 # healthy recipes in Foods, with steps in English and Hindi|खाना पेज पर # सेहतमंद रेसिपी, हिंदी और अंग्रेज़ी में
 Watch how to do it|वीडियो में देखें
-Aerial yoga for beginners|एरियल योगा की शुरुआत
-Tap the play sign beside an exercise to see it on YouTube|व्यायाम के पास प्ले निशान दबाकर उसे YouTube पर देखें
 Aerial yoga, # weeks|एरियल योगा, # हफ़्ते
 Yoga held by a hammock, from gentle sitting poses to flowing upside-down ones.|झूले के सहारे योग, आसान बैठने वाले आसनों से उल्टे आसनों तक।
 Take your first classes with a teacher. At home, use a hammock made for aerial yoga, fixed to a beam by someone qualified, never to a door frame or plasterboard. Keep a thick mat below, check it before every use, and don’t practise alone. No rings, belts or a full stomach.|पहली क्लास शिक्षक के साथ करें। घर पर एरियल योगा वाला झूला ही लें, जिसे जानकार व्यक्ति ने बीम में लगाया हो, दरवाज़े की चौखट में कभी नहीं। नीचे मोटी मैट रखें, हर बार जाँचें, और अकेले न करें।
@@ -341,7 +333,6 @@ Glaucoma, or eye surgery in the last few months|ग्लूकोमा (का
 High blood pressure, a heart problem, or a stroke|हाई बीपी, दिल की तकलीफ़, या स्ट्रोक
 Pregnancy or a recent birth|गर्भावस्था या हाल में प्रसव
 Vertigo, a recent head injury, a slipped disc or thin bones|चक्कर की बीमारी, सिर की हाल की चोट, स्लिप डिस्क या कमज़ोर हड्डियाँ
-On Android, type in your steps and Thali works out the calories|एंड्रॉइड पर अपने कदम लिखें, थाली कैलोरी निकाल देगी
 # steps|# कदम
 Steps so far today|आज अब तक के कदम
 Steps that day|उस दिन के कदम
@@ -356,16 +347,12 @@ Added to your target|लक्ष्य में जुड़ी
 Extra burned|अलग से खर्च
 An estimate from your height and weight, kept on the low side.|आपकी लंबाई और वज़न से लगाया अंदाज़ा, थोड़ा कम ही रखा गया है।
 Where to find your steps|कदम कहाँ दिखेंगे
-Paste steps, weight, heart rate and active energy from Apple Health in one go|ऐपल हेल्थ से कदम, वज़न, धड़कन और सक्रिय ऊर्जा एक बार में लाएँ
 Paste from Health|हेल्थ से पेस्ट करें
 Add these numbers|ये जोड़ें
 Sanju’s workout routine|संजू का वर्कआउट रूटीन
-Sanju’s workout routine in Ready-made plans|बने-बनाए प्लान में संजू का वर्कआउट रूटीन
 Three days: chest and triceps, back and biceps, legs and shoulders. From the person who made Thali.|तीन दिन: छाती और ट्राइसेप्स, पीठ और बाइसेप्स, पैर और कंधे। थाली बनाने वाले की ओर से।
-Sanju’s workout routine now has all three days|संजू के वर्कआउट रूटीन में अब तीनों दिन हैं
 Add to my workouts|मेरे व्यायाम में जोड़ें
 Added to your workouts|आपके व्यायाम में जुड़ गया
-Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं
 Bring in the steps, sleep, weight and heart numbers your phone has recorded.|फ़ोन में दर्ज कदम, नींद, वज़न और दिल के आँकड़े यहाँ लाएँ।
 Choose the file|फ़ाइल चुनें
 Your iPhone can save all your Health data as one file, and Thali reads that file here on your phone.|आपका आईफ़ोन सेहत का सारा डेटा एक फ़ाइल में सेव कर सकता है, और थाली उसे यहीं आपके फ़ोन पर पढ़ती है।
@@ -409,11 +396,9 @@ Calories come only from your watch.|कैलोरी सिर्फ़ आप
 No watch data for this day yet, so Thali estimates your workouts.|इस दिन का घड़ी का डेटा नहीं है, इसलिए थाली व्यायाम का अंदाज़ा लगाती है।
 Calories come only from your watch. Workouts you log in Thali still save your sets and weights.|कैलोरी सिर्फ़ आपकी घड़ी से आती है। थाली में लिखे व्यायाम के सेट और वज़न सेव रहते हैं।
 If your watch or Fitbit already records your workouts, tick “I wear a smartwatch or Fitbit” in Activity, so their calories don’t count twice.|अगर घड़ी या फ़िटबिट आपके व्यायाम दर्ज करती है, तो गतिविधि में “स्मार्टवॉच या फ़िटबिट” पर टिक करें, ताकि कैलोरी दो बार न जुड़े।
-Tick “I wear a smartwatch or Fitbit” in Activity and workout calories come only from your watch|गतिविधि में “स्मार्टवॉच या फ़िटबिट” पर टिक करें और व्यायाम की कैलोरी सिर्फ़ घड़ी से आएगी
 Your phone|आपका फ़ोन
 iPhone|आईफ़ोन
 Android|एंड्रॉइड
-Choose iPhone or Android, and Thali shows only the steps for your phone|आईफ़ोन या एंड्रॉइड चुनें, और थाली सिर्फ़ आपके फ़ोन के तरीके दिखाएगी
 Bring in health data|सेहत का डेटा लाएँ
 Check your health data|सेहत का डेटा जाँचें
 Look and language|रूप और भाषा
@@ -421,17 +406,12 @@ Updates install by themselves.|अपडेट अपने आप लग जा
 Check for an update|अपडेट देखें
 # days added|# दिन जुड़े
 # day added|# दिन जुड़ा
-A safety check of the whole app: backup files are checked more strictly before they open|पूरे ऐप की सुरक्षा जाँच: बैकअप फ़ाइलें खुलने से पहले और सख़्ती से जाँची जाती हैं
-Cleaner, more consistent screens, and one name for bringing in health data everywhere|साफ़ और एक जैसी स्क्रीन, और सेहत का डेटा लाने का हर जगह एक ही नाम
 Paste|पेस्ट करें
 Paste or type them from Google Health|गूगल हेल्थ से पेस्ट करें या लिखें
 Copy your steps from Google Health. Fill in weight, sleep and the rest under Body measurements on Today.|गूगल हेल्थ से अपने कदम कॉपी करें। वज़न, नींद और बाकी चीज़ें आज वाले पेज पर शरीर का नाप में लिखें।
 Add today’s steps|आज के कदम जोड़ें
 Paste wasn’t allowed. Type the steps instead.|पेस्ट की इजाज़त नहीं मिली। कदम खुद लिखें।
 There’s no number to paste. Copy your steps first.|पेस्ट करने के लिए कोई संख्या नहीं है। पहले कदम कॉपी करें।
-Bring in everything your iPhone has recorded, from one Apple Health file|आईफ़ोन में दर्ज सारा डेटा ऐपल हेल्थ की एक फ़ाइल से लाएँ
-On Android, copy your steps from Google Health and paste them in|एंड्रॉइड पर गूगल हेल्थ से कदम कॉपी करके पेस्ट करें
-Weight and blood pressure are in Body measurements too|वज़न और बीपी अब शरीर का नाप में भी हैं
 For women|महिलाओं के लिए
 First weeks in the gym, # weeks|जिम के पहले हफ़्ते, # हफ़्ते
 New to the gym? Mostly machines, the same few exercises, and no guessing.|जिम में नई हैं? ज़्यादातर मशीनें, वही थोड़े-से व्यायाम, और कोई उलझन नहीं।
@@ -467,8 +447,6 @@ You’re planning a baby, or low mood that doesn’t lift.|आप बच्च�
 Ask how often to check your blood sugar, blood pressure and cholesterol, because PCOS raises the risk of all three.|पूछें कि शुगर, बीपी और कोलेस्ट्रॉल कितने समय पर जाँचना है, क्योंकि पीसीओएस में तीनों का खतरा बढ़ता है।
 You don’t need to change your training to match your cycle. On a day you feel drained or sore, lift lighter or rest, and carry on the next day.|पीरियड के हिसाब से व्यायाम बदलना ज़रूरी नहीं है। जिस दिन थकान या दर्द हो, हल्का वज़न उठाएँ या आराम करें, और अगले दिन से जारी रखें।
 No one kind of exercise is best for PCOS, so choose what you’ll keep doing. It helps even if your weight doesn’t change. A 10-minute walk after meals is a good habit too. This doesn’t replace treatment from your doctor.|पीसीओएस के लिए कोई एक व्यायाम सबसे अच्छा नहीं है, इसलिए वही चुनें जो आप निभा सकें। वज़न न बदले तब भी फ़ायदा होता है। खाने के बाद 10 मिनट टहलना भी अच्छी आदत है। यह डॉक्टर के इलाज की जगह नहीं है।
-For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan|महिलाओं के लिए बने-बनाए प्लान: हर स्तर के जिम प्रोग्राम, कूल्हे, पावरलिफ़्टिंग, पेट और पेल्विक फ़्लोर, मज़बूत हड्डियाँ और पीसीओएस / पीसीओडी प्लान
-PCOS / PCOD in Conditions, with what to eat and food checks|बीमारियों में पीसीओएस / पीसीओडी, क्या खाएँ और खाने की जाँच के साथ
 Strength for women|महिलाओं के लिए ताकत
 Eggetarian|अंडा खाते हैं
 Non-veg|नॉन-वेज
@@ -495,31 +473,28 @@ Speed and strength, with landing and hip work every session, because knee ligame
 No equipment. Lower body and core lead, with push-ups at your level. Pick how long you have.|कोई सामान नहीं चाहिए। पैर, कूल्हे और पेट पर ज़ोर, पुश-अप आपके स्तर के। जितना समय हो उतना चुनें।
 Gets you out of breath without a jump, so it’s kind to knees, pelvic floor and neighbours. No equipment.|बिना कूदे साँस फुलाता है, इसलिए घुटनों, पेल्विक फ़्लोर और पड़ोसियों के लिए ठीक। कोई सामान नहीं चाहिए।
 Loosens hips, lower back and neck, and strengthens the upper back. Gentle enough for period days.|कूल्हे, कमर और गर्दन खोलता है और ऊपरी पीठ मज़बूत करता है। पीरियड के दिनों में भी आराम से कर सकती हैं।
-Open a food to see its photo, with the size right beside it|कोई खाना खोलें तो उसकी फ़ोटो दिखेगी, और मात्रा ठीक उसके बगल में
-Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything|बताएँ कि आप वेज, अंडा, नॉन-वेज या वीगन हैं, और खाना जोड़ते समय वही दिखेगा। खोजने पर सब मिलता है
-Women now have their own version of every kind of plan|महिलाओं के लिए अब हर तरह के प्लान का अपना रूप है
-Veg, Egg and Non-veg have their own row above the cuisines|वेज, अंडा और नॉन-वेज की अब अलग पट्टी है, व्यंजनों के ऊपर
 Finish your profile|प्रोफ़ाइल पूरी करें
 Fill in|भरें
 What you eat|आप क्या खाते हैं
 Sex|लिंग
 Target weight|लक्ष्य वज़न
-A short reminder when something is missing from your profile|प्रोफ़ाइल में कुछ छूट गया हो तो छोटी-सी याद
 Everyday food|रोज़ का खाना
-Everyday food comes first, chosen for the meal you’re adding to|हर सूची में रोज़ का उत्तर भारतीय खाना सबसे पहले, उसी समय के हिसाब से
 Or paste or type it here|या यहाँ पेस्ट करें या लिखें
 One line for each. Write NA or leave a line out if you have no number, and it stays blank. A number alone is active energy.|हर चीज़ की एक लाइन। संख्या न हो तो NA लिखें या लाइन छोड़ दें, वह खाली रहेगी। सिर्फ़ एक संख्या हो तो वह खर्च हुई कैलोरी मानी जाएगी।
 Every line is empty or NA, so there’s nothing to add|हर लाइन खाली या NA है, इसलिए जोड़ने को कुछ नहीं है
 Copy the text|टेक्स्ट कॉपी करें
-Paste Apple Health as plain text. Lines with NA or nothing are skipped|ऐपल हेल्थ को सीधे टेक्स्ट में पेस्ट करें। NA या खाली लाइनें छोड़ दी जाती हैं
-The cuisine button is smaller, with a cross to clear it|खाने की जगह चुनने का बटन छोटा है, और हटाने के लिए क्रॉस है
-Menus show North Indian and everyday Indian food. Search or pick a cuisine for the rest|सूचियों में उत्तर भारतीय और रोज़ का भारतीय खाना है। बाकी खोजें या जगह चुनें
 Food from other places: search for it, or pick one in All cuisines.|दूसरी जगहों का खाना खोजें, या ऊपर से जगह चुनें।
 Crop your photo|फ़ोटो काटें
 Drag to move it, and pinch or use the slider to zoom. What’s in the circle is what will show.|उँगली से खिसकाएँ, और चुटकी या स्लाइडर से बड़ा-छोटा करें। गोले के अंदर जो है वही दिखेगा।
 Use this photo|यह फ़ोटो लगाएँ
 Photo changed|फ़ोटो बदल गई
 Move and zoom your profile photo to choose what shows|प्रोफ़ाइल फ़ोटो को खिसकाकर और बड़ा करके चुनें कि क्या दिखे
+Welcome to Thali 1.0. Version numbers start fresh here, and your diary is untouched|थाली 1.0 में स्वागत है। वर्शन नंबर यहाँ से नए सिरे से शुरू हैं, और आपकी डायरी वैसी ही है
+A food diary with everyday Indian food first, photos, voice in Hindi and English, and barcodes|खाने की डायरी: रोज़ का भारतीय खाना सबसे पहले, फ़ोटो, हिंदी और अंग्रेज़ी में बोलकर, और बारकोड
+Say if you’re veg, eggetarian, non-veg or vegan, and Add food follows it|बताएँ कि आप वेज, अंडा, नॉन-वेज या वीगन हैं, और खाना जोड़ते समय वही दिखेगा
+Workout plans for every level, with a full set made for women|हर स्तर के व्यायाम प्लान, और महिलाओं के लिए अलग से पूरे प्लान
+Checks for conditions such as thyroid, diabetes, blood pressure and PCOS / PCOD|थायराइड, डायबिटीज़, बीपी और पीसीओएस / पीसीओडी जैसी बीमारियों के लिए जाँच
+Apple Health and Google Health steps, and a tick box if you wear a watch or Fitbit|ऐपल हेल्थ और गूगल हेल्थ के कदम, और घड़ी या फ़िटबिट पहनने वालों के लिए टिक
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -565,8 +540,6 @@ Beginner, moderate, advanced|शुरुआत, मध्यम, आगे क�
 New to this, or back after a long break.|नए हैं, या लंबे समय बाद शुरू कर रहे हैं।
 You’ve done this for a few months and the basics feel easy.|कुछ महीनों से कर रहे हैं और आसान लगने लगा है।
 A year or more of steady practice, with good form.|एक साल या ज़्यादा से नियमित, सही तरीके से।
-Beginner, moderate and advanced levels in most workout plans|ज़्यादातर व्यायाम प्लान में तीन स्तर
-All ready-made plans in one list you can scroll|सभी प्लान एक ही सूची में
 # seconds on, # off. Keep going gently rather than stopping.|# सेकंड करें, # सेकंड आराम। रुकने के बजाय धीरे-धीरे करते रहें।
 Advanced|आगे का
 Normal gym|आम जिम
