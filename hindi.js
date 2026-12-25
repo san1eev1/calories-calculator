@@ -505,6 +505,13 @@ What you eat|आप क्या खाते हैं
 Sex|लिंग
 Target weight|लक्ष्य वज़न
 A short reminder when something is missing from your profile|प्रोफ़ाइल में कुछ छूट गया हो तो छोटी-सी याद
+Everyday food|रोज़ का खाना
+Everyday North Indian food comes first in every list, chosen for the meal you’re adding to|हर सूची में रोज़ का उत्तर भारतीय खाना सबसे पहले, उसी समय के हिसाब से
+Or paste or type it here|या यहाँ पेस्ट करें या लिखें
+One line for each. Write NA or leave a line out if you have no number, and it stays blank. A number alone is active energy.|हर चीज़ की एक लाइन। संख्या न हो तो NA लिखें या लाइन छोड़ दें, वह खाली रहेगी। सिर्फ़ एक संख्या हो तो वह खर्च हुई कैलोरी मानी जाएगी।
+Every line is empty or NA, so there’s nothing to add|हर लाइन खाली या NA है, इसलिए जोड़ने को कुछ नहीं है
+Copy the text|टेक्स्ट कॉपी करें
+Paste Apple Health as plain text. Lines with NA or nothing are skipped|ऐपल हेल्थ को सीधे टेक्स्ट में पेस्ट करें। NA या खाली लाइनें छोड़ दी जाती हैं
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
