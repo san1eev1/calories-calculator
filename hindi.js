@@ -528,10 +528,36 @@ All # days|सभी # दिन
 Not today|आज नहीं
 Tap Save once more|एक बार फिर सेव दबाएँ
 Last backup file:|पिछली बैकअप फ़ाइल:
-A daily reminder to back up, on Today for 30 seconds. One tap saves your whole diary in one tiny file|रोज़ बैकअप की याद, आज वाले पेज पर 30 सेकंड के लिए। एक बार दबाने से पूरी डायरी एक छोटी फ़ाइल में सेव
+A daily reminder to back up, on Today for 10 seconds. One tap saves your whole diary in one tiny file|रोज़ बैकअप की याद, आज वाले पेज पर 10 सेकंड के लिए। एक बार दबाने से पूरी डायरी एक छोटी फ़ाइल में सेव
 Choose another photo|दूसरी फ़ोटो चुनें
 Go back|वापस जाएँ
 Only the picture in the circle is kept, without its location, captions or keywords.|सिर्फ़ गोले वाली तस्वीर रखी जाती है, उसकी जगह, कैप्शन या कीवर्ड नहीं।
+Save without being asked where|हर बार जगह पूछे बिना सेव करें
+iPhones ask where to save every time. A shortcut you make once saves to the same place and replaces the old file.|आईफ़ोन हर बार पूछता है कि कहाँ सेव करें। एक बार बनाया शॉर्टकट उसी जगह सेव करता है और पुरानी फ़ाइल बदल देता है।
+Open Apple’s Shortcuts app, tap + and give the new shortcut this name:|Shortcuts ऐप खोलें, + दबाएँ और नए शॉर्टकट को यह नाम दें:
+Add the action Save File. Tap the word File in it, and choose Shortcut Input.|Save File जोड़ें। उसमें File शब्द दबाएँ और Shortcut Input चुनें।
+Tap the arrow on that action and turn off Ask Where to Save. Then pick your folder, such as iCloud Drive.|उसका तीर दबाएँ और Ask Where to Save बंद करें। फिर अपना फ़ोल्डर चुनें, जैसे iCloud Drive।
+In Subpath, put this:|Subpath में यह लिखें:
+Turn on Overwrite If File Exists, then tap Done.|Overwrite If File Exists चालू करें, फिर Done दबाएँ।
+Come back here and tap Test it. If the iPhone asks for permission, choose Always Allow. Then look for the file in the Files app.|यहाँ लौटकर जाँचें दबाएँ। आईफ़ोन अनुमति माँगे तो Always Allow चुनें। फिर Files ऐप में फ़ाइल देखें।
+Test it|जाँचें
+Stop using the shortcut|शॉर्टकट का इस्तेमाल बंद करें
+Save by hand|खुद सेव करें
+The file is there|फ़ाइल मिल गई
+From now on, one tap saves your backup|अब से एक बार दबाने पर बैकअप सेव होगा
+Sent to your shortcut|शॉर्टकट को भेज दिया
+Copy|कॉपी करें
+Replace your fuller backup?|ज़्यादा दिनों वाला बैकअप बदलें?
+This diary has fewer days than the backup file you saved last. Saving now replaces that file.|इस डायरी में पिछली बैकअप फ़ाइल से कम दिन हैं। अभी सेव करने से वह फ़ाइल बदल जाएगी।
+Replace it|बदल दें
+On iPhone, a one-time shortcut saves the backup to the same place and replaces the old file|आईफ़ोन पर एक बार बनाया शॉर्टकट बैकअप उसी जगह सेव करता है और पुरानी फ़ाइल बदल देता है
+On iPhone, Thali can start your Apple Health shortcut for you|आईफ़ोन पर थाली आपका ऐपल हेल्थ शॉर्टकट खुद चला सकती है
+Get today’s numbers|आज के नंबर लाएँ
+This starts your shortcut named Thali. When it’s done, come back and tap Paste.|यह Thali नाम का शॉर्टकट चलाता है। पूरा होने पर लौटकर पेस्ट दबाएँ।
+Now tap Paste from Apple Health|अब ऐपल हेल्थ से पेस्ट करें दबाएँ
+Each day: open this page, tap Get today’s numbers, come back and tap Paste from Apple Health. The first time, allow Shortcuts to read Health.|हर दिन: यह पेज खोलें, आज के नंबर लाएँ दबाएँ, लौटकर ऐपल हेल्थ से पेस्ट करें दबाएँ। पहली बार Shortcuts को हेल्थ पढ़ने की अनुमति दें।
+Name it exactly|इसका नाम ठीक यही रखें:
+, so the button above can find it.|, ताकि ऊपर का बटन इसे ढूँढ सके।
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
