@@ -908,8 +908,6 @@ Show # more|# और दिखाएँ
 Just 15 minutes at home|घर पर बस 15 मिनट
 No equipment, no gym.|न सामान, न जिम।
 Nothing here yet|अभी यहाँ कुछ नहीं
-Finish a workout, and your muscles, strength and best lifts show up here.|एक व्यायाम पूरा करें, फिर मांसपेशियाँ, ताकत और सबसे अच्छे रिकॉर्ड यहाँ दिखेंगे।
-Go to today’s workout|आज के व्यायाम पर जाएँ
 How calories are worked out|कैलोरी कैसे निकलती है
 Workout is shorter, with tabs for Today, Plans and Progress|व्यायाम वाला पेज छोटा हुआ, तीन हिस्सों में: आज, प्लान और प्रगति
 Choose a plan|प्लान चुनें
@@ -919,6 +917,11 @@ See all plans|सारे प्लान देखें
 Text is now XS by default. Change it any time in Health, under App|अक्षर अब XS साइज़ में हैं। सेहत में ऐप वाले हिस्से से कभी भी बदलें
 Superset with the one above|ऊपर वाले के साथ सुपरसेट
 A new workout plan in Ready-made plans|बने-बनाए प्लान में एक नया वर्कआउट
+My plan|मेरा प्लान
+Your plan goes here|आपका प्लान यहाँ दिखेगा
+Pick a ready-made plan, or write your own workouts and choose the days.|बना-बनाया प्लान चुनें, या अपने व्यायाम लिखें और दिन चुनें।
+See ready-made plans|बने-बनाए प्लान देखें
+Workout tabs: Today with your progress below, Ready-made plans, and My plan with your workouts and week|व्यायाम के हिस्से: आज और नीचे प्रगति, बने-बनाए प्लान, और मेरा प्लान जिसमें आपके व्यायाम और हफ़्ता
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
