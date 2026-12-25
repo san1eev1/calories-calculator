@@ -532,7 +532,6 @@ Choose another photo|दूसरी फ़ोटो चुनें
 Go back|वापस जाएँ
 Only the picture in the circle is kept, without its location, captions or keywords.|सिर्फ़ गोले वाली तस्वीर रखी जाती है, उसकी जगह, कैप्शन या कीवर्ड नहीं।
 Save without being asked where|हर बार जगह पूछे बिना सेव करें
-iPhones ask where to save every time. A shortcut you make once saves to the same place and replaces the old file.|आईफ़ोन हर बार पूछता है कि कहाँ सेव करें। एक बार बनाया शॉर्टकट उसी जगह सेव करता है और पुरानी फ़ाइल बदल देता है।
 Open Apple’s Shortcuts app, tap + and give the new shortcut this name:|Shortcuts ऐप खोलें, + दबाएँ और नए शॉर्टकट को यह नाम दें:
 Add the action Save File. Tap the word File in it, and choose Shortcut Input.|Save File जोड़ें। उसमें File शब्द दबाएँ और Shortcut Input चुनें।
 Tap the arrow on that action and turn off Ask Where to Save. Then pick your folder, such as iCloud Drive.|उसका तीर दबाएँ और Ask Where to Save बंद करें। फिर अपना फ़ोल्डर चुनें, जैसे iCloud Drive।
@@ -541,7 +540,6 @@ Turn on Overwrite If File Exists, then tap Done.|Overwrite If File Exists चा
 Come back here and tap Test it. If the iPhone asks for permission, choose Always Allow. Then look for the file in the Files app.|यहाँ लौटकर जाँचें दबाएँ। आईफ़ोन अनुमति माँगे तो Always Allow चुनें। फिर Files ऐप में फ़ाइल देखें।
 Test it|जाँचें
 Stop using the shortcut|शॉर्टकट का इस्तेमाल बंद करें
-Save by hand|खुद सेव करें
 The file is there|फ़ाइल मिल गई
 From now on, one tap saves your backup|अब से एक बार दबाने पर बैकअप सेव होगा
 Sent to your shortcut|शॉर्टकट को भेज दिया
@@ -570,6 +568,12 @@ Sleep isn’t in the shortcut. Type it here, or use Bring in health data for eve
 On iPhone, one button starts your Apple Health shortcut. It now also takes distance, heart rate variability, breathing, blood oxygen and cardio fitness|आईफ़ोन पर एक बटन आपका ऐपल हेल्थ शॉर्टकट चलाता है। अब दूरी, धड़कन का उतार-चढ़ाव, साँस, ऑक्सीजन और कार्डियो फ़िटनेस भी आते हैं
 Bring in the day’s numbers from Apple Health. A watch or Fitbit adds more, and anything your phone doesn’t have stays blank.|ऐपल हेल्थ से दिन के नंबर लाएँ। घड़ी या फ़िटबिट से ज़्यादा चीज़ें आती हैं, और जो फ़ोन में नहीं है वह खाली रहता है।
 Set up the shortcut, once|शॉर्टकट एक बार बनाएँ
+Choose where to save|जगह चुनकर सेव करें
+To save now, tap Choose where to save. Your iPhone will ask each time.|अभी सेव करने के लिए जगह चुनकर सेव करें दबाएँ। आईफ़ोन हर बार पूछेगा।
+To be asked only once, make this shortcut. It saves to the same place and replaces the old file.|सिर्फ़ एक बार पूछा जाए, इसके लिए यह शॉर्टकट बनाएँ। यह उसी जगह सेव करता है और पुरानी फ़ाइल बदल देता है।
+It goes to the folder you picked in your shortcut, as|यह शॉर्टकट में चुने फ़ोल्डर में इस नाम से जाती है:
+Last sent to your shortcut:|शॉर्टकट को पिछली बार भेजा:
+Didn’t save|सेव नहीं हुआ
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
