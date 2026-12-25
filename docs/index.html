@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-uvWznGQN/djVViJr3O3qVU+S7sg7zMXn5HvywH4Yznk=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-dZg1jVg0zlQ15EtUOqC8T3ZXDvepl5dF7WgOkuip5hY=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="7.2.0 b7815079fb35">
+<meta name="version" content="7.2.1 53cb13924d57">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -397,7 +397,7 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 
 /* A food's photo beside its portion. Both are the same square, so neither jumps when the amount changes. */
 .look{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}.look.solo{grid-template-columns:1fr}.look figure{position:relative;margin:0}
-.shot{display:block;aspect-ratio:1;border-radius:var(--r);background:var(--well) url(foods.webp) calc(var(--x)*100%/9) calc(var(--y)*100%/3)/1000% 400% no-repeat}.look figcaption{position:absolute;left:8px;bottom:8px;background:var(--card);color:var(--ink);border-radius:8px;padding:3px 8px;font-size:calc(13px*var(--fs))}
+.shot{display:block;aspect-ratio:1;border-radius:var(--r);background:var(--well) url(foods.webp) calc(var(--x)*100%/9) calc(var(--y)*100%/(var(--rows) - 1))/1000% auto no-repeat}.look figcaption{position:absolute;left:8px;bottom:8px;background:var(--card);color:var(--ink);border-radius:8px;padding:3px 8px;font-size:calc(13px*var(--fs))}
 .portion{background:var(--card);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;min-width:0;aspect-ratio:1}.solo .portion{aspect-ratio:auto;height:150px}.portion svg{flex:1;min-height:0;width:100%}.portion .num{font-size:calc(15px*var(--fs));color:var(--ink-2)}.portion b{color:var(--ink)}
 .pv{fill:var(--well)}.pl{fill:none;stroke:var(--ink-2);stroke-width:3.5}.pl.thin{stroke-width:1.5;opacity:.5}.ph{fill:none;stroke:var(--ink-2);stroke-width:8;stroke-linecap:round}
 
@@ -4213,6 +4213,12 @@ const PHOTOS = [
   ["jalebi", "https://commons.wikimedia.org/wiki/File:COVID19Jalebi.jpg", "ABHINAVKUMARSAHAI", "CC BY-SA 4.0", "#AD7D23"],
   ["papad-roasted", "https://commons.wikimedia.org/wiki/File:Chutney,_papadum_(2283727823).jpg", "stu_spivack", "CC BY-SA 2.0", "#C8550C"],
   ["walnuts", "https://commons.wikimedia.org/wiki/File:3_walnuts.jpg", "J.Dncsn", "CC BY-SA 3.0", "#A3591E"],
+  ["bhindi-masala", "https://commons.wikimedia.org/wiki/File:Bhindi_Masala.jpg", "Monali.mishra", "CC BY-SA 4.0", "#B6640C"],
+  ["sambar", "https://commons.wikimedia.org/wiki/File:Chilled_Sambar.JPG", "Harshadpp", "CC BY-SA 4.0", "#D78900"],
+  ["ghee", "https://commons.wikimedia.org/wiki/File:Desi_ghee.JPG", "Hartej.hundal", "CC BY-SA 4.0", "#DDA718"],
+  ["pickle-achar-mixed", "https://commons.wikimedia.org/wiki/File:CARROT_PICKLE.JPG", "Miansari66", "CC0", "#C23300"],
+  ["pomegranate-raw-anar", "https://commons.wikimedia.org/wiki/File:Egyptian_Pomegranates.jpg", "Ashashyou", "CC BY-SA 4.0", "#C73B3F"],
+  ["orange", "https://commons.wikimedia.org/wiki/File:A_Green_yellow_Orange.jpg", "V.Thamaraiselvi", "CC BY-SA 4.0", "#E1E335"],
   ["dosa-plain", "https://commons.wikimedia.org/wiki/File:A_Crispy_Dosa.jpg", "Smart Specky", "CC BY-SA 4.0", "#BEA886"],
   ["kadhi", "https://commons.wikimedia.org/wiki/File:Andhra_Kadhi_-_Its_a_buttermilk_based_stew_which_is_a_Telugu_people_food._Vegetables_are_cooked_in_it..jpg", "Srivatsava Sabniveesu", "CC BY-SA 4.0", "#BDB9A9"],
   ["omelette-indian-style-2-eggs", "https://commons.wikimedia.org/wiki/File:06211jfPulilan_Calumpit_Bulacan_Roadfvf_01.JPG", "Judgefloro", "Public domain", "#C79419"],
@@ -5465,7 +5471,7 @@ const SHEETS = {
   food(s){
     const b = resolve(s.ref), q = s.unit === 'g' ? s.amt/(b.grams||1) : s.amt, n = scale(b.n, finite(q) ? q : 0), edit = s.edit, mine = s.ref.type === 'custom' || s.ref.type === 'meal', pack = s.ref.type === 'pack';
     return {title:esc(b.name), body:`<p class="facts">${mark(b.diet)}<span>${esc(b.sub === RAW ? 'Raw ingredient' : b.sub)}, ${esc(b.kind)}</span>${starBtn(b.ref,b.name,'round')}</p>
-      ${(ph=> `<div class="look ${ph ? '' : 'solo'}">${ph ? `<figure><span class="shot" role="img" aria-label="Photo of ${esc(b.name)}" style="--x:${ph.i%10};--y:${Math.floor(ph.i/10)}"></span>${ph.own ? '' : '<figcaption>A similar dish</figcaption>'}</figure>` : ''}<div class="portion" id="portion">${portionHtml(b,q)}</div></div>`)(photoOf(b))}
+      ${(ph=> `<div class="look ${ph ? '' : 'solo'}">${ph ? `<figure><span class="shot" role="img" aria-label="Photo of ${esc(b.name)}" style="--x:${ph.i%10};--y:${Math.floor(ph.i/10)};--rows:${Math.ceil(PHOTOS.length/10)}"></span>${ph.own ? '' : '<figcaption>A similar dish</figcaption>'}</figure>` : ''}<div class="portion" id="portion">${portionHtml(b,q)}</div></div>`)(photoOf(b))}
       ${mine && (!s.pickFor || s.ref.type === 'custom') ? `<button class="btn wide" style="margin-top:10px" data-act="editmine">${ICON.edit} ${s.ref.type === 'meal' ? 'Edit name and foods' : 'Edit name and numbers'}</button>` : ''}
       <div id="fit">${fitHtml(b,q,s)}</div>
       <div class="card"><div class="amount"><button class="round" data-act="step" data-n="-1" aria-label="Less">${ICON.minus}</button><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="${Math.round(s.amt*100)/100}" aria-label="Amount"><button class="round" data-act="step" data-n="1" aria-label="More">${ICON.plus}</button></div>

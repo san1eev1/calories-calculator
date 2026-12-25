@@ -378,6 +378,6 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 
 /* A food's photo beside its portion. Both are the same square, so neither jumps when the amount changes. */
 .look{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}.look.solo{grid-template-columns:1fr}.look figure{position:relative;margin:0}
-.shot{display:block;aspect-ratio:1;border-radius:var(--r);background:var(--well) url(foods.webp) calc(var(--x)*100%/9) calc(var(--y)*100%/3)/1000% 400% no-repeat}.look figcaption{position:absolute;left:8px;bottom:8px;background:var(--card);color:var(--ink);border-radius:8px;padding:3px 8px;font-size:calc(13px*var(--fs))}
+.shot{display:block;aspect-ratio:1;border-radius:var(--r);background:var(--well) url(foods.webp) calc(var(--x)*100%/9) calc(var(--y)*100%/(var(--rows) - 1))/1000% auto no-repeat}.look figcaption{position:absolute;left:8px;bottom:8px;background:var(--card);color:var(--ink);border-radius:8px;padding:3px 8px;font-size:calc(13px*var(--fs))}
 .portion{background:var(--card);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;min-width:0;aspect-ratio:1}.solo .portion{aspect-ratio:auto;height:150px}.portion svg{flex:1;min-height:0;width:100%}.portion .num{font-size:calc(15px*var(--fs));color:var(--ink-2)}.portion b{color:var(--ink)}
 .pv{fill:var(--well)}.pl{fill:none;stroke:var(--ink-2);stroke-width:3.5}.pl.thin{stroke-width:1.5;opacity:.5}.ph{fill:none;stroke:var(--ink-2);stroke-width:8;stroke-linecap:round}
