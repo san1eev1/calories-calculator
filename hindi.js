@@ -565,6 +565,7 @@ Two Apple Health shortcuts: a short one for a phone alone, and a full one if you
 A 50+ plan for you|आपके लिए 50+ प्लान
 Gentle on the joints, and built from what you can do.|जोड़ों पर हल्का, और आप जो कर सकते हैं उसी से बना।
 If you’re 50 or over, the 50+ plan comes first in Workout|50 या उससे ज़्यादा उम्र हो तो व्यायाम में 50+ प्लान सबसे पहले दिखता है
+Photos for 37 more everyday foods|37 और रोज़ के खानों की फ़ोटो
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
