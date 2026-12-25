@@ -64,7 +64,6 @@ Copy yesterday|कल जैसा ही जोड़ें
 Copy from yesterday|कल जैसा ही जोड़ें
 More|और
 Fasting|उपवास
-Not fasting|उपवास नहीं चल रहा
 Steps|कदम
 Not logged. Target #|नहीं लिखा। लक्ष्य #
 Not logged. Target # hours|नहीं लिखा। लक्ष्य # घंटे
@@ -1016,6 +1015,30 @@ Home workouts come first in Ready-made plans, then running.|बने-बना�
 Profile: tick whether you go to a gym. If you don’t, home workouts and running come first|प्रोफ़ाइल: बताएँ कि आप जिम जाते हैं या नहीं। न जाते हों तो घर के व्यायाम और दौड़ना पहले आते हैं
 For women: tick “I’m pregnant” in Profile for a pregnancy page in Trends, then one for after birth|महिलाओं के लिए: प्रोफ़ाइल में “मैं गर्भवती हूँ” चुनें, प्रगति में गर्भावस्था का और फिर जन्म के बाद का पेज दिखेगा
 For women: iron and calcium for the week in Trends|महिलाओं के लिए: प्रगति में हफ़्ते का आयरन और कैल्शियम
+Hours without food|कितने घंटे बिना खाए
+Hours|घंटे
+# h|# घंटे
+How long you went without food, ending today. If you take medicine for diabetes, or you’re pregnant, ask your doctor before fasting.|आज तक कितनी देर बिना खाए रहे। डायबिटीज़ की दवा लेते हों या गर्भवती हों, तो उपवास से पहले डॉक्टर से पूछें।
+How long you went without food, ending that day. If you take medicine for diabetes, or you’re pregnant, ask your doctor before fasting.|उस दिन तक कितनी देर बिना खाए रहे। डायबिटीज़ की दवा लेते हों या गर्भवती हों, तो उपवास से पहले डॉक्टर से पूछें।
+Enter your fasting hours, up to #|उपवास के घंटे लिखें, ज़्यादा से ज़्यादा #
+Heart rate|धड़कन
+#/# mmHg, heart rate #|#/# mmHg, धड़कन #
+#/#, heart rate #|#/#, धड़कन #
+#/# mmHg, heart rate #:|#/# mmHg, धड़कन #:
+Your heart rate is above the usual # to # at rest. Measure again after sitting quietly. If it stays high, ask a doctor.|आराम में धड़कन आम # से # से ज़्यादा है। शांत बैठकर फिर नापें। ज़्यादा ही रहे तो डॉक्टर से पूछें।
+Your heart rate is below the usual # to # at rest. That can be normal if you’re very fit. If you feel dizzy or faint, see a doctor.|आराम में धड़कन आम # से # से कम है। बहुत फ़िट लोगों में यह सामान्य हो सकता है। चक्कर या बेहोशी लगे तो डॉक्टर को दिखाएँ।
+Tablet #|गोली #
+Next tablet|अगली गोली
+Another tablet|एक और गोली
+Taken twice a day? Add it again with the other time.|दिन में दो बार लेते हैं? दूसरे समय के साथ फिर जोड़ें।
+Add all|सब जोड़ें
+Type a name first|पहले नाम लिखें
+# tablets added|# गोलियाँ जुड़ गईं
+That’s more than # reminders|# से ज़्यादा याद नहीं रख सकते
+Fasting: type your hours, or tap # to #. No timer|उपवास: घंटे लिखें, या # से # में से चुनें। कोई टाइमर नहीं
+Blood pressure log has your machine’s heart rate too|ब्लड प्रेशर के साथ मशीन की धड़कन भी लिखें
+Add several tablets in one go|कई गोलियाँ एक साथ जोड़ें
+“What can I eat now?” shows only when you have a diet plan|“अभी क्या खाऊँ?” सिर्फ़ डाइट प्लान होने पर दिखता है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
