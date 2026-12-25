@@ -1009,10 +1009,9 @@ My baby is born|मेरा बच्चा हो गया है
 Swaps to the after-birth guide.|जन्म के बाद की जानकारी दिखाता है।
 After birth|जन्म के बाद
 Losing or gaining on purpose is off while you’re pregnant. Your target keeps you at the calories you use, before the extra your doctor advises.|गर्भावस्था में वज़न घटाना या बढ़ाना बंद है। लक्ष्य उतनी कैलोरी का है जितनी आप खर्च करती हैं, डॉक्टर की बताई अतिरिक्त कैलोरी इसके ऊपर है।
-I go to a gym|मैं जिम जाता/जाती हूँ
 Gym plans come first in Ready-made plans.|बने-बनाए प्लान में जिम के प्लान पहले आते हैं।
 Home workouts come first in Ready-made plans, then running.|बने-बनाए प्लान में पहले घर के व्यायाम, फिर दौड़ना।
-Profile: tick whether you go to a gym. If you don’t, home workouts and running come first|प्रोफ़ाइल: बताएँ कि आप जिम जाते हैं या नहीं। न जाते हों तो घर के व्यायाम और दौड़ना पहले आते हैं
+Profile: say whether you go to a gym. If you don’t, home workouts and running come first|प्रोफ़ाइल: बताएँ कि आप जिम जाते हैं या नहीं। न जाते हों तो घर के व्यायाम और दौड़ना पहले आते हैं
 For women: tick “I’m pregnant” in Profile for a pregnancy page in Trends, then one for after birth|महिलाओं के लिए: प्रोफ़ाइल में “मैं गर्भवती हूँ” चुनें, प्रगति में गर्भावस्था का और फिर जन्म के बाद का पेज दिखेगा
 For women: iron and calcium for the week in Trends|महिलाओं के लिए: प्रगति में हफ़्ते का आयरन और कैल्शियम
 Hours without food|कितने घंटे बिना खाए
@@ -1039,6 +1038,9 @@ Fasting: type your hours, or tap # to #. No timer|उपवास: घंटे 
 Blood pressure log has your machine’s heart rate too|ब्लड प्रेशर के साथ मशीन की धड़कन भी लिखें
 Add several tablets in one go|कई गोलियाँ एक साथ जोड़ें
 “What can I eat now?” shows only when you have a diet plan|“अभी क्या खाऊँ?” सिर्फ़ डाइट प्लान होने पर दिखता है
+Do you go to a gym?|क्या आप जिम जाते हैं?
+Whether you go to a gym|जिम जाते हैं या नहीं
+Anything missing in About you is asked for five seconds each time you open the app|आपके बारे में जो जानकारी बाकी है, वह ऐप खोलने पर हर बार पाँच सेकंड के लिए पूछी जाती है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
