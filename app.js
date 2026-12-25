@@ -51,7 +51,7 @@ const ACCENTS = [['','Leaf','#17603E'],['#F4661B','Orange and navy'],['#0E6783',
 const WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const ORANGE = '#F4661B', TEXT_SIZE = {xs:.86,s:.93,m:1,l:1.14};
 const DEFAULT_GOALS = {calorieGoal:2000,proteinGoal:75,carbGoal:270,fatGoal:65,fiberGoal:30,sodiumLimit:2300,potassiumGoal:3500,calciumGoal:1000,ironGoal:18,vitAGoal:900,vitCGoal:90,
-  weightGoalKg:null,startWeightKg:null,unit:'metric',theme:'system',waterGoalMl:2500,satFatLimit:22,addedSugarLimit:50,stepsGoal:8000,sleepGoal:8,accent:'#F4661B',addBurn:true,healthAll:true,watch:false,phone:'',lang:'en',voice:'hi',look:'',size:'m',simple:false};
+  weightGoalKg:null,startWeightKg:null,unit:'metric',theme:'system',waterGoalMl:2500,satFatLimit:22,addedSugarLimit:50,stepsGoal:8000,sleepGoal:8,accent:'#F4661B',addBurn:true,healthAll:true,watch:false,phone:'',lang:'en',voice:'hi',look:'',size:'xs',simple:false};
 const GLASS = 250;
 // [key, label, lowest, highest, step]. The first four depend on each other; every one can be locked.
 const TARGETS = [['calorieGoal','Calories',800,8000,1],['proteinGoal','Protein (g)',0,500,1],['carbGoal','Carbs (g)',0,1000,1],['fatGoal','Fat (g)',0,500,1],['satFatLimit','Saturated fat, max (g)',0,200,1],['fiberGoal','Fibre (g)',0,200,1],['addedSugarLimit','Added sugar, max (g)',0,300,1],['sodiumLimit','Sodium, max (mg)',0,20000,1],['calciumGoal','Calcium (mg)',0,5000,1],['waterGoalMl','Water (ml)',250,10000,50],['stepsGoal','Steps',0,100000,100],['sleepGoal','Sleep (hours)',0,16,.25]];
@@ -133,8 +133,9 @@ const clamp = (v,a,b)=> Math.max(a, Math.min(b, v));
 const REST_FOR = {compound:150,isolation:90,core:60};   // seconds between sets
 const LIFE = {text:'',diet:'',train:'3',place:'gym',days:'2',exp:''}, EXP_SEG = [['b','New'],['i','Some'],['a','Experienced']], DIETS = {v:'Vegetarian',e:'Vegetarian and eggs',n:'Everything',vegan:'Vegan'}, DIET_SEG = [['v','Veg'],['e','Eggetarian'],['n','Non-veg'],['vegan','Vegan']], PLACES = {gym:'Gym',home:'Home, with weights',none:'No equipment'};
 const CYCLE_NEW = {off:false,bc:false,len:null,plen:null};
+const PANTRY_IDS = 'onion tomato potato gobi cabbage okra baingan lauki turai karela kaddu tinda arbi spinach methi mooli carrot peas beans capsicum mushroom beet cucumber shakarkand chilli limejuice chutney lettuce atta rice poha sooji besan bulgur oats vermicelli bajra jowar ragi makki sabudana bread toor moong moongw masoor chanadal urad rajma kabuli chana lobia soyachunk sattu paneer curd milk cream cheese egg chicken rohu mutton prawn peanut cashew makhana coconut banana mango apple'.split(' ');
 const defaultState = ()=>({goals:{...DEFAULT_GOALS},profile:defaultProfile(),diary:{},weightLog:[],customFoods:[],customMeals:[],barcodeMap:{},mealSlots:defaultMealSlots(),seen:{tone:true},
-  routines:[],week:{},metrics:[],fast:null,fasts:[],packs:[],favs:[],locks:[],conds:[],condText:[],condNo:[],tests:[],noLift:'',rest:{...REST_FOR},life:{...LIFE},plan:null,prog:null,cycle:{...CYCLE_NEW,days:{}},vitals:[],rems:[],shop:[],easy:''});
+  routines:[],week:{},metrics:[],fast:null,fasts:[],packs:[],favs:[],locks:[],conds:[],condText:[],condNo:[],tests:[],noLift:'',rest:{...REST_FOR},life:{...LIFE},plan:null,prog:null,cycle:{...CYCLE_NEW,days:{}},vitals:[],rems:[],shop:[],easy:'',pantry:[]});
 /* A routine is typed or pasted as plain lines: "1. Bench press 3 sets", "Plank 3x", "Treadmill 20 min". */
 function parseRoutine(text){
   return String(text).split('\n').map(l=> l.replace(/^\s*(?:\d+\s*[.)]|[-*•])\s*/,'').trim()).filter(Boolean).slice(0,40).map((l,at)=>{
@@ -190,7 +191,8 @@ function sanitize(p){
   if(!['light','dark','system'].includes(s.goals.theme)) s.goals.theme = 'system';
   if(!/^#[0-9a-f]{6}$/i.test(s.goals.accent)) s.goals.accent = isObj(p.seen) && p.seen.tone ? '' : ORANGE; s.seen.tone = true;   // green was the old default; it can still be chosen
   s.goals.addBurn = s.goals.healthAll = true; s.goals.watch = s.goals.watch === true; if(!['iphone','android'].includes(s.goals.phone)) s.goals.phone = '';   /* burned calories always count; older diaries could turn this off */
-  if(!['en','hi'].includes(s.goals.lang)) s.goals.lang = 'en'; if(!['','rings'].includes(s.goals.look)) s.goals.look = ''; if(!own(TEXT_SIZE,s.goals.size)) s.goals.size = 'm'; if(!['en','hi'].includes(s.goals.voice)) s.goals.voice = 'hi';
+  if(!['en','hi'].includes(s.goals.lang)) s.goals.lang = 'en'; if(!['','rings'].includes(s.goals.look)) s.goals.look = ''; if(!isObj(p.goals) || !own(TEXT_SIZE,p.goals.size)) s.goals.size = isObj(p.goals) ? 'm' : 'xs';   // people from before sizes existed keep what they see
+  if(!['en','hi'].includes(s.goals.voice)) s.goals.voice = 'hi';
   if(Array.isArray(p.routines)) s.routines = p.routines.filter(x=> isObj(x) && /^[\w-]{1,40}$/.test(x.id)).map(x=>({id:x.id,name:String(x.name||'Workout').slice(0,60),ex:cleanEx(x.ex)}));
   if(isObj(p.week)) for(let i = 0; i < 7; i++) if(typeof p.week[i] === 'string' && (p.week[i] === 'rest' || s.routines.some(x=> x.id === p.week[i]))) s.week[i] = p.week[i];
   if(Array.isArray(p.metrics)) s.metrics = p.metrics.filter(m=> isObj(m) && own(METRICS,m.k) && DATE_RE.test(m.date) && finite(m.v)).map(m=>({k:m.k,date:m.date,v:m.v}));
@@ -217,7 +219,7 @@ function sanitize(p){
   const list = (a,ok,make,max)=> Array.isArray(a) ? a.filter(x=> isObj(x) && ok(x)).slice(0,max).map(make) : [], idOk = x=> /^\w{1,20}$/.test(x.id);
   s.vitals = list(p.vitals,x=> idOk(x) && DATE_RE.test(x.d) && (x.k === 'bp' ? finite(x.v) && finite(x.v2) && x.v >= 60 && x.v <= 280 && x.v2 >= 30 && x.v2 < x.v && ['am','pm'].includes(x.w) : x.k === 'sugar' && finite(x.v) && x.v >= 20 && x.v <= 900 && ['fast','pre','post','bed'].includes(x.w)),x=>({id:x.id,k:x.k,d:x.d,w:x.w,v:x.v,v2:x.k === 'bp' ? x.v2 : null}),3000);
   s.rems = list(p.rems,x=> idOk(x) && typeof x.name === 'string' && x.name.trim() && (x.kind === 'tab' ? /^([01]\d|2[0-3]):[0-5]\d$/.test(x.time) : x.kind === 'check' && DATE_RE.test(x.last) && Number.isInteger(x.every) && x.every >= 1 && x.every <= 60),x=> x.kind === 'tab' ? {id:x.id,kind:'tab',name:x.name.slice(0,60),time:x.time,from:DATE_RE.test(x.from) ? x.from : '2020-01-01'} : {id:x.id,kind:'check',name:x.name.slice(0,60),last:x.last,every:x.every},60);
-  s.shop = list(p.shop,x=> typeof x.n === 'string' && x.n.trim(),x=>({n:x.n.slice(0,60),done:x.done === true}),300); if(DATE_RE.test(p.easy)) s.easy = p.easy; s.goals.simple = s.goals.simple === true;
+  s.shop = list(p.shop,x=> typeof x.n === 'string' && x.n.trim(),x=>({n:x.n.slice(0,60),done:x.done === true}),300); if(DATE_RE.test(p.easy)) s.easy = p.easy; if(Array.isArray(p.pantry)) s.pantry = [...new Set(p.pantry.filter(k=> typeof k === 'string' && PANTRY_IDS.includes(k)))]; s.goals.simple = s.goals.simple === true;
   s.prog = cleanProg(p.prog);
   if(isObj(p.rest)) Object.keys(REST_FOR).forEach(k=>{ if(finite(p.rest[k])) s.rest[k] = clamp(Math.round(p.rest[k]),15,600); });
   if(typeof p.noLift === 'string' && DATE_RE.test(p.noLift)) s.noLift = p.noLift;
@@ -638,12 +640,20 @@ function render(enter){
 }
 /* What the details suggested when Profile was opened, so Done can tell whether they changed. */
 let meFrom = null, badAt = 0;
-const go = v=>{ dropAsk(); if(view === 'health' && v !== 'health' && healthTab === 'app') newsRead(); if(view !== 'health') healthTab = 'me'; if(v !== view){ wTab = 'now'; wAll = false; } if(v === 'me' && view !== 'me'){ const z = suggested(); meFrom = {sug:z && z.calorieGoal,goal:STATE.goals.calorieGoal}; } view = v; chartPick = null; render(true); };
+const go = v=>{ dropAsk(); if(v !== view && (v === 'nutrients' || v === 'me') && view !== 'nutrients' && view !== 'me') came = view; if(view === 'health' && v !== 'health' && healthTab === 'app') newsRead(); if(view !== 'health') healthTab = 'me'; if(v !== view){ wTab = 'now'; wAll = false; } if(v === 'me' && view !== 'me'){ const z = suggested(); meFrom = {sug:z && z.calorieGoal,goal:STATE.goals.calorieGoal}; } view = v; chartPick = null; render(true); armBack(); };
+/* The phone's own back button or swipe closes what is open, then steps back a page, instead of leaving the app. */
+let armed = false;
+const armBack = ()=>{ if(!armed && (sheet || view !== 'today')){ armed = true; try{ history.pushState({thali:1},''); }catch(e){} } };
+const stepBack = ()=>{ if(sheet) closeSheet(); else if(view === 'nutrients' || view === 'me') go(came); else if(view !== 'today') go('today'); };
+addEventListener('popstate',()=>{ armed = false; if(document.body.classList.contains('pinned')) return; stepBack(); armBack(); });
 /* A profile's photo, or its first letter. The list keeps its own small copy so every profile can be shown at once. */
 const faceOf = x=>{ const pic = x === here() ? STATE.profile.photo : x.pic; return pic ? `<img src="${pic}" alt="">` : esc(nameOf(x).trim().charAt(0).toUpperCase()); };
 function keepFace(){ if((here().pic||'') !== STATE.profile.photo){ here().pic = STATE.profile.photo; saveProfiles(); } }
 const faceBtn = ()=> `<button class="face on me" data-act="go" data-v="me" ${view === 'me' ? 'aria-current="page"' : ''} aria-label="${esc(nameOf(here()))}: profile and settings">${STATE.profile.photo || STATE.profile.name.trim() ? faceOf(here()) : ICON.me}</button>`;
-const barHtml = (title,sub,right='',left='')=> `<div class="bar">${left||faceBtn()}<h1>${title}${sub ? `<span class="sub">${sub}</span>` : ''}</h1>${right}</div>`;
+/* Profile and Nutrients aren't in the bottom menu, so they carry a way back. */
+let came = 'today';
+const backBtn = ()=> `<button class="round back" data-act="back" aria-label="Back">${ICON.left}</button>`;
+const barHtml = (title,sub,right='',left='')=> `<div class="bar">${left||(view === 'nutrients' || view === 'me' ? backBtn() : faceBtn())}<h1>${title}${sub ? `<span class="sub">${sub}</span>` : ''}</h1>${right}</div>`;
 const calIcon = svg('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>');
 const dateBar = (title,sub)=> barHtml(title || dayName(date), sub || (title ? dayName(date) : longDate(date)),
   `<button class="round" data-act="cal" aria-label="Open calendar">${calIcon}</button><button class="round" data-act="day" data-n="-1" aria-label="Previous day">${ICON.left}</button><button class="round" data-act="day" data-n="1" aria-label="Next day">${ICON.right}</button>`,
@@ -950,7 +960,7 @@ function installNote(){
 const rdaOf = k=>{ const n = NUTRIENTS[k]; return n && n.rda ? n.rda[STATE.profile.sex === 'female' ? 1 : 0] : null; };
 const goalOf = (k,gk)=> gk && own(STATE.goals,gk) ? STATE.goals[gk] : rdaOf(k) || gk && FIXED_TARGETS[gk] || null;
 const ulOf = k=>{ const n = NUTRIENTS[k]; return n && n.ul ? n.ul51 && STATE.profile.age > 50 ? n.ul51 : n.ul : null; };
-const daysShown = ()=> nutDays > 1 ? Array.from({length:nutDays},(_,i)=> addDays(today(),-1-i)).filter(logged) : [date];
+const daysShown = ()=> [date];
 /* Some upper limits count only supplements, so those are compared with supplements alone. */
 const fromPills = k=>{ const ks = daysShown(); return ks.length ? ks.reduce((n,d)=> n+(STATE.diary[d] ? STATE.mealSlots.reduce((m,s)=> m+(STATE.diary[d][s.id]||[]).reduce((x,e)=>{ const b = resolve(e.ref); return x+(b && (b.kind === 'Supplements' || /supplement|tablet|capsule|sachet|multivitamin|softgel|\bIU\b/i.test(b.name)) ? (b.n[k]||0)*e.qty : 0); },0),0) : 0),0)/ks.length : 0; };
 const overUl = (k,val)=>{ const ul = ulOf(k); return !!ul && (NUTRIENTS[k].only ? fromPills(k) : val) >= ul; };
@@ -968,7 +978,6 @@ function naturalSources(k,veg){
 function eatenFrom(k){ // what supplied it on the days being shown
   const m = new Map(), ks = daysShown(); ks.forEach(d=> STATE.diary[d] && STATE.mealSlots.forEach(s=> (STATE.diary[d][s.id]||[]).forEach(e=>{ const b = resolve(e.ref); if(b) m.set(b.name,(m.get(b.name)||0)+(b.n[k]||0)*e.qty/ks.length); }))); return [...m].filter(z=> z[1] > 0).sort((a,b)=> b[1]-a[1]).slice(0,5);
 }
-let nutDays = 1;
 function average(days){
   const ks = Array.from({length:days},(_,i)=> addDays(today(),-1-i)).filter(logged), n = ks.length;
   return {n, t:n ? scale(ks.reduce((t,k)=> plus(t,totals(k)),zero()),1/n) : zero(), burn:n ? ks.reduce((x,k)=> x+burn(k).total,0)/n : 0, budget:n ? ks.reduce((x,k)=> x+budget(k),0)/n : 0, out:n && bmr() ? ks.reduce((x,k)=> x+spent(k).total,0)/n : 0};
@@ -985,10 +994,10 @@ function energyHtml(page){
       ${page ? '' : `<h3 class="title">Where they came from</h3><div class="card" style="margin-top:6px">${[['protein','Protein',4],['carbs','Carbs',4],['fat','Fat',9]].map(([k,l,m])=>{ const tot = t.protein*4+t.carbs*4+t.fat*9; return `<div class="nut"><div><span>${l}</span><span class="num">${nf(t[k])} g, ${tot ? Math.round(t[k]*m/tot*100) : 0}%</span></div><div class="track"><i style="width:${tot ? t[k]*m/tot*100 : 0}%;background:var(--${k})"></i></div></div>`; }).join('')}</div>`}`;
 }
 function viewNutrients(){
-  const av = nutDays > 1 ? average(nutDays) : null, t = av ? av.t : totals(date);
-  return dateBar('Nutrients') + seg('nutdays',[['1',dayName(date)],['7','7-day average'],['30','30-day']],String(nutDays))
-    + `<section class="card"><div class="big num">${Math.round(nutScore(t))}%<small>of your vitamin, mineral and fibre targets${av ? `, over ${av.n} logged day${av.n === 1 ? '' : 's'}` : ''}</small></div></section>`
-    + (av ? '' : `<h2 class="title">Calories</h2><div class="enrg">${energyHtml(true)}</div>`)
+  const t = totals(date);
+  return dateBar('Nutrients')
+    + `<section class="card"><div class="big num">${Math.round(nutScore(t))}%<small>of your vitamin, mineral and fibre targets</small></div></section>`
+    + `<h2 class="title">Calories</h2><div class="enrg">${energyHtml(true)}</div>`
     + NUTRIENT_GROUPS.map(gr=> `<h2 class="title">${gr.title}</h2><div class="card" style="margin-top:6px;padding:8px 16px">${gr.rows.map(([k,l,u,gk,lim])=> barRow(l,t[k],goalOf(k,gk),u,lim,k)).join('')}${gr.title === 'Main' ? barRow('Net carbs, without fibre',Math.max(0,t.carbs-t.fiber),null,'g') : ''}</div>`).join('')
     + `<p class="mute small" style="margin:16px 2px">Tap any nutrient to see what it does, where to get it and its safe limit. Green is fine; red means you’ve passed a limit. Targets are general adult reference values, not medical advice. Vitamins and minerals for cooked dishes are close estimates: your recipe will differ from the typical one.</p>`;
 }
@@ -1105,7 +1114,7 @@ function viewTrends(){
   if(at === 'cycle') return head + cycleView(); if(at === 'food') return head + glance(0) + `<section class="card"><h2 style="margin-bottom:10px">Averages</h2>${averages()}</section>`;
   return head + glance(1) + checkCard();
 }
-function averages(){ const av = average(trendDays), low = av.n ? lowest(av.t) : []; return `${seg('trenddays',SPANS,String(trendDays))}<div style="margin-top:6px">${av.n ? MACROS.filter(x=> x[0] !== 'protein').map(([k,l,gk])=> kv(l,`${nf(av.t[k])} of ${nf(STATE.goals[gk])} g`)).join('') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>${low.length ? `<h3 style="font-size:calc(16px*var(--fs));margin-top:16px">Running low</h3>${low.map(x=> barRow(x.label,x.v,x.goal,x.unit,false,x.k)).join('')}` : ''}`; }
+function averages(){ const av = average(trendDays), low = av.n ? lowest(av.t) : []; return `${seg('trenddays',SPANS,String(trendDays))}<div style="margin-top:6px">${av.n ? MACROS.map(([k,l,gk])=> kv(l,`${nf(av.t[k])} of ${nf(STATE.goals[gk])} g`)).join('') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>${low.length ? `<h3 style="font-size:calc(16px*var(--fs));margin-top:16px">Running low</h3>${low.map(x=> barRow(x.label,x.v,x.goal,x.unit,false,x.k)).join('')}` : ''}`; }
 const TREND_PAGES = {
   cal(){ const ds = Array.from({length:6},(_,i)=> addDays(today(),-1-i)).filter(logged), avg = ds.length ? ds.reduce((s,d)=> s+totals(d).kcal,0)/ds.length : 0, av = average(trendDays);
     return ['Calories',`<div class="big num">${ds.length ? nf(avg) : '—'}<small>${ds.length ? `kcal average, ${ds.length} full day${ds.length > 1 ? 's' : ''}` : 'needs one full day'}</small></div>${calorieChart()}<div style="margin-top:20px">${seg('trenddays',SPANS,String(trendDays))}</div><div style="margin-top:6px">${av.n ? kv('Calories consumed',nf(av.t.kcal)+' kcal')+kv('Used by your body',av.out ? nf(av.out)+' kcal' : 'Add your details in Profile')+kv('Exercise in that',nf(av.burn)+' kcal')+(av.out ? kv(av.t.kcal > av.out ? 'Surplus' : 'Deficit',nf(Math.abs(av.out-av.t.kcal))+' kcal') : '')+kv(av.t.kcal > av.budget ? 'Over target' : 'Under target',nf(Math.abs(av.budget-av.t.kcal))+' kcal') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>`]; },
@@ -1209,7 +1218,7 @@ function openSheet(s, keep){
   dropAsk();
   if(sheet && keep) stack.push(sheet); else if(!keep) stack = [];
   if(!sheet){ lastFocus = document.activeElement; lockY = window.scrollY; document.body.style.top = -lockY+'px'; document.body.classList.add('locked','has-sheet'); }
-  sheet = s; drawSheet(true);
+  sheet = s; drawSheet(true); armBack();
 }
 function closeSheet(all){ if(sheet && sheet.type === 'crop') crop = null;
   micStop();
@@ -1474,8 +1483,8 @@ const SHEETS = {
       <div class="btns"><button class="btn main" data-act="testadd" data-k="${t.k}" data-name="${esc(t.name)}">Add a new result</button></div><button class="btn wide" style="margin-top:10px" data-act="testask">Copy a question for ChatGPT or Claude</button><p class="mute small" style="margin-top:6px">It copies this result with your age and sex, not your name. The answer explains; it can’t change the status here.</p>
       <h3 class="title">Results</h3><div class="list" style="margin-top:6px">${[...all].reverse().map(q=> `<div class="row"><span class="main"><span class="t"><b>${esc(valueText(q))}</b><i>${longDay(q.date)}</i></span>${stTag(testStatus(q,whoAmI()).st)}</span><button class="round" data-act="testdel" data-id="${esc(q.id)}" aria-label="Delete this result">${ICON.x}</button></div>`).join('')}</div>`}; },
   nut(s){
-    const k = s.k, row = NUTRIENT_GROUPS.flatMap(g=> g.rows).find(r=> r[0] === k), [,label,u,gk] = row, n = NUTRIENTS[k], av = nutDays > 1 ? average(nutDays) : null, val = (av ? av.t : totals(date))[k], rda = rdaOf(k), goal = goalOf(k,gk), lim = n.limit ? n.fixed || goal : null, ul = ulOf(k), counted = n.only ? fromPills(k) : val, top = lim || ul, red = lim ? val > lim : !!ul && counted >= ul;
-    const v = x=> `${fmt(x)} ${u}`, full = lim ? lim*1.25 : ul && !n.only ? Math.max(ul*1.08,val) : Math.max((goal||val||1)*1.4,val), at = x=> clamp(x/full,0,1)*100, need = n.kg ? n.kg*bodyKg() : null, srcV = naturalSources(k,true), srcN = naturalSources(k,false), m = MORE[k]||{}, got = eatenFrom(k), when = nutDays > 1 ? `${nutDays}-day average` : dayName(date);
+    const k = s.k, row = NUTRIENT_GROUPS.flatMap(g=> g.rows).find(r=> r[0] === k), [,label,u,gk] = row, n = NUTRIENTS[k], av = null, val = totals(date)[k], rda = rdaOf(k), goal = goalOf(k,gk), lim = n.limit ? n.fixed || goal : null, ul = ulOf(k), counted = n.only ? fromPills(k) : val, top = lim || ul, red = lim ? val > lim : !!ul && counted >= ul;
+    const v = x=> `${fmt(x)} ${u}`, full = lim ? lim*1.25 : ul && !n.only ? Math.max(ul*1.08,val) : Math.max((goal||val||1)*1.4,val), at = x=> clamp(x/full,0,1)*100, need = n.kg ? n.kg*bodyKg() : null, srcV = naturalSources(k,true), srcN = naturalSources(k,false), m = MORE[k]||{}, got = eatenFrom(k), when = dayName(date);
     const say = red ? lim ? `Over your limit of ${v(lim)}.` : `${n.only ? 'Supplements alone give' : 'You’re at'} ${v(counted)}, at or past the upper limit of ${v(ul)}.${n.only ? '' : ' One day is rarely a problem; it matters when it’s most days.'}` : lim ? `Within your limit. ${v(lim-val)} left.` : goal ? val >= goal ? 'You’ve reached the recommended amount, and you’re within the safe range.' : `${Math.round(val/goal*100)}% of the recommended amount, and within the safe range.` : 'There’s no daily target for this one.';
     const side = (h,l,short)=> l ? `<h3 class="title">${h}</h3><div class="card side" style="margin-top:6px">${[l.length > 1 ? 'What happens' : '','How it happens','Who should take care'].map((q,i)=> l[i] ? `${q ? `<h4>${q}</h4>` : ''}<p>${l[i]}</p>` : '').join('')}</div>` : short ? `<h3 class="title">${h}</h3><div class="card" style="margin-top:6px"><p>${short}</p></div>` : '';
     const list = (h,l,d)=> `<h4 class="diet">${mark(d)} ${h}</h4>${l.length ? `<div class="list" style="margin-top:6px">${l.map(o=> `<div class="row"><button data-act="food" data-t="db" data-id="${esc(o.f.id)}"><span class="t"><b>${esc(o.f.name)}</b><i>${o.g} g${goal ? `, ${Math.round(o.v/goal*100)}% of a day${lim ? '’s limit' : ''}` : ''}</i></span><span class="kc num">${fmt(o.v)} <i>${u}</i></span></button></div>`).join('')}</div>` : ''}${l.length < 5 ? `<p class="mute small" style="margin:6px 2px">${l.length ? `Only ${l.length} in the food tables ha${l.length > 1 ? 've' : 's'} a useful amount.` : 'None in the food tables has a useful amount.'}</p>` : ''}${k === 'vitB12' && d === 'v' ? '<p class="mute small" style="margin:6px 2px">Only dairy has it, and not much. Vegetarians are often low, so ask your doctor about a blood test.</p>' : ''}`;
@@ -1492,7 +1501,7 @@ const SHEETS = {
       <h3 class="title">Foods</h3><div class="card" style="margin-top:6px"><p>A portion is “high” at 460 mg sodium, 4 g saturated fat or 5 g added sugar, and “very high” at double that. High sodium and saturated fat follow the FDA’s 20% rule${srcLink('fda')}; the sugar level and the doubling were set by this app.</p><p style="margin-top:8px">Each warning on a food links to its own source.</p></div>
       <h3 class="title">Retest dates</h3><div class="card" style="margin-top:6px"><p>90 days for sugar, cholesterol, liver and vitamins, 75 for TSH, 30 for blood pressure and 14 for hs-CRP. The first and third are this app’s suggestions. You can change any date.</p></div>
       <h3 class="title">Sources</h3><div class="card" style="margin-top:6px">${Object.keys(SOURCES).filter(k=> SOURCES[k][1]).map(k=> `<p style="padding:5px 0"><a href="${SOURCES[k][1]}" target="_blank" rel="noopener">${esc(SOURCES[k][0])}</a></p>`).join('')}</div>`}; },
-  welcome(x = {}){ const n = x.step||0; return {title:n ? n === 1 ? 'About you' : 'Your goal' : 'Welcome to Thali', body:`<div class="steps3" role="img" aria-label="Step ${n+1} of 3">${[0,1,2].map(i=> `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>${n === 0 ? `${seg('lang',[['en','English'],['hi','हिंदी']],STATE.goals.lang)}${phonePick()}` : ''}${n === 1 ? '<p class="mute" style="margin-top:12px">These give you a sensible daily target. They stay on this phone.</p>' : ''}${bodyFields(n)}${n === 0 ? '<p class="mute small" style="margin-top:14px">General information, not medical advice.</p>' : ''}${n === 2 ? '<p class="mute small" style="margin-top:14px">Thali gives general information, not medical advice. If you’re pregnant, have a condition or take medicines, check with your doctor before changing how you eat or train. <button type="button" class="link" style="min-height:0;display:inline" data-act="privacy">Privacy</button></p>' : ''}`, foot:n < 2 ? `${n ? '<button class="btn" data-act="wstep" data-n="-1">Back</button>' : '<button class="btn" data-act="skip">Skip</button>'}<button class="btn main" data-act="wstep" data-n="1">Next</button>` : `<button class="btn" data-act="wstep" data-n="-1">Back</button><button class="btn main" id="startbtn" data-act="start">${startText()}</button>`}; },
+  welcome(x = {}){ const n = x.step||0; return {title:n ? n === 1 ? 'About you' : 'Your goal' : 'Welcome to Thali', body:`<div class="steps3" role="img" aria-label="Step ${n+1} of 3">${[0,1,2].map(i=> `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>${n === 0 ? `${seg('lang',[['en','English'],['hi','हिंदी']],STATE.goals.lang)}` : ''}${n === 1 ? '<p class="mute" style="margin-top:12px">These give you a sensible daily target. They stay on this phone.</p>' : ''}${bodyFields(n)}${n === 0 ? '<p class="mute small" style="margin-top:14px">General information, not medical advice.</p>' : ''}${n === 2 ? '<p class="mute small" style="margin-top:14px">Thali gives general information, not medical advice. If you’re pregnant, have a condition or take medicines, check with your doctor before changing how you eat or train. <button type="button" class="link" style="min-height:0;display:inline" data-act="privacy">Privacy</button></p>' : ''}`, foot:n < 2 ? `${n ? '<button class="btn" data-act="wstep" data-n="-1">Back</button>' : '<button class="btn" data-act="skip">Skip</button>'}<button class="btn main" data-act="wstep" data-n="1">Next</button>` : `<button class="btn" data-act="wstep" data-n="-1">Back</button><button class="btn main" id="startbtn" data-act="start">${startText()}</button>`}; },
 };
 const countText = s=>{ const n = s.added.length, k = s.added.reduce((t,e)=> t+entryN(e).kcal, 0); return n ? `<b>${n} added</b>, <span class="num">${nf(k)} kcal</span>` : '<span class="mute">Tap + to add a serving</span>'; };
 const recipeSum = (s,n)=> `<b class="num">${nf(n.kcal/(s.serves||1))} kcal</b> a serving`;
@@ -1961,7 +1970,7 @@ function askProfile(){
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
   ['2.7',['Workout is shorter, with tabs for Today, Plans and Progress']],
-  ['2.6',['Log sugar and blood pressure, and make one page for your doctor','Tablets and check-ups to tick off, with alerts through your calendar','“What can I eat now?” picks food that fits what’s left today','Foods has Ideas: eating out, vrat, low-cost protein, cook with what you have, and a shopping list','Simple mode with big buttons, and Thali can read your day aloud','Supersets and easy weeks in Workout','A PIN lock, a privacy page, help, and a card to share your week']],
+  ['2.6',['A back arrow on Profile and Nutrients, and your phone’s own back button or swipe goes back a step','Nutrients shows just the day you’re looking at','What’s in your kitchen: search about 70 items, and see recipes and dishes that use them','Log sugar and blood pressure, and make one page for your doctor','Tablets and check-ups to tick off, with alerts through your calendar','“What can I eat now?” picks food that fits what’s left today','Foods has Ideas: eating out, vrat, low-cost protein, cook with what you have, and a shopping list','Simple mode with big buttons, and Thali can read your day aloud','Supersets and easy weeks in Workout','A PIN lock, a privacy page, help, and a card to share your week']],
   ['2.5',['Trends is simpler: tap a box to open its own page','For women: a cycle calendar with periods, fertile days, ovulation and how you feel. It stays on this phone']],
   ['2.4',['Tell Thali how experienced you are, and plans start at your level','New to fitness? A gentle first week on Today, one step at a time','One tap adds your usual meal, or repeats a whole day','Speak food and movement together: “walked 30 minutes and ate two rotis”','Health is shorter, with tabs for My health, App and My data']],
   ['2.3',['Photos for 37 more everyday foods','If you’re 50 or over, the 50+ plan comes first in Workout','Two Apple Health shortcuts: a short one for a phone alone, and a full one if you wear a smartwatch or smart band','A daily reminder to back up, the first time you open Thali, for 5 seconds. One tap saves your whole diary in one tiny file','On Android, backups go to the same file each time, once you’ve chosen the place','On iPhone, one button starts your Apple Health shortcut. It now also takes sleep, distance, heart rate variability, breathing, blood oxygen, cardio fitness, body fat, waist and blood pressure']],
@@ -2003,7 +2012,7 @@ async function update(btn){
 /* ---------- Switching profiles ---------- */
 function enter(id){   // everything on screen, and any Undo still showing, belongs to the profile being left
   if(sheet) closeSheet(true); stopScan(); $('toasts').replaceChildren();
-  draft = covering = coach = null; PROFILES.cur = id; saveProfiles(); STATE = loadState(); keepFace(); date = today(); setTimeout(keepCopy,1500); browse = newFilter(); stack = []; chartPick = null; folded.clear(); nutDays = 1; trendDays = 7;
+  draft = covering = coach = null; PROFILES.cur = id; saveProfiles(); STATE = loadState(); keepFace(); date = today(); setTimeout(keepCopy,1500); browse = newFilter(); stack = []; chartPick = null; folded.clear(); trendDays = 7;
   applyTheme(); go('today'); if(!STATE.seen.welcome && !STATE.profile.age && !Object.keys(STATE.diary).some(logged)) openSheet({type:'welcome'}); else { setTimeout(askProfile,900); setTimeout(askBackup,2500); }
 }
 function addProfile(name,state){
@@ -2149,7 +2158,7 @@ const redrawList = ()=>{ const was = chipBar(), x = was ? was.scrollLeft : 0; if
 const redrawAll = ()=>{ if(sheet) drawSheet(); render(); };
 const reform = ()=>{ save(); if(sheet) drawSheet(); else render(); };
 const ACT = {
-  go(d){ if(sheet) closeSheet(true); if(d.v === 'trends') trendTab = d.t||(view === 'trends' ? trendTab : 'food'); cyEdit = false; go(d.v); }, tome(){ closeSheet(true); go('me'); },
+  back(){ if(sheet) closeSheet(true); go(came); }, go(d){ if(sheet) closeSheet(true); if(d.v === 'trends') trendTab = d.t||(view === 'trends' ? trendTab : 'food'); cyEdit = false; go(d.v); }, tome(){ closeSheet(true); go('me'); },
   day(d){ date = addDays(date,+d.n); render(); }, cal(){ openSheet({type:'cal',ym:date.slice(0,7)}); }, calmove(d){ const [y,m] = sheet.ym.split('-').map(Number); sheet.ym = keyOf(new Date(y,m-1+(+d.n),1)).slice(0,7); drawSheet(); },
   setday(d){ date = d.d; if(sheet) closeSheet(true); else render(); }, close(){ closeSheet(); }, closeall(){ closeSheet(true); },
   seen(d){ STATE.seen[d.k] = true; save(); render(); }, energy(){ openSheet({type:'energy'}); },
@@ -2222,7 +2231,7 @@ const ACT = {
   fast(){ openSheet({type:'fast'}); }, faststart(d){ STATE.fast = {start:Date.now(),hours:+d.v}; reform(); }, fastend(){ const f = STATE.fast, e = {s:f.start,e:Date.now()}; STATE.fast = null; if(e.e-e.s > 6e4) STATE.fasts.push(e); reform(); toast(`Fasted for ${hrs(e.e-e.s)}`,()=>{ STATE.fast = f; STATE.fasts = STATE.fasts.filter(x=> x !== e); reform(); }); },
   metrics(){ openSheet({type:'metrics'}); }, metric(d){ openSheet({type:'metric',k:d.k},true); }, delmetric(d){ STATE.metrics = STATE.metrics.filter(m=> !(m.k === d.k && m.date === d.d)); reform(); }, note(){ openSheet({type:'note'}); },
   jump(d){ const e = $(d.to); if(e) window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-($('view').querySelector('.bar')||{offsetHeight:70}).offsetHeight-12,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); },
-  nutdays(d){ nutDays = +d.v; render(); }, trenddays(d){ trendDays = +d.v; redrawAll(); },
+  trenddays(d){ trendDays = +d.v; redrawAll(); },
   sstart(d){ const x = routine(d.id); if(STATE.noLift && !allCardio(x.ex)) return; day(date).session = {rid:x.id,name:x.name,kg:bodyKg(),ex:x.ex.map(e=> easyOn(date) ? easier(e) : e).map(e=>({...e,done:Array(e.sets).fill(false),log:Array(e.sets).fill(null)}))}; save(); afterFirstLog(); render(); window.scrollTo(0,0); openSet(0,0); },
   liftoff(d){ if(d.v && !STATE.noLift){ STATE.noLift = today(); save(); render(); toast('Lifting is switched off'); } else if(!d.v && STATE.noLift) confirmDo('Has your doctor cleared you to lift?','Turn this off only if they have.','Yes, I’m cleared',()=>{ STATE.noLift = ''; save(); }); },
   set(d){ openSet(+d.i,+d.j); }, exnext(d){ const e = day(date).session.ex[+d.i], j = e.done.indexOf(false); openSet(+d.i,j < 0 ? e.sets-1 : j); },

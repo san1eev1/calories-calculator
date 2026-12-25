@@ -779,7 +779,6 @@ Clear ticked|टिक किए हटाएँ
 Nothing on it yet. Open a recipe and tap Add to shopping list, or type something above.|अभी कुछ नहीं है। कोई रेसिपी खोलकर सूची में जोड़ें दबाएँ, या ऊपर लिखें।
 What’s in your kitchen?|रसोई में क्या है?
 You have everything|सब कुछ है
-Tap what you have, and matching recipes appear here.|जो है उसे दबाएँ, रेसिपी यहाँ दिखेंगी।
 Restaurant food often has more oil and ghee than this, so treat it as a rough guide.|बाहर के खाने में अक्सर इससे ज़्यादा तेल-घी होता है, इसलिए इसे मोटा अंदाज़ा मानें।
 Add to shopping list|सूची में जोड़ें
 Read aloud|पढ़कर सुनाएँ
@@ -887,6 +886,19 @@ Simple mode with big buttons, and Thali can read your day aloud|बड़े ब
 Supersets and easy weeks in Workout|व्यायाम में सुपरसेट और हल्के हफ़्ते
 A PIN lock, a privacy page, help, and a card to share your week|पिन लॉक, प्राइवेसी पेज, मदद, और हफ़्ता शेयर करने का कार्ड
 General information, not medical advice.|यह आम जानकारी है, डॉक्टरी सलाह नहीं।
+Search, such as bhindi or paneer|खोजें, जैसे भिंडी या पनीर
+You have|आपके पास है
+Found|मिला
+Tap what you have|जो है उसे दबाएँ
+Nothing by that name. Try another word for it.|इस नाम से कुछ नहीं। दूसरा नाम आज़माएँ।
+Clear all|सब हटाएँ
+Recipes with steps|बनाने के तरीके वाली रेसिपी
+Other dishes you could make|और क्या बना सकते हैं
+Nothing matches yet. Add one more thing you have.|अभी कुछ नहीं मिला। एक और चीज़ जोड़ें।
+What’s in your kitchen: search about # items, and see recipes and dishes that use them|रसोई में क्या है: करीब # चीज़ें खोजें, और उनसे बनने वाली रेसिपी और खाने देखें
+Show all #|सारे # दिखाएँ
+A back arrow on Profile and Nutrients, and your phone’s own back button or swipe goes back a step|प्रोफ़ाइल और पोषक तत्व में वापस जाने का तीर, और फ़ोन का अपना बैक बटन भी एक कदम पीछे ले जाता है
+Nutrients shows just the day you’re looking at|पोषक तत्व अब सिर्फ़ उसी दिन का दिखता है
 Plans|प्लान
 Period today? Go easy if you want|पीरियड है? चाहें तो हल्का करें
 Not feeling great? Go easy|ठीक नहीं लग रहा? हल्का करें

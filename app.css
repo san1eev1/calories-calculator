@@ -415,3 +415,5 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .btn.huge{width:100%;min-height:68px;margin-top:12px;font-size:calc(19px*var(--fs));justify-content:center}.simple .big{margin:0}.simple .track{display:block;margin-top:12px}.btn.huge+.card{margin-top:12px}
 #lock{position:fixed;inset:0;z-index:100;background:var(--ground);display:grid;place-items:center;padding:24px}#lock form{width:min(100%,320px);text-align:center}#lock h1{font-size:34px;margin:0 0 18px}#lock input{text-align:center;letter-spacing:.4em;font-size:26px}#lock .btn{margin-top:14px}#lock .link{margin-top:12px}.pinned>:not(#lock){visibility:hidden}
 .addline{display:flex;gap:10px;align-items:flex-end}.addline .f{flex:1;min-width:0}
+button[data-act="nut"]{min-height:44px}
+input,textarea,select{font-size:max(16px,1rem,calc(16px*var(--fs)))!important}#lock input{font-size:26px!important}
