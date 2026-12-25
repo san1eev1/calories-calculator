@@ -621,6 +621,84 @@ New to fitness? A gentle first week on Today, one step at a time|शुरुआ
 One tap adds your usual meal, or repeats a whole day|एक बार दबाकर रोज़ वाला खाना जोड़ें, या पूरा दिन दोहराएँ
 Speak food and movement together: “walked 30 minutes and ate two rotis”|खाना और चलना साथ में बोलें: “तीस मिनट टहला और दो रोटी खाई”
 Health is shorter, with tabs for My health, App and My data|सेहत वाला पेज छोटा हुआ, तीन हिस्सों में: मेरी सेहत, ऐप और मेरा डेटा
+Body|शरीर
+Cycle|पीरियड
+Period log|पीरियड का हिसाब
+A cycle calendar in Trends, and a line on Today. It stays on this phone.|प्रगति में पीरियड कैलेंडर, और आज वाले पेज पर एक लाइन। यह इसी फ़ोन में रहता है।
+Log your last period|पिछला पीरियड लिखें
+Then Thali can estimate the next one.|फिर थाली अगले का अंदाज़ा लगा सकती है।
+Period, day #|पीरियड, दिन #
+Usually # days|आम तौर पर # दिन
+Usually # day|आम तौर पर # दिन
+No period logged for a while|काफ़ी समय से पीरियड नहीं लिखा
+Period may be due|पीरियड आ सकता है
+# days late|# दिन देर
+# day late|# दिन देर
+Dates are only an estimate|तारीखें सिर्फ़ अंदाज़ा हैं
+Period likely any day now|पीरियड किसी भी दिन आ सकता है
+Period likely in # to # days|पीरियड लगभग # से # दिन में
+When did your last period start?|पिछला पीरियड कब शुरू हुआ था?
+First day|पहला दिन
+How many days it lasted|कितने दिन चला
+Days from one period to the next, if you know|एक पीरियड से अगले तक के दिन, अगर पता हो
+Start my calendar|मेरा कैलेंडर शुरू करें
+This stays on your phone. It isn’t sent to any AI.|यह आपके फ़ोन में रहता है। किसी एआई को नहीं भेजा जाता।
+Period|पीरियड
+Expected|संभावित
+Fertile|फ़र्टाइल दिन
+Ovulation|ओव्यूलेशन
+Tap each day you had your period.|जिन दिनों पीरियड था उन्हें दबाएँ।
+Edit period days|पीरियड के दिन बदलें
+Log today|आज का लिखें
+Period started|पीरियड शुरू हुआ
+These dates are a rough guess until you’ve logged three periods.|तीन पीरियड लिखने तक ये तारीखें मोटा अंदाज़ा हैं।
+Your cycles vary a lot, so these dates are rough.|आपके पीरियड का समय बदलता रहता है, इसलिए ये तारीखें मोटा अंदाज़ा हैं।
+With PCOS / PCOD, ovulation is hard to predict from dates.|पीसीओएस / पीसीओडी में तारीखों से ओव्यूलेशन का अंदाज़ा मुश्किल है।
+Your cycles|आपके पीरियड चक्र
+Usual cycle|आम चक्र
+Usual period|आम पीरियड
+Needs two periods|दो पीरियड चाहिए
+Shortest to longest|सबसे छोटा से सबसे लंबा
+# to # days|# से # दिन
+Around your period|पीरियड के आसपास
+# of # periods|{2} में से {1} पीरियड
+Five days before, against other days|पाँच दिन पहले और बाकी दिन
+When to see a doctor|डॉक्टर को कब दिखाएँ
+You soak through a pad or tampon every hour or two.|हर एक-दो घंटे में पैड पूरा भीग जाता है।
+Pain stops you doing normal things.|दर्द से रोज़ के काम रुक जाते हैं।
+You bleed between periods, after sex, or after menopause.|पीरियड के बीच, संबंध के बाद या मेनोपॉज़ के बाद खून आता है।
+Your period lasts more than 7 days.|पीरियड 7 दिन से ज़्यादा चलता है।
+You have no period for three months.|तीन महीने से पीरियड नहीं आया।
+Cycle settings|पीरियड की सेटिंग
+Dates are estimates from what you log. Don’t use them as birth control.|तारीखें आपके लिखे से लगाया अंदाज़ा हैं। इन्हें गर्भ रोकने के लिए इस्तेमाल न करें।
+How is today?|आज कैसा है?
+None|नहीं
+Heavy|ज़्यादा
+What do you notice?|क्या महसूस हो रहा है?
+Mood|मूड
+Cramps|ऐंठन
+Spotting|हल्के धब्बे
+Headache|सिरदर्द
+Tender breasts|छाती में दर्द
+Bloating|पेट फूलना
+Acne|मुहाँसे
+Cravings|कुछ खाने की तलब
+Tired|थकान
+Full of energy|ऊर्जा से भरी
+Happy|खुश
+Calm|शांत
+Low|उदास
+Irritable|चिड़चिड़ापन
+Anxious|घबराहट
+I use hormonal birth control|मैं हार्मोन वाली गर्भनिरोधक लेती हूँ
+Fertile days and ovulation are then hidden, because they don’t apply.|तब फ़र्टाइल दिन और ओव्यूलेशन छिप जाते हैं, क्योंकि वे लागू नहीं होते।
+To hide the period log, turn it off in Profile. Your notes are kept.|पीरियड का हिसाब छिपाने के लिए प्रोफ़ाइल में बंद करें। आपका लिखा बना रहता है।
+Logged for today|आज के लिए लिख दिया
+Your calendar is ready|आपका कैलेंडर तैयार है
+No period logged for three months. If you’re not pregnant, breastfeeding or past menopause, see a doctor.|तीन महीने से पीरियड नहीं लिखा। अगर आप गर्भवती नहीं हैं, दूध नहीं पिलातीं और मेनोपॉज़ नहीं हुआ, तो डॉक्टर को दिखाएँ।
+A recent period lasted more than 7 days. If that keeps happening, ask a doctor.|हाल का एक पीरियड 7 दिन से ज़्यादा चला। ऐसा होता रहे तो डॉक्टर से पूछें।
+Your cycles are usually shorter than 21 days. It’s worth asking a doctor why.|आपका चक्र आम तौर पर 21 दिन से छोटा है। डॉक्टर से वजह पूछें।
+Your cycles are usually longer than 38 days. It’s worth asking a doctor why.|आपका चक्र आम तौर पर 38 दिन से लंबा है। डॉक्टर से वजह पूछें।
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -889,6 +967,7 @@ Food|खाना
 Exercise|व्यायाम
 Workouts|व्यायाम
 Advice|सलाह
+Cycle day #|चक्र का दिन #
 Day #|दिन #
 # / # g|# / # ग्राम
 # / # kcal|# / # कैलोरी
@@ -1012,7 +1091,6 @@ Averages|औसत
 Log weight|वज़न लिखें
 Log your weight|अपना वज़न लिखें
 All weigh-ins|सभी वज़न
-Consistency|नियमितता
 Date|तारीख
 Profiles|प्रोफ़ाइल
 In use now|अभी चालू
@@ -1184,7 +1262,6 @@ Choline|कोलीन
 kg, # up since you started|किलो, शुरू से # ज़्यादा
 kg, # down since you started|किलो, शुरू से # कम
 Goal #|लक्ष्य #
-Each column is a week, Monday at the top. Filled squares are days you logged food.|हर खड़ी कतार एक हफ़्ता है, सबसे ऊपर सोमवार। भरे हुए खाने वे दिन हैं जब आपने खाना लिखा।
 Log two days to see it|दो दिन लिखने पर दिखेगा
 Raw ingredients use lab values from the Indian Food Composition Tables # (National Institute of Nutrition, Hyderabad). Most dishes are calculated from typical recipes; the rest are estimates. Packaged foods come from|कच्ची चीज़ों के आँकड़े भारतीय खाद्य संरचना तालिका # (राष्ट्रीय पोषण संस्थान, हैदराबाद) से हैं। ज़्यादातर पकवान आम रेसिपी से निकाले गए हैं; बाकी अंदाज़ा हैं। पैकेट वाले खाने की जानकारी यहाँ से है:
 contributors (ODbL). Every food shows which. Thali is not medical advice.|(ODbL)। हर खाने पर स्रोत लिखा है। थाली डॉक्टरी सलाह नहीं है।`;
