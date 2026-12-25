@@ -22,7 +22,7 @@ def digest(text):
     return base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii")
 
 def build(out_dir):
-    css, js, foods = read("app.css"), read("app.js").replace("/*__HEALTH__*/", read("health.js") + "\n" + read("train.js") + "\n" + read("programs.js") + "\n" + read("report.js") + "\n" + read("plan.js") + "\n" + read("voice.js") + "\n" + read("hindi.js") + "\n" + read("photos.js") + "\n" + read("recipes.js") + "\n" + read("cycle.js") + "\n" + read("phonefile.js")), read("food_db.json").replace("</", "<\\/")
+    css, js, foods = read("app.css"), read("app.js").replace("/*__HEALTH__*/", read("health.js") + "\n" + read("train.js") + "\n" + read("programs.js") + "\n" + read("report.js") + "\n" + read("plan.js") + "\n" + read("voice.js") + "\n" + read("hindi.js") + "\n" + read("photos.js") + "\n" + read("recipes.js") + "\n" + read("cycle.js") + "\n" + read("phonefile.js")).replace("/*__MORE__*/", read("more.js")), read("food_db.json").replace("</", "<\\/")
     font = base64.b64encode((ROOT / "web/anek-latin.woff2").read_bytes()).decode("ascii")
     hashes = " ".join(f"'sha256-{digest(b)}'" for b in ("\nconst FOOD_DB = " + foods + ";\n", "\n" + js + "\n"))
     # No unsafe-inline for scripts: even if an unescaped string reached the markup it could

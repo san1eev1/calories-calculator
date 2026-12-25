@@ -706,18 +706,188 @@ hours a night, target #|घंटे हर रात, लक्ष्य #
 Log sleep|नींद लिखें
 Trends is simpler: tap a box to open its own page|प्रगति आसान हुई: किसी डिब्बे को दबाएँ और उसका अपना पेज खुलेगा
 For women: a cycle calendar with periods, fertile days, ovulation and how you feel. It stays on this phone|महिलाओं के लिए: पीरियड, फ़र्टाइल दिन, ओव्यूलेशन और महसूस होने वाली बातों का कैलेंडर। यह इसी फ़ोन में रहता है
+In the usual range.|आम सीमा में है।
+A little high.|थोड़ा ज़्यादा।
+Slightly raised.|हल्का बढ़ा हुआ।
+High. One reading doesn’t decide it; look at the average.|ज़्यादा है। एक बार से फ़ैसला नहीं होता, औसत देखें।
+Low. If you feel dizzy or faint, sit or lie down, and tell your doctor.|कम है। चक्कर आए तो बैठें या लेटें, और डॉक्टर को बताएँ।
+Very high. Sit quietly for five minutes and measure again. If it’s still this high, get medical help today, or at once with chest pain, breathlessness, weakness or trouble speaking.|बहुत ज़्यादा। पाँच मिनट शांत बैठकर दोबारा नापें। फिर भी इतना हो तो आज ही डॉक्टर के पास जाएँ। सीने में दर्द, साँस फूलना, कमज़ोरी या बोलने में दिक्कत हो तो तुरंत जाएँ।
+Very low. Have sugar, juice or sweets now, and check again in 15 minutes. Get help if you feel confused or don’t improve.|बहुत कम। अभी चीनी, जूस या मीठा लें और 15 मिनट में दोबारा जाँचें। घबराहट हो या ठीक न लगे तो मदद लें।
+Low. Have something sweet now, and check again in 15 minutes.|कम है। अभी कुछ मीठा लें और 15 मिनट में दोबारा जाँचें।
+Very high. Contact a doctor today. Go at once if you’re vomiting, very thirsty or breathless.|बहुत ज़्यादा। आज ही डॉक्टर से बात करें। उल्टी, बहुत प्यास या साँस फूले तो तुरंत जाएँ।
+In the common target, under 180.|आम लक्ष्य में, 180 से कम।
+Above the common target of 180.|आम लक्ष्य 180 से ज़्यादा।
+A little under the common target of 80 to 130.|आम लक्ष्य 80 से 130 से थोड़ा कम।
+In the common target, 80 to 130.|आम लक्ष्य में, 80 से 130।
+Above the common target of 80 to 130.|आम लक्ष्य 80 से 130 से ज़्यादा।
+High for someone without diabetes. Ask a doctor about a lab test.|बिना डायबिटीज़ के हिसाब से ज़्यादा। डॉक्टर से लैब जाँच के बारे में पूछें।
+A little high. A lab test can check it.|थोड़ा ज़्यादा। लैब जाँच से पक्का पता चलेगा।
+Sugar and BP log|शुगर और बीपी
+Morning and evening, before and after food|सुबह-शाम, खाने से पहले और बाद
+When|कब
+Morning|सुबह
+Evening|शाम
+Before food|खाने से पहले
+# hours after food|खाने के # घंटे बाद
+Bedtime|सोते समय
+Upper|ऊपर वाला
+Lower|नीचे वाला
+Sugar (mg/dL)|शुगर (mg/dL)
+Averages, last 7 days|पिछले 7 दिन का औसत
+Readings|सारे नाप
+Sit quietly for five minutes first, with your arm at heart level. Take two readings a minute apart.|पहले पाँच मिनट शांत बैठें, बाँह दिल की ऊँचाई पर रखें। एक मिनट के अंतर से दो बार नापें।
+Targets differ from person to person. If your doctor gave you others, follow those.|लक्ष्य हर किसी के अलग होते हैं। डॉक्टर ने अलग बताए हों तो वही मानें।
+Never change a medicine because of this app.|इस ऐप की वजह से दवा कभी न बदलें।
+The upper number should be the bigger one|ऊपर वाला नंबर बड़ा होना चाहिए
+Tablets|दवाएँ
+Check-ups|जाँचें
+# of # taken|{2} में से {1} ली
+Tablets and check-ups|दवाएँ और जाँचें
+Reminders you can tick off|याद दिलाने वाली सूची, टिक करें
+Reminders|याद दिलाना
+Add a tablet you already take, or a check-up you repeat. Thali never suggests medicines.|जो दवा आप पहले से लेते हैं या जो जाँच दोहराते हैं, उसे जोड़ें। थाली कभी दवा नहीं सुझाती।
+Your phone’s Calendar can alert you when Thali is closed. If you change a reminder later, delete the old event there and add it again.|थाली बंद होने पर भी फ़ोन का कैलेंडर याद दिला सकता है। बाद में बदलें तो वहाँ पुराना हटाकर दोबारा जोड़ें।
+Add a reminder|नया जोड़ें
+Tablet|दवा
+Check-up|जाँच
+As written on the strip|जैसा पत्ते पर लिखा है
+Such as eye test or HbA#c|जैसे आँखों की जाँच या HbA#c
+Time|समय
+Last done|पिछली बार कब हुई
+Repeat every|कितने समय में दोहराएँ
+# month|# महीना
+# months|# महीने
+What can I eat now?|अभी क्या खाऊँ?
+Ideas that fit what’s left today|आज जो बचा है उसके हिसाब से
+Nothing in the usual list fits. Try a salad, or search in Foods.|आम सूची में कुछ सही नहीं बैठा। सलाद लें, या खाना में खोजें।
+Make a page for my doctor|डॉक्टर के लिए पेज बनाएँ
+For your doctor|आपके डॉक्टर के लिए
+Read it first. It goes only where you send it, and your name isn’t on it.|पहले पढ़ लें। यह वहीं जाता है जहाँ आप भेजें, और इस पर आपका नाम नहीं है।
+Share|भेजें
+Ideas|सुझाव
+Eating out|बाहर का खाना
+Vrat|व्रत
+Low-cost protein|सस्ता प्रोटीन
+Cook with what I have|घर में जो है उससे बनाएँ
+Shopping list|ख़रीदारी की सूची
+Typical plates when you eat out. Tap one, change what’s different, then add it.|बाहर की आम थालियाँ। एक चुनें, जो अलग हो बदलें, फिर जोड़ें।
+Foods many people eat during a fast. Family customs differ, so follow yours. If you have diabetes, are pregnant or take medicines, ask your doctor before fasting.|व्रत में आम तौर पर खाई जाने वाली चीज़ें। हर घर के नियम अलग होते हैं, अपने मानें। डायबिटीज़ हो, गर्भवती हों या दवा लेते हों, तो व्रत से पहले डॉक्टर से पूछें।
+Everyday foods that usually give a lot of protein for the money, most protein first.|रोज़ की चीज़ें जिनमें कम पैसे में ज़्यादा प्रोटीन मिलता है। सबसे ज़्यादा प्रोटीन वाली पहले।
+Add something|कुछ जोड़ें
+Share list|सूची भेजें
+Clear ticked|टिक किए हटाएँ
+Nothing on it yet. Open a recipe and tap Add to shopping list, or type something above.|अभी कुछ नहीं है। कोई रेसिपी खोलकर सूची में जोड़ें दबाएँ, या ऊपर लिखें।
+What’s in your kitchen?|रसोई में क्या है?
+You have everything|सब कुछ है
+Tap what you have, and matching recipes appear here.|जो है उसे दबाएँ, रेसिपी यहाँ दिखेंगी।
+Restaurant food often has more oil and ghee than this, so treat it as a rough guide.|बाहर के खाने में अक्सर इससे ज़्यादा तेल-घी होता है, इसलिए इसे मोटा अंदाज़ा मानें।
+Add to shopping list|सूची में जोड़ें
+Read aloud|पढ़कर सुनाएँ
+Added to your shopping list|सूची में जुड़ गया
+Already on your list|पहले से सूची में है
+Office canteen, veg|ऑफ़िस कैंटीन, वेज
+Restaurant thali, North Indian|रेस्टोरेंट की थाली, उत्तर भारतीय
+Dhaba plate|ढाबे की थाली
+Chole bhature plate|छोले भटूरे की प्लेट
+South Indian breakfast out|बाहर का दक्षिण भारतीय नाश्ता
+Idli vada plate|इडली वड़ा प्लेट
+Indo-Chinese, veg|इंडो-चाइनीज़, वेज
+Rajma chawal lunch|राजमा चावल
+Restaurant, chicken|रेस्टोरेंट, चिकन
+Biryani outing|बिरयानी
+Burger meal|बर्गर मील
+Tea-time snack|चाय का नाश्ता
+Simple mode|आसान मोड
+Big buttons and only the basics: food, water, walking and tablets.|बड़े बटन और सिर्फ़ ज़रूरी चीज़ें: खाना, पानी, टहलना और दवाएँ।
+calories left today|कैलोरी आज बाकी
+calories over your target|कैलोरी लक्ष्य से ज़्यादा
+Read it to me|मुझे पढ़कर सुनाओ
+Say what I ate or did|बोलकर बताऊँ क्या खाया या किया
+Choose food|खाना चुनें
+# minute walk|# मिनट टहलना
+# minute walk added|# मिनट टहलना जुड़ गया
+Show everything again|सब कुछ फिर दिखाएँ
+This phone can’t read aloud here|यह फ़ोन यहाँ पढ़कर नहीं सुना सकता
+Easy week.|हल्का हफ़्ता।
+New workouts have fewer sets. Use about #% less weight, and stop well before it gets hard.|नए व्यायाम में कम सेट होंगे। वज़न लगभग #% कम रखें, और मुश्किल होने से पहले रुकें।
+# hard weeks in a row.|लगातार # मेहनत वाले हफ़्ते।
+An easier week lets your body catch up.|एक हल्का हफ़्ता शरीर को आराम देता है।
+End it|खत्म करें
+Take one|हल्का हफ़्ता लें
+Easy week started|हल्का हफ़्ता शुरू
+Easy week ended|हल्का हफ़्ता खत्म
+Superset|सुपरसेट
+Your last few days look very low.|पिछले कुछ दिन बहुत कम खाना दिख रहा है।
+If you forgot to log something, add it. If this is all you ate, your body needs more. If eating feels hard, or you feel guilty after food, please talk to a doctor or someone you trust.|कुछ लिखना भूल गए हों तो जोड़ दें। अगर सच में इतना ही खाया, तो शरीर को और चाहिए। खाना मुश्किल लगे, या खाने के बाद बुरा लगे, तो डॉक्टर या किसी अपने से बात करें।
+Privacy and lock|प्राइवेसी और लॉक
+Privacy|प्राइवेसी
+Lock with a PIN|पिन से लॉक करें
+App lock: on|ऐप लॉक: चालू
+App lock|ऐप लॉक
+Set a PIN|पिन बनाएँ
+Thali asks for your PIN when it opens, and after two minutes away.|थाली खुलने पर और दो मिनट दूर रहने के बाद पिन माँगती है।
+Turn the lock off|लॉक बंद करें
+Thali will ask for it when it opens, and after two minutes away. It keeps out people who pick up your phone. It doesn’t encrypt your diary.|थाली खुलने पर और दो मिनट दूर रहने के बाद इसे माँगेगी। इससे फ़ोन उठाने वाले लोग अंदर नहीं देख पाते। यह डायरी को एन्क्रिप्ट नहीं करता।
+New PIN, # to # digits|नया पिन, # से # अंक
+Again|दोबारा
+Turn on the lock|लॉक चालू करें
+If you forget it, you can remove it after waiting # hours. Your diary is kept.|भूल जाएँ तो # घंटे रुककर इसे हटा सकते हैं। डायरी बनी रहती है।
+Enter your PIN|अपना पिन डालें
+I forgot my PIN|पिन भूल गए
+You can remove the PIN in # hours|# घंटे बाद पिन हटा सकते हैं
+Remove the PIN now|अब पिन हटाएँ
+Open|खोलें
+That PIN isn’t right.|यह पिन सही नहीं है।
+Too many tries. Wait half a minute.|बहुत बार कोशिश हुई। आधा मिनट रुकें।
+Use # to # digits|# से # अंक रखें
+The two don’t match|दोनों एक जैसे नहीं हैं
+App lock is on|ऐप लॉक चालू है
+App lock is off|ऐप लॉक बंद है
+Help and sharing|मदद और शेयर
+Help|मदद
+Share my week|मेरा हफ़्ता भेजें
+Picture saved|तस्वीर सेव हुई
+Your goal|आपका लक्ष्य
+Next|आगे
+These give you a sensible daily target. They stay on this phone.|इनसे रोज़ का सही लक्ष्य बनता है। ये इसी फ़ोन में रहते हैं।
+Thali gives general information, not medical advice. If you’re pregnant, have a condition or take medicines, check with your doctor before changing how you eat or train.|थाली आम जानकारी देती है, डॉक्टरी सलाह नहीं। गर्भवती हों, कोई बीमारी हो या दवा लेते हों, तो खाना या व्यायाम बदलने से पहले डॉक्टर से पूछें।
+Your diary, reports, photo and period log are stored only on this phone. There’s no account, no ads and no tracking, and the people who make Thali can’t see any of it.|डायरी, रिपोर्ट, फ़ोटो और पीरियड का हिसाब सिर्फ़ इसी फ़ोन में रहता है। न खाता, न विज्ञापन, न ट्रैकिंग। थाली बनाने वाले इसमें से कुछ नहीं देख सकते।
+What goes online, and when|ऑनलाइन क्या और कब जाता है
+Opening Thali downloads it from GitHub, which hosts it. Like any website, GitHub can see your internet address.|थाली खोलने पर वह गिटहब से आती है। किसी भी वेबसाइट की तरह गिटहब आपका इंटरनेट पता देख सकता है।
+Looking up a packet sends its barcode or name to Open Food Facts.|पैकेट खोजने पर उसका बारकोड या नाम Open Food Facts को जाता है।
+Speaking sends the sound to your phone’s speech service, from Apple or Google.|बोलने पर आवाज़ फ़ोन की ऐपल या गूगल सेवा को जाती है।
+AI features send what you approve to the AI whose key you added. On a free plan, that company may use it to improve its products.|एआई को वही जाता है जो आप मंज़ूर करें। मुफ़्त प्लान पर वह कंपनी इसे अपने काम के लिए इस्तेमाल कर सकती है।
+An AI plan looks up studies on PubMed without saying who you are.|एआई प्लान आपका नाम बताए बिना PubMed पर शोध खोजता है।
+Permissions|अनुमतियाँ
+Camera: only for barcodes and food labels, only while you scan.|कैमरा: सिर्फ़ बारकोड और लेबल के लिए, सिर्फ़ स्कैन करते समय।
+Microphone: only while you speak.|माइक: सिर्फ़ बोलते समय।
+Photos and files: only the ones you pick.|फ़ोटो और फ़ाइलें: सिर्फ़ जो आप चुनें।
+Your choices|आपके विकल्प
+Save a copy, or delete a profile, in My data. Deleting removes it from this phone for good.|मेरा डेटा में कॉपी सेव करें या प्रोफ़ाइल हटाएँ। हटाने पर वह इस फ़ोन से हमेशा के लिए चला जाता है।
+A backup file isn’t locked with a password, so keep it somewhere private.|बैकअप फ़ाइल पर पासवर्ड नहीं होता, इसलिए उसे सुरक्षित जगह रखें।
+How do I put Thali on my home screen?|थाली को होम स्क्रीन पर कैसे लगाएँ?
+On iPhone, open Thali in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the three dots, then Install app or Add to Home screen.|आईफ़ोन पर Safari में थाली खोलें, Share दबाएँ, फिर Add to Home Screen। एंड्रॉइड पर Chrome में खोलें, तीन बिंदु दबाएँ, फिर Install app या Add to Home screen।
+Will I lose my diary?|क्या मेरी डायरी खो सकती है?
+It lives on this phone. Deleting the app deletes it, so tap Save backup in My data now and then, and keep the file in iCloud Drive or Google Drive.|वह इसी फ़ोन में रहती है। ऐप हटाने पर चली जाती है, इसलिए कभी-कभी मेरा डेटा में बैकअप सेव करें और फ़ाइल iCloud Drive या Google Drive में रखें।
+How do I move to a new phone?|नए फ़ोन पर कैसे जाएँ?
+Tap Save backup on the old phone, send yourself the file, open Thali on the new phone, and choose Restore in My data.|पुराने फ़ोन पर बैकअप सेव करें, फ़ाइल खुद को भेजें, नए फ़ोन पर थाली खोलें और मेरा डेटा में वापस लाएँ चुनें।
+A food is missing.|कोई खाना नहीं मिल रहा।
+Try another spelling, or the English name. If it still isn’t there, tap New food in Foods, or look it up with AI.|दूसरी तरह लिखें, या अंग्रेज़ी नाम आज़माएँ। फिर भी न मिले तो खाना में नया खाना दबाएँ, या एआई से खोजें।
+Why are the calories only estimates?|कैलोरी सिर्फ़ अंदाज़ा क्यों है?
+Every kitchen uses different amounts of oil and ghee. Compare your days with each other instead of chasing exact numbers.|हर रसोई में तेल-घी अलग होता है। सटीक नंबर के पीछे न भागें, अपने दिनों की आपस में तुलना करें।
+The Apple Health shortcut shows a popup.|ऐपल हेल्थ का शॉर्टकट पॉपअप दिखाता है।
+Your phone doesn’t record that item. Open Health data, then Set up the shortcut, and follow the short version for a phone alone.|फ़ोन वह चीज़ दर्ज नहीं करता। सेहत का डेटा खोलें, फिर शॉर्टकट बनाने वाले हिस्से में सिर्फ़ फ़ोन वाला छोटा तरीका अपनाएँ।
+How do alerts work?|अलर्ट कैसे काम करते हैं?
+A web app can’t alert you while it’s closed. Set a time for a meal or tablet, then add it to your phone’s calendar, which can.|बंद होने पर वेब ऐप याद नहीं दिला सकती। खाने या दवा का समय रखें, फिर उसे फ़ोन के कैलेंडर में जोड़ें, वह याद दिला देगा।
+Log sugar and blood pressure, and make one page for your doctor|शुगर और बीपी लिखें, और डॉक्टर के लिए एक पेज बनाएँ
+Tablets and check-ups to tick off, with alerts through your calendar|दवाएँ और जाँचें टिक करें, कैलेंडर से अलर्ट के साथ
+“What can I eat now?” picks food that fits what’s left today|“अभी क्या खाऊँ?” आज जो बचा है उसके हिसाब से खाना बताता है
+Foods has Ideas: eating out, vrat, low-cost protein, cook with what you have, and a shopping list|खाना में सुझाव: बाहर का खाना, व्रत, सस्ता प्रोटीन, घर में जो है उससे बनाना, और ख़रीदारी की सूची
+Simple mode with big buttons, and Thali can read your day aloud|बड़े बटन वाला आसान मोड, और थाली आपका दिन पढ़कर सुना सकती है
+Supersets and easy weeks in Workout|व्यायाम में सुपरसेट और हल्के हफ़्ते
+A PIN lock, a privacy page, help, and a card to share your week|पिन लॉक, प्राइवेसी पेज, मदद, और हफ़्ता शेयर करने का कार्ड
+General information, not medical advice.|यह आम जानकारी है, डॉक्टरी सलाह नहीं।
 Plans|प्लान
-Build muscle|मांसपेशियाँ बनाना
-Get stronger|ताकत बढ़ाना
-Lose fat|चर्बी घटाना
-Get fitter|फ़िट होना
-Stretch and ease|स्ट्रेच और आराम
-Find a plan|प्लान खोजें
-I want to|मुझे चाहिए
-Where|कहाँ
-Best matches|आपके लिए सबसे सही
-Nothing fits all three. Change one, or see every plan.|तीनों के हिसाब से कुछ नहीं मिला। कोई एक बदलें, या सारे प्लान देखें।
-See all plans|सारे प्लान देखें
 Period today? Go easy if you want|पीरियड है? चाहें तो हल्का करें
 Not feeling great? Go easy|ठीक नहीं लग रहा? हल्का करें
 Training is fine if you feel well. If not, try gentle stretches.|ठीक लगे तो व्यायाम कर सकती हैं। नहीं तो हल्की स्ट्रेचिंग करें।
@@ -732,7 +902,9 @@ Finish a workout, and your muscles, strength and best lifts show up here.|एक
 Go to today’s workout|आज के व्यायाम पर जाएँ
 How calories are worked out|कैलोरी कैसे निकलती है
 Workout is shorter, with tabs for Today, Plans and Progress|व्यायाम वाला पेज छोटा हुआ, तीन हिस्सों में: आज, प्लान और प्रगति
-Find a plan: say what you want, where and how often, and see the three that fit best|प्लान खोजें: क्या चाहिए, कहाँ और कितने दिन बताएँ, और तीन सबसे सही प्लान देखें
+Choose a plan|प्लान चुनें
+# plans|# प्लान
+# plan|# प्लान
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

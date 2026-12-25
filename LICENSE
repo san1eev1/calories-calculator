@@ -1,0 +1,10 @@
+Copyright (c) 2026 san1eev1. All rights reserved.
+
+You may use the Thali app. You may not copy, change, republish or sell its source code, design or name, in whole or in part,
+without written permission from the owner.
+
+This doesn't cover work that belongs to others, which keeps its own licence:
+- Food photos from Wikimedia Commons. The photographer and licence of each are listed in photos.js and in the app.
+- Packaged food data from Open Food Facts, under the Open Database Licence.
+- The bundled libraries and font, whose licences are in the web/ folder.
+- Published nutrition data and studies, which are named in the app.
