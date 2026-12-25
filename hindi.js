@@ -529,6 +529,9 @@ Not today|आज नहीं
 Tap Save once more|एक बार फिर सेव दबाएँ
 Last backup file:|पिछली बैकअप फ़ाइल:
 A daily reminder to back up, on Today for 30 seconds. One tap saves your whole diary in one tiny file|रोज़ बैकअप की याद, आज वाले पेज पर 30 सेकंड के लिए। एक बार दबाने से पूरी डायरी एक छोटी फ़ाइल में सेव
+Choose another photo|दूसरी फ़ोटो चुनें
+Go back|वापस जाएँ
+Only the picture in the circle is kept, without its location, captions or keywords.|सिर्फ़ गोले वाली तस्वीर रखी जाती है, उसकी जगह, कैप्शन या कीवर्ड नहीं।
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

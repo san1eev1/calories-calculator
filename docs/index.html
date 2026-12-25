@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-CzmR20/92UUpyGI8CwVbI7coCJxAGRtW5nicYpo6HNY=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-wcT6vQxrykZclDFLHPzU9ew3WbNQuatZ2B6DWddlIvk=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="2.3.0 dae12e4f2905">
+<meta name="version" content="2.3.1 90daded61f74">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3637,6 +3637,9 @@ Not today|आज नहीं
 Tap Save once more|एक बार फिर सेव दबाएँ
 Last backup file:|पिछली बैकअप फ़ाइल:
 A daily reminder to back up, on Today for 30 seconds. One tap saves your whole diary in one tiny file|रोज़ बैकअप की याद, आज वाले पेज पर 30 सेकंड के लिए। एक बार दबाने से पूरी डायरी एक छोटी फ़ाइल में सेव
+Choose another photo|दूसरी फ़ोटो चुनें
+Go back|वापस जाएँ
+Only the picture in the circle is kept, without its location, captions or keywords.|सिर्फ़ गोले वाली तस्वीर रखी जाती है, उसकी जगह, कैप्शन या कीवर्ड नहीं।
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -5618,7 +5621,7 @@ const SHEETS = {
       <h3 class="title">Method</h3><ol class="steps rx">${r[hi ? 'hi' : 'en'].map(x=> `<li>${esc(x)}</li>`).join('')}</ol>
       <h3 class="title">In one serving</h3><div class="card" style="margin-top:6px">${factsHtml(b.n)}</div>`, foot:`<button class="btn main" data-act="food" data-t="db" data-id="${esc(r.id)}">Add to my day</button>`}; },
   copies(x){ return {title:'Automatic copies', body:x.list.length ? `<p class="mute">One for each day you used Thali. They stay on this phone and go if the app is deleted.</p><div class="list" style="margin-top:12px">${x.list.map((c,i)=> `<div class="row"><button data-act="copyback" data-i="${i}"><span class="t"><b>${longDate(c.date)}</b><i>${c.n} day${c.n === 1 ? '' : 's'} of diary</i></span><span class="mute">${ICON.right}</span></button></div>`).join('')}</div>` : '<p class="mute">None yet. The first is made once you’ve logged something.</p>'}; },
-  crop(){ return {title:'Crop your photo', body:`<p class="mute">Drag to move it, and pinch or use the slider to zoom. What’s in the circle is what will show.</p><div class="cropper"><canvas id="cropc" width="576" height="576" tabindex="0" role="img" aria-label="Your photo. Arrow keys move it, plus and minus zoom."></canvas><i></i></div><label class="zoomer"><span class="sr">Zoom</span>${ICON.minus}<input id="cropz" type="range" min="1" max="4" step="any" value="1">${ICON.plus}</label>`, foot:'<button class="btn" data-act="close">Cancel</button><button class="btn main" data-act="cropsave">Use this photo</button>'}; },
+  crop(){ return {title:'Crop your photo', body:`<p class="mute">Drag to move it, and pinch or use the slider to zoom. What’s in the circle is what will show.</p><div class="cropper"><canvas id="cropc" width="576" height="576" tabindex="0" role="img" aria-label="Your photo. Arrow keys move it, plus and minus zoom."></canvas><i></i></div><label class="zoomer"><span class="sr">Zoom</span>${ICON.minus}<input id="cropz" type="range" min="1" max="4" step="any" value="1">${ICON.plus}</label><button class="link" data-act="facepick" style="display:block;margin:4px auto 0">Choose another photo</button><p class="mute small" style="text-align:center">Only the picture in the circle is kept, without its location, captions or keywords.</p>`, foot:'<button class="btn" data-act="close">Go back</button><button class="btn main" data-act="cropsave">Use this photo</button>'}; },
   credits(){ return {title:'Photo credits', body:`<p class="mute">Food photos are from Wikimedia Commons, cropped and made smaller. Each keeps its own licence.</p><div class="card" style="margin-top:12px">${PHOTOS.map(p=>{ const f = FOOD_BY_ID.get(p[0]); return `<p class="small" style="padding:5px 0"><a href="${esc(p[1])}" target="_blank" rel="noopener">${esc(f ? f.name : p[0])}</a>, ${esc(p[2])}, ${esc(p[3])}</p>`; }).join('')}</div>`}; },
   savemeal(s){ return {title:'Save as my meal', focus:'smname', body:`<p class="mute">Next time, add all ${s.items.length} foods in one tap from My meals.</p><form id="f-savemeal"><label class="f"><span>Name</span><input id="smname" name="name" type="text" maxlength="80" required placeholder="Gym day breakfast"></label><button class="btn main wide" style="margin-top:16px">Save</button></form>`}; },
   water(){ return {title:'Add water', focus:'wml', body:`<div class="quick">${[150,330,500,750,1000].map(v=> `<button class="chip num" data-act="water" data-n="${v}" data-close="1">${v}</button>`).join('')}</div><form id="f-water"><label class="f"><span>Another amount (ml)</span><input id="wml" name="ml" type="number" inputmode="numeric" min="1" max="5000" required></label><button class="btn main wide" style="margin-top:16px">Add</button></form>`}; },
