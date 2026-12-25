@@ -515,6 +515,11 @@ Paste Apple Health as plain text. Lines with NA or nothing are skipped|ऐपल
 The cuisine button is smaller, with a cross to clear it|खाने की जगह चुनने का बटन छोटा है, और हटाने के लिए क्रॉस है
 Menus show North Indian and everyday Indian food. Search or pick a cuisine for the rest|सूचियों में उत्तर भारतीय और रोज़ का भारतीय खाना है। बाकी खोजें या जगह चुनें
 Food from other places: search for it, or pick one in All cuisines.|दूसरी जगहों का खाना खोजें, या ऊपर से जगह चुनें।
+Crop your photo|फ़ोटो काटें
+Drag to move it, and pinch or use the slider to zoom. What’s in the circle is what will show.|उँगली से खिसकाएँ, और चुटकी या स्लाइडर से बड़ा-छोटा करें। गोले के अंदर जो है वही दिखेगा।
+Use this photo|यह फ़ोटो लगाएँ
+Photo changed|फ़ोटो बदल गई
+Move and zoom your profile photo to choose what shows|प्रोफ़ाइल फ़ोटो को खिसकाकर और बड़ा करके चुनें कि क्या दिखे
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

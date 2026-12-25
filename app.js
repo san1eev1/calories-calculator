@@ -1133,7 +1133,7 @@ function openSheet(s, keep){
   if(!sheet){ lastFocus = document.activeElement; lockY = window.scrollY; document.body.style.top = -lockY+'px'; document.body.classList.add('locked','has-sheet'); }
   sheet = s; drawSheet(true);
 }
-function closeSheet(all){
+function closeSheet(all){ if(sheet && sheet.type === 'crop') crop = null;
   micStop();
   stopScan();
   if(!all && stack.length){ sheet = stack.pop(); drawSheet(true); if(sheet.y) $('sheet').querySelector('.body').scrollTop = sheet.y; return; }
@@ -1263,6 +1263,7 @@ const SHEETS = {
       <h3 class="title">Method</h3><ol class="steps rx">${r[hi ? 'hi' : 'en'].map(x=> `<li>${esc(x)}</li>`).join('')}</ol>
       <h3 class="title">In one serving</h3><div class="card" style="margin-top:6px">${factsHtml(b.n)}</div>`, foot:`<button class="btn main" data-act="food" data-t="db" data-id="${esc(r.id)}">Add to my day</button>`}; },
   copies(x){ return {title:'Automatic copies', body:x.list.length ? `<p class="mute">One for each day you used Thali. They stay on this phone and go if the app is deleted.</p><div class="list" style="margin-top:12px">${x.list.map((c,i)=> `<div class="row"><button data-act="copyback" data-i="${i}"><span class="t"><b>${longDate(c.date)}</b><i>${c.n} day${c.n === 1 ? '' : 's'} of diary</i></span><span class="mute">${ICON.right}</span></button></div>`).join('')}</div>` : '<p class="mute">None yet. The first is made once you’ve logged something.</p>'}; },
+  crop(){ return {title:'Crop your photo', body:`<p class="mute">Drag to move it, and pinch or use the slider to zoom. What’s in the circle is what will show.</p><div class="cropper"><canvas id="cropc" width="576" height="576" tabindex="0" role="img" aria-label="Your photo. Arrow keys move it, plus and minus zoom."></canvas><i></i></div><label class="zoomer"><span class="sr">Zoom</span>${ICON.minus}<input id="cropz" type="range" min="1" max="4" step="any" value="1">${ICON.plus}</label>`, foot:'<button class="btn" data-act="close">Cancel</button><button class="btn main" data-act="cropsave">Use this photo</button>'}; },
   credits(){ return {title:'Photo credits', body:`<p class="mute">Food photos are from Wikimedia Commons, cropped and made smaller. Each keeps its own licence.</p><div class="card" style="margin-top:12px">${PHOTOS.map(p=>{ const f = FOOD_BY_ID.get(p[0]); return `<p class="small" style="padding:5px 0"><a href="${esc(p[1])}" target="_blank" rel="noopener">${esc(f ? f.name : p[0])}</a>, ${esc(p[2])}, ${esc(p[3])}</p>`; }).join('')}</div>`}; },
   savemeal(s){ return {title:'Save as my meal', focus:'smname', body:`<p class="mute">Next time, add all ${s.items.length} foods in one tap from My meals.</p><form id="f-savemeal"><label class="f"><span>Name</span><input id="smname" name="name" type="text" maxlength="80" required placeholder="Gym day breakfast"></label><button class="btn main wide" style="margin-top:16px">Save</button></form>`}; },
   water(){ return {title:'Add water', focus:'wml', body:`<div class="quick">${[150,330,500,750,1000].map(v=> `<button class="chip num" data-act="water" data-n="${v}" data-close="1">${v}</button>`).join('')}</div><form id="f-water"><label class="f"><span>Another amount (ml)</span><input id="wml" name="ml" type="number" inputmode="numeric" min="1" max="5000" required></label><button class="btn main wide" style="margin-top:16px">Add</button></form>`}; },
@@ -1874,7 +1875,7 @@ function askProfile(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['7.2',['Menus show North Indian and everyday Indian food. Search or pick a cuisine for the rest','The cuisine button is smaller, with a cross to clear it','Paste Apple Health as plain text. Lines with NA or nothing are skipped','Everyday food comes first, chosen for the meal you’re adding to','A short reminder when something is missing from your profile','Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
+  ['7.2',['Move and zoom your profile photo to choose what shows','Menus show North Indian and everyday Indian food. Search or pick a cuisine for the rest','The cuisine button is smaller, with a cross to clear it','Paste Apple Health as plain text. Lines with NA or nothing are skipped','Everyday food comes first, chosen for the meal you’re adding to','A short reminder when something is missing from your profile','Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
   ['7.1',['Photos beside common foods when you search','“Eaten” is now “Calories consumed”']],
   ['7.0',['For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan','PCOS / PCOD in Conditions, with what to eat and food checks']],
   ['6.9',['A safety check of the whole app: backup files are checked more strictly before they open','Cleaner, more consistent screens, and one name for bringing in health data everywhere','On Android, copy your steps from Google Health and paste them in','Weight and blood pressure are in Body measurements too']],
@@ -1928,10 +1929,24 @@ function dropProfile(id){
 }
 
 /* ---------- Profile photo ---------- */
+/* A photo is moved and zoomed inside a circle first, so only what they choose is kept. x and y are the picture's centre, in parts of the circle's width. */
+let crop = null;
 async function setFace(file){
-  try{ const url = URL.createObjectURL(file), img = new Image(); await new Promise((ok,no)=>{ img.onload = ok; img.onerror = no; img.src = url; }); const n = Math.min(img.naturalWidth,img.naturalHeight), c = document.createElement('canvas'); c.width = c.height = 192; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,192,192); x.drawImage(img,(img.naturalWidth-n)/2,(img.naturalHeight-n)/2,n,n,0,0,192,192); URL.revokeObjectURL(url);
-    const d = c.toDataURL('image/jpeg',.82); if(!n || !PHOTO_RE.test(d)) throw 0; STATE.profile.photo = d; keepFace(); save(); render(); toast('Photo added'); }catch(e){ toast('That picture can’t be opened. Try another.'); }
+  let u = ''; try{
+    let im; try{ im = await createImageBitmap(file,{imageOrientation:'from-image'}); }catch(e){ u = URL.createObjectURL(file); im = new Image(); im.src = u; await im.decode(); }
+    const w = im.naturalWidth||im.width, h = im.naturalHeight||im.height, k = Math.min(1,1400/Math.max(w,h)); if(!w || !h) throw 0; const c = document.createElement('canvas'); c.width = Math.max(1,Math.round(w*k)); c.height = Math.max(1,Math.round(h*k)); c.getContext('2d').drawImage(im,0,0,c.width,c.height); if(im.close) im.close();
+    crop = {c,z:1,x:0,y:0}; openSheet({type:'crop'}); drawCrop();
+  }catch(e){ crop = null; toast('That picture can’t be opened. Try another.'); }finally{ if(u) URL.revokeObjectURL(u); }
 }
+function paintCrop(g,size){ const {c,z,x,y} = crop, k = z/Math.min(c.width,c.height)*size, w = c.width*k, h = c.height*k; g.fillStyle = '#fff'; g.fillRect(0,0,size,size); g.imageSmoothingQuality = 'high'; g.drawImage(c,size/2+x*size-w/2,size/2+y*size-h/2,w,h); }
+/* The circle is always full: the picture can't be dragged off its edge or made smaller than it. */
+function moveCrop(z,x,y){ const m = Math.min(crop.c.width,crop.c.height); z = clamp(z,1,4); const a = (crop.c.width/m*z-1)/2, b = (crop.c.height/m*z-1)/2; crop.z = z; crop.x = clamp(x,-a,a); crop.y = clamp(y,-b,b); drawCrop(); }
+function drawCrop(){ const e = $('cropc'); if(!e || !crop) return; paintCrop(e.getContext('2d'),e.width); const r = $('cropz'); if(+r.value !== crop.z) r.value = crop.z; }
+{ const on = new Map(); let was = null; const start = ()=>{ const p = [...on.values()]; was = crop && p.length ? {z:crop.z,x:crop.x,y:crop.y,cx:p.reduce((n,q)=> n+q[0],0)/p.length,cy:p.reduce((n,q)=> n+q[1],0)/p.length,d:p.length > 1 ? Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])||1 : 0} : null; };
+  document.addEventListener('pointerdown',e=>{ if(e.target.id !== 'cropc') return; e.preventDefault(); try{ e.target.setPointerCapture(e.pointerId); }catch(z){} on.set(e.pointerId,[e.clientX,e.clientY]); start(); });
+  document.addEventListener('pointermove',e=>{ if(!on.has(e.pointerId) || !crop || !was) return; on.set(e.pointerId,[e.clientX,e.clientY]); const el = $('cropc'); if(!el) return; const r = el.getBoundingClientRect(), p = [...on.values()], cx = p.reduce((n,q)=> n+q[0],0)/p.length, cy = p.reduce((n,q)=> n+q[1],0)/p.length, z = was.d ? clamp(was.z*Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])/was.d,1,4) : was.z, k = z/was.z, at = (c,l)=> (c-l)/r.width-.5, ox = at(was.cx,r.left), oy = at(was.cy,r.top);
+    moveCrop(z,at(cx,r.left)-(ox-was.x)*k,at(cy,r.top)-(oy-was.y)*k); });
+  ['pointerup','pointercancel'].forEach(n=> document.addEventListener(n,e=>{ if(on.delete(e.pointerId)) start(); })); }
 
 /* ---------- Automatic copies ----------
    Every change is saved at once in localStorage. On top of that, one copy a day goes into a separate store on the phone, so a
@@ -2198,6 +2213,7 @@ const ACT = {
   pinfo(d){ openSheet({type:'profile',id:d.id}); }, padd(){ openSheet({type:'newprofile'}); }, pgo(d){ save(); enter(d.id); toast(`Switched to ${nameOf(here())}`); }, puse(){ const id = sheet.id; save(); enter(id); toast(`Switched to ${nameOf(here())}`); },
   pexport(){ exportData(sheet.id); }, pdel(){ const x = PROFILES.list.find(p=> p.id === sheet.id), n = nameOf(x); confirmDo(`Delete ${n}?`,'Its diary, workouts, weights, meals and settings will be deleted from this phone. This cannot be undone, so export it first if you might want it.','Delete',()=> dropProfile(x.id)); },
   restorenew(){ const s = sheet.s; s.seen.welcome = true; addProfile(s.profile.name||'Restored',s); toast('Backup added as a new profile'); }, restorehere(){ const s = sheet.s; closeSheet(true); $('toasts').replaceChildren(); STATE = s; if(s.profile.name){ here().name = s.profile.name; saveProfiles(); } keepFace(); save(); applyTheme(); go('today'); toast('Backup restored'); },
+  cropsave(){ if(!crop) return; const c = document.createElement('canvas'), had = !!STATE.profile.photo; c.width = c.height = 192; paintCrop(c.getContext('2d'),192); let d = ''; for(const q of [.82,.7,.55,.4]){ d = c.toDataURL('image/jpeg',q); if(PHOTO_RE.test(d)) break; } if(!PHOTO_RE.test(d)){ toast('That picture can’t be opened. Try another.'); return; } STATE.profile.photo = d; crop = null; keepFace(); save(); closeSheet(true); render(); toast(had ? 'Photo changed' : 'Photo added'); },
   facepick(){ $('facefile').click(); }, facedrop(){ const was = STATE.profile.photo; STATE.profile.photo = ''; keepFace(); save(); render(); toast('Photo removed',()=>{ STATE.profile.photo = was; keepFace(); save(); render(); }); },
   async copies(){ openSheet({type:'copies',list:await listCopies()}); },
   copyback(d){ const c = sheet.list[+d.i]; confirmDo(`Go back to ${shortDate(c.date)}?`,'Everything in this profile becomes what it was then. You can undo this straight away.','Go back',()=>{ const was = STATE, id = PROFILES.cur, use = z=>{ if(PROFILES.cur !== id) return; STATE = z; keepFace(); save(); applyTheme(); go('today'); }; let z; try{ z = sanitize(JSON.parse(c.text)); }catch(e){ toast('That copy can’t be read'); return; } stack = []; closeSheet(true); use(z); toast('Copy restored',()=> use(was)); }); },
@@ -2277,7 +2293,7 @@ const SUBMIT = {
 
 /* ---------- Events ---------- */
 document.addEventListener('click', e=>{ const t = e.target.closest('[data-act]'); if(t && !t.disabled && ACT[t.dataset.act]) ACT[t.dataset.act](t.dataset,t,e); });
-document.addEventListener('input', e=>{ const el = e.target;
+document.addEventListener('input', e=>{ const el = e.target; if(el.id === 'cropz'){ if(crop) moveCrop(+el.value,crop.x*el.value/crop.z,crop.y*el.value/crop.z); return; }
   if(el.id === 'q'){ const f = filterNow(); f.q = el.value; f.more = 60; $res().innerHTML = results(f, !!sheet && !sheet.link); }
   else if(el.id === 'amt'){ const v = parseFloat(el.value); sheet.amt = v > 0 ? Math.min(v,100000) : 0; refreshAmount(); }
   else if(el.id === 'rname') sheet.name = el.value;
@@ -2321,6 +2337,7 @@ document.addEventListener('change', e=>{ const el = e.target;
 });
 document.addEventListener('submit', e=>{ e.preventDefault(); if(SUBMIT[e.target.id]) SUBMIT[e.target.id](new FormData(e.target)); });
 document.addEventListener('keydown', e=>{
+  if(e.target.id === 'cropc' && crop){ const st = .04, d = {ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key], k = {'+':1.1,'=':1.1,'-':1/1.1}[e.key]; if(d || k){ e.preventDefault(); moveCrop(crop.z*(k||1),crop.x*(k||1)+(d ? d[0] : 0),crop.y*(k||1)+(d ? d[1] : 0)); return; } }
   if(!sheet) return;
   if(e.key === 'Escape') closeSheet();
   if(e.key === 'Tab'){ const f = [...$('sheet').querySelectorAll('button:not([disabled]),input:not([hidden]),select,textarea,summary')].filter(x=> x.offsetParent), a = f[0], z = f[f.length-1];
