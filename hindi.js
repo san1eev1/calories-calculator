@@ -633,11 +633,7 @@ Period may be due|पीरियड आ सकता है
 Dates are only an estimate|तारीखें सिर्फ़ अंदाज़ा हैं
 Period likely any day now|पीरियड किसी भी दिन आ सकता है
 Period likely in # to # days|पीरियड लगभग # से # दिन में
-When did your last period start?|पिछला पीरियड कब शुरू हुआ था?
-First day|पहला दिन
-How many days it lasted|कितने दिन चला
 Days from one period to the next, if you know|एक पीरियड से अगले तक के दिन, अगर पता हो
-Start my calendar|मेरा कैलेंडर शुरू करें
 This stays on your phone. It isn’t sent to any AI.|यह आपके फ़ोन में रहता है। किसी एआई को नहीं भेजा जाता।
 Period|पीरियड
 Expected|संभावित
@@ -902,8 +898,6 @@ Show # more|# और दिखाएँ
 Just 15 minutes at home|घर पर बस 15 मिनट
 No equipment, no gym.|न सामान, न जिम।
 Nothing here yet|अभी यहाँ कुछ नहीं
-Finish a workout, and your muscles, strength and best lifts show up here.|एक व्यायाम पूरा करें, फिर मांसपेशियाँ, ताकत और सबसे अच्छे रिकॉर्ड यहाँ दिखेंगे।
-Go to today’s workout|आज के व्यायाम पर जाएँ
 How calories are worked out|कैलोरी कैसे निकलती है
 Workout is shorter, with tabs for Today, Plans and Progress|व्यायाम वाला पेज छोटा हुआ, तीन हिस्सों में: आज, प्लान और प्रगति
 Choose a plan|प्लान चुनें
@@ -1091,6 +1085,19 @@ Chest pain, or breathlessness that is new. Get help at once.|सीने मे
 Losing weight without trying.|बिना कोशिश के वज़न घटना।
 Periods: limits checked against NHS and ACOG advice, heavy bleeding and clots to log, and what can help|पीरियड: सीमाएँ NHS और ACOG की सलाह से जाँची गईं, ज़्यादा खून और थक्के लिखें, और क्या मदद करता है
 Aged # or over: a #+ page in Trends with your activity, strength days, protein and calcium|# या ज़्यादा उम्र: प्रगति में #+ पेज, जिसमें गतिविधि, ताकत के दिन, प्रोटीन और कैल्शियम
+My plan|मेरा प्लान
+Your plan goes here|आपका प्लान यहाँ दिखेगा
+Pick a ready-made plan, or write your own workouts and choose the days.|बना-बनाया प्लान चुनें, या अपने व्यायाम लिखें और दिन चुनें।
+See ready-made plans|बने-बनाए प्लान देखें
+Workout tabs: Today with your progress below, Ready-made plans with every plan on one page, and My plan with your workouts and week|व्यायाम के हिस्से: आज और नीचे प्रगति, एक पेज पर सारे बने-बनाए प्लान, और मेरा प्लान जिसमें आपके व्यायाम और हफ़्ता
+When was your last period?|पिछला पीरियड कब आया था?
+Choose the days on a calendar, and Thali estimates the next one.|कैलेंडर पर दिन चुनें, थाली अगले का अनुमान लगाएगी।
+“Log your last period” opens a calendar to choose the days|“पिछला पीरियड लिखें” दबाने पर दिन चुनने का कैलेंडर खुलता है
+Tap the first day of your period.|पीरियड का पहला दिन दबाएँ।
+Now tap the last day. Tap an earlier day to move the first one.|अब आख़िरी दिन दबाएँ। पहला दिन बदलना हो तो उससे पहले का दिन दबाएँ।
+First day|पहला दिन
+Last day|आख़िरी दिन
+Length|कितने दिन
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
