@@ -699,6 +699,14 @@ No period logged for three months. If you’re not pregnant, breastfeeding or pa
 A recent period lasted more than 7 days. If that keeps happening, ask a doctor.|हाल का एक पीरियड 7 दिन से ज़्यादा चला। ऐसा होता रहे तो डॉक्टर से पूछें।
 Your cycles are usually shorter than 21 days. It’s worth asking a doctor why.|आपका चक्र आम तौर पर 21 दिन से छोटा है। डॉक्टर से वजह पूछें।
 Your cycles are usually longer than 38 days. It’s worth asking a doctor why.|आपका चक्र आम तौर पर 38 दिन से लंबा है। डॉक्टर से वजह पूछें।
+Carbs, fat, fibre and what’s running low|कार्ब्स, फैट, फाइबर और क्या कम हो रहा है
+g a day, target # g|ग्राम रोज़, लक्ष्य # ग्राम
+Which foods have protein?|प्रोटीन किसमें होता है?
+Nothing logged in the last 30 days. Start with a short walk, or pick a plan in Workout.|पिछले 30 दिन में कुछ नहीं लिखा। छोटी सैर से शुरू करें, या व्यायाम में प्लान चुनें।
+hours a night, target #|घंटे हर रात, लक्ष्य #
+Log sleep|नींद लिखें
+Trends is simpler: tap a box to open its own page|प्रगति आसान हुई: किसी डिब्बे को दबाएँ और उसका अपना पेज खुलेगा
+For women: a cycle calendar with periods, fertile days, ovulation and how you feel. It stays on this phone|महिलाओं के लिए: पीरियड, फ़र्टाइल दिन, ओव्यूलेशन और महसूस होने वाली बातों का कैलेंडर। यह इसी फ़ोन में रहता है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

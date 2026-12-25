@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-DPDRVeQr4GOv3jFyCh4975YuVWXUnGdxK+cM7TqAyWA=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yl3C7lorscSts1BUjjpG4U73Jz7R2MgrDQHbqEdNTvg=' 'sha256-m8nrThjb04Puf37mRRaCH43cgxPwCfwTt06qZAG5z98=' 'strict-dynamic'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://world.openfoodfacts.org https://eutils.ncbi.nlm.nih.gov; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thali</title>
-<meta name="version" content="2.4.0 e616bdd83744">
+<meta name="version" content="2.5.0 24eaafe72c02">
 <meta name="description" content="A private food diary for the cooking of the Indian subcontinent and beyond.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -417,6 +417,17 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .hlist{margin-top:6px}.hlist .copyrow b{font-weight:550}.hlist .btn{flex:none}
 .htabs{margin:0 0 12px}.htabs button{position:relative}.htabs .dot{top:6px;left:auto;right:8px}[data-pane][hidden]{display:none}.usual .t b{font-weight:600}.first .head{margin-bottom:8px}.first .track{display:block}
 .first{margin-bottom:12px}.first .head{align-items:center}
+:root{--period:#C2355B;--period-soft:#FBE3EA;--fert:#0E7C86;--fert-soft:#D8EEF0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--period:#E8688A;--period-soft:#43202C;--fert:#4DB6C0;--fert-soft:#173B3F}}:root[data-theme="dark"]{--period:#E8688A;--period-soft:#43202C;--fert:#4DB6C0;--fert-soft:#173B3F}
+.ring{position:relative;width:min(100%,264px);margin:4px auto 0}.ring svg{display:block;width:100%}.ring>div{position:absolute;inset:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}.ring b{font-size:calc(25px*var(--fs));line-height:1.12;font-weight:650}.ring span{color:var(--ink-2);font-size:calc(14.5px*var(--fs));line-height:1.25}
+.cyc{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;margin-top:10px;justify-items:center}.cyc>span{font-size:calc(13px*var(--fs));color:var(--ink-2);padding:4px 0}
+.cyc button{position:relative;width:min(100%,42px);height:42px;border-radius:50%;display:grid;place-items:center;border:2px solid transparent}.cyc button b{font-weight:550}.cyc button[disabled]{cursor:default}
+.cyc .p,.ckey .p{background:var(--period);color:var(--card)}.cyc .p b{font-weight:700}.cyc .pp,.ckey .pp{border:2px dashed var(--period);color:var(--period)}.cyc .fe,.ckey .fe{background:var(--fert-soft)}.cyc .o,.ckey .o{background:var(--fert-soft);border:2px solid var(--fert)}.cyc .o b{font-weight:700;color:var(--fert)}
+.cyc [aria-current]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ink)}.cyc em{position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%}.cyc em.on{background:currentColor}
+.ckey{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:calc(14px*var(--fs));color:var(--ink-2)}.ckey span{display:flex;align-items:center;gap:7px}.ckey i{width:16px;height:16px;border-radius:50%;flex:none}
+.cybars{margin-top:12px;display:grid;gap:9px}.cybars>div{display:grid;grid-template-columns:58px 1fr 54px;align-items:center;gap:10px;font-size:calc(14.5px*var(--fs))}.cybars span:first-child{color:var(--ink-2)}.cybars b{text-align:right;font-weight:600}.cb i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.cb u{display:block;height:100%;background:var(--period);border-radius:6px}
+.cylast details{border:0;margin:0}.cybars+*{margin-top:0}
+.tile:nth-child(3){grid-column:span 2}.nohead .head{display:none}.nohead .head+.chk{border-top:0}.nohead>.card{margin-top:0}
 
 </style>
 </head>
@@ -3760,6 +3771,92 @@ New to fitness? A gentle first week on Today, one step at a time|शुरुआ
 One tap adds your usual meal, or repeats a whole day|एक बार दबाकर रोज़ वाला खाना जोड़ें, या पूरा दिन दोहराएँ
 Speak food and movement together: “walked 30 minutes and ate two rotis”|खाना और चलना साथ में बोलें: “तीस मिनट टहला और दो रोटी खाई”
 Health is shorter, with tabs for My health, App and My data|सेहत वाला पेज छोटा हुआ, तीन हिस्सों में: मेरी सेहत, ऐप और मेरा डेटा
+Body|शरीर
+Cycle|पीरियड
+Period log|पीरियड का हिसाब
+A cycle calendar in Trends, and a line on Today. It stays on this phone.|प्रगति में पीरियड कैलेंडर, और आज वाले पेज पर एक लाइन। यह इसी फ़ोन में रहता है।
+Log your last period|पिछला पीरियड लिखें
+Then Thali can estimate the next one.|फिर थाली अगले का अंदाज़ा लगा सकती है।
+Period, day #|पीरियड, दिन #
+Usually # days|आम तौर पर # दिन
+Usually # day|आम तौर पर # दिन
+No period logged for a while|काफ़ी समय से पीरियड नहीं लिखा
+Period may be due|पीरियड आ सकता है
+# days late|# दिन देर
+# day late|# दिन देर
+Dates are only an estimate|तारीखें सिर्फ़ अंदाज़ा हैं
+Period likely any day now|पीरियड किसी भी दिन आ सकता है
+Period likely in # to # days|पीरियड लगभग # से # दिन में
+When did your last period start?|पिछला पीरियड कब शुरू हुआ था?
+First day|पहला दिन
+How many days it lasted|कितने दिन चला
+Days from one period to the next, if you know|एक पीरियड से अगले तक के दिन, अगर पता हो
+Start my calendar|मेरा कैलेंडर शुरू करें
+This stays on your phone. It isn’t sent to any AI.|यह आपके फ़ोन में रहता है। किसी एआई को नहीं भेजा जाता।
+Period|पीरियड
+Expected|संभावित
+Fertile|फ़र्टाइल दिन
+Ovulation|ओव्यूलेशन
+Tap each day you had your period.|जिन दिनों पीरियड था उन्हें दबाएँ।
+Edit period days|पीरियड के दिन बदलें
+Log today|आज का लिखें
+Period started|पीरियड शुरू हुआ
+These dates are a rough guess until you’ve logged three periods.|तीन पीरियड लिखने तक ये तारीखें मोटा अंदाज़ा हैं।
+Your cycles vary a lot, so these dates are rough.|आपके पीरियड का समय बदलता रहता है, इसलिए ये तारीखें मोटा अंदाज़ा हैं।
+With PCOS / PCOD, ovulation is hard to predict from dates.|पीसीओएस / पीसीओडी में तारीखों से ओव्यूलेशन का अंदाज़ा मुश्किल है।
+Your cycles|आपके पीरियड चक्र
+Usual cycle|आम चक्र
+Usual period|आम पीरियड
+Needs two periods|दो पीरियड चाहिए
+Shortest to longest|सबसे छोटा से सबसे लंबा
+# to # days|# से # दिन
+Around your period|पीरियड के आसपास
+# of # periods|{2} में से {1} पीरियड
+Five days before, against other days|पाँच दिन पहले और बाकी दिन
+When to see a doctor|डॉक्टर को कब दिखाएँ
+You soak through a pad or tampon every hour or two.|हर एक-दो घंटे में पैड पूरा भीग जाता है।
+Pain stops you doing normal things.|दर्द से रोज़ के काम रुक जाते हैं।
+You bleed between periods, after sex, or after menopause.|पीरियड के बीच, संबंध के बाद या मेनोपॉज़ के बाद खून आता है।
+Your period lasts more than 7 days.|पीरियड 7 दिन से ज़्यादा चलता है।
+You have no period for three months.|तीन महीने से पीरियड नहीं आया।
+Cycle settings|पीरियड की सेटिंग
+Dates are estimates from what you log. Don’t use them as birth control.|तारीखें आपके लिखे से लगाया अंदाज़ा हैं। इन्हें गर्भ रोकने के लिए इस्तेमाल न करें।
+How is today?|आज कैसा है?
+None|नहीं
+Heavy|ज़्यादा
+What do you notice?|क्या महसूस हो रहा है?
+Mood|मूड
+Cramps|ऐंठन
+Spotting|हल्के धब्बे
+Headache|सिरदर्द
+Tender breasts|छाती में दर्द
+Bloating|पेट फूलना
+Acne|मुहाँसे
+Cravings|कुछ खाने की तलब
+Tired|थकान
+Full of energy|ऊर्जा से भरी
+Happy|खुश
+Calm|शांत
+Low|उदास
+Irritable|चिड़चिड़ापन
+Anxious|घबराहट
+I use hormonal birth control|मैं हार्मोन वाली गर्भनिरोधक लेती हूँ
+Fertile days and ovulation are then hidden, because they don’t apply.|तब फ़र्टाइल दिन और ओव्यूलेशन छिप जाते हैं, क्योंकि वे लागू नहीं होते।
+To hide the period log, turn it off in Profile. Your notes are kept.|पीरियड का हिसाब छिपाने के लिए प्रोफ़ाइल में बंद करें। आपका लिखा बना रहता है।
+Logged for today|आज के लिए लिख दिया
+Your calendar is ready|आपका कैलेंडर तैयार है
+No period logged for three months. If you’re not pregnant, breastfeeding or past menopause, see a doctor.|तीन महीने से पीरियड नहीं लिखा। अगर आप गर्भवती नहीं हैं, दूध नहीं पिलातीं और मेनोपॉज़ नहीं हुआ, तो डॉक्टर को दिखाएँ।
+A recent period lasted more than 7 days. If that keeps happening, ask a doctor.|हाल का एक पीरियड 7 दिन से ज़्यादा चला। ऐसा होता रहे तो डॉक्टर से पूछें।
+Your cycles are usually shorter than 21 days. It’s worth asking a doctor why.|आपका चक्र आम तौर पर 21 दिन से छोटा है। डॉक्टर से वजह पूछें।
+Your cycles are usually longer than 38 days. It’s worth asking a doctor why.|आपका चक्र आम तौर पर 38 दिन से लंबा है। डॉक्टर से वजह पूछें।
+Carbs, fat, fibre and what’s running low|कार्ब्स, फैट, फाइबर और क्या कम हो रहा है
+g a day, target # g|ग्राम रोज़, लक्ष्य # ग्राम
+Which foods have protein?|प्रोटीन किसमें होता है?
+Nothing logged in the last 30 days. Start with a short walk, or pick a plan in Workout.|पिछले 30 दिन में कुछ नहीं लिखा। छोटी सैर से शुरू करें, या व्यायाम में प्लान चुनें।
+hours a night, target #|घंटे हर रात, लक्ष्य #
+Log sleep|नींद लिखें
+Trends is simpler: tap a box to open its own page|प्रगति आसान हुई: किसी डिब्बे को दबाएँ और उसका अपना पेज खुलेगा
+For women: a cycle calendar with periods, fertile days, ovulation and how you feel. It stays on this phone|महिलाओं के लिए: पीरियड, फ़र्टाइल दिन, ओव्यूलेशन और महसूस होने वाली बातों का कैलेंडर। यह इसी फ़ोन में रहता है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -4028,6 +4125,7 @@ Food|खाना
 Exercise|व्यायाम
 Workouts|व्यायाम
 Advice|सलाह
+Cycle day #|चक्र का दिन #
 Day #|दिन #
 # / # g|# / # ग्राम
 # / # kcal|# / # कैलोरी
@@ -4151,7 +4249,6 @@ Averages|औसत
 Log weight|वज़न लिखें
 Log your weight|अपना वज़न लिखें
 All weigh-ins|सभी वज़न
-Consistency|नियमितता
 Date|तारीख
 Profiles|प्रोफ़ाइल
 In use now|अभी चालू
@@ -4323,7 +4420,6 @@ Choline|कोलीन
 kg, # up since you started|किलो, शुरू से # ज़्यादा
 kg, # down since you started|किलो, शुरू से # कम
 Goal #|लक्ष्य #
-Each column is a week, Monday at the top. Filled squares are days you logged food.|हर खड़ी कतार एक हफ़्ता है, सबसे ऊपर सोमवार। भरे हुए खाने वे दिन हैं जब आपने खाना लिखा।
 Log two days to see it|दो दिन लिखने पर दिखेगा
 Raw ingredients use lab values from the Indian Food Composition Tables # (National Institute of Nutrition, Hyderabad). Most dishes are calculated from typical recipes; the rest are estimates. Packaged foods come from|कच्ची चीज़ों के आँकड़े भारतीय खाद्य संरचना तालिका # (राष्ट्रीय पोषण संस्थान, हैदराबाद) से हैं। ज़्यादातर पकवान आम रेसिपी से निकाले गए हैं; बाकी अंदाज़ा हैं। पैकेट वाले खाने की जानकारी यहाँ से है:
 contributors (ODbL). Every food shows which. Thali is not medical advice.|(ODbL)। हर खाने पर स्रोत लिखा है। थाली डॉक्टरी सलाह नहीं है।`;
@@ -4517,6 +4613,38 @@ function ingText(k,g,hi){
   if(t && k !== 'cream') return hi ? `${t >= 3 ? r(t/3)+' बड़ा चम्मच' : r(t)+' छोटा चम्मच'}` : `${t >= 3 ? r(t/3)+' tbsp' : r(t)+' tsp'}`; if(k === 'egg'){ const n = Math.max(1,Math.round(g/50)); return hi ? `${n} अंडे` : `${n} egg${n > 1 ? 's' : ''}`; } return `${g < 10 ? Math.round(g*2)/2 : Math.round(g/5)*5} ${hi ? 'ग्राम' : 'g'}`;
 }
 
+/* ---------- Cycle ----------
+   Works out periods, likely next dates and the days around ovulation from the days someone marked. All on the phone.
+   Estimates only: ovulation is taken as 14 days before the next period, and the fertile days as the five before it and the day itself. */
+const CYCLE_SOURCES = {nichd:['NICHD, menstrual irregularities','https://www.nichd.nih.gov/health/topics/menstruation/conditioninfo/irregularities'],owh:['US Office on Women’s Health, your menstrual cycle','https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle'],nhs:['NHS, fertility in the menstrual cycle','https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/'],hopkins:['Johns Hopkins, your monthly fertility window','https://www.hopkinsmedicine.org/health/wellness-and-prevention/calculating-your-monthly-fertility-window']};
+const FLOW = ['None','Light','Medium','Heavy'], SIGNS = [['cramps','Cramps'],['spot','Spotting'],['head','Headache'],['back','Back pain'],['tender','Tender breasts'],['bloat','Bloating'],['skin','Acne'],['crave','Cravings'],['tired','Tired'],['energy','Full of energy']], MOODS = [['happy','Happy'],['calm','Calm'],['low','Low'],['irrit','Irritable'],['anx','Anxious']];
+const dayNo = k=>{ const [y,m,d] = k.split('-').map(Number); return Math.round(Date.UTC(y,m-1,d)/864e5); }, dayKey = n=> new Date(n*864e5).toISOString().slice(0,10);
+const middle = a=>{ const s = [...a].sort((x,y)=> x-y), h = s.length >> 1; return s.length % 2 ? s[h] : Math.round((s[h-1]+s[h])/2); };
+/* Days of flow with at most one missed day between them are one period. */
+function periodsOf(days){ const out = []; Object.keys(days).filter(k=> days[k].f > 0).map(dayNo).sort((a,b)=> a-b).forEach(n=>{ const p = out[out.length-1]; if(p && n-p.e <= 2) p.e = n; else out.push({s:n,e:n}); }); return out.map(p=>({...p,n:p.e-p.s+1})); }
+function cycleInfo(c,today){
+  const T = dayNo(today), P = periodsOf(c.days).filter(p=> p.s <= T), last = P[P.length-1], gaps = P.slice(1).map((p,i)=> p.s-P[i].s).filter(g=> g >= 15 && g <= 90).slice(-6), ended = P.filter(p=> p.e < T-1).slice(-6);
+  const len = gaps.length ? middle(gaps) : c.len||28, plen = ended.length ? middle(ended.map(p=> p.n)) : c.plen||5, spread = gaps.length > 1 ? Math.max(...gaps)-Math.min(...gaps) : 0, known = gaps.length, margin = known < 2 ? 3 : Math.max(1,Math.min(7,Math.ceil(spread/2)));
+  const r = {periods:P,gaps,len,plen,spread,known,margin,marks:{},day:null,next:null,late:0,on:false,quiet:false,varied:spread >= 10}; if(!last) return r;
+  r.last = last; r.day = T-last.s+1; r.on = last.e === T || last.e === T-1 && last.n < plen; r.quiet = T-last.s >= 90; const put = (n,v)=>{ const k = dayKey(n); if(!r.marks[k]) r.marks[k] = v; };
+  P.forEach(p=>{ for(let n = p.s; n <= p.e; n++) r.marks[dayKey(n)] = 'p'; });
+  const around = s=>{ if(c.bc) return; put(s-14,'o'); for(let n = s-19; n < s-14; n++) put(n,'f'); };
+  P.slice(1).forEach((p,i)=>{ const g = p.s-P[i].s; if(g >= 21 && g <= 45) around(p.s); });
+  if(r.quiet) return r;
+  const due = last.s+len; r.late = Math.max(0,T-due); r.next = r.late ? T : due; r.left = r.next-T;
+  if(r.on) for(let n = T+1; n < last.s+plen; n++) put(n,'pp');
+  for(let k = 0; k < 4; k++){ const s = r.next+k*len; if(!r.late || k) around(s); else around(due); for(let n = s; n < s+plen; n++) if(n > T || n === T && !r.on) put(n,'pp'); }
+  r.ov = r.next-14; return r;
+}
+/* Fixed rules for when a doctor should be asked. Nothing here is a diagnosis. */
+function cycleFlags(c,i,age){
+  const out = [], teen = age && age < 18; if(i.quiet && !c.bc) out.push(['No period logged for three months. If you’re not pregnant, breastfeeding or past menopause, see a doctor.','owh']);
+  if(i.periods.slice(-3).some(p=> p.n > 7)) out.push(['A recent period lasted more than 7 days. If that keeps happening, ask a doctor.','nichd']);
+  if(i.known >= 2 && i.len < 21) out.push(['Your cycles are usually shorter than 21 days. It’s worth asking a doctor why.','nichd']);
+  if(i.known >= 2 && i.len > 38 && !teen) out.push(['Your cycles are usually longer than 38 days. It’s worth asking a doctor why.','owh']);
+  return out;
+}
+
 /* ---------- The phone's own health file ----------
    Apple Health's "Export All Health Data": a zip with export.xml inside. Android's steps are pasted in instead.
    Everything is read here on the phone. Several apps and a watch often record the same walk, so steps and energy take the source with the most, never the sum of them all. */
@@ -4647,8 +4775,9 @@ const defaultProfile = ()=>({name:'',photo:'',sex:null,age:null,heightCm:null,he
 const clamp = (v,a,b)=> Math.max(a, Math.min(b, v));
 const REST_FOR = {compound:150,isolation:90,core:60};   // seconds between sets
 const LIFE = {text:'',diet:'',train:'3',place:'gym',days:'2',exp:''}, EXP_SEG = [['b','New'],['i','Some'],['a','Experienced']], DIETS = {v:'Vegetarian',e:'Vegetarian and eggs',n:'Everything',vegan:'Vegan'}, DIET_SEG = [['v','Veg'],['e','Eggetarian'],['n','Non-veg'],['vegan','Vegan']], PLACES = {gym:'Gym',home:'Home, with weights',none:'No equipment'};
+const CYCLE_NEW = {off:false,bc:false,len:null,plen:null};
 const defaultState = ()=>({goals:{...DEFAULT_GOALS},profile:defaultProfile(),diary:{},weightLog:[],customFoods:[],customMeals:[],barcodeMap:{},mealSlots:defaultMealSlots(),seen:{tone:true},
-  routines:[],week:{},metrics:[],fast:null,fasts:[],packs:[],favs:[],locks:[],conds:[],condText:[],condNo:[],tests:[],noLift:'',rest:{...REST_FOR},life:{...LIFE},plan:null,prog:null});
+  routines:[],week:{},metrics:[],fast:null,fasts:[],packs:[],favs:[],locks:[],conds:[],condText:[],condNo:[],tests:[],noLift:'',rest:{...REST_FOR},life:{...LIFE},plan:null,prog:null,cycle:{...CYCLE_NEW,days:{}}});
 /* A routine is typed or pasted as plain lines: "1. Bench press 3 sets", "Plank 3x", "Treadmill 20 min". */
 function parseRoutine(text){
   return String(text).split('\n').map(l=> l.replace(/^\s*(?:\d+\s*[.)]|[-*•])\s*/,'').trim()).filter(Boolean).slice(0,40).map(l=>{
@@ -4724,6 +4853,9 @@ function sanitize(p){
   if(isObj(p.life)) s.life = {text:String(p.life.text||'').slice(0,1500),diet:own(DIETS,p.life.diet) ? p.life.diet : '',train:/^[2-6]$/.test(p.life.train) ? p.life.train : '3',place:own(PLACES,p.life.place) ? p.life.place : 'gym',days:/^[1-3]$/.test(p.life.days) ? p.life.days : '2',exp:/^[bia]$/.test(p.life.exp) ? p.life.exp : ''};
   if(isObj(p.plan) && DATE_RE.test(p.plan.date)){ const ids = a=> Array.isArray(a) ? a.filter(z=> typeof z === 'string' && /^[\w-]{1,40}$/.test(z)).slice(0,20) : [], link = z=> Array.isArray(z) && typeof z[1] === 'string' && (/^https:\/\/[^\s"'<>]{3,300}$/.test(z[1]) || /^guide:[\w-]+$/.test(z[1]) && own(GUIDES,z[1].slice(6)));
     s.plan = {date:p.plan.date,advice:Array.isArray(p.plan.advice) ? p.plan.advice.filter(z=> isObj(z) && typeof z.t === 'string' && Array.isArray(z.s)).slice(0,8).map(z=>({t:z.t.slice(0,320),s:z.s.filter(link).slice(0,3).map(l=> [String(l[0]).slice(0,300),l[1]])})) : [],ask:Array.isArray(p.plan.ask) ? p.plan.ask.filter(z=> typeof z === 'string').slice(0,5).map(z=> z.slice(0,200)) : [],meals:Array.isArray(p.plan.meals) ? p.plan.meals.slice(0,3).map(ids) : [],routines:ids(p.plan.routines)}; }
+  if(isObj(p.cycle)){ const c = p.cycle, num = (v,a,b)=> finite(v) && v >= a && v <= b ? Math.round(v) : null, days = {}, pick = (a,l)=> Array.isArray(a) ? l.map(x=> x[0]).filter(k=> a.includes(k)) : [];
+    if(isObj(c.days)) Object.keys(c.days).filter(k=> DATE_RE.test(k) && isObj(c.days[k])).sort().slice(-2200).forEach(k=>{ const d = c.days[k], x = {f:[1,2,3].includes(d.f) ? d.f : 0,s:pick(d.s,SIGNS),m:pick(d.m,MOODS)}; if(x.f || x.s.length || x.m.length) days[k] = x; });
+    s.cycle = {off:c.off === true,bc:c.bc === true,len:num(c.len,15,60),plen:num(c.plen,1,14),days}; }
   s.prog = cleanProg(p.prog);
   if(isObj(p.rest)) Object.keys(REST_FOR).forEach(k=>{ if(finite(p.rest[k])) s.rest[k] = clamp(Math.round(p.rest[k]),15,600); });
   if(typeof p.noLift === 'string' && DATE_RE.test(p.noLift)) s.noLift = p.noLift;
@@ -5244,8 +5376,8 @@ function viewToday(){
   const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), f = forecast(), sp = spent(date);
   return dateBar('', date === today() ? midDate(date) : '') + installNote() + firstWeek() + burnNote() + dueNote() + mealNote() + (g.look === 'rings' ? ringsHtml(t,sp) : `<section class="card plate">${thali(t)}<button class="mbs" data-act="go" data-v="nutrients" aria-label="Calories consumed: ${nf(t.kcal)} of ${nf(budget(date))}, ${macroSay(t)}. Show all nutrients."><span class="mb" style="--c:var(--leaf)"><b class="cc">Calories consumed</b><span class="num">${nf(t.kcal)} / ${nf(budget(date))}</span><span class="track"><i style="width:${budget(date) > 0 ? clamp(t.kcal/budget(date),0,1)*100 : 0}%"></i></span></span>${macroBars(t,true)}</button></section>`) + `
   <div class="btns trio"><button class="btn main" data-act="add">${ICON.plus} Add food</button><button class="btn" data-act="speak">${ICON.mic} Speak</button><button class="btn" data-act="go" data-v="nutrients">Nutrients</button></div>
-  <div class="facts">${f && f.date && date === today() ? `<button data-act="go" data-v="trends">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}${sp ? `<button data-act="energy">Body uses <b class="num">${nf(sp.total)} kcal</b></button>` : ''}</div>`
-  + waterCard() + activityCard() + STATE.mealSlots.map(mealCard).join('')
+  <div class="facts">${f && f.date && date === today() ? `<button data-act="go" data-v="trends" data-t="body">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}${sp ? `<button data-act="energy">Body uses <b class="num">${nf(sp.total)} kcal</b></button>` : ''}</div>`
+  + waterCard() + cycleRow() + activityCard() + STATE.mealSlots.map(mealCard).join('')
   + `<div class="btns" style="margin-top:12px"><button class="btn" style="background:none;color:var(--leaf)" data-act="slotnew">${ICON.plus} Add a meal</button>${!logged(date) && logged(addDays(date,-1)) ? `<button class="btn" style="background:none;color:var(--leaf)" data-act="copyday">Copy yesterday</button>` : ''}</div>` + (pastDays().length ? `<button class="btn wide" style="background:none;color:var(--leaf);margin-top:4px" data-act="repeat">Repeat another day</button>` : '') + moreCard();
 }
 /* For someone new: one small step at a time, ticked off by what they actually do. */
@@ -5359,10 +5491,11 @@ const trainSrc = k=> `<a href="${TRAIN_SOURCES[k][1]}" target="_blank" rel="noop
 /* A small line for a tile or a row: a pale trail with the latest point marked. */
 function spark(v,w = 72,h = 26){ const p = v.filter(z=> z != null); if(p.length < 2) return ''; const lo = Math.min(...p), hi = Math.max(...p), y = z=> h-5-(hi > lo ? (z-lo)/(hi-lo) : .5)*(h-10), x = i=> 5+i*(w-10)/(p.length-1); return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${p.map((z,i)=> `${x(i).toFixed(1)},${y(z).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--steel-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x(p.length-1)}" cy="${y(p[p.length-1]).toFixed(1)}" r="4" fill="var(--leaf)" stroke="var(--card)" stroke-width="2"/></svg>`; }
 /* The last two weeks at a glance. Each tile compares this week with the one before. */
-function glance(){
+function glance(half){
   const days = Array.from({length:14},(_,i)=> addDays(today(),i-14)), at = f=> days.map(d=> logged(d) ? f(d) : null), mean = a=>{ const v = a.filter(z=> z != null); return v.length >= 2 ? v.reduce((x,y)=> x+y)/v.length : null; }, k = at(d=> totals(d).kcal), pr = at(d=> totals(d).protein), sl = days.map(d=> (metric('sleep').find(m=> m.date === d)||{v:null}).v), w = weights().filter(z=> z.date >= addDays(today(),-60)).map(z=> showW(z.kg)), n = back=> Array.from({length:7},(_,i)=> addDays(today(),-i-back)).filter(trained).length;
-  const tile = (go_,l,v,u,trail,note)=> `<button class="tile" data-act="jump" data-to="${go_}"><span>${l}</span><b class="num">${v}<small>${u}</small></b>${trail ? spark(trail) : ''}<i>${note}</i></button>`, vs = (a,f,u)=>{ const x = mean(a.slice(7)), y = mean(a.slice(0,7)); if(x === null) return 'Log two days to see it'; if(y === null) return 'This week'; const d = x-y; return Math.abs(d) < (u === 'h' ? .1 : 1) ? 'Same as last week' : `${d > 0 ? '+' : '−'}${f(Math.abs(d))} on last week`; }, show = (a,f)=>{ const x = mean(a.slice(7)); return x === null ? '—' : f(x); };
-  return `<div class="tiles">${tile('t-cal','Calories a day',show(k,nf),'',k,vs(k,nf))}${tile('t-avg','Protein a day',show(pr,nf),' g',pr,vs(pr,nf))}${tile('t-weight','Weight',w.length ? r1(w[w.length-1]) : '—',w.length ? ' '+wUnit() : '',w,w.length > 1 ? `${w[w.length-1]-w[0] >= 0 ? '+' : '−'}${r1(Math.abs(w[w.length-1]-w[0]))} in 60 days` : 'Log your weight')}${mean(sl.slice(7)) !== null ? tile('t-check','Sleep a night',show(sl,r1),' h',sl,vs(sl,r1,'h')) : tile('t-check','Workouts',n(0),' in 7 days',null,`${n(7)} in the 7 before`)}</div>`;
+  const tile = (go_,l,v,u,trail,note)=> `<button class="tile" data-act="trend" data-k="${go_}"><span>${l}</span><b class="num">${v}<small>${u}</small></b>${trail ? spark(trail) : ''}<i>${note}</i></button>`, vs = (a,f,u)=>{ const x = mean(a.slice(7)), y = mean(a.slice(0,7)); if(x === null) return 'Log two days to see it'; if(y === null) return 'This week'; const d = x-y; return Math.abs(d) < (u === 'h' ? .1 : 1) ? 'Same as last week' : `${d > 0 ? '+' : '−'}${f(Math.abs(d))} on last week`; }, show = (a,f)=>{ const x = mean(a.slice(7)); return x === null ? '—' : f(x); };
+  if(half === 0) return `<div class="tiles">${tile('cal','Calories a day',show(k,nf),'',k,vs(k,nf))}${tile('pro','Protein a day',show(pr,nf),' g',pr,vs(pr,nf))}</div>`;
+  return `<div class="tiles">${tile('wt','Weight',w.length ? r1(w[w.length-1]) : '—',w.length ? ' '+wUnit() : '',w,w.length > 1 ? `${w[w.length-1]-w[0] >= 0 ? '+' : '−'}${r1(Math.abs(w[w.length-1]-w[0]))} in 60 days` : 'Log your weight')}${tile('work','Workouts',n(0),' in 7 days',null,`${n(7)} in the 7 before`)}${mean(sl.slice(7)) !== null ? tile('sleep','Sleep a night',show(sl,r1),' h',sl,vs(sl,r1,'h')) : ''}</div>`;
 }
 function strengthCard(){
   const l = lifts(); if(!l.length) return '';
@@ -5370,7 +5503,7 @@ function strengthCard(){
 }
 function checkCard(){
   const c = checkin(), good = c.rows.filter(r=> r.ok).length, known = c.rows.filter(r=> r.ok !== null).length, locked = STATE.locks.includes('calorieGoal');
-  return `<section class="card"><div class="head"><h2>Weekly check-in</h2><span class="mute">${known ? `${good} of ${known} on track` : 'Last 7 days'}</span></div>${c.rows.map(r=> `<div class="chk"><span class="tag ${r.ok === null ? 'none' : r.ok ? 'ok' : 'mid'}">${r.ok === null ? 'No data' : r.ok ? 'Good' : 'Work on'}</span><div><b>${r.l}</b><span class="num">${r.v}</span><p>${r.tip}${r.src && !r.ok ? ` <a href="${TRAIN_SOURCES[r.src][1]}" target="_blank" rel="noopener">Source</a>` : ''}</p></div></div>`).join('')}
+  return `<section class="card"><div class="head"><h2>Weekly check-in</h2><span class="mute">${known ? `${good} of ${known} on track` : 'Last 7 days'}</span></div>${c.rows.map(r=> `<div class="chk"><span class="tag ${r.ok === null ? 'none' : r.ok ? 'ok' : 'mid'}">${r.ok === null ? 'No data' : r.ok ? 'Good' : 'Work on'}</span><div><b>${r.l}</b><span class="num">${r.v}</span>${r.ok ? '' : `<p>${r.tip}${r.src && !r.ok ? ` <a href="${TRAIN_SOURCES[r.src][1]}" target="_blank" rel="noopener">Source</a>` : ''}</p>`}</div></div>`).join('')}
     ${c.step ? `<div class="aim"><p style="color:inherit"><b>${c.step > 0 ? 'Eat a little more' : 'Eat a little less'}.</b> You’re hitting your target but your weight isn’t moving as planned. Try ${nf(c.to)} kcal a day instead of ${nf(STATE.goals.calorieGoal)}.</p>${locked ? '<p class="mute small" style="margin-top:6px">Your calorie target is locked. Unlock it in Profile to change it.</p>' : `<button class="btn main wide" style="margin-top:10px" data-act="calstep" data-v="${c.to}">Change to ${nf(c.to)} kcal</button>`}</div>` : ''}${c.care ? '<p class="mute small" style="margin-top:10px">Weight advice is off for you here. Your doctor is the right person for that.</p>' : ''}</section>`;
 }
 /* ---------- Programs ---------- */
@@ -5412,6 +5545,13 @@ function progStop(k){ const has = c=> STATE.conds.includes(c), age = STATE.profi
 function levelStart(k){ const n = 'bia'.indexOf(STATE.life.exp), o = (PROGS[k].opts||[]).find(x=> x[1] === 'Your level'); return STATE.life.exp && o && o[2][n] ? {[o[0]]:o[2][n][0]} : {}; }
 const STARTERS = {m:{b:['full','home','r5'],i:['ul','cal','r10'],a:['ppl','bar','hyrox']},f:{b:['wstart','whs3','wr5'],i:['wul','wglute','wr10'],a:['wppl','wpower','whyrox']}};
 const starters = ()=> !STATE.life.exp || STATE.noLift || older() || STATE.conds.includes('pregnant') ? [] : STARTERS[female() ? 'f' : 'm'][minor() ? 'b' : STATE.life.exp];
+/* The period log: for women from 14 to 55, unless switched off or pregnant. */
+const cycleFits = ()=> female() && (!STATE.profile.age || STATE.profile.age >= 14 && STATE.profile.age <= 55), hasCycle = ()=> cycleFits() && !STATE.cycle.off && !STATE.conds.includes('pregnant');
+const cyc = ()=> cycleInfo(STATE.cycle,today()), days_ = n=> `${n} day${n === 1 ? '' : 's'}`;
+function cycleSay(i){ // the headline, and a line under it
+  if(!i.last) return ['Log your last period','Then Thali can estimate the next one.']; if(i.on) return [`Period, day ${i.day}`,`Usually ${days_(i.plen)}`]; if(i.quiet) return [`Cycle day ${i.day}`,'No period logged for a while']; if(i.late) return [i.known < 2 ? 'Period may be due' : `${days_(i.late)} late`,'Dates are only an estimate'];
+  const a = Math.max(0,i.left-i.margin), b = i.left+i.margin; return [`Cycle day ${i.day}`,b <= 1 ? 'Period likely any day now' : `Period likely in ${a} to ${b} days`]; }
+const cycleRow = ()=>{ if(!hasCycle() || date > today()) return ''; const [a,b] = cycleSay(cyc()); return `<div class="list" style="margin-top:12px"><div class="row"><button data-act="cyday" data-d="${date}"><span class="t"><b>${a}</b><i>${b}</i></span><span class="mute">${ICON.right}</span></button></div></div>`; };
 const nextMonday = ()=> addDays(today(),(8-dateOf(today()).getDay())%7||7), thisMonday = ()=> addDays(today(),-((dateOf(today()).getDay()+6)%7));
 function progForm(k){ // sensible starting answers from what the app already knows
   const L = lifts(), best = re=>{ const x = L.filter(l=> l.weighted && re.test(l.e.name)); return x.length ? r1(Math.max(...x.flatMap(l=> l.pts.map(p=> p.v)))) : null; }, has = c=> STATE.conds.includes(c), kg = latestKg(), h = STATE.profile.heightCm;
@@ -5531,16 +5671,16 @@ function viewFoods(){
 }
 
 /* ---------- Trends ---------- */
-function calorieChart(){
-  const W = 330, H = 170, base = 142, top = 26, days = Array.from({length:7},(_,i)=> addDays(today(),i-6)), vals = days.map(d=> totals(d).kcal), goal = STATE.goals.calorieGoal;
+function calorieChart(k = 'kcal',u = 'kcal'){
+  const W = 330, H = 170, base = 142, top = 26, days = Array.from({length:7},(_,i)=> addDays(today(),i-6)), vals = days.map(d=> totals(d)[k]), goal = k === 'kcal' ? STATE.goals.calorieGoal : STATE.goals.proteinGoal;
   const max = Math.max(goal,...vals) || 1, y = v=> base-(base-top)*v/max, bw = 24, step = W/7;
-  const pick = chartPick && chartPick.c === 'kcal' ? chartPick.i : -1;
-  return `<div class="plot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Calories for the last 7 days: ${days.map((d,i)=> `${shortDate(d)} ${nf(vals[i])}`).join(', ')}">
+  const pick = chartPick && chartPick.c === k ? chartPick.i : -1;
+  return `<div class="plot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${k === 'kcal' ? 'Calories' : 'Protein'} for the last 7 days: ${days.map((d,i)=> `${shortDate(d)} ${nf(vals[i])}`).join(', ')}">
     <line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--line)"/>
     ${vals.map((v,i)=>{ const x = i*step+(step-bw)/2, h = base-y(v), r = Math.min(4,h); return v ? `<path d="M${x} ${base}V${y(v)+r}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}V${base}Z" fill="var(--leaf)" opacity="${pick < 0 || pick === i ? 1 : .45}"/>` : ''; }).join('')}
     <line x1="0" x2="${W}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--ink-2)" stroke-width="1.3" stroke-dasharray="4 4"/><line x1="0" x2="16" y1="8" y2="8" stroke="var(--ink-2)" stroke-width="1.3" stroke-dasharray="4 4"/><text x="21" y="12">Target ${nf(goal)}</text>
-    ${days.map((d,i)=> `<text x="${i*step+step/2}" y="162" text-anchor="middle">${dateOf(d).toLocaleDateString(LOC(),{weekday:'short'})}</text><rect class="hit" data-act="pick" data-c="kcal" data-i="${i}" x="${i*step}" y="0" width="${step}" height="${H}"/>`).join('')}</svg>
-    ${pick >= 0 ? `<div class="tip" style="left:${clamp((pick+.5)/7*100,14,86)}%">${shortDate(days[pick])}: ${nf(vals[pick])} kcal</div>` : ''}</div>`;
+    ${days.map((d,i)=> `<text x="${i*step+step/2}" y="162" text-anchor="middle">${dateOf(d).toLocaleDateString(LOC(),{weekday:'short'})}</text><rect class="hit" data-act="pick" data-c="${k}" data-i="${i}" x="${i*step}" y="0" width="${step}" height="${H}"/>`).join('')}</svg>
+    ${pick >= 0 ? `<div class="tip" style="left:${clamp((pick+.5)/7*100,14,86)}%">${shortDate(days[pick])}: ${nf(vals[pick])} ${u}</div>` : ''}</div>`;
 }
 function lineChart(log,conv,unit,goalV,pickable,goalWord = 'Goal'){
   log = log.slice(-60); if(log.length < 2) return log.length ? '<p class="mute" style="margin-top:10px">One more entry and you’ll see a line.</p>' : '';
@@ -5560,23 +5700,50 @@ function lineChart(log,conv,unit,goalV,pickable,goalWord = 'Goal'){
 }
 const weightChart = ()=> lineChart(weights().map(w=>({date:w.date,v:w.kg})),showW,wUnit(),STATE.goals.weightGoalKg,true);
 let trendDays = 7;
-function viewTrends(){
-  const w = weights(), cur = latestKg(), start = STATE.goals.startWeightKg, goal = STATE.goals.weightGoalKg;
-  const ds = Array.from({length:6},(_,i)=> addDays(today(),-1-i)).filter(logged), avg = ds.length ? ds.reduce((s,d)=> s+totals(d).kcal,0)/ds.length : 0;
-  const fc = forecast(), av = average(trendDays), low = av.n ? lowest(av.t) : [];
-  const first = addDays(today(), -(11*7+(dateOf(today()).getDay()+6)%7));
-  const diff = cur != null && start != null ? showW(cur)-showW(start) : 0;
-  return barHtml('Trends') + glance() + checkCard().replace('<section class="card"','<section id="t-check" class="card"') + strengthCard()
-  + `<section class="card" id="t-cal"><div class="head"><h2>Calories</h2><span class="mute">Last 7 days</span></div><div class="big num" style="margin-top:12px">${ds.length ? nf(avg) : '—'}<small>${ds.length ? `kcal average, ${ds.length} full day${ds.length > 1 ? 's' : ''}` : 'needs one full day'}</small></div>${calorieChart()}</section>
-  <section class="card" id="t-avg"><h2 style="font-size:calc(19px*var(--fs));margin-bottom:10px">Averages</h2>${seg('trenddays',[['7','7 days'],['30','30 days'],['90','90 days']],String(trendDays))}<div style="margin-top:6px">${av.n ? kv('Calories consumed',nf(av.t.kcal)+' kcal')+kv('Used by your body',av.out ? nf(av.out)+' kcal' : 'Add your details in Profile')+kv('Exercise in that',nf(av.burn)+' kcal')+(av.out ? kv(av.t.kcal > av.out ? 'Surplus' : 'Deficit',nf(Math.abs(av.out-av.t.kcal))+' kcal') : '')+kv(av.t.kcal > av.budget ? 'Over target' : 'Under target',nf(Math.abs(av.budget-av.t.kcal))+' kcal')+MACROS.map(([k,l,gk])=> kv(l,`${nf(av.t[k])} of ${nf(STATE.goals[gk])} g`)).join('') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>${low.length ? `<h3 style="font-size:calc(16px*var(--fs));margin-top:12px">Running low</h3>${low.map(x=> barRow(x.label,x.v,x.goal,x.unit,false,x.k)).join('')}` : ''}</section>
-  <section class="card" id="t-weight"><div class="head"><h2>Weight</h2><button class="link" data-act="weigh" style="min-height:0">Log weight</button></div>
-    <div class="big num" style="margin-top:12px">${cur != null ? r1(showW(cur)) : '—'}<small>${wUnit()}${Math.abs(diff) >= .1 ? `, ${r1(Math.abs(diff))} ${diff < 0 ? 'down' : 'up'} since you started` : ''}</small></div>${weightChart()}
-    ${goal && fc ? `<p style="margin-top:10px">${forecastText(fc)}</p>` : `<button class="link" data-act="go" data-v="me">Set a goal weight</button>`}
-    ${w.length ? `<details><summary>All weigh-ins</summary><div style="margin:0 -16px">${[...w].reverse().map(x=> `<div class="row"><span class="main"><span class="t"><b>${r1(showW(x.kg))} ${wUnit()}</b><i>${longDate(x.date)}</i></span></span><button class="round" data-act="delweight" data-d="${x.date}" aria-label="Delete weigh-in">${ICON.x}</button></div>`).join('')}</div></details>` : ''}</section>
-  <section class="card"><div class="head"><h2>Consistency</h2><span class="mute">Last 12 weeks</span></div>
-    <div class="heat" role="img" aria-label="${Array.from({length:84},(_,i)=> addDays(first,i)).filter(logged).length} days logged in the last 12 weeks">${Array.from({length:84},(_,i)=>{ const k = addDays(first,i); return `<i class="${k > today() ? 'off' : logged(k) ? 'on' : ''}"></i>`; }).join('')}</div>
-    <p class="mute small" style="margin-top:10px">Each column is a week, Monday at the top. Filled squares are days you logged food.</p></section>`;
+let trendTab = 'food', cyMonth = '', cyEdit = false;
+/* The cycle as a ring: period, the days around ovulation, and today. */
+function cycleRing(i){
+  const n = Math.max(i.len,i.day||0,21), R = 96, C = 2*Math.PI*R, at = d=> (d-1)/n, arc = (from,to,c,w = 16)=> `<circle cx="120" cy="120" r="${R}" fill="none" stroke="var(--${c})" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${Math.max(.1,(to-from+1)/n*C-w)} ${C}" transform="rotate(${at(from)*360-90+w/2/R*57.3} 120 120)"/>`, [a,b] = cycleSay(i), bc = STATE.cycle.bc, teen = minor(), ov = i.len-13, dot = i.day ? (at(Math.min(i.day,n))+.5/n)*2*Math.PI-Math.PI/2 : null;
+  return `<div class="ring"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="${R}" fill="none" stroke="var(--well)" stroke-width="16"/>${i.last ? arc(1,Math.min(i.plen,n),'period')+(bc || teen || i.quiet ? '' : arc(ov-5,ov,'fert')) : ''}${dot !== null ? `<circle cx="${120+R*Math.cos(dot)}" cy="${120+R*Math.sin(dot)}" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>` : ''}</svg><div><b>${a}</b><span>${b}</span></div></div>`;
 }
+function cycleMonth(i){
+  const [y,m] = cyMonth.split('-').map(Number), first = new Date(y,m-1,1), lead = (first.getDay()+6)%7, n = new Date(y,m,0).getDate(), t = today(), say = {p:'period',pp:'period expected',f:'fertile, estimated',o:'ovulation, estimated'}, teen = minor();
+  return `<section class="card"><div class="calnav"><button class="round" data-act="cymove" data-n="-1" aria-label="Previous month">${ICON.left}</button><h2>${first.toLocaleDateString(LOC(),{month:'long',year:'numeric'})}</h2><button class="round" data-act="cymove" data-n="1" aria-label="Next month">${ICON.right}</button></div>
+  <div class="cyc ${cyEdit ? 'edit' : ''}">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=> `<span>${x}</span>`).join('')}${'<i></i>'.repeat(lead)}${Array.from({length:n},(_,x)=>{ const k = `${cyMonth}-${pad(x+1)}`, d = STATE.cycle.days[k], z = i.marks[k], v = teen && (z === 'f' || z === 'o') ? '' : z||''; return `<button class="${v === 'f' ? 'fe' : v}" data-act="${cyEdit ? 'cytick' : 'cyday'}" data-d="${k}" ${k > t ? 'disabled' : ''} ${k === t ? 'aria-current="date"' : ''} aria-label="${longDate(k)}${v ? ', '+say[v] : ''}${d && (d.s.length || d.m.length) ? ', notes logged' : ''}"><b class="num">${x+1}</b><em class="${d && (d.s.length || d.m.length) ? 'on' : ''}"></em></button>`; }).join('')}</div>
+  <div class="ckey"><span><i class="p"></i>Period</span><span><i class="pp"></i>Expected</span>${STATE.cycle.bc || teen ? '' : '<span><i class="fe"></i>Fertile</span><span><i class="o"></i>Ovulation</span>'}</div>
+  ${cyEdit ? '<p class="mute small" style="margin-top:10px">Tap each day you had your period.</p><button class="btn main wide" style="margin-top:12px" data-act="cyedit">Done</button>' : '<button class="btn wide" style="margin-top:12px" data-act="cyedit">Edit period days</button>'}</section>`;
+}
+function cycleView(){
+  const c = STATE.cycle, i = cyc(), t = today(), flags = cycleFlags(c,i,STATE.profile.age), src = k=> `<a href="${CYCLE_SOURCES[k][1]}" target="_blank" rel="noopener">${CYCLE_SOURCES[k][0]}</a>`; if(!cyMonth) cyMonth = t.slice(0,7);
+  if(!i.last) return `<section class="card"><h2>When did your last period start?</h2><form id="f-cycle"><div class="two">${field('First day',`name="d" type="date" max="${t}" min="${addDays(t,-89)}" required`,'')}${field('How many days it lasted','name="p" type="number" inputmode="numeric" min="1" max="14" placeholder="5"','')}</div>${field('Days from one period to the next, if you know','name="l" type="number" inputmode="numeric" min="15" max="60" placeholder="28"','')}<button class="btn main wide" style="margin-top:14px">Start my calendar</button></form><p class="mute small" style="margin-top:10px">This stays on your phone. It isn’t sent to any AI.</p></section>` + cycleMonth(i);
+  const past = i.periods.slice(-7), rows = past.map((p,x)=>({p,g:past[x+1] ? past[x+1].s-p.s : null})).reverse(), top = Math.max(...rows.map(r=> r.g||i.day||1),35);
+  const near = k=> i.periods.slice(-6).filter(p=>{ for(let n = p.s-5; n <= p.e; n++){ const d = c.days[dayKey(n)]; if(d && (d.s.includes(k) || d.m.includes(k))) return true; } return false; }).length, seen = [...SIGNS,...MOODS].map(([k,l])=> [l,near(k)]).filter(x=> x[1]).sort((a,b)=> b[1]-a[1]).slice(0,5), of = Math.min(6,i.periods.length);
+  const before = new Set(i.periods.slice(-6).flatMap(p=> [1,2,3,4,5].map(n=> dayKey(p.s-n)))), all = Array.from({length:180},(_,n)=> addDays(t,-n-1)), avg = (f,inside)=>{ const v = all.filter(k=> before.has(k) === inside).map(f).filter(x=> x != null); return v.length >= 5 ? v.reduce((a,b)=> a+b)/v.length : null; }, slp = k=> (STATE.metrics.find(m=> m.k === 'sleep' && m.date === k)||{v:null}).v, eat = k=> logged(k) ? totals(k).kcal : null, pair = (l,f,u,r)=>{ const a = avg(f,true), b = avg(f,false); return a === null || b === null ? '' : kv(l,`${r(a)}${u} <span class="mute">against ${r(b)}${u}</span>`); }, cmp = pair('Sleep',slp,' h',r1)+pair('Calories',eat,' kcal',nf);
+  return `<section class="card cyhero">${cycleRing(i)}<div class="btns"><button class="btn main" data-act="cyday" data-d="${t}">Log today</button>${i.on ? '' : `<button class="btn" data-act="cystart">Period started</button>`}</div>${i.known < 2 ? '<p class="mute small" style="margin-top:10px">These dates are a rough guess until you’ve logged three periods.</p>' : i.varied ? '<p class="mute small" style="margin-top:10px">Your cycles vary a lot, so these dates are rough.</p>' : ''}${STATE.conds.includes('pcos') ? '<p class="mute small" style="margin-top:6px">With PCOS / PCOD, ovulation is hard to predict from dates.</p>' : ''}</section>`
+  + flags.map(([x,k])=> `<div class="note"><p>${x} ${src(k)}</p></div>`).join('') + cycleMonth(i)
+  + `<section class="card"><h2>Your cycles</h2>${kv('Usual cycle',i.known ? `${i.len} days` : 'Needs two periods')+kv('Usual period',days_(i.plen))+(i.known > 1 ? kv('Shortest to longest',`${Math.min(...i.gaps)} to ${Math.max(...i.gaps)} days`) : '')}<div class="cybars">${rows.map(r=>{ const w = r.g||i.day; return `<div><span>${shortDate(dayKey(r.p.s))}</span><span class="cb"><i style="width:${w/top*100}%"><u style="width:${Math.min(100,r.p.n/w*100)}%"></u></i></span><b class="num">${r.g ? r.g : `Day ${i.day}`}</b></div>`; }).join('')}</div></section>`
+  + (seen.length || cmp ? `<section class="card"><h2>Around your period</h2>${seen.map(([l,n])=> kv(l,`${n} of ${of} periods`)).join('')}${cmp ? `<h3 class="title" style="margin-left:0">Five days before, against other days</h3>${cmp}` : ''}</section>` : '')
+  + `<section class="card cylast"><details><summary>When to see a doctor</summary><ul class="dots"><li>You soak through a pad or tampon every hour or two.</li><li>Pain stops you doing normal things.</li><li>You bleed between periods, after sex, or after menopause.</li><li>Your period lasts more than 7 days.</li><li>You have no period for three months.</li></ul></details><button class="link" data-act="cyset">Cycle settings</button><p class="mute small" style="margin-top:8px">Dates are estimates from what you log. Don’t use them as birth control. ${src('nhs')}, ${src('hopkins')}</p></section>`;
+}
+/* Trends shows small boxes and lines; each opens a page of its own, so nothing is on the screen twice. */
+function viewTrends(){
+  const tabs = [['food','Food'],['body','Body']].concat(hasCycle() ? [['cycle','Cycle']] : []), at = tabs.some(x=> x[0] === trendTab) ? trendTab : 'food', line = (k,l,x)=> `<div class="list" style="margin-top:12px"><div class="row"><button data-act="trend" data-k="${k}"><span class="t"><b>${l}</b><i>${x}</i></span><span class="mute">${ICON.right}</span></button></div></div>`;
+  const head = barHtml('Trends') + `<div class="seg htabs" role="group" aria-label="Trends sections">${tabs.map(([k,l])=> `<button data-act="ttab" data-v="${k}" ${pressed(at === k)}>${l}</button>`).join('')}</div>`;
+  if(at === 'cycle') return head + cycleView(); if(at === 'food') return head + glance(0) + line('avg','Averages','Carbs, fat, fibre and what’s running low');
+  const c = checkin(), known = c.rows.filter(r=> r.ok !== null).length; return head + glance(1) + line('check','Weekly check-in',known ? `${c.rows.filter(r=> r.ok).length} of ${known} on track` : 'Last 7 days');
+}
+const TREND_PAGES = {
+  cal(){ const ds = Array.from({length:6},(_,i)=> addDays(today(),-1-i)).filter(logged), avg = ds.length ? ds.reduce((s,d)=> s+totals(d).kcal,0)/ds.length : 0, av = average(trendDays);
+    return ['Calories',`<div class="big num">${ds.length ? nf(avg) : '—'}<small>${ds.length ? `kcal average, ${ds.length} full day${ds.length > 1 ? 's' : ''}` : 'needs one full day'}</small></div>${calorieChart()}<div style="margin-top:20px">${seg('trenddays',SPANS,String(trendDays))}</div><div style="margin-top:6px">${av.n ? kv('Calories consumed',nf(av.t.kcal)+' kcal')+kv('Used by your body',av.out ? nf(av.out)+' kcal' : 'Add your details in Profile')+kv('Exercise in that',nf(av.burn)+' kcal')+(av.out ? kv(av.t.kcal > av.out ? 'Surplus' : 'Deficit',nf(Math.abs(av.out-av.t.kcal))+' kcal') : '')+kv(av.t.kcal > av.budget ? 'Over target' : 'Under target',nf(Math.abs(av.budget-av.t.kcal))+' kcal') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>`]; },
+  pro(){ const av = average(trendDays), g = STATE.goals.proteinGoal; return ['Protein',`<div class="big num">${av.n ? nf(av.t.protein) : '—'}<small>${av.n ? `g a day, target ${nf(g)} g` : 'needs one full day'}</small></div>${calorieChart('protein','g')}<div style="margin-top:20px">${seg('trenddays',SPANS,String(trendDays))}</div><button class="btn wide" style="margin-top:14px" data-act="explain" data-k="protein">Which foods have protein?</button>`]; },
+  avg(){ const av = average(trendDays), low = av.n ? lowest(av.t) : []; return ['Averages',`${seg('trenddays',SPANS,String(trendDays))}<div style="margin-top:6px">${av.n ? MACROS.filter(x=> x[0] !== 'protein').map(([k,l,gk])=> kv(l,`${nf(av.t[k])} of ${nf(STATE.goals[gk])} g`)).join('') : '<p class="mute" style="padding:10px 0">Log a full day to see averages.</p>'}</div>${low.length ? `<h3 style="font-size:calc(16px*var(--fs));margin-top:16px">Running low</h3>${low.map(x=> barRow(x.label,x.v,x.goal,x.unit,false,x.k)).join('')}` : ''}`]; },
+  wt(){ const w = weights(), cur = latestKg(), start = STATE.goals.startWeightKg, goal = STATE.goals.weightGoalKg, fc = forecast(), diff = cur != null && start != null ? showW(cur)-showW(start) : 0;
+    return ['Weight',`<div class="big num">${cur != null ? r1(showW(cur)) : '—'}<small>${wUnit()}${Math.abs(diff) >= .1 ? `, ${r1(Math.abs(diff))} ${diff < 0 ? 'down' : 'up'} since you started` : ''}</small></div>${weightChart()}${goal && fc ? `<p style="margin-top:10px">${forecastText(fc)}</p>` : `<button class="link" data-act="go" data-v="me">Set a goal weight</button>`}${w.length ? `<h3 class="title">All weigh-ins</h3><div class="list" style="margin-top:6px">${[...w].reverse().map(x=> `<div class="row"><span class="main"><span class="t"><b>${r1(showW(x.kg))} ${wUnit()}</b><i>${longDate(x.date)}</i></span></span><button class="round" data-act="delweight" data-d="${x.date}" aria-label="Delete weigh-in">${ICON.x}</button></div>`).join('')}</div>` : ''}`,'<button class="btn main" data-act="weigh">Log weight</button>']; },
+  work(){ const l = Array.from({length:30},(_,i)=> addDays(today(),-i)).filter(trained); return ['Workouts',`${l.length ? `<div class="list">${l.map(k=>{ const d = day(k), names = (d.session && doneSets(d.session) ? [d.session.name] : []).concat(d.workouts.map(w=> w.name)); return `<div class="row"><span class="main"><span class="t"><b>${longDate(k)}</b><i class="wrap">${names.map(esc).join(', ')}</i></span></span></div>`; }).join('')}</div>` : '<p class="mute">Nothing logged in the last 30 days. Start with a short walk, or pick a plan in Workout.</p>'}${strengthCard()}`]; },
+  sleep(){ const l = metric('sleep').filter(m=> m.date >= addDays(today(),-29)).sort((a,b)=> a.date < b.date ? 1 : -1); return ['Sleep',`<div class="big num">${l.length ? r1(l.reduce((n,m)=> n+m.v,0)/l.length) : '—'}<small>hours a night, target ${STATE.goals.sleepGoal}</small></div><div style="margin-top:12px">${l.map(m=> kv(longDate(m.date),`${r1(m.v)} hours`)).join('')}</div>`,'<button class="btn main" data-act="metric" data-k="sleep">Log sleep</button>']; },
+  check(){ return ['Weekly check-in',`<div class="nohead">${checkCard()}</div>`]; },
+};
+const SPANS = [['7','7 days'],['30','30 days'],['90','90 days']];
 
 /* ---------- Health ---------- */
 const whoAmI = ()=>({sex:STATE.profile.sex,age:STATE.profile.age,conds:STATE.conds});
@@ -5605,6 +5772,7 @@ const appCards = ()=>{ const g = STATE.goals; return {app:`  <section class="car
   <p class="mute" style="margin-top:8px">Every change is saved on this phone as you make it. Thali also keeps a daily copy for the last 14 days you used it.</p>${savedOn(PROFILES.cur) ? `<p class="mute" style="margin-top:8px"><span>Last backup file:</span> <b>${savedOn(PROFILES.cur) === today() ? 'Today' : shortDate(savedOn(PROFILES.cur))}</b></p>` : ''}<div class="btns"><button class="btn main" data-act="export">Save backup</button><button class="btn" data-act="import">Restore</button></div><button class="btn wide" style="margin-top:10px" data-act="copies">Automatic copies</button><input type="file" id="file" accept=".json,.gz,.txt,text/plain,application/json,application/gzip,application/x-gzip" hidden>
   <button class="link" style="color:var(--chilli);margin-top:10px" data-act="reset">Delete this profile</button></section>
   <p class="mute small" style="margin:18px 2px">Raw ingredients use lab values from the Indian Food Composition Tables 2017 (National Institute of Nutrition, Hyderabad). Most dishes are calculated from typical recipes; the rest are estimates. Packaged foods come from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> contributors (ODbL). Every food shows which. Thali is not medical advice.</p>`}; };
+const cycDay = k=> STATE.cycle.days[k] || (STATE.cycle.days[k] = {f:0,s:[],m:[]}), tidyDay = k=>{ const x = STATE.cycle.days[k]; if(x && !x.f && !x.s.length && !x.m.length) delete STATE.cycle.days[k]; }, setFlow = (k,f)=>{ cycDay(k).f = f; tidyDay(k); };
 let healthTab = 'me';
 function viewHealth(){
   const conds = STATE.conds, due = dueTests(), sug = condSuggest(), late = latestTests().map(t=>({t,s:testStatus(t,whoAmI())})).sort((a,b)=> (b.s.now-a.s.now) || ['doctor','retest','self','none','in'].indexOf(a.s.st)-['doctor','retest','self','none','in'].indexOf(b.s.st) || (a.t.name < b.t.name ? -1 : 1));
@@ -5658,6 +5826,7 @@ function viewMe(){
   <div id="suggest">${suggestHtml()}</div></section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Daily targets</h2><div class="two">${TARGETS.map(([k,l,a,b,st])=>{ const on = STATE.locks.includes(k); return `<div class="lockf">${field(l,numAttr('goals.'+k,a,b,st),g[k])}<button class="${on ? 'on' : ''}" data-act="lock" data-k="${k}" ${pressed(on)} aria-label="Lock ${l}">${on ? ICON.lock : ICON.unlock}</button></div>`; }).join('')}</div><p class="mute small" style="margin-top:8px">Tap a lock to fix a number. Only you can change a locked one. Entering calories, protein, carbs or fat moves the unlocked ones among those four.</p>
   <details><summary>More vitamins and minerals</summary><div class="two">${[['potassiumGoal','Potassium (mg)'],['ironGoal','Iron (mg)'],['vitAGoal','Vitamin A (mcg)'],['vitCGoal','Vitamin C (mg)']].map(([k,l])=> field(l,numAttr('goals.'+k,0,20000),g[k])).join('')}</div></details></section>
+  ${cycleFits() ? `<section class="card"><h2 style="font-size:calc(19px*var(--fs))">Period log</h2><p class="mute" style="margin:8px 0 12px">A cycle calendar in Trends, and a line on Today. It stays on this phone.</p>${seg('cyon',[['1','On'],['','Off']],STATE.cycle.off ? '' : '1')}</section>` : ''}
   <div class="donebar"><button class="btn main wide" data-act="medone">Done</button></div>`;
 }
 
@@ -5804,6 +5973,9 @@ const SHEETS = {
   explain(x){ const g = STATE.goals, veg = ['v','vegan'].includes(STATE.life.diet), vegan = STATE.life.diet === 'vegan', line = id=>{ const b = resolve({type:'db',id}); return b ? kv(esc(b.name)+', '+esc(b.label),fmt(b.n.protein)+' g') : ''; };
     return x.k === 'protein' ? {title:'What protein does', body:`<p>Protein repairs your body and keeps your muscles strong. It also keeps you full for longer.</p><p style="margin-top:10px">Your target is <b class="num">${nf(g.proteinGoal)} g</b> a day. Try to have some at every meal.</p><h3 class="title">Where to find it</h3><div class="card" style="margin-top:6px;padding:4px 16px">${['dal-tadka-toor','rajma','chana-masala-chole'].concat(vegan ? ['soya-chunk-curry'] : ['curd-dahi-plain','paneer-raw'],veg ? [] : ['egg-boiled'],STATE.life.diet === 'n' ? ['chicken-curry'] : []).map(line).join('')}</div>`, foot:'<button class="btn main" data-act="explained" data-k="protein">Got it</button>'}
       : {title:'What calories mean', body:`<p>A calorie measures the energy in food. Your body uses energy all day, even when you’re resting.</p><p style="margin-top:10px">Eat about as much as you use, and your weight stays the same. Eat a little less, and you slowly lose weight. Eat a little more, and you gain.</p><p style="margin-top:10px">Your target is <b class="num">${nf(g.calorieGoal)} kcal</b> a day. You don’t have to hit it exactly. Being close on most days is what counts.</p>`, foot:'<button class="btn main" data-act="explained" data-k="calories">Got it</button>'}; },
+  cyday(x){ const d = STATE.cycle.days[x.d]||{f:0,s:[],m:[]}, chips = (l,k)=> `<div class="quick wrap">${l.map(([v,n])=> `<button class="chip" data-act="cysign" data-l="${k}" data-k="${v}" ${pressed(d[k].includes(v))}>${n}</button>`).join('')}</div>`; return {title:x.d === today() ? 'How is today?' : longDate(x.d), body:`<div class="f"><span class="f-l">Period</span>${seg('cyflow',FLOW.map((n,i)=> [String(i),n]),String(d.f))}</div><div class="f"><span class="f-l">What do you notice?</span>${chips(SIGNS,'s')}</div><div class="f"><span class="f-l">Mood</span>${chips(MOODS,'m')}</div>`, foot:'<button class="btn main" data-act="close">Done</button>'}; },
+  cyset(){ const c = STATE.cycle; return {title:'Cycle settings', body:`<button class="incl" data-act="cybc" ${pressed(c.bc)}><span class="box">${ICON.check}</span><span>I use hormonal birth control<span class="mute small" style="display:block">Fertile days and ovulation are then hidden, because they don’t apply.</span></span></button><p class="mute" style="margin-top:14px">To hide the period log, turn it off in Profile. Your notes are kept.</p>`, foot:'<button class="btn main" data-act="close">Done</button>'}; },
+  trend(x){ const [t,b,f] = TREND_PAGES[x.k](); return {title:t, tall:true, body:`<div class="tpage">${b}</div>`, foot:f}; },
   credits(){ return {title:'Photo credits', body:`<p class="mute">Food photos are from Wikimedia Commons, cropped and made smaller. Each keeps its own licence.</p><div class="card" style="margin-top:12px">${PHOTOS.map(p=>{ const f = FOOD_BY_ID.get(p[0]); return `<p class="small" style="padding:5px 0"><a href="${esc(p[1])}" target="_blank" rel="noopener">${esc(f ? f.name : p[0])}</a>, ${esc(p[2])}, ${esc(p[3])}</p>`; }).join('')}</div>`}; },
   savemeal(s){ return {title:'Save as my meal', focus:'smname', body:`<p class="mute">Next time, add all ${s.items.length} foods in one tap from My meals.</p><form id="f-savemeal"><label class="f"><span>Name</span><input id="smname" name="name" type="text" maxlength="80" required placeholder="Gym day breakfast"></label><button class="btn main wide" style="margin-top:16px">Save</button></form>`}; },
   water(){ return {title:'Add water', focus:'wml', body:`<div class="quick">${[150,330,500,750,1000].map(v=> `<button class="chip num" data-act="water" data-n="${v}" data-close="1">${v}</button>`).join('')}</div><form id="f-water"><label class="f"><span>Another amount (ml)</span><input id="wml" name="ml" type="number" inputmode="numeric" min="1" max="5000" required></label><button class="btn main wide" style="margin-top:16px">Add</button></form>`}; },
@@ -6415,6 +6587,7 @@ function askProfile(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
+  ['2.5',['Trends is simpler: tap a box to open its own page','For women: a cycle calendar with periods, fertile days, ovulation and how you feel. It stays on this phone']],
   ['2.4',['Tell Thali how experienced you are, and plans start at your level','New to fitness? A gentle first week on Today, one step at a time','One tap adds your usual meal, or repeats a whole day','Speak food and movement together: “walked 30 minutes and ate two rotis”','Health is shorter, with tabs for My health, App and My data']],
   ['2.3',['Photos for 37 more everyday foods','If you’re 50 or over, the 50+ plan comes first in Workout','Two Apple Health shortcuts: a short one for a phone alone, and a full one if you wear a smartwatch or smart band','A daily reminder to back up, the first time you open Thali, for 5 seconds. One tap saves your whole diary in one tiny file','On Android, backups go to the same file each time, once you’ve chosen the place','On iPhone, one button starts your Apple Health shortcut. It now also takes sleep, distance, heart rate variability, breathing, blood oxygen, cardio fitness, body fat, waist and blood pressure']],
   ['2.2',['Move and zoom your profile photo to choose what shows','Menus show North Indian and everyday Indian food. Search or pick a cuisine for the rest','The cuisine button is smaller, with a cross to clear it','Paste Apple Health as plain text. Lines with NA or nothing are skipped','Everyday food comes first, chosen for the meal you’re adding to','A short reminder when something is missing from your profile','Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
@@ -6598,9 +6771,10 @@ function setCuisine(r){ const f = filterNow(); if(f.region === RAW || r === RAW)
 const chipBar = ()=> document.querySelector((sheet ? '#sheet' : '#view')+' .chips');
 /* The row of kinds stays where it was, so what's chosen in it stays in sight. */
 const redrawList = ()=>{ const was = chipBar(), x = was ? was.scrollLeft : 0; if(sheet && sheet.type === 'add') drawSheet(); else render(); const now = chipBar(); if(!now) return; now.scrollLeft = x; const on = now.querySelector('[aria-pressed=true]'); if(on){ const a = on.getBoundingClientRect(), b = now.getBoundingClientRect(); if(a.right > b.right-16) now.scrollLeft += a.right-b.right+16; else if(a.left < b.left+16) now.scrollLeft -= b.left+16-a.left; } };
+const redrawAll = ()=>{ if(sheet) drawSheet(); render(); };
 const reform = ()=>{ save(); if(sheet) drawSheet(); else render(); };
 const ACT = {
-  go(d){ if(sheet) closeSheet(true); go(d.v); }, tome(){ closeSheet(true); go('me'); },
+  go(d){ if(sheet) closeSheet(true); if(d.v === 'trends') trendTab = d.t||(view === 'trends' ? trendTab : 'food'); cyEdit = false; go(d.v); }, tome(){ closeSheet(true); go('me'); },
   day(d){ date = addDays(date,+d.n); render(); }, cal(){ openSheet({type:'cal',ym:date.slice(0,7)}); }, calmove(d){ const [y,m] = sheet.ym.split('-').map(Number); sheet.ym = keyOf(new Date(y,m-1+(+d.n),1)).slice(0,7); drawSheet(); },
   setday(d){ date = d.d; if(sheet) closeSheet(true); else render(); }, close(){ closeSheet(); }, closeall(){ closeSheet(true); },
   seen(d){ STATE.seen[d.k] = true; save(); render(); }, energy(){ openSheet({type:'energy'}); },
@@ -6645,6 +6819,12 @@ const ACT = {
   delentry(){ const {e,meal} = sheet.edit; const i = day(date)[meal].indexOf(e), k = date; removeEntry(e,meal); closeSheet(true); toast('Removed',()=>{ day(k)[meal].splice(i,0,e); save(); render(); }); },
   copyday(){ const a = STATE.diary[addDays(date,-1)], d = day(date); STATE.mealSlots.forEach(s=> d[s.id] = cleanItems(a[s.id])); save(); render(); toast('Copied',()=>{ STATE.mealSlots.forEach(s=> d[s.id] = []); save(); render(); }); },
   watersheet(){ openSheet({type:'water'}); },
+  trend(d){ chartPick = null; openSheet({type:'trend',k:d.k}); },
+  ttab(d){ trendTab = d.v; cyEdit = false; render(); window.scrollTo(0,0); },
+  cymove(d){ const [y,m] = cyMonth.split('-').map(Number), x = new Date(y,m-1+(+d.n),1); cyMonth = `${x.getFullYear()}-${pad(x.getMonth()+1)}`; render(); }, cyedit(){ cyEdit = !cyEdit; render(); if(!cyEdit) toast('Saved'); },
+  cytick(d){ setFlow(d.d,((STATE.cycle.days[d.d]||{}).f||0) ? 0 : 2); save(); render(); }, cyday(d){ openSheet({type:'cyday',d:d.d}); }, cyset(){ openSheet({type:'cyset'}); },
+  cyflow(d){ setFlow(sheet.d,+d.v); save(); drawSheet(); }, cysign(d){ const x = cycDay(sheet.d), l = x[d.l], n = l.indexOf(d.k); if(n < 0) l.push(d.k); else l.splice(n,1); tidyDay(sheet.d); save(); drawSheet(); },
+  cystart(){ const t = today(), had = (STATE.cycle.days[t]||{}).f||0; setFlow(t,2); save(); render(); toast('Logged for today',()=>{ setFlow(t,had); save(); render(); }); }, cyon(d){ STATE.cycle.off = !d.v; save(); render(); }, cybc(){ STATE.cycle.bc = !STATE.cycle.bc; save(); drawSheet(); },
   htab(d){ if(healthTab === 'app' && d.v !== 'app') newsRead(); healthTab = d.v; render(); window.scrollTo(0,0); }, health(){ openSheet({type:'health'}); },
   hrun(){ const a = document.createElement('a'); a.href = 'shortcuts://run-shortcut?name=Thali'; a.click(); onReturn(()=>{ if(sheet && sheet.type === 'health') toast('Now tap Paste from Apple Health'); }); },
   hcopy(){ const no = ()=> toast('Copy wasn’t allowed. Type the lines shown in the box above.'); if(!navigator.clipboard) return no(); navigator.clipboard.writeText(HEALTH_TEXT).then(()=> toast('Copied'),no); }, async hpaste(){ let t = ''; try{ t = await navigator.clipboard.readText(); }catch(e){ toast('Paste wasn’t allowed. Type the numbers instead.'); return; } const got = readHealth(t); if(!got.length){ toast(onlyNA(t) ? 'Every line is empty or NA, so there’s nothing to add' : 'There’s nothing from Health on the clipboard. Run the shortcut first.'); return; } if(got.length === 1 && got[0].k === 'active'){ $('hval').value = got[0].v; SUBMIT['f-health'](new FormData($('f-health'))); return; } const last = t.split('\n').map(l=> (/^\s*([a-z][a-z ]{1,24})[:=]/i.exec(l)||[])[1]).filter(Boolean).pop()||''; openSheet({type:'hcheck',last,got:got.map(x=>({...x,on:true}))}); },
@@ -6665,7 +6845,7 @@ const ACT = {
   fast(){ openSheet({type:'fast'}); }, faststart(d){ STATE.fast = {start:Date.now(),hours:+d.v}; reform(); }, fastend(){ const f = STATE.fast, e = {s:f.start,e:Date.now()}; STATE.fast = null; if(e.e-e.s > 6e4) STATE.fasts.push(e); reform(); toast(`Fasted for ${hrs(e.e-e.s)}`,()=>{ STATE.fast = f; STATE.fasts = STATE.fasts.filter(x=> x !== e); reform(); }); },
   metrics(){ openSheet({type:'metrics'}); }, metric(d){ openSheet({type:'metric',k:d.k},true); }, delmetric(d){ STATE.metrics = STATE.metrics.filter(m=> !(m.k === d.k && m.date === d.d)); reform(); }, note(){ openSheet({type:'note'}); },
   jump(d){ const e = $(d.to); if(e) window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-($('view').querySelector('.bar')||{offsetHeight:70}).offsetHeight-12,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); },
-  nutdays(d){ nutDays = +d.v; render(); }, trenddays(d){ trendDays = +d.v; render(); },
+  nutdays(d){ nutDays = +d.v; render(); }, trenddays(d){ trendDays = +d.v; redrawAll(); },
   sstart(d){ const x = routine(d.id); if(STATE.noLift && !allCardio(x.ex)) return; day(date).session = {rid:x.id,name:x.name,kg:bodyKg(),ex:x.ex.map(e=>({...e,done:Array(e.sets).fill(false),log:Array(e.sets).fill(null)}))}; save(); afterFirstLog(); render(); window.scrollTo(0,0); openSet(0,0); },
   liftoff(d){ if(d.v && !STATE.noLift){ STATE.noLift = today(); save(); render(); toast('Lifting is switched off'); } else if(!d.v && STATE.noLift) confirmDo('Has your doctor cleared you to lift?','Turn this off only if they have.','Yes, I’m cleared',()=>{ STATE.noLift = ''; save(); }); },
   set(d){ openSet(+d.i,+d.j); }, exnext(d){ const e = day(date).session.ex[+d.i], j = e.done.indexOf(false); openSet(+d.i,j < 0 ? e.sets-1 : j); },
@@ -6682,7 +6862,7 @@ const ACT = {
   planuse(){ const p = PLANS.find(x=> x.id === sheet.id), was = [STATE.routines,STATE.week,STATE.prog], ids = {}; if(!p.solo) STATE.prog = null; STATE.routines = STATE.routines.slice(); Object.keys(p.r).forEach(k=>{ const [name,text] = p.r[k], ex = parseRoutine(text), same = x=> routineText(x.ex).replace(/\babs\b/gi,'ab').toLowerCase(), old = STATE.routines.find(x=> (p.solo || x.name === name) && same(x) === same({ex})); ids[k] = old ? old.id : 'routine-'+uid()+k.toLowerCase(); if(!old) STATE.routines.push({id:ids[k],name:p.solo && STATE.routines.some(x=> x.name === name) ? name+' (Sanju)' : name,ex}); });
     if(!p.solo) STATE.week = Object.fromEntries([0,1,2,3,4,5,6].map(d=> [d,p.days[d] ? ids[p.days[d]] : 'rest'])); save(); closeSheet(true); toast(p.solo ? 'Added to your workouts' : 'Plan added to your week',()=>{ [STATE.routines,STATE.week,STATE.prog] = was; save(); render(); }); },
   restby(d){ if(!rest) return; const n = clamp(STATE.rest[rest.kind]+(+d.n),15,600), by = n-STATE.rest[rest.kind]; STATE.rest[rest.kind] = n; rest.end += by*1000; save(); if(restLeft() <= 0) ACT.restend(); else restDraw(); }, restend(){ rest = null; document.querySelectorAll('[data-rest]').forEach(e=> e.remove()); },
-  calstep(d){ const g = STATE.goals, was = {...g}, locks = STATE.locks; g.calorieGoal = +d.v; STATE.locks = [...new Set([...locks,'proteinGoal'])]; const ok = fitTargets('calorieGoal',was); STATE.locks = locks; if(!ok){ Object.assign(g,was); toast('Your locked targets leave no room. Unlock carbs or fat in Profile.'); return; } save(); render(); toast(`Target is now ${nf(g.calorieGoal)} kcal`,()=>{ Object.assign(g,was); save(); render(); }); },
+  calstep(d){ const g = STATE.goals, was = {...g}, locks = STATE.locks; g.calorieGoal = +d.v; STATE.locks = [...new Set([...locks,'proteinGoal'])]; const ok = fitTargets('calorieGoal',was); STATE.locks = locks; if(!ok){ Object.assign(g,was); toast('Your locked targets leave no room. Unlock carbs or fat in Profile.'); return; } save(); redrawAll(); toast(`Target is now ${nf(g.calorieGoal)} kcal`,()=>{ Object.assign(g,was); save(); render(); }); },
   mic(d){ const on = mic && mic.id === d.for; micStop(); if(!on) micStart(d.for); }, voice(d){ micStop(); STATE.goals.voice = d.v; save(); drawSheet(); },
   lang(d){ if(STATE.goals.lang === d.v) return; STATE.goals.lang = d.v; if(d.v === 'hi') STATE.goals.voice = 'hi'; save(); location.reload(); },
   speak(){ openSheet({type:'speak',text:'',items:[],unknown:[],meal:slotNow()}); }, saydel(d){ sheet.items.splice(+d.i,1); drawSheet(); }, sayqty(d){ const i = sheet.items[+d.i]; if(i.min){ i.min += +d.n; i.guess = false; if(i.min <= 0) sheet.items.splice(+d.i,1); else i.min = Math.min(600,i.min); drawSheet(); return; } const q = i.q+(+d.n); if(q <= 0) sheet.items.splice(+d.i,1); else i.q = Math.min(20,q); drawSheet(); },
@@ -6720,8 +6900,8 @@ const ACT = {
   aiedit(){ const f = sheet.food; openSheet({type:'newfood',draft:f,code:sheet.code},true); },
   water(d){ const w = day(date); w.water = Math.max(0,w.water+(+d.n)); save(); if(d.close) closeSheet(true); else render(); },
   workout(){ openSheet({type:'workout',mi:1,min:30,kcal:moveNow(1,30)}); }, delworkout(d){ const l = day(date).workouts, [w] = l.splice(+d.i,1); save(); render(); toast('Removed',()=>{ l.splice(+d.i,0,w); save(); render(); }); },
-  weigh(){ openSheet({type:'weigh'}); }, delweight(d){ const w = STATE.weightLog.find(x=> x.date === d.d); STATE.weightLog = STATE.weightLog.filter(x=> x !== w); save(); render(); toast('Weigh-in deleted',()=>{ STATE.weightLog.push(w); save(); render(); }); },
-  pick(d){ chartPick = chartPick && chartPick.c === d.c && chartPick.i === +d.i ? null : {c:d.c,i:+d.i}; render(); },
+  weigh(){ openSheet({type:'weigh'},!!sheet); }, delweight(d){ const w = STATE.weightLog.find(x=> x.date === d.d); STATE.weightLog = STATE.weightLog.filter(x=> x !== w); save(); redrawAll(); toast('Weigh-in deleted',()=>{ STATE.weightLog.push(w); save(); redrawAll(); }); },
+  pick(d){ chartPick = chartPick && chartPick.c === d.c && chartPick.i === +d.i ? null : {c:d.c,i:+d.i}; redrawAll(); },
   pickw(d,el,ev){ const log = weights().slice(-60), r = el.getBoundingClientRect(), f = clamp((ev.clientX-r.left)/r.width*330-6,0,280)/280, t0 = +dateOf(log[0].date), t1 = +dateOf(log[log.length-1].date); let best = 0; log.forEach((w,i)=>{ if(Math.abs((dateOf(w.date)-t0)/(t1-t0)-f) < Math.abs((dateOf(log[best].date)-t0)/(t1-t0)-f)) best = i; }); chartPick = {c:'kg',i:best}; render(); },
   slots(){ openSheet({type:'slots'}); },
   slotup(d){ const a = STATE.mealSlots, i = +d.i; [a[i-1],a[i]] = [a[i],a[i-1]]; reform(); },
@@ -6861,13 +7041,14 @@ const SUBMIT = {
   'f-health'(fd){ const t = String(fd.get('v')).trim(), got = readHealth(t), d = day(date); if(t && !got.length){ toast(onlyNA(t) ? 'Every line is empty or NA, so there’s nothing to add' : 'Write it like this: Active: 320'); return; } if(got.length > 1 || got.length && got[0].k !== 'active'){ openSheet({type:'hcheck',got:got.map(x=>({...x,on:true}))}); return; } const v = got.length ? got[0].v : 0; if(v > 0) d.active = Math.min(15000,Math.round(v)); else delete d.active; save(); drawSheet(true); toast(v > 0 ? 'Active energy saved' : 'Active energy removed'); },
   'f-water'(fd){ const v = parseFloat(fd.get('ml')); if(v > 0){ day(date).water += v; save(); } closeSheet(true); },
   'f-savemeal'(fd){ const name = String(fd.get('name')).trim(); if(!name) return; STATE.customMeals.push({id:'meal-'+uid(),name,serves:1,split:true,items:sheet.items}); save(); closeSheet(true); toast(`${name} saved to My meals`); },
+  'f-cycle'(fd){ const d = String(fd.get('d')), p = parseInt(fd.get('p'),10), l = parseInt(fd.get('l'),10), t = today(); if(!DATE_RE.test(d) || d > t) return; const c = STATE.cycle; c.plen = p >= 1 && p <= 14 ? p : null; c.len = l >= 15 && l <= 60 ? l : null; for(let n = 0; n < (c.plen||5); n++){ const k = addDays(d,n); if(k <= t) setFlow(k,2); } save(); render(); toast('Your calendar is ready'); },
   'f-metric'(fd){ const k = sheet.k, v = parseFloat(fd.get('v')), d = String(fd.get('date')); if(!finite(v) || !DATE_RE.test(d) || d > today()) return; STATE.metrics = STATE.metrics.filter(m=> !(m.k === k && m.date === d)); STATE.metrics.push({k,date:d,v}); save(); drawSheet(true); toast('Saved'); },
   'f-coach'(fd){ coachTake(String(fd.get('text')),'paste'); },
   async 'f-reppw'(fd){ const d = draft; d.stage = 'open'; redraw(d); try{ await openPdf(d,String(fd.get('pw'))); if(d.stage !== 'pw'){ d.stage = 'pick'; await pdfToText(d); } }catch(e){ if(draft === d) draft = null; toast('That PDF couldn’t be opened. Try screenshots of it instead.'); if(sheet) drawSheet(true); return; } d.msg = d.stage === 'pw' ? d.msg : ''; redraw(d); },
   'f-reppaste'(fd){ if(!draft) draft = {stage:'pick',pages:[],rows:[],left:[],date:'',msg:''}; runReport(String(fd.get('text'))); },
   'f-aikey'(fd){ const q = sheet.q; setAiKey(String(fd.get('key')).trim()); toast('Key saved'); if(q){ sheet = {type:'ai',q,state:'load'}; drawSheet(true); runAi(); } else closeSheet(); },
   'f-aireply'(fd){ try{ const food = readAiFood(fd.get('text')); sheet = {type:'ai',q:sheet.q,state:'done',food}; drawSheet(true); }catch(e){ toast(e.message); } },
-  'f-weight'(fd){ const w = parseFloat(fd.get('w')), d = String(fd.get('date')); if(!(w > 0) || !DATE_RE.test(d) || d > today()){ toast('Check the weight and date'); return; } setWeight(d,readW(w)); save(); closeSheet(true); toast('Weight saved'); },
+  'f-weight'(fd){ const w = parseFloat(fd.get('w')), d = String(fd.get('date')); if(!(w > 0) || !DATE_RE.test(d) || d > today()){ toast('Check the weight and date'); return; } setWeight(d,readW(w)); save(); closeSheet(); toast('Weight saved'); },
   'f-profile'(fd){ const name = String(fd.get('name')).trim(); if(!name) return; const s = defaultState(); s.profile.name = name; s.goals.theme = STATE.goals.theme; addProfile(name,s); },
   'f-code'(fd){ foundCode(String(fd.get('code')).replace(/\D/g,'')); },
   'f-food'(fd){
