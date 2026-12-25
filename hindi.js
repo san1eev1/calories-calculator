@@ -641,8 +641,6 @@ Start my calendar|मेरा कैलेंडर शुरू करें
 This stays on your phone. It isn’t sent to any AI.|यह आपके फ़ोन में रहता है। किसी एआई को नहीं भेजा जाता।
 Period|पीरियड
 Expected|संभावित
-Fertile|फ़र्टाइल दिन
-Ovulation|ओव्यूलेशन
 Tap each day you had your period.|जिन दिनों पीरियड था उन्हें दबाएँ।
 Edit period days|पीरियड के दिन बदलें
 Log today|आज का लिखें
@@ -660,13 +658,11 @@ Around your period|पीरियड के आसपास
 # of # periods|{2} में से {1} पीरियड
 Five days before, against other days|पाँच दिन पहले और बाकी दिन
 When to see a doctor|डॉक्टर को कब दिखाएँ
-You soak through a pad or tampon every hour or two.|हर एक-दो घंटे में पैड पूरा भीग जाता है।
 Pain stops you doing normal things.|दर्द से रोज़ के काम रुक जाते हैं।
 You bleed between periods, after sex, or after menopause.|पीरियड के बीच, संबंध के बाद या मेनोपॉज़ के बाद खून आता है।
 Your period lasts more than 7 days.|पीरियड 7 दिन से ज़्यादा चलता है।
 You have no period for three months.|तीन महीने से पीरियड नहीं आया।
 Cycle settings|पीरियड की सेटिंग
-Dates are estimates from what you log. Don’t use them as birth control.|तारीखें आपके लिखे से लगाया अंदाज़ा हैं। इन्हें गर्भ रोकने के लिए इस्तेमाल न करें।
 How is today?|आज कैसा है?
 None|नहीं
 Heavy|ज़्यादा
@@ -1042,6 +1038,59 @@ Do you go to a gym?|क्या आप जिम जाते हैं?
 Whether you go to a gym|जिम जाते हैं या नहीं
 Anything missing in About you is asked for five seconds each time you open the app|आपके बारे में जो जानकारी बाकी है, वह ऐप खोलने पर हर बार पाँच सेकंड के लिए पूछी जाती है
 Small panels such as Water and Activity stay small when the keyboard opens|पानी और व्यायाम जैसे छोटे पैनल कीबोर्ड खुलने पर छोटे ही रहते हैं
+Could be fertile|गर्भ ठहर सकता है
+Likely ovulation|ओव्यूलेशन का अनुमान
+Poor sleep|नींद ठीक नहीं
+Large clots|बड़े थक्के
+Pad full in # to # hours|# से # घंटे में पैड भरना
+Your period is more than a week late. Common reasons are pregnancy, stress, a change in weight and hard exercise. If you could be pregnant, take a test.|पीरियड एक हफ़्ते से ज़्यादा देर से है। आम कारण हैं गर्भ, तनाव, वज़न में बदलाव और बहुत कसरत। गर्भ हो सकता हो तो जाँच करें।
+A recent period lasted more than # days. Ask a doctor about it.|हाल का एक पीरियड # दिन से ज़्यादा चला। डॉक्टर से पूछें।
+You’ve logged heavy bleeding more than once. It can lower your iron, and it can be treated, so ask a doctor.|आपने एक से ज़्यादा बार ज़्यादा खून लिखा है। इससे आयरन घट सकता है और इसका इलाज है, इसलिए डॉक्टर से पूछें।
+You’ve logged spotting between periods. Ask a doctor about it.|आपने पीरियड के बीच में खून के धब्बे लिखे हैं। डॉक्टर से पूछें।
+Your cycles are usually longer than # days. It’s worth asking a doctor why.|आपका चक्र आम तौर पर # दिन से लंबा है। डॉक्टर से वजह पूछें।
+Your cycles differ by more than # days. That’s often harmless, but ask a doctor if it keeps happening.|आपके चक्रों में # दिन से ज़्यादा का फ़र्क है। अक्सर इससे नुकसान नहीं, पर बार-बार हो तो डॉक्टर से पूछें।
+What can ease period pain|पीरियड के दर्द में क्या आराम देता है
+A warm bath, or a hot water bottle wrapped in a towel on your tummy.|गुनगुने पानी से नहाना, या तौलिये में लपेटी गरम पानी की बोतल पेट पर।
+Gentle movement, such as walking, stretching or yoga.|हल्की हलचल, जैसे टहलना, स्ट्रेचिंग या योग।
+Rubbing your tummy and lower back.|पेट और कमर की हल्की मालिश।
+If the pain is severe or worse than usual and nothing eases it, get medical help the same day.|दर्द बहुत तेज़ हो या आम से ज़्यादा हो और किसी चीज़ से कम न हो, तो उसी दिन डॉक्टर को दिखाएँ।
+What can help before a period|पीरियड से पहले क्या मदद करता है
+Regular exercise and enough sleep.|नियमित व्यायाम और पूरी नींद।
+Smaller meals, every # to # hours.|हर # से # घंटे में थोड़ा-थोड़ा खाना।
+Yoga or slow breathing for stress.|तनाव के लिए योग या धीमी साँसें।
+Log how you feel for two cycles. It helps a doctor help you.|दो चक्र तक लिखें कि कैसा लगता है। इससे डॉक्टर को मदद मिलती है।
+From about #, periods often come closer together or further apart. See a doctor if you bleed more than before, or at all after # months without a period.|लगभग # की उम्र से पीरियड पास-पास या दूर-दूर आने लगते हैं। पहले से ज़्यादा खून आए, या # महीने पीरियड न आने के बाद खून आए, तो डॉक्टर को दिखाएँ।
+Go to hospital now|तुरंत अस्पताल जाएँ
+if a pad fills every hour for more than two hours and you have chest pain, breathlessness or feel faint.|अगर दो घंटे से ज़्यादा समय तक हर घंटे पैड भरे और सीने में दर्द, साँस फूलना या बेहोशी जैसा लगे।
+You soak through a pad or tampon every hour or two, or pass clots bigger than a ₹# coin.|हर एक-दो घंटे में पैड भर जाता है, या ₹# के सिक्के से बड़े थक्के आते हैं।
+Dates are estimates from what you log. Ovulation can be # to # days before a period, and in one study calendar apps picked the exact day about # time in #. Don’t use them as birth control.|तारीखें आपके लिखे पर आधारित अनुमान हैं। ओव्यूलेशन पीरियड से # से # दिन पहले हो सकता है, और एक अध्ययन में कैलेंडर ऐप ने सही दिन लगभग {4} में से {3} बार बताया। इन्हें गर्भनिरोध के लिए इस्तेमाल न करें।
+#+|#+
+Your last # days|आपके पिछले # दिन
+Activity you logged|आपकी लिखी गतिविधि
+Strength or balance days|ताकत या संतुलन के दिन
+Calcium a day|रोज़ का कैल्शियम
+Log a full day of food to see protein and calcium.|प्रोटीन और कैल्शियम देखने के लिए एक पूरे दिन का खाना लिखें।
+With kidney disease, your doctor sets your protein. New to exercise, or have a condition? Ask your doctor first.|किडनी की बीमारी में प्रोटीन डॉक्टर तय करते हैं। व्यायाम नया है या कोई बीमारी है? पहले डॉक्टर से पूछें।
+Protein: # to # g a day is advised, to keep muscle. New to exercise, or have a condition? Ask your doctor first.|प्रोटीन: मांसपेशी बनाए रखने के लिए रोज़ # से # ग्राम की सलाह है। व्यायाम नया है या कोई बीमारी है? पहले डॉक्टर से पूछें।
+New to exercise, or have a condition? Ask your doctor first.|व्यायाम नया है या कोई बीमारी है? पहले डॉक्टर से पूछें।
+What matters most|सबसे ज़रूरी बातें
+Move a little every day, and break up long sitting.|रोज़ थोड़ा चलें-फिरें, और देर तक लगातार न बैठें।
+Do strength and balance on at least # days a week, such as sit to stand, or standing on one leg beside a counter.|हफ़्ते में कम से कम # दिन ताकत और संतुलन के व्यायाम करें, जैसे कुर्सी से उठना-बैठना, या स्लैब पकड़कर एक पैर पर खड़े होना।
+Have dal, curd, paneer, eggs or fish at every meal.|हर खाने में दाल, दही, पनीर, अंडा या मछली लें।
+Get curd, milk, ragi, til or greens for calcium, and some sun on your skin for vitamin D.|कैल्शियम के लिए दही, दूध, रागी, तिल या हरी सब्ज़ी लें, और विटामिन डी के लिए थोड़ी धूप।
+See the #+ plan|#+ प्लान देखें
+Around menopause|मेनोपॉज़ के आसपास
+Menopause is when you’ve had no period for # months, usually between # and #.|मेनोपॉज़ तब है जब # महीने तक पीरियड न आए, आम तौर पर # से # की उम्र में।
+Hot flushes: wear light clothes, keep the bedroom cool, and see if spicy food, tea, coffee or alcohol sets them off.|अचानक गर्मी लगना: हल्के कपड़े पहनें, कमरा ठंडा रखें, और देखें कि तीखा खाना, चाय, कॉफ़ी या शराब से तो नहीं होता।
+Keep regular sleep times. Yoga or slow breathing can help with mood.|सोने का समय एक जैसा रखें। योग या धीमी साँसें मन के लिए अच्छी हैं।
+Exercise on your feet and with weights protects your bones.|खड़े होकर और वज़न के साथ व्यायाम हड्डियों को बचाता है।
+See a doctor for|इनमें डॉक्टर को दिखाएँ
+Any bleeding after # months without a period, even a little, even once. It’s usually not serious, but it must be checked.|# महीने पीरियड न आने के बाद कोई भी खून, थोड़ा सा या एक बार भी। अक्सर गंभीर नहीं होता, पर जाँच ज़रूरी है।
+A fall, or feeling unsteady on your feet.|गिरना, या चलते समय लड़खड़ाना।
+Chest pain, or breathlessness that is new. Get help at once.|सीने में दर्द, या नई साँस फूलना। तुरंत मदद लें।
+Losing weight without trying.|बिना कोशिश के वज़न घटना।
+Periods: limits checked against NHS and ACOG advice, heavy bleeding and clots to log, and what can help|पीरियड: सीमाएँ NHS और ACOG की सलाह से जाँची गईं, ज़्यादा खून और थक्के लिखें, और क्या मदद करता है
+Aged # or over: a #+ page in Trends with your activity, strength days, protein and calcium|# या ज़्यादा उम्र: प्रगति में #+ पेज, जिसमें गतिविधि, ताकत के दिन, प्रोटीन और कैल्शियम
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

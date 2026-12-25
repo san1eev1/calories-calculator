@@ -9,7 +9,13 @@ i = L.cycleInfo({...make([94,66,38,10]),bc:true},T); assert(!Object.values(i.mar
 i = L.cycleInfo(make([60,32]),T); assert.deepEqual([i.late,i.left],[4,0]); assert.equal(i.marks[T],'pp');
 i = L.cycleInfo(make([30,2]),T); assert(i.on); assert.equal(i.marks[at(-1)],'pp','the rest of a running period is expected');
 i = L.cycleInfo(make([128,98]),T); assert(i.quiet); assert(!Object.values(i.marks).includes('pp')); assert.match(L.cycleFlags({},i,30)[0][0],/three months/); assert.equal(L.cycleFlags({bc:true},i,30).length,0);
-i = L.cycleInfo(make([64,46,28,10]),T); assert.match(L.cycleFlags({},i,30)[0][0],/shorter than 21/); i = L.cycleInfo(make([90,48,5]),T); assert.match(L.cycleFlags({},i,30)[0][0],/longer than 38/); assert.equal(L.cycleFlags({},i,15).length,0);
+i = L.cycleInfo(make([64,46,28,10]),T); assert.match(L.cycleFlags({},i,30)[0][0],/shorter than 21/); i = L.cycleInfo(make([90,48,5]),T); assert.match(L.cycleFlags({},i,30)[0][0],/longer than 35/); assert.equal(L.cycleFlags({},i,15).length,0);
+for(const [gap,re] of [[35,null],[36,/longer than 35/],[21,null],[20,/shorter than 21/]]){ i = L.cycleInfo(make([10+gap*2,10+gap,10]),T); const f = L.cycleFlags({},i,30); re ? assert.match(f[0][0],re) : assert.equal(f.length,0,'gap '+gap); }
+i = L.cycleInfo(make([64,36]),T); assert.equal(i.late,8); assert.match(L.cycleFlags({},i,30)[0][0],/week late.*take a test/); assert.equal(L.cycleFlags({bc:true},i,30).length,0);
+{ const c = make([94,66,38,10]); c.days[at(9)].s.push('soak'); assert.equal(L.cycleFlags(c,L.cycleInfo(c,T),30).length,0,'once is not a pattern'); c.days[at(8)].s.push('clot'); assert.match(L.cycleFlags(c,L.cycleInfo(c,T),30)[0][0],/heavy bleeding/); }
+{ const c = make([94,66,38,10]); c.days[at(24)] = {f:0,s:['spot'],m:[]}; c.days[at(11)] = {f:0,s:['spot'],m:[]}; assert.equal(L.cycleFlags(c,L.cycleInfo(c,T),30).length,0,'just before a period is common'); c.days[at(52)] = {f:0,s:['spot'],m:[]}; assert.match(L.cycleFlags(c,L.cycleInfo(c,T),30)[0][0],/between periods/); }
+i = L.cycleInfo(make([115,90,55,30,2]),T); assert.match(L.cycleFlags({},i,30)[0][0],/differ by more than 9/); assert.equal(L.cycleFlags({},i,48).length,0,'common near menopause');
+i = L.cycleInfo(make([94,66,38,10]),T); assert.deepEqual([-3,-6,3].map(n=> i.marks[at(n)]),['f','f','f']); assert.equal(i.marks[at(4)],undefined);
 i = L.cycleInfo(make([40,12],9),T); assert.match(L.cycleFlags({},i,30)[0][0],/more than 7 days/); i = L.cycleInfo(make([110,85,50,10]),T); assert(i.varied); assert(i.margin > 3);
 { const d = make([10]).days; delete d[at(8)]; assert.equal(L.periodsOf(d).length,1,'one missed day is still the same period'); }
 console.log('ok cycle');
