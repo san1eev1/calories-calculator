@@ -1,6 +1,6 @@
 {
   "name": "thali",
-  "version": "2.5.1",
+  "version": "2.6.0",
   "description": "A private food diary for the cooking of the Indian subcontinent and beyond.",
   "main": "app.js",
   "scripts": {
@@ -17,7 +17,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "SEE LICENSE IN LICENSE",
   "bugs": {
     "url": "https://github.com/san1eev1/calories-calculator/issues"
   },
