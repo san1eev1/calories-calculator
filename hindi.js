@@ -23,8 +23,6 @@ Photo added|फ़ोटो लग गई
 Photo removed|फ़ोटो हटा दी
 Automatic copies|अपने आप बनी कॉपी
 Copy restored|कॉपी वापस आ गई
-Save a backup file.|बैकअप फ़ाइल सेव करें।
-It’s the only copy that survives if the app is deleted.|ऐप हट जाए तो सिर्फ़ यही कॉपी बचती है।
 Every change is saved on this phone as you make it. Thali also keeps a daily copy for the last # days you used it.|हर बदलाव उसी समय इस फ़ोन पर सेव हो जाता है। थाली पिछले # इस्तेमाल वाले दिनों की रोज़ एक कॉपी भी रखती है।
 One for each day you used Thali. They stay on this phone and go if the app is deleted.|जिस दिन थाली इस्तेमाल की, उस दिन की एक कॉपी। ये इसी फ़ोन पर रहती हैं और ऐप हटाने पर मिट जाती हैं।
 # days of diary|# दिन की डायरी
@@ -524,6 +522,13 @@ Rehab plans for knee, back, shoulder, neck, ankle and elbow|घुटने, क
 Thali now updates itself when you open it|थाली अब खुलने पर खुद अपडेट हो जाती है
 Goal, target weight and pace on the first screen|पहले पेज पर लक्ष्य, लक्ष्य वज़न और रफ़्तार
 A Done button in Profile|प्रोफ़ाइल में “हो गया” बटन
+Back up your diary|डायरी का बैकअप लें
+All # days|सभी # दिन
+1 day|1 दिन
+Not today|आज नहीं
+Tap Save once more|एक बार फिर सेव दबाएँ
+Last backup file:|पिछली बैकअप फ़ाइल:
+A daily reminder to back up, on Today for 30 seconds. One tap saves your whole diary in one tiny file|रोज़ बैकअप की याद, आज वाले पेज पर 30 सेकंड के लिए। एक बार दबाने से पूरी डायरी एक छोटी फ़ाइल में सेव
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

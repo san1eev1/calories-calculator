@@ -626,7 +626,7 @@ function render(enter){
 }
 /* What the details suggested when Profile was opened, so Done can tell whether they changed. */
 let meFrom = null, badAt = 0;
-const go = v=>{ dropAsk(); if(view === 'health' && v !== 'health') newsRead(); if(v === 'me' && view !== 'me'){ const z = suggested(); meFrom = {sug:z && z.calorieGoal,goal:STATE.goals.calorieGoal}; } view = v; chartPick = null; render(true); };
+const go = v=>{ dropAsk(); if(view === 'health' && v !== 'health') newsRead(); if(v === 'me' && view !== 'me'){ const z = suggested(); meFrom = {sug:z && z.calorieGoal,goal:STATE.goals.calorieGoal}; } view = v; chartPick = null; render(true); if(v === 'today') setTimeout(askBackup,1200); };
 /* A profile's photo, or its first letter. The list keeps its own small copy so every profile can be shown at once. */
 const faceOf = x=>{ const pic = x === here() ? STATE.profile.photo : x.pic; return pic ? `<img src="${pic}" alt="">` : esc(nameOf(x).trim().charAt(0).toUpperCase()); };
 function keepFace(){ if((here().pic||'') !== STATE.profile.photo){ here().pic = STATE.profile.photo; saveProfiles(); } }
@@ -723,7 +723,7 @@ function moreCard(){
 }
 function viewToday(){
   const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), f = forecast(), sp = spent(date);
-  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + backupNote() + (g.look === 'rings' ? ringsHtml(t,sp) : `<section class="card plate">${thali(t)}<button class="mbs" data-act="go" data-v="nutrients" aria-label="Calories consumed: ${nf(t.kcal)} of ${nf(budget(date))}, ${macroSay(t)}. Show all nutrients."><span class="mb" style="--c:var(--leaf)"><b class="cc">Calories consumed</b><span class="num">${nf(t.kcal)} / ${nf(budget(date))}</span><span class="track"><i style="width:${budget(date) > 0 ? clamp(t.kcal/budget(date),0,1)*100 : 0}%"></i></span></span>${macroBars(t,true)}</button></section>`) + `
+  return dateBar('', date === today() ? midDate(date) : '') + installNote() + burnNote() + dueNote() + mealNote() + (g.look === 'rings' ? ringsHtml(t,sp) : `<section class="card plate">${thali(t)}<button class="mbs" data-act="go" data-v="nutrients" aria-label="Calories consumed: ${nf(t.kcal)} of ${nf(budget(date))}, ${macroSay(t)}. Show all nutrients."><span class="mb" style="--c:var(--leaf)"><b class="cc">Calories consumed</b><span class="num">${nf(t.kcal)} / ${nf(budget(date))}</span><span class="track"><i style="width:${budget(date) > 0 ? clamp(t.kcal/budget(date),0,1)*100 : 0}%"></i></span></span>${macroBars(t,true)}</button></section>`) + `
   <div class="btns trio"><button class="btn main" data-act="add">${ICON.plus} Add food</button><button class="btn" data-act="speak">${ICON.mic} Speak</button><button class="btn" data-act="go" data-v="nutrients">Nutrients</button></div>
   <div class="facts">${f && f.date && date === today() ? `<button data-act="go" data-v="trends">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}${sp ? `<button data-act="energy">Body uses <b class="num">${nf(sp.total)} kcal</b></button>` : ''}</div>`
   + waterCard() + activityCard() + STATE.mealSlots.map(mealCard).join('')
@@ -1068,7 +1068,7 @@ const appCards = ()=>{ const g = STATE.goals; return `<h2 class="title">Thali ap
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Updates</h2><p class="mute num" style="margin-top:8px">Thali ${VERSION.split(' ')[0]}, build ${VERSION.split(' ')[1]}</p><p class="mute" style="margin-top:4px">Updates install by themselves.</p><button class="btn wide" style="margin-top:12px" data-act="update">Check for an update</button></section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Share Thali</h2><p class="mute" style="margin-top:8px">Anyone with the link can install it, free. They start with an empty diary, and nobody can see yours.</p><button class="btn wide" style="margin-top:12px" data-act="share">Share the app</button>${PHOTOS.length ? '<button class="link" style="margin-top:6px" data-act="credits">Photo credits</button>' : ''}</section>
   <section class="card"><h2 style="font-size:calc(19px*var(--fs))">Your data</h2><p class="mute" style="margin-top:8px">Everything stays on this phone: no account, no server. Some things go online when you use them: product lookup sends the barcode or name to Open Food Facts, AI features send what you approve to your AI, an AI plan looks up studies for your conditions on PubMed without saying who you are, and speaking is turned into words by your phone’s speech service. Deleting the app deletes your diary, so save a backup now and then.</p>${storageOk ? '' : '<p style="color:var(--chilli);margin-top:8px">This browser is blocking storage, so nothing will be kept.</p>'}
-  <p class="mute" style="margin-top:8px">Every change is saved on this phone as you make it. Thali also keeps a daily copy for the last 14 days you used it.</p><div class="btns"><button class="btn main" data-act="export">Save backup</button><button class="btn" data-act="import">Restore</button></div><button class="btn wide" style="margin-top:10px" data-act="copies">Automatic copies</button><input type="file" id="file" accept=".json,application/json" hidden>
+  <p class="mute" style="margin-top:8px">Every change is saved on this phone as you make it. Thali also keeps a daily copy for the last 14 days you used it.</p>${savedOn(PROFILES.cur) ? `<p class="mute" style="margin-top:8px"><span>Last backup file:</span> <b>${savedOn(PROFILES.cur) === today() ? 'Today' : shortDate(savedOn(PROFILES.cur))}</b></p>` : ''}<div class="btns"><button class="btn main" data-act="export">Save backup</button><button class="btn" data-act="import">Restore</button></div><button class="btn wide" style="margin-top:10px" data-act="copies">Automatic copies</button><input type="file" id="file" accept=".json,.gz,application/json,application/gzip,application/x-gzip" hidden>
   <button class="link" style="color:var(--chilli);margin-top:10px" data-act="reset">Delete this profile</button></section>
   <p class="mute small" style="margin:18px 2px">Raw ingredients use lab values from the Indian Food Composition Tables 2017 (National Institute of Nutrition, Hyderabad). Most dishes are calculated from typical recipes; the rest are estimates. Packaged foods come from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> contributors (ODbL). Every food shows which. Thali is not medical advice.</p>`; };
 function viewHealth(){
@@ -1875,6 +1875,7 @@ function askProfile(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
+  ['2.3',['A daily reminder to back up, on Today for 30 seconds. One tap saves your whole diary in one tiny file']],
   ['2.2',['Move and zoom your profile photo to choose what shows','Menus show North Indian and everyday Indian food. Search or pick a cuisine for the rest','The cuisine button is smaller, with a cross to clear it','Paste Apple Health as plain text. Lines with NA or nothing are skipped','Everyday food comes first, chosen for the meal you’re adding to','A short reminder when something is missing from your profile','Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
   ['2.1',['Photos beside common foods when you search','“Eaten” is now “Calories consumed”']],
   ['2.0',['For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan','PCOS / PCOD in Conditions, with what to eat and food checks']],
@@ -1914,7 +1915,7 @@ async function update(btn){
 function enter(id){   // everything on screen, and any Undo still showing, belongs to the profile being left
   if(sheet) closeSheet(true); stopScan(); $('toasts').replaceChildren();
   draft = covering = coach = null; PROFILES.cur = id; saveProfiles(); STATE = loadState(); keepFace(); date = today(); setTimeout(keepCopy,1500); browse = newFilter(); stack = []; chartPick = null; folded.clear(); nutDays = 1; trendDays = 7;
-  applyTheme(); go('today'); if(!STATE.seen.welcome && !STATE.profile.age && !Object.keys(STATE.diary).some(logged)) openSheet({type:'welcome'}); else setTimeout(askProfile,900);
+  applyTheme(); go('today'); if(!STATE.seen.welcome && !STATE.profile.age && !Object.keys(STATE.diary).some(logged)) openSheet({type:'welcome'}); else { setTimeout(askProfile,900); setTimeout(askBackup,2500); }
 }
 function addProfile(name,state){
   const id = 'p'+uid(); save();
@@ -1922,7 +1923,7 @@ function addProfile(name,state){
   PROFILES.list.push({id,name}); enter(id);
 }
 function dropProfile(id){
-  try{ localStorage.removeItem(slot(id)); localStorage.removeItem(slot(id)+'_unreadable'); localStorage.removeItem('thali_backup_'+id); }catch(e){} dropCopies(id);
+  try{ localStorage.removeItem(slot(id)); localStorage.removeItem(slot(id)+'_unreadable'); ['thali_backup_','thali_saved_','thali_asked_'].forEach(k=> localStorage.removeItem(k+id)); }catch(e){} fileDo('readwrite',f=> f.delete(id)).catch(()=>{}); dropCopies(id);
   PROFILES.list = PROFILES.list.filter(x=> x.id !== id);
   if(!PROFILES.list.length){ setAiKey(''); PROFILES.list.push({id:'main',name:''}); STATE = defaultState(); STATE.seen.welcome = STATE.seen.burn = true; PROFILES.cur = 'main'; save(); enter('main'); }
   else if(id === PROFILES.cur) enter(PROFILES.list[0].id); else { saveProfiles(); closeSheet(true); render(); }
@@ -1962,26 +1963,58 @@ async function keepCopy(){
   try{ const have = await listCopies(id); if(!PROFILES.list.some(x=> x.id === id)) return; const now = have.find(c=> c.date === k); if(now && now.n > n+2) return;   // don't let a wiped diary replace a full one
     if(!now || now.text !== text) await copyDo('readwrite',s=> s.put({key:id+'|'+k,date:k,n,at:Date.now(),text})); const old = have.filter(c=> c.date !== k).slice(COPIES-1); if(old.length) await copyDo('readwrite',s=>{ old.forEach(c=> s.delete(c.key)); }); }catch(e){}
 }
-/* A file outside the app is the only thing that survives deleting it, and only a person can save one, so ask now and then. */
-const backedUp = days=>{ try{ localStorage.setItem('thali_backup_'+PROFILES.cur,addDays(today(),days)); }catch(e){} };
-function backupNote(){ let next = ''; try{ next = localStorage.getItem('thali_backup_'+PROFILES.cur)||''; }catch(e){} if(date !== today() || next > today() || Object.keys(STATE.diary).filter(logged).length < 7) return ''; return `<div class="note"><p><b>Save a backup file.</b> It’s the only copy that survives if the app is deleted.</p><button class="link" data-act="export" style="min-height:0">Save</button><button class="round" data-act="backlater" aria-label="Remind me later">${ICON.x}</button></div>`; }
-
+/* A file outside the app is the only thing that survives deleting it. */
 /* ---------- Backup ---------- */
-async function exportData(id = PROFILES.cur){
-  const x = PROFILES.list.find(p=> p.id === id); let text = JSON.stringify(STATE); if(id !== PROFILES.cur) try{ text = localStorage.getItem(slot(id))||JSON.stringify(defaultState()); }catch(e){}
-  const who = nameOf(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'profile', name = `thali-${who}-${today()}.json`;
-  try{
-    const file = new File([text],name,{type:'application/json'});
-    if(/iPhone|iPad|Android/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); if(id === PROFILES.cur){ backedUp(14); render(); } return; }
-    if(window.Capacitor || standalone()) throw new Error('no downloads here');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(()=> URL.revokeObjectURL(a.href),4000); if(id === PROFILES.cur){ backedUp(14); if(!sheet) render(); } toast('Backup saved');
-  }catch(e){ if(e && e.name === 'AbortError') return; openSheet({type:'backup',text}); }
+/* One small file with the whole diary in it, packed with gzip. It always has the same name, so a new one replaces the last. */
+const lsGet = k=>{ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }, lsSet = (k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
+const sigOf = t=>{ let h = 5381; for(let i = 0; i < t.length; i++) h = (h*33^t.charCodeAt(i))>>>0; return h.toString(36)+t.length.toString(36); };
+const textOf = id=> id === PROFILES.cur ? JSON.stringify(STATE) : lsGet(slot(id))||JSON.stringify(defaultState());
+const savedOn = id=> lsGet('thali_saved_'+id).split(' ')[0], savedSig = id=> lsGet('thali_saved_'+id).split(' ')[1]||'';
+const squeeze = (blob,way)=> new Response(blob.stream().pipeThrough(way)).blob();
+let packed = null;
+async function packBackup(id){
+  const text = textOf(id); if(packed && packed.id === id && packed.text === text) return packed;
+  const slug = x=> nameOf(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'profile', me = PROFILES.list.find(p=> p.id === id), twin = PROFILES.list.filter(x=> slug(x) === slug(me)).indexOf(me), who = slug(me)+(twin > 0 ? '-'+(twin+1) : ''), plain = new Blob([text],{type:'application/json'}); let file;
+  try{ file = new File([await squeeze(plain,new CompressionStream('gzip'))],`thali-${who}.json.gz`,{type:'application/gzip'}); }catch(e){ file = new File([plain],`thali-${who}.json`,{type:'application/json'}); }
+  return packed = {id,text,file};
 }
-function importFile(file){
-  file.text().then(t=>{ const s = sanitize(JSON.parse(t));
-    if(!Object.keys(s.diary).length && !s.weightLog.length && !s.customFoods.length) throw new Error('empty');
-    openSheet({type:'restore',s});
-  }).catch(()=> toast('That file isn’t a Thali backup'));
+const loggedDays = ()=> Object.keys(STATE.diary).filter(logged).length;
+function backedUp(p){ lsSet('thali_saved_'+p.id,`${today()} ${sigOf(p.text)}${p.id === PROFILES.cur ? ' '+loggedDays() : ''}`); if(p.id === PROFILES.cur){ dropAsk(); if(!sheet) render(); } }
+/* On Android, Chrome can hold on to the file itself and write to it again. While it still has permission that needs no tap at all. */
+const fileDb = ()=> new Promise((ok,no)=>{ const r = indexedDB.open('thali_files',1); r.onupgradeneeded = ()=> r.result.createObjectStore('f'); r.onsuccess = ()=> ok(r.result); r.onerror = ()=> no(r.error); });
+const fileDo = async(how,run)=>{ const db = await fileDb(); try{ return await new Promise((ok,no)=>{ const q = run(db.transaction('f',how).objectStore('f')); q.onsuccess = ()=> ok(q.result); q.onerror = ()=> no(q.error); }); }finally{ db.close(); } };
+const canHold = ()=> /Android/.test(navigator.userAgent) && 'showSaveFilePicker' in window;
+async function writeTo(h,p){ const w = await h.createWritable(); await w.write(p.file); await w.close(); backedUp(p); }
+async function keepFile(){
+  if(!canHold()) return; const id = PROFILES.cur; if(loggedDays() < (+lsGet('thali_saved_'+id).split(' ')[2]||0)-2) return;   // a wiped diary never replaces a full file by itself
+  try{ if(savedSig(id) === sigOf(textOf(id))) return; const h = await fileDo('readonly',f=> f.get(id)); if(h && await h.queryPermission({mode:'readwrite'}) === 'granted') await writeTo(h,await packBackup(id)); }catch(e){}
+}
+async function exportData(id = PROFILES.cur){
+  const p = await packBackup(id), {file} = p;
+  try{
+    if(canHold()) try{
+      let h = await fileDo('readonly',f=> f.get(id)).catch(()=> null); if(h && await h.requestPermission({mode:'readwrite'}) !== 'granted') h = null;
+      if(h) try{ await writeTo(h,p); toast('Backup saved'); return; }catch(e){ h = null; }   // the old file was moved or deleted
+      h = await window.showSaveFilePicker({suggestedName:file.name}); await writeTo(h,p); await fileDo('readwrite',f=> f.put(h,id)).catch(()=>{}); toast('Backup saved'); return;
+    }catch(e){ if(e && e.name === 'AbortError') return; }
+    if(/iPhone|iPad|Android/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); backedUp(p); toast('Backup saved'); return; }
+    if(window.Capacitor || standalone()) throw new Error('no downloads here');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(()=> URL.revokeObjectURL(a.href),4000); backedUp(p); toast('Backup saved');
+  }catch(e){ if(e && e.name === 'AbortError') return; if(e && e.name === 'NotAllowedError'){ toast('Tap Save once more'); return; } openSheet({type:'backup',text:p.text}); }
+}
+/* Once a day on Today, for thirty seconds, when something has changed since the last file. */
+async function askBackup(){
+  const id = PROFILES.cur, days = Object.keys(STATE.diary).length; if(sheet || view !== 'today' || !Object.keys(STATE.diary).some(logged) || lsGet('thali_asked_'+id) === today() || savedSig(id) === sigOf(textOf(id))) return;
+  if(document.querySelector('.upbar')){ setTimeout(askBackup,2000); return; }
+  await keepFile(); const p = await packBackup(id); if(id !== PROFILES.cur || sheet || view !== 'today' || savedSig(id) === sigOf(p.text) || document.querySelector('.upbar')) return; const kb = Math.max(1,Math.round(p.file.size/1024));
+  const el = document.createElement('div'); el.className = 'upbar profbar'; el.setAttribute('role','status'); el.innerHTML = `<span class="ask"><b>Back up your diary</b><small><span>${days === 1 ? '1 day' : `All ${days} days`}</span>, <span>${kb} KB</span></small></span><button data-act="export">Save</button><button class="shut" data-act="backlater" aria-label="Not today">${ICON.x}</button>`; document.body.append(el);
+  setTimeout(()=>{ if(el.isConnected){ lsSet('thali_asked_'+id,today()); el.remove(); } },30000);
+}
+async function importFile(file){
+  try{
+    let b = file; const h = new Uint8Array(await file.slice(0,2).arrayBuffer()); if(file.size > 3e7) throw 0; if(h[0] === 31 && h[1] === 139){ const rd = file.stream().pipeThrough(new DecompressionStream('gzip')).getReader(), got = []; let n = 0; for(;;){ const {value,done} = await rd.read(); if(done) break; n += value.length; if(n > 6e7) throw 0; got.push(value); } b = new Blob(got); }
+    const s = sanitize(JSON.parse(await b.text())); if(!Object.keys(s.diary).length && !s.weightLog.length && !s.customFoods.length) throw 0; openSheet({type:'restore',s});
+  }catch(e){ toast('That file isn’t a Thali backup'); }
 }
 /* ---------- Colour ---------- */
 const rgb = h=> [1,3,5].map(i=> parseInt(h.slice(i,i+2),16)), hex = c=> '#'+c.map(v=> Math.round(v).toString(16).padStart(2,'0')).join('');
@@ -2217,7 +2250,7 @@ const ACT = {
   facepick(){ $('facefile').click(); }, facedrop(){ const was = STATE.profile.photo; STATE.profile.photo = ''; keepFace(); save(); render(); toast('Photo removed',()=>{ STATE.profile.photo = was; keepFace(); save(); render(); }); },
   async copies(){ openSheet({type:'copies',list:await listCopies()}); },
   copyback(d){ const c = sheet.list[+d.i]; confirmDo(`Go back to ${shortDate(c.date)}?`,'Everything in this profile becomes what it was then. You can undo this straight away.','Go back',()=>{ const was = STATE, id = PROFILES.cur, use = z=>{ if(PROFILES.cur !== id) return; STATE = z; keepFace(); save(); applyTheme(); go('today'); }; let z; try{ z = sanitize(JSON.parse(c.text)); }catch(e){ toast('That copy can’t be read'); return; } stack = []; closeSheet(true); use(z); toast('Copy restored',()=> use(was)); }); },
-  backlater(){ backedUp(7); render(); },
+  backlater(){ lsSet('thali_asked_'+PROFILES.cur,today()); dropAsk(); },
   export(){ exportData(); }, import(){ $('file').click(); },
   copy(){ const t = $('btext'); t.select(); const ok = ()=> toast('Copied'); if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok,()=>{ if(document.execCommand('copy')) ok(); }); else if(document.execCommand('copy')) ok(); },
   reset(){ sheet || openSheet({type:'profile',id:PROFILES.cur}); ACT.pdel(); },
@@ -2367,7 +2400,7 @@ try{ const b = JSON.parse(sessionStorage.getItem('thali_back')); sessionStorage.
 applyTheme(); render(true); setTimeout(loadPacks,400);
 if(!STATE.seen.welcome && !Object.keys(STATE.diary).some(logged) && !STATE.profile.age && !installNote()) openSheet({type:'welcome'});
 if('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor || /^(localhost|127\.)/.test(location.hostname) && 'serviceWorker' in navigator && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(()=>{});
-let leftAt = 0; setTimeout(askProfile,900); document.addEventListener('visibilitychange',()=>{ if(document.hidden) leftAt = Date.now(); else if(leftAt && Date.now()-leftAt > 6e5) askProfile(); });   // phones often reopen the app without loading it again
-keepFace(); setTimeout(keepCopy,3000); document.addEventListener('visibilitychange',()=>{ if(document.hidden) keepCopy(); }); setInterval(keepCopy,6e5);
+let leftAt = 0; setTimeout(askProfile,900); setTimeout(askBackup,2500); document.addEventListener('visibilitychange',()=>{ if(document.hidden) leftAt = Date.now(); else if(leftAt && Date.now()-leftAt > 6e5){ askProfile(); setTimeout(askBackup,2500); } });   // phones often reopen the app without loading it again
+keepFace(); setTimeout(keepCopy,3000); document.addEventListener('visibilitychange',()=>{ if(document.hidden){ keepCopy(); keepFile(); } }); setInterval(()=>{ keepCopy(); keepFile(); },6e5);
 setTimeout(lookForUpdate,600); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) lookForUpdate(); }); ['online','pageshow','focus'].forEach(e=> addEventListener(e,()=> lookForUpdate())); setInterval(()=>{ if(!document.hidden) lookForUpdate(); },3e5);
 })();
