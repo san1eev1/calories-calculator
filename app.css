@@ -383,3 +383,4 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 @media (max-width:374px){.look:not(.solo){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px}.look:not(.solo) .size{padding:10px 6px}.look:not(.solo) .amount .round{width:44px;height:44px}}
 .diets{margin-top:10px;background:color-mix(in srgb,var(--line) 75%,var(--ground))}.diets button{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.diets .mark{margin:0}.diets+.chips{margin-top:8px}
 .diets button{flex:1 1 auto;padding:0 8px;gap:5px}@media (max-width:374px){.diets{gap:0}.diets button{padding:0 5px;gap:4px;font-size:calc(14px*var(--fs))}}
+.profbar{top:auto;bottom:calc(var(--tabs) + var(--bot) + 12px)}.ask{min-width:0;padding:6px 0}.ask b,.ask small{display:block}.ask small{font-size:calc(14px*var(--fs));font-weight:450;opacity:.85;line-height:1.3}

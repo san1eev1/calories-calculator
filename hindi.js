@@ -499,6 +499,12 @@ Open a food to see its photo, with the size right beside it|कोई खान�
 Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything|बताएँ कि आप वेज, अंडा, नॉन-वेज या वीगन हैं, और खाना जोड़ते समय वही दिखेगा। खोजने पर सब मिलता है
 Women now have their own version of every kind of plan|महिलाओं के लिए अब हर तरह के प्लान का अपना रूप है
 Veg, Egg and Non-veg have their own row above the cuisines|वेज, अंडा और नॉन-वेज की अब अलग पट्टी है, व्यंजनों के ऊपर
+Finish your profile|प्रोफ़ाइल पूरी करें
+Fill in|भरें
+What you eat|आप क्या खाते हैं
+Sex|लिंग
+Target weight|लक्ष्य वज़न
+A short reminder when something is missing from your profile|प्रोफ़ाइल में कुछ छूट गया हो तो छोटी-सी याद
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

@@ -601,7 +601,7 @@ function render(enter){
 }
 /* What the details suggested when Profile was opened, so Done can tell whether they changed. */
 let meFrom = null, badAt = 0;
-const go = v=>{ if(view === 'health' && v !== 'health') newsRead(); if(v === 'me' && view !== 'me'){ const z = suggested(); meFrom = {sug:z && z.calorieGoal,goal:STATE.goals.calorieGoal}; } view = v; chartPick = null; render(true); };
+const go = v=>{ dropAsk(); if(view === 'health' && v !== 'health') newsRead(); if(v === 'me' && view !== 'me'){ const z = suggested(); meFrom = {sug:z && z.calorieGoal,goal:STATE.goals.calorieGoal}; } view = v; chartPick = null; render(true); };
 /* A profile's photo, or its first letter. The list keeps its own small copy so every profile can be shown at once. */
 const faceOf = x=>{ const pic = x === here() ? STATE.profile.photo : x.pic; return pic ? `<img src="${pic}" alt="">` : esc(nameOf(x).trim().charAt(0).toUpperCase()); };
 function keepFace(){ if((here().pic||'') !== STATE.profile.photo){ here().pic = STATE.profile.photo; saveProfiles(); } }
@@ -1103,6 +1103,7 @@ function viewMe(){
 /* ---------- Sheets ---------- */
 let lastFocus = null, lockY = 0;
 function openSheet(s, keep){
+  dropAsk();
   if(sheet && keep) stack.push(sheet); else if(!keep) stack = [];
   if(!sheet){ lastFocus = document.activeElement; lockY = window.scrollY; document.body.style.top = -lockY+'px'; document.body.classList.add('locked','has-sheet'); }
   sheet = s; drawSheet(true);
@@ -1836,11 +1837,19 @@ async function swapIn(reg,v){
     if(!(await caches.has('thali-'+v)) || busy()) return false; save(); try{ sessionStorage.setItem('thali_back',JSON.stringify({view,date,tab:foodTab,y:scrollY})); }catch(e){} location.reload(); return true; }finally{ swapping = false; }
 }
 function updateBar(){
-  if(sheet){ setTimeout(updateBar,2000); return; } const el = document.createElement('div'); el.className = 'upbar'; el.setAttribute('role','status'); el.innerHTML = `<span>A new version of Thali is ready</span><button data-act="update">Update</button>`; document.body.append(el); setTimeout(()=>{ if(!el.querySelector('[disabled]')) el.remove(); else setTimeout(()=> el.remove(),40000); },10000);
+  if(sheet){ setTimeout(updateBar,2000); return; } dropAsk(); const el = document.createElement('div'); el.className = 'upbar'; el.setAttribute('role','status'); el.innerHTML = `<span>A new version of Thali is ready</span><button data-act="update">Update</button>`; document.body.append(el); setTimeout(()=>{ if(!el.querySelector('[disabled]')) el.remove(); else setTimeout(()=> el.remove(),40000); },10000);
+}
+/* What Profile still needs, each with the field it lives in. */
+const missing = ()=>{ const p = STATE.profile, L = [['What you eat','[data-act=life-diet]',STATE.life.diet],['Sex','[data-act=sex]',p.sex],['Age','[data-bind="profile.age"]',p.age],['Weight','[data-bind="weight"]',latestKg() != null],['Height','[data-act=hunit]',p.heightCm],['Target weight','[data-bind="goalweight"]',aim() === 'maintain' || minor() || STATE.goals.weightGoalKg != null]]; return L.filter(x=> !x[2]); };
+/* Asked on Today for ten seconds each time the app is opened, until nothing is missing. It never sits over another screen. */
+function dropAsk(){ document.querySelectorAll('.profbar').forEach(e=> e.remove()); }
+function askProfile(){
+  dropAsk(); if(sheet || !STATE.seen.welcome || view !== 'today' || document.querySelector('.upbar') || !missing().length) return;
+  const el = document.createElement('div'); el.className = 'upbar profbar'; el.setAttribute('role','status'); el.innerHTML = `<span class="ask"><b>Finish your profile</b><small>${missing().map(x=> `<span>${x[0]}</span>`).join(', ')}</small></span><button data-act="fillin">Fill in</button>`; document.body.append(el); setTimeout(()=> el.remove(),10000);
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['7.2',['Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
+  ['7.2',['A short reminder when something is missing from your profile','Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
   ['7.1',['Photos beside common foods when you search','“Eaten” is now “Calories consumed”']],
   ['7.0',['For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan','PCOS / PCOD in Conditions, with what to eat and food checks']],
   ['6.9',['A safety check of the whole app: backup files are checked more strictly before they open','Cleaner, more consistent screens, and one name for bringing in health data everywhere','On Android, copy your steps from Google Health and paste them in','Weight and blood pressure are in Body measurements too']],
@@ -1879,7 +1888,7 @@ async function update(btn){
 function enter(id){   // everything on screen, and any Undo still showing, belongs to the profile being left
   if(sheet) closeSheet(true); stopScan(); $('toasts').replaceChildren();
   draft = covering = coach = null; PROFILES.cur = id; saveProfiles(); STATE = loadState(); keepFace(); date = today(); setTimeout(keepCopy,1500); browse = newFilter(); stack = []; chartPick = null; folded.clear(); nutDays = 1; trendDays = 7;
-  applyTheme(); go('today'); if(!STATE.seen.welcome && !STATE.profile.age && !Object.keys(STATE.diary).some(logged)) openSheet({type:'welcome'});
+  applyTheme(); go('today'); if(!STATE.seen.welcome && !STATE.profile.age && !Object.keys(STATE.diary).some(logged)) openSheet({type:'welcome'}); else setTimeout(askProfile,900);
 }
 function addProfile(name,state){
   const id = 'p'+uid(); save();
@@ -2010,7 +2019,7 @@ const ACT = {
   watersheet(){ openSheet({type:'water'}); },
   health(){ openSheet({type:'health'}); },
   async hpaste(){ let t = ''; try{ t = await navigator.clipboard.readText(); }catch(e){ toast('Paste wasn’t allowed. Type the numbers instead.'); return; } const got = readHealth(t); if(!got.length){ toast('There’s nothing from Health on the clipboard. Run the shortcut first.'); return; } if(got.length === 1 && got[0].k === 'active'){ $('hval').value = got[0].v; SUBMIT['f-health'](new FormData($('f-health'))); return; } openSheet({type:'hcheck',got:got.map(x=>({...x,on:true}))}); },
-  async steppaste(){ let t = ''; try{ t = await navigator.clipboard.readText(); }catch(e){ toast('Paste wasn’t allowed. Type the steps instead.'); return; } const v = readSteps(t); if(!v){ toast('There’s no number to paste. Copy your steps first.'); return; } $('stepval').value = v; }, hfile(){ openSheet({type:'hfile',stage:'pick',off:{},span:90},!!sheet); }, hpick(){ $('phonefile').click(); }, hspan(d){ sheet.span = +d.v; drawSheet(true); }, hkind(d){ sheet.off[d.k] = !sheet.off[d.k]; drawSheet(true); },
+  async steppaste(){ let t = ''; try{ t = await navigator.clipboard.readText(); }catch(e){ toast('Paste wasn’t allowed. Type the steps instead.'); return; } const v = readSteps(t); if(!v){ toast('There’s no number to paste. Copy your steps first.'); return; } $('stepval').value = v; }, fillin(){ const m = missing()[0]; if(sheet) closeSheet(true); go('me'); const e = m && document.querySelector('#view '+m[1]); if(e) setTimeout(()=> scrollTo({top:e.getBoundingClientRect().top+scrollY-140,behavior:'smooth'}),60); }, hfile(){ openSheet({type:'hfile',stage:'pick',off:{},span:90},!!sheet); }, hpick(){ $('phonefile').click(); }, hspan(d){ sheet.span = +d.v; drawSheet(true); }, hkind(d){ sheet.off[d.k] = !sheet.off[d.k]; drawSheet(true); },
   /* Saved in one go, or not at all: if the phone has no room, the diary goes back to exactly what it was. */
   hbring(){ const x = sheet, id = PROFILES.cur, was = JSON.stringify(STATE), cut = addDays(today(),1-x.span), have = new Set(STATE.metrics.map(m=> m.k+m.date)), days = new Set(), on = k=> x.off[k] ? [] : Object.entries(x.r.days[k]||{}).filter(([d])=> d >= cut && d <= today()).sort(), at = d=>{ days.add(d); return d; };
     const top = new Map(STATE.metrics.filter(m=> m.k === 'steps' || m.k === 'dist').map(m=> [m.k+m.date,m]));
@@ -2312,6 +2321,7 @@ try{ const b = JSON.parse(sessionStorage.getItem('thali_back')); sessionStorage.
 applyTheme(); render(true); setTimeout(loadPacks,400);
 if(!STATE.seen.welcome && !Object.keys(STATE.diary).some(logged) && !STATE.profile.age && !installNote()) openSheet({type:'welcome'});
 if('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor || /^(localhost|127\.)/.test(location.hostname) && 'serviceWorker' in navigator && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(()=>{});
+let leftAt = 0; setTimeout(askProfile,900); document.addEventListener('visibilitychange',()=>{ if(document.hidden) leftAt = Date.now(); else if(leftAt && Date.now()-leftAt > 6e5) askProfile(); });   // phones often reopen the app without loading it again
 keepFace(); setTimeout(keepCopy,3000); document.addEventListener('visibilitychange',()=>{ if(document.hidden) keepCopy(); }); setInterval(keepCopy,6e5);
 setTimeout(lookForUpdate,600); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) lookForUpdate(); }); ['online','pageshow','focus'].forEach(e=> addEventListener(e,()=> lookForUpdate())); setInterval(()=>{ if(!document.hidden) lookForUpdate(); },3e5);
 })();
