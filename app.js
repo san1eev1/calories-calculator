@@ -943,14 +943,14 @@ function viewNutrients(){
 }
 
 /* ---------- Food lists ---------- */
-const DISH_KINDS = ['Packaged','Breakfast','Breads','Rice','Dals','Vegetables','Meat, fish & egg','Meals','Snacks','Sweets','Drinks','Sides'];
+const DISH_KINDS = ['Breakfast','Breads','Rice','Dals','Vegetables','Meat, fish & egg','Meals','Snacks','Sweets','Drinks','Sides','Packaged'];
 const RAW_KINDS = KINDS.filter(k=> !DISH_KINDS.includes(k)).concat('Vegetables');
 const searchHint = ()=> `Search ${nf(FOODS.length+PACKS.size)} foods`;
 const searchBox = (f,id)=> `<div class="search">${ICON.search}<input id="${id}" type="search" placeholder="${searchHint()}" value="${esc(f.q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search foods"><button class="round" data-act="scan" aria-label="Scan a barcode">${ICON.scan}</button></div>`;
 const filters = f=>{ const kinds = (f.region === RAW ? RAW_KINDS : DISH_KINDS).filter(k=> k !== 'Meat, fish & egg' || !['v','vegan'].includes(STATE.life.diet));
   const diets = {v:[],vegan:[],e:['v','e']}[STATE.life.diet] || ['v','e','n'];
   return `${diets.length ? `<div class="seg diets">${['',...diets].map(d=> `<button data-act="diet" data-v="${d}" ${pressed(f.diet === d)}>${mark(d)}${{'':'All',v:'Veg',e:'Egg',n:'Non-veg'}[d]}</button>`).join('')}</div>` : ''}<div class="chips">
-  <select class="chip ${f.region ? 'on' : ''}" data-chg="region" aria-label="Cuisine"><option value="">All cuisines</option>${REGIONS.map(r=> `<option ${f.region === r ? 'selected' : ''} value="${esc(r)}">${r === RAW ? 'Raw ingredients' : esc(r)}</option>`).join('')}</select>
+  <span class="chip cuisine ${f.region ? 'on' : ''}"><span>${f.region ? f.region === RAW ? 'Raw ingredients' : esc(f.region) : 'All cuisines'}</span>${f.region ? '' : ICON.down}<select data-chg="region" aria-label="Cuisine"><option value="">All cuisines</option>${REGIONS.map(r=> `<option ${f.region === r ? 'selected' : ''} value="${esc(r)}">${r === RAW ? 'Raw ingredients' : esc(r)}</option>`).join('')}</select>${f.region ? `<button data-act="anycuisine" aria-label="Show all cuisines">${ICON.x}</button>` : ''}</span>
   ${(favourites().length ? ['Favourites'] : []).concat(STATE.customMeals.some(m=> !m.gone) && !(sheet && sheet.recipe) ? ['My meals'] : []).concat(STATE.customFoods.some(m=> !m.gone) ? ['My foods'] : [],kinds).map(k=> `<button class="chip" data-act="kind" data-k="${esc(k)}" ${pressed(f.kind === k)}>${esc(k)}</button>`).join('')}</div>`; };
 const starBtn = (ref,name,cls)=> `<button class="${cls} star" data-act="fav" data-t="${ref.type}" data-id="${esc(ref.id)}" ${pressed(isFav(ref))} aria-label="Favourite: ${esc(name)}">${ICON.star}</button>`;
 /* A small photo beside a food. All of them are in one picture file kept on the phone, so nothing is fetched while you search. */
@@ -1871,7 +1871,7 @@ function askProfile(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['7.2',['Paste Apple Health as plain text. Lines with NA or nothing are skipped','Everyday North Indian food comes first in every list, chosen for the meal you’re adding to','A short reminder when something is missing from your profile','Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
+  ['7.2',['The cuisine button is smaller, with a cross to clear it','Paste Apple Health as plain text. Lines with NA or nothing are skipped','Everyday North Indian food comes first in every list, chosen for the meal you’re adding to','A short reminder when something is missing from your profile','Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
   ['7.1',['Photos beside common foods when you search','“Eaten” is now “Calories consumed”']],
   ['7.0',['For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan','PCOS / PCOD in Conditions, with what to eat and food checks']],
   ['6.9',['A safety check of the whole app: backup files are checked more strictly before they open','Cleaner, more consistent screens, and one name for bringing in health data everywhere','On Android, copy your steps from Google Health and paste them in','Weight and blood pressure are in Body measurements too']],
@@ -1991,6 +1991,8 @@ function applyTheme(){
 
 /* ---------- Actions ---------- */
 const filterNow = ()=> sheet && sheet.type === 'add' ? sheet.f : browse;
+/* Raw ingredients have their own kinds; between cuisines, Snacks or Breakfast stays chosen. */
+function setCuisine(r){ const f = filterNow(); if(f.region === RAW || r === RAW) f.kind = ''; f.region = r; f.more = 60; redrawList(); const c = chipBar(); if(c && !f.kind) c.scrollLeft = 0; }
 const chipBar = ()=> document.querySelector((sheet ? '#sheet' : '#view')+' .chips');
 /* The row of kinds stays where it was, so what's chosen in it stays in sight. */
 const redrawList = ()=>{ const was = chipBar(), x = was ? was.scrollLeft : 0; if(sheet && sheet.type === 'add') drawSheet(); else render(); const now = chipBar(); if(!now) return; now.scrollLeft = x; const on = now.querySelector('[aria-pressed=true]'); if(on){ const a = on.getBoundingClientRect(), b = now.getBoundingClientRect(); if(a.right > b.right-16) now.scrollLeft += a.right-b.right+16; else if(a.left < b.left+16) now.scrollLeft -= b.left+16-a.left; } };
@@ -2001,7 +2003,7 @@ const ACT = {
   setday(d){ date = d.d; if(sheet) closeSheet(true); else render(); }, close(){ closeSheet(); }, closeall(){ closeSheet(true); },
   seen(d){ STATE.seen[d.k] = true; save(); render(); }, energy(){ openSheet({type:'energy'}); },
   add(d){ openSheet({type:'add',meal:d.meal||slotNow(),f:newFilter(),added:[],focus:!recent(1).length}); },
-  diet(d){ const f = filterNow(); f.diet = f.diet === d.v ? '' : d.v; f.more = 60; redrawList(); },
+  anycuisine(){ setCuisine(''); }, diet(d){ const f = filterNow(); f.diet = f.diet === d.v ? '' : d.v; f.more = 60; redrawList(); },
   kind(d){ const f = filterNow(); f.kind = f.kind === d.k ? '' : d.k; f.more = 60; redrawList(); },
   more(){ const f = filterNow(); f.more += 100; $res().innerHTML = results(f, !!sheet && !sheet.link); },
   food(d){
@@ -2304,7 +2306,7 @@ document.addEventListener('change', e=>{ const el = e.target;
   else if(el.dataset.week){ if(el.value) STATE.week[el.dataset.week] = el.value; else delete STATE.week[el.dataset.week]; save(); render(); }
   else if('accent' in el.dataset){ STATE.goals.accent = el.value; applyTheme(); reform(); }
   else if(el.dataset.fast){ const t = +new Date(el.value); if(t > 0 && t <= Date.now()) STATE.fast.start = t; reform(); }
-  else if(el.dataset.chg === 'region'){ const f = filterNow(); f.region = el.value; f.kind = ''; f.more = 60; redrawList(); }
+  else if(el.dataset.chg === 'region') setCuisine(el.value);
   else if(el.dataset.chg === 'meal'){ sheet.meal = el.value; drawSheet(); }
   else if(el.dataset.pl) drawSheet();
   else if('repdate' in el.dataset){ if(draft){ draft.date = el.value; drawSheet(); } }

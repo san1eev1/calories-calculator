@@ -512,6 +512,7 @@ One line for each. Write NA or leave a line out if you have no number, and it st
 Every line is empty or NA, so there’s nothing to add|हर लाइन खाली या NA है, इसलिए जोड़ने को कुछ नहीं है
 Copy the text|टेक्स्ट कॉपी करें
 Paste Apple Health as plain text. Lines with NA or nothing are skipped|ऐपल हेल्थ को सीधे टेक्स्ट में पेस्ट करें। NA या खाली लाइनें छोड़ दी जाती हैं
+The cuisine button is smaller, with a cross to clear it|खाने की जगह चुनने का बटन छोटा है, और हटाने के लिए क्रॉस है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
