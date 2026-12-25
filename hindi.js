@@ -918,9 +918,8 @@ Choose a plan|प्लान चुनें
 # plans|# प्लान
 # plan|# प्लान
 See all plans|सारे प्लान देखें
-Sanju’s six-day week|संजू का छह दिन का हफ़्ता
-Monday to Saturday: upper body, legs, cardio, chest and triceps, back and biceps, then legs and shoulders. Sunday is rest.|सोमवार से शनिवार: ऊपर का शरीर, पैर, कार्डियो, छाती और ट्राइसेप्स, पीठ और बाइसेप्स, फिर पैर और कंधे। रविवार को आराम।
-Sanju’s workout routine is updated, and there’s a new six-day week|संजू का वर्कआउट रूटीन अपडेट हुआ, और छह दिन का नया हफ़्ता जुड़ा
+Text is now XS by default. Change it any time in Health, under App|अक्षर अब XS साइज़ में हैं। सेहत में ऐप वाले हिस्से से कभी भी बदलें
+Sanju’s workout routine is updated. If you added it and never edited it, yours updates by itself|संजू का वर्कआउट रूटीन अपडेट हुआ। जोड़ा था और बदला नहीं, तो आपका भी अपने आप अपडेट होगा
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
