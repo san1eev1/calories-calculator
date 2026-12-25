@@ -1875,7 +1875,19 @@ function askProfile(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['1.0',['Welcome to Thali 1.0. Version numbers start fresh here, and your diary is untouched','A food diary with everyday Indian food first, photos, voice in Hindi and English, and barcodes','Say if you’re veg, eggetarian, non-veg or vegan, and Add food follows it','Workout plans for every level, with a full set made for women','Checks for conditions such as thyroid, diabetes, blood pressure and PCOS / PCOD','Apple Health and Google Health steps, and a tick box if you wear a watch or Fitbit','Move and zoom your profile photo to choose what shows']],
+  ['2.2',['Move and zoom your profile photo to choose what shows','Menus show North Indian and everyday Indian food. Search or pick a cuisine for the rest','The cuisine button is smaller, with a cross to clear it','Paste Apple Health as plain text. Lines with NA or nothing are skipped','Everyday food comes first, chosen for the meal you’re adding to','A short reminder when something is missing from your profile','Veg, Egg and Non-veg have their own row above the cuisines','Open a food to see its photo, with the size right beside it','Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything','Women now have their own version of every kind of plan']],
+  ['2.1',['Photos beside common foods when you search','“Eaten” is now “Calories consumed”']],
+  ['2.0',['For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan','PCOS / PCOD in Conditions, with what to eat and food checks']],
+  ['1.9',['A safety check of the whole app: backup files are checked more strictly before they open','Cleaner, more consistent screens, and one name for bringing in health data everywhere','On Android, copy your steps from Google Health and paste them in','Weight and blood pressure are in Body measurements too']],
+  ['1.8',['Bring in everything your iPhone has recorded, from one Apple Health file','Tick “I wear a smartwatch or Fitbit” in Activity and workout calories come only from your watch','Choose iPhone or Android, and Thali shows only the steps for your phone']],
+  ['1.7',['Updates install by themselves every time, and bring you back to the same page','Sanju’s workout routine now has all three days']],
+  ['1.6',['Sanju’s workout routine in Ready-made plans']],
+  ['1.5',['Paste steps, weight, heart rate and active energy from Apple Health in one go']],
+  ['1.4',['Beginner, moderate and advanced levels in most workout plans','All ready-made plans in one list you can scroll']],
+  ['1.3',['On Android, type in your steps and Thali works out the calories']],
+  ['1.2',['32 healthy recipes in Foods, with steps in English and Hindi','Aerial yoga for beginners','Tap the play sign beside an exercise to see it on YouTube']],
+  ['1.1',['A 50+ plan built from what you can do, how long, and how last week felt','Rehab plans for knee, back, shoulder, neck, ankle and elbow','Thali now updates itself when you open it']],
+  ['1.0',['15 new workout programs, from calisthenics to Hyrox','Goal, target weight and pace on the first screen','A Done button in Profile']],
 ];
 const NEWS_KEY = 'thali_news', newsSeen = ()=>{ try{ return localStorage.getItem(NEWS_KEY); }catch(e){ return NEWS[0][0]; } }, newsRead = ()=>{ try{ localStorage.setItem(NEWS_KEY,NEWS[0][0]); }catch(e){} };
 const unread = ()=> newsSeen() !== NEWS[0][0];

@@ -489,14 +489,41 @@ Drag to move it, and pinch or use the slider to zoom. What’s in the circle is 
 Use this photo|यह फ़ोटो लगाएँ
 Photo changed|फ़ोटो बदल गई
 Move and zoom your profile photo to choose what shows|प्रोफ़ाइल फ़ोटो को खिसकाकर और बड़ा करके चुनें कि क्या दिखे
-Welcome to Thali 1.0. Version numbers start fresh here, and your diary is untouched|थाली 1.0 में स्वागत है। वर्शन नंबर यहाँ से नए सिरे से शुरू हैं, और आपकी डायरी वैसी ही है
-A food diary with everyday Indian food first, photos, voice in Hindi and English, and barcodes|खाने की डायरी: रोज़ का भारतीय खाना सबसे पहले, फ़ोटो, हिंदी और अंग्रेज़ी में बोलकर, और बारकोड
-Say if you’re veg, eggetarian, non-veg or vegan, and Add food follows it|बताएँ कि आप वेज, अंडा, नॉन-वेज या वीगन हैं, और खाना जोड़ते समय वही दिखेगा
-Workout plans for every level, with a full set made for women|हर स्तर के व्यायाम प्लान, और महिलाओं के लिए अलग से पूरे प्लान
-Checks for conditions such as thyroid, diabetes, blood pressure and PCOS / PCOD|थायराइड, डायबिटीज़, बीपी और पीसीओएस / पीसीओडी जैसी बीमारियों के लिए जाँच
-Apple Health and Google Health steps, and a tick box if you wear a watch or Fitbit|ऐपल हेल्थ और गूगल हेल्थ के कदम, और घड़ी या फ़िटबिट पहनने वालों के लिए टिक
 A popup says there are no samples?|"no samples" वाला पॉपअप आ रहा है?
 The shortcut is asking for something your phone doesn’t record, such as heart rate without a watch. Open the shortcut, delete that Find Health Samples block, and write NA on its line. You can type weight and sleep under Body measurements on Today.|शॉर्टकट वह चीज़ माँग रहा है जो फ़ोन दर्ज नहीं करता, जैसे बिना घड़ी के धड़कन। शॉर्टकट खोलें, वह Find Health Samples वाला हिस्सा हटाएँ और उसकी लाइन पर NA लिखें। वज़न और नींद आज वाले पेज पर शरीर का नाप में लिख सकते हैं।
+Menus show North Indian and everyday Indian food. Search or pick a cuisine for the rest|सूचियों में उत्तर भारतीय और रोज़ का भारतीय खाना है। बाकी खोजें या जगह चुनें
+The cuisine button is smaller, with a cross to clear it|खाने की जगह चुनने का बटन छोटा है, और हटाने के लिए क्रॉस है
+Paste Apple Health as plain text. Lines with NA or nothing are skipped|ऐपल हेल्थ को सीधे टेक्स्ट में पेस्ट करें। NA या खाली लाइनें छोड़ दी जाती हैं
+Everyday food comes first, chosen for the meal you’re adding to|हर सूची में रोज़ का उत्तर भारतीय खाना सबसे पहले, उसी समय के हिसाब से
+A short reminder when something is missing from your profile|प्रोफ़ाइल में कुछ छूट गया हो तो छोटी-सी याद
+Veg, Egg and Non-veg have their own row above the cuisines|वेज, अंडा और नॉन-वेज की अब अलग पट्टी है, व्यंजनों के ऊपर
+Open a food to see its photo, with the size right beside it|कोई खाना खोलें तो उसकी फ़ोटो दिखेगी, और मात्रा ठीक उसके बगल में
+Say if you’re veg, eggetarian, non-veg or vegan, and Add food shows what you eat. Search still finds everything|बताएँ कि आप वेज, अंडा, नॉन-वेज या वीगन हैं, और खाना जोड़ते समय वही दिखेगा। खोजने पर सब मिलता है
+Women now have their own version of every kind of plan|महिलाओं के लिए अब हर तरह के प्लान का अपना रूप है
+Photos beside common foods when you search|खोजने पर आम खानों के साथ उनकी फ़ोटो
+“Eaten” is now “Calories consumed”|“खाया” की जगह अब “कैलोरी ली” लिखा है
+For women, in Ready-made plans: gym programs for every level, glutes, powerlifting, core and pelvic floor, strong bones, and a PCOS / PCOD plan|महिलाओं के लिए बने-बनाए प्लान: हर स्तर के जिम प्रोग्राम, कूल्हे, पावरलिफ़्टिंग, पेट और पेल्विक फ़्लोर, मज़बूत हड्डियाँ और पीसीओएस / पीसीओडी प्लान
+PCOS / PCOD in Conditions, with what to eat and food checks|बीमारियों में पीसीओएस / पीसीओडी, क्या खाएँ और खाने की जाँच के साथ
+A safety check of the whole app: backup files are checked more strictly before they open|पूरे ऐप की सुरक्षा जाँच: बैकअप फ़ाइलें खुलने से पहले और सख़्ती से जाँची जाती हैं
+Cleaner, more consistent screens, and one name for bringing in health data everywhere|साफ़ और एक जैसी स्क्रीन, और सेहत का डेटा लाने का हर जगह एक ही नाम
+On Android, copy your steps from Google Health and paste them in|एंड्रॉइड पर गूगल हेल्थ से कदम कॉपी करके पेस्ट करें
+Weight and blood pressure are in Body measurements too|वज़न और बीपी अब शरीर का नाप में भी हैं
+Bring in everything your iPhone has recorded, from one Apple Health file|आईफ़ोन में दर्ज सारा डेटा ऐपल हेल्थ की एक फ़ाइल से लाएँ
+Tick “I wear a smartwatch or Fitbit” in Activity and workout calories come only from your watch|गतिविधि में “स्मार्टवॉच या फ़िटबिट” पर टिक करें और व्यायाम की कैलोरी सिर्फ़ घड़ी से आएगी
+Choose iPhone or Android, and Thali shows only the steps for your phone|आईफ़ोन या एंड्रॉइड चुनें, और थाली सिर्फ़ आपके फ़ोन के तरीके दिखाएगी
+Updates install by themselves every time, and bring you back to the same page|अपडेट हर बार अपने आप लगता है और आप उसी पेज पर रहते हैं
+Sanju’s workout routine now has all three days|संजू के वर्कआउट रूटीन में अब तीनों दिन हैं
+Sanju’s workout routine in Ready-made plans|बने-बनाए प्लान में संजू का वर्कआउट रूटीन
+Paste steps, weight, heart rate and active energy from Apple Health in one go|ऐपल हेल्थ से कदम, वज़न, धड़कन और सक्रिय ऊर्जा एक बार में लाएँ
+Beginner, moderate and advanced levels in most workout plans|ज़्यादातर व्यायाम प्लान में तीन स्तर
+All ready-made plans in one list you can scroll|सभी प्लान एक ही सूची में
+On Android, type in your steps and Thali works out the calories|एंड्रॉइड पर अपने कदम लिखें, थाली कैलोरी निकाल देगी
+Aerial yoga for beginners|एरियल योगा की शुरुआत
+Tap the play sign beside an exercise to see it on YouTube|व्यायाम के पास प्ले निशान दबाकर उसे YouTube पर देखें
+Rehab plans for knee, back, shoulder, neck, ankle and elbow|घुटने, कमर, कंधे, गर्दन, टखने और कोहनी के दर्द के प्लान
+Thali now updates itself when you open it|थाली अब खुलने पर खुद अपडेट हो जाती है
+Goal, target weight and pace on the first screen|पहले पेज पर लक्ष्य, लक्ष्य वज़न और रफ़्तार
+A Done button in Profile|प्रोफ़ाइल में “हो गया” बटन
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
