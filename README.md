@@ -53,7 +53,6 @@ and keeps everything on your phone: no account, no ads, no server.
   that text goes to your own free AI key or an AI app. Nothing is saved until each value is ticked
 - Or type results in. Fixed rules mark each one in range, fix yourself, start then retest, or doctor needed
 - Trends, and reminders to repeat a test
-- A "No lifting until cleared" switch
 
 **Progress**
 - Your last two weeks at a glance, with a small trend line for each number

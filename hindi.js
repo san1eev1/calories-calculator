@@ -2255,6 +2255,141 @@ Fixed: the tour could get stuck on Daily check-in and Meals|ठीक किय�
 Weekly check-in is gone for women|महिलाओं के लिए हफ़्ते का हाल हटा दिया
 In Log period, tapping beside the small panel keeps you on the calendar|माहवारी लिखते समय छोटे पैनल के बाहर दबाने पर कैलेंडर खुला रहता है
 Going back shows the page at once, with no slide|वापस जाने पर पेज तुरंत दिखता है, सरकता नहीं
+Resistance bands for men, # weeks|पुरुषों के लिए रेज़िस्टेंस बैंड, # हफ़्ते
+Resistance bands for women, # weeks|महिलाओं के लिए रेज़िस्टेंस बैंड, # हफ़्ते
+Chest, back, shoulders, arms and legs with only bands. Good for home and travel.|सिर्फ़ बैंड से छाती, पीठ, कंधे, बाँह और पैर। घर और सफ़र के लिए अच्छा।
+Glutes, legs, back and core with only bands. Good for home and travel.|सिर्फ़ बैंड से कूल्हे, पैर, पीठ और पेट। घर और सफ़र के लिए अच्छा।
+Do you have a door anchor?|क्या आपके पास डोर एंकर है?
+You need a long loop band or two. A door anchor adds pulldowns and fly movements. Without one, you get other exercises for the same muscles.|एक या दो लंबे लूप बैंड चाहिए। डोर एंकर से और व्यायाम जुड़ते हैं। न हो तो उन्हीं मांसपेशियों के दूसरे व्यायाम मिलते हैं।
+A lighter week. Same band, fewer sets.|हल्का हफ़्ता। वही बैंड, कम सेट।
+Pick a band that lets you do every rep slowly. Check it for cracks first.|ऐसा बैंड चुनें जिससे हर बार धीरे कर सकें। पहले दरार देख लें।
+When the top number feels easy, use a thicker band or stand further from the anchor. Check bands for cracks first.|ऊपर वाली गिनती आसान लगे तो मोटा बैंड लें या एंकर से दूर खड़े हों। पहले दरार देख लें।
+Take # seconds to let the band back, every rep. Stop # rep before your form breaks. Check bands for cracks first.|हर बार बैंड # सेकंड में वापस लाएँ। तरीका बिगड़ने से # पहले रुकें। पहले दरार देख लें।
+Fat loss: circuit, cardio and home walk|चर्बी घटाना: सर्किट, कार्डियो और घर पर सैर
+Three parts in one go, all at home, without a single jump. Kind to knees and neighbours. No equipment.|एक साथ तीन हिस्से, घर पर, बिना कूदे। घुटनों और पड़ोसियों के लिए ठीक। कोई सामान नहीं।
+Three parts in one go, all at home, without a single jump. Kind to knees, pelvic floor and neighbours. No equipment.|एक साथ तीन हिस्से, घर पर, बिना कूदे। घुटनों, पेल्विक फ़्लोर और पड़ोसियों के लिए ठीक। कोई सामान नहीं।
+Fat loss comes mostly from food, so set your calorie target too. This helps you burn more and keep muscle. No space for the walk at home? Do it outside.|चर्बी ज़्यादातर खाने से घटती है, इसलिए कैलोरी लक्ष्य भी रखें। इससे ज़्यादा कैलोरी जलती है और मांसपेशी बनी रहती है। घर में जगह न हो तो बाहर चलें।
+Circuit, cardio and walk|सर्किट, कार्डियो और सैर
+Circuit, cardio and walk is planned|आज सर्किट, कार्डियो और सैर है
+Walk at home, arms swinging|घर पर सैर, हाथ हिलाते हुए
+Brisk walk at home, arms swinging|घर पर तेज़ सैर, हाथ हिलाते हुए
+Brisk walk at home, knees high|घर पर तेज़ सैर, घुटने ऊपर
+Low-impact cardio: step touch, punches and heel digs|बिना कूद का कार्डियो: कदम मिलाना, मुक्के और एड़ी आगे
+Low-impact cardio: side steps with arm swings|बिना कूद का कार्डियो: बगल में कदम, हाथ हिलाते हुए
+Low-impact cardio: marching, knees up, arms high|बिना कूद का कार्डियो: कदमताल, घुटने और हाथ ऊपर
+Low-impact cardio: fast march, side steps and punches|बिना कूद का कार्डियो: तेज़ कदमताल, बगल में कदम और मुक्के
+Low-impact cardio: step touch, knee lifts and arm swings|बिना कूद का कार्डियो: कदम मिलाना, घुटने उठाना और हाथ हिलाना
+Low-impact cardio: squat and reach, then march|बिना कूद का कार्डियो: बैठकर हाथ ऊपर, फिर कदमताल
+Low-impact cardio: fast feet, squat and punch|बिना कूद का कार्डियो: तेज़ कदम, स्क्वाट और मुक्के
+Low-impact cardio: side lunges, knee drives and punches|बिना कूद का कार्डियो: बगल में लंज, घुटने ऊपर और मुक्के
+Low-impact cardio: skater steps, side to side|बिना कूद का कार्डियो: स्केटर कदम, एक से दूसरी ओर
+Full body A|पूरा शरीर A
+Full body B|पूरा शरीर B
+Full body C|पूरा शरीर C
+Glutes and legs|कूल्हे और पैर
+Back, shoulders and arms|पीठ, कंधे और बाँह
+Legs and hips|पैर और कूल्हे
+Full body and core|पूरा शरीर और पेट
+Glutes and core|कूल्हे और पेट
+Upper body, push first|ऊपरी शरीर, पहले धक्का
+Upper body, pull first|ऊपरी शरीर, पहले खिंचाव
+Legs and core|पैर और पेट
+Legs and back|पैर और पीठ
+Arms and shoulders|बाँह और कंधे
+Resistance band plans: one for men, one for women, from beginner to advanced, with or without a door anchor|रेज़िस्टेंस बैंड प्लान: पुरुषों और महिलाओं के लिए अलग, शुरुआती से एडवांस तक, डोर एंकर के साथ या बिना
+Fat loss is now a circuit, cardio and a brisk walk at home in one session of #, # or # minutes|चर्बी घटाने में अब सर्किट, कार्डियो और घर पर तेज़ सैर, #, # या # मिनट में
+Calories for home circuits are counted by the minute. They were too high before, so new sessions show a lower, more honest number|घर के सर्किट की कैलोरी अब मिनट से गिनी जाती है। पहले ज़्यादा दिखती थी, अब सही और कम दिखेगी
+Do you have thyroid, BP, sugar or joint trouble?|थायराइड, बीपी, शुगर या जोड़ों की परेशानी है?
+Do you have thyroid, PCOS or sugar trouble?|थायराइड, PCOS या शुगर की परेशानी है?
+Joint pain or arthritis|जोड़ों का दर्द या गठिया
+Menopause symptoms|माहवारी बंद होने के लक्षण
+Your readings, salt, and movement.|आपकी रीडिंग, नमक और हलचल।
+Sugar readings, HbA#c, food and feet.|शुगर, HbA#c, खाना और पैर।
+Your results, fat and fibre.|आपके नतीजे, वसा और फ़ाइबर।
+Calcium, vitamin D, strength and steadiness.|कैल्शियम, विटामिन D, ताकत और संतुलन।
+Sore days, movement, and weight.|दर्द वाले दिन, हलचल और वज़न।
+Hot flushes, sleep and mood.|अचानक गर्मी लगना, नींद और मन।
+Pelvic floor days, and drinks that make it worse.|पेल्विक फ़्लोर के दिन, और नुकसान करने वाले पेय।
+Checked my BP|बीपी नापा
+Went easy on salt, pickle and papad|नमक, अचार और पापड़ कम लिया
+Walked, even # minutes|चली, # मिनट भी
+Looked at my feet|अपने पैर देखे
+Walked after a meal|खाने के बाद चली
+Dal, vegetables or salad at each meal|हर भोजन में दाल, सब्ज़ी या सलाद
+Less butter, ghee and fried food|मक्खन, घी और तला खाना कम
+Oats, dal, fruit or nuts today|आज ओट्स, दाल, फल या मेवे
+Walked briskly, even # minutes|तेज़ चली, # मिनट भी
+Curd, milk, ragi or til today|आज दही, दूध, रागी या तिल
+Some sun on my skin|थोड़ी धूप ली
+Balance or strength exercise|संतुलन या ताकत की कसरत
+Moved my joints gently|जोड़ों को धीरे-धीरे हिलाया
+Didn’t sit for too long at once|एक साथ ज़्यादा देर नहीं बैठी
+Wore comfortable shoes|आरामदायक जूते पहने
+Light clothes and a cool room|हल्के कपड़े और ठंडा कमरा
+Less spicy food, tea and coffee|तीखा खाना, चाय और कॉफ़ी कम
+Pelvic floor squeezes|पेल्विक फ़्लोर कसना
+Less tea, coffee and cola|चाय, कॉफ़ी और कोला कम
+Enough water by day, less before bed|दिन में पूरा पानी, सोने से पहले कम
+Add a reading|रीडिंग जोड़ें
+Balance exercise|संतुलन की कसरत
+Strong bones plan|मज़बूत हड्डियों का प्लान
+#+ and joint plan|#+ और जोड़ों का प्लान
+What your own target is, and how often to check at home.|आपका अपना लक्ष्य क्या है, और घर पर कितनी बार नापें।
+Kidney, cholesterol and sugar tests.|किडनी, कोलेस्ट्रॉल और शुगर की जाँच।
+Your readings stay at #/# or more at home.|घर पर रीडिंग #/# या ज़्यादा बनी रहे।
+You often have headaches or blurred vision. Get help the same day.|अक्सर सिरदर्द या धुंधला दिखे। उसी दिन मदद लें।
+Sudden chest pain that spreads, or comes with sweating, sickness or breathlessness. Call # now.|अचानक छाती में दर्द जो फैले, या पसीना, मिचली या साँस फूलने के साथ हो। अभी # पर फ़ोन करें।
+Your HbA1c every 3 to 6 months.|हर 3 से 6 महीने में HbA1c।
+Kidneys, cholesterol, blood pressure and weight at least once a year.|साल में कम से कम एक बार किडनी, कोलेस्ट्रॉल, बीपी और वज़न।
+Every # to # months.|हर # से # महीने में।
+Diabetic eye check|डायबिटीज़ की आँख जाँच
+Every # or # years.|हर # या # साल में।
+Foot check|पैरों की जाँच
+Every year, or as your doctor says.|हर साल, या जैसा डॉक्टर कहें।
+Your sugar stays high, or keeps dropping low.|शुगर ज़्यादा बनी रहे, या बार-बार कम हो।
+A cut or sore on your foot isn’t healing.|पैर का घाव ठीक न हो रहा हो।
+You’re vomiting, have loose motions or a high fever. Ask the same day what to do about your diabetes medicine.|उल्टी, दस्त या तेज़ बुखार हो। उसी दिन पूछें कि डायबिटीज़ की दवा का क्या करें।
+A full lipid test, and what your target is.|पूरी लिपिड जाँच, और आपका लक्ष्य क्या है।
+Your overall chance of heart trouble.|दिल की बीमारी का आपका कुल ख़तरा।
+You haven’t been tested and heart trouble runs in your family.|जाँच नहीं हुई हो और परिवार में दिल की बीमारी हो।
+Chest pain, or pain spreading to your arm, jaw or back. Call # now.|छाती में दर्द, या बाँह, जबड़े या पीठ तक फैलता दर्द। अभी # पर फ़ोन करें।
+A bone scan (DEXA), and your chance of a break.|हड्डी का स्कैन (DEXA), और टूटने का ख़तरा।
+Your vitamin D and calcium.|आपका विटामिन D और कैल्शियम।
+Back pain that isn’t better after a few weeks, or your back is curving.|कुछ हफ़्तों में भी कमर दर्द ठीक न हो, या पीठ झुक रही हो।
+You had a fall or knock and the pain isn’t easing. Get help the same day.|गिरने या चोट के बाद दर्द कम न हो। उसी दिन मदद लें।
+Severe pain after a fall. Go to hospital.|गिरने के बाद तेज़ दर्द। अस्पताल जाएँ।
+A physiotherapist, and exercises for your joint.|फ़िज़ियोथेरेपिस्ट, और आपके जोड़ की कसरत।
+Supports or aids that make daily jobs easier.|सहारे या साधन जिनसे रोज़ के काम आसान हों।
+The pain stays, or stops you sleeping or walking.|दर्द बना रहे, या सोने-चलने में रुकावट हो।
+A joint is hot, red or very swollen, or you have a fever. Get help the same day.|जोड़ गर्म, लाल या बहुत सूजा हो, या बुखार हो। उसी दिन मदद लें।
+The choices for treating hot flushes, poor sleep and low mood, and what suits you.|अचानक गर्मी, ख़राब नींद और उदासी के इलाज के विकल्प, और आपके लिए क्या ठीक है।
+Hot flushes, poor sleep or low mood spoil your days.|अचानक गर्मी, ख़राब नींद या उदासी से दिन बिगड़ते हों।
+Your heart pounds or flutters.|दिल ज़ोर से या अनियमित धड़के।
+Which kind of leak it is, and a pelvic floor physiotherapist.|किस तरह का टपकना है, और पेल्विक फ़्लोर फ़िज़ियोथेरेपिस्ट।
+You leak at all. It can be treated.|थोड़ा भी टपके। इसका इलाज है।
+Last reading|पिछली रीडिंग
+Highest in # days|# दिन में सबसे ज़्यादा
+Sodium a day|रोज़ का सोडियम
+Last fasting sugar|पिछली खाली पेट शुगर
+Fibre a day|रोज़ का फ़ाइबर
+Saturated fat a day|रोज़ की सैचुरेटेड वसा
+Add your LDL cholesterol result|अपना LDL नतीजा जोड़ें
+Add your vitamin D result|अपना विटामिन D नतीजा जोड़ें
+Strength or balance days this week|इस हफ़्ते ताकत या संतुलन के दिन
+Sore days, last #|दर्द वाले दिन, पिछले # में
+Hot flushes, last # days|अचानक गर्मी, पिछले # दिन
+Night sweats, last #|रात का पसीना, पिछले # में
+Poor sleep, last #|ख़राब नींद, पिछले # में
+Low or anxious days, last #|उदासी या घबराहट के दिन, पिछले # में
+Pelvic floor days this week|इस हफ़्ते पेल्विक फ़्लोर के दिन
+Water today|आज का पानी
+Log food to see it|देखने के लिए खाना लिखें
+How your calories and weight are going over time.|समय के साथ कैलोरी और वज़न कैसे चल रहे हैं।
+Your last seven days against your target. Tap it for longer.|लक्ष्य के मुकाबले पिछले सात दिन। ज़्यादा के लिए दबाएँ।
+Your weight and how it’s moving. Tap it for every weigh-in.|आपका वज़न और रुझान। हर माप के लिए दबाएँ।
+Support for women #+ has Living with: thyroid, blood pressure, diabetes, cholesterol, thin bones, joint pain, menopause, leaks and low iron, each with its own page|#+ महिलाओं के सहारा में मेरी परेशानियाँ: थायराइड, बीपी, डायबिटीज़, कोलेस्ट्रॉल, हड्डियाँ, जोड़, माहवारी बंद होना, पेशाब टपकना और आयरन, हर एक का अपना पेज
+Trends for men is just calories a day and weight. The weekly check-in is gone|पुरुषों के रुझान में सिर्फ़ रोज़ की कैलोरी और वज़न। हफ़्ते का हाल हटा दिया
+The “No lifting until cleared” switch is gone, and lifting works again for anyone who had it on|“मंज़ूरी तक वज़न न उठाएँ” हटा दिया, जिनका चालू था वे फिर से वज़न उठा सकते हैं
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

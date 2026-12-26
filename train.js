@@ -42,7 +42,8 @@ const WORKS = [
   [/leg curl|hamstring|nordic/i,{Hamstrings:1}],
   [/sit to stand|step-?\s?up, low/i,{Quads:1,Glutes:.5}],
   [/straight leg raise/i,{Quads:1}],
-  [/side leg raise|clam|hip hinge/i,{Glutes:1}],
+  [/hip hinge/i,{Hamstrings:1,Glutes:1}],
+  [/side leg raise|clam/i,{Glutes:1}],
   [/^balance/i,{}],
   [/pull-?apart/i,{Shoulders:1,Back:.5}],
   [/leg raise|knee raise|bird ?dog|crunch|plank|\babs?\b|\bcore\b|twist|sit-?\s?up|roll-?\s?out|woodchop|dead ?bug|hollow|l-sit hold/i,{Abs:1}],
@@ -104,12 +105,3 @@ const PLANS = [
   {id:'ppl',n:'Push, pull, legs, 6 days',w:'For experienced lifters who sleep and eat enough to recover.',days:{1:'A',2:'B',3:'C',4:'D',5:'E',6:'F'},r:{A:['Push A','Bench press 4 x 6-10\nOverhead press 3 x 6-10\nCable fly 3 x 10-15\nLateral raise 3 x 12-15\nTriceps pushdown 3 x 10-15'],B:['Pull A','Barbell row 4 x 6-10\nLat pulldown 3 x 8-12\nFace pull 3 x 12-15\nDB curl 3 x 10-15'],C:['Legs A','Squat 4 x 6-10\nRomanian deadlift 3 x 6-10\nLeg extension 3 x 10-15\nLeg curl 3 x 10-15\nCalf raise 4 x 10-15'],D:['Push B','Incline DB press 4 x 8-12\nDB shoulder press 3 x 8-12\nLateral raise 3 x 12-15\nOverhead extension 3 x 10-15'],E:['Pull B','Pull-ups 4 x 6-10\nCable row 3 x 8-12\nHammer curl 3 x 10-15\nHanging leg raise 3 x 10-15'],F:['Legs B','Leg press 4 x 8-12\nHip thrust 3 x 8-12\nLeg curl 4 x 10-15\nCalf raise 4 x 10-15\nCable crunch 3 x 10-15']}},
   {id:'home',n:'At home, 3 days',w:'No gym. A pair of dumbbells or a loaded bag is enough.',days:{1:'A',3:'B',5:'A'},r:{A:['Home A','Push-ups 4 x 8-15\nDB row 4 x 8-15\nGoblet squat 4 x 8-15\nGlute bridge 3 x 10-20\nSliding leg curl 3 x 8-15\nDB shoulder press 3 x 8-15\nPlank 3 sets'],B:['Home B','DB floor press 4 x 8-15\nDB Romanian deadlift 4 x 8-15\nSplit squat 3 x 8-15\nDB row 4 x 8-15\nLateral raise 3 x 12-20\nDB curl 3 x 10-15']}},
 ];
-/* Weight change a week, as a share of body weight, that suits each goal. */
-const PACE = {bulk:[.0025,.005],cut:[-.01,-.005],maintain:[-.0025,.0025]};
-/* A slower pace is fine when it's the one you chose. */
-function paceRange(goalType,wantKg,kg){ const [a,b] = PACE[goalType].map(x=> x*kg); return goalType === 'bulk' ? [Math.min(a,wantKg),b] : goalType === 'cut' ? [a,Math.max(b,-wantKg)] : [a,b]; }
-/* Calories to add or take away, from what the scales have done. One small step at a time. */
-function calorieStep(goalType,wantKg,kg,actual){
-  const [a,b] = paceRange(goalType,wantKg,kg), aim = goalType === 'maintain' ? 0 : clamp(goalType === 'cut' ? -wantKg : wantKg,a,b);
-  if(actual >= a-.02 && actual <= b+.02) return 0; return clamp(Math.round((aim-actual)*1100/50)*50,-250,250);
-}

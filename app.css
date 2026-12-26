@@ -307,7 +307,6 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .next{display:block;color:var(--leaf);font-weight:600;margin-top:2px}
 .aim{background:var(--leaf-soft);border-radius:14px;padding:12px 14px;margin-top:12px}.aim b{font-size:calc(17px*var(--fs))}.aim p{font-size:calc(15px*var(--fs));margin-top:3px}
 .rest{display:flex;align-items:center;gap:8px;background:var(--leaf);color:var(--leaf-ink);border-radius:14px;padding:6px 6px 6px 16px;margin:12px 0}.rest b{font-size:calc(24px*var(--fs));min-width:58px}.rest span{flex:1}.rest .btn{min-height:44px;padding:0 11px;background:none;color:inherit;border:1.5px solid currentColor;flex:none;width:auto}.rest .round{color:inherit;background:none}
-.chk{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.chk .tag{flex:none;width:66px;margin:2px 0 0;text-align:center;align-self:flex-start;padding:2px 3px}.chk>div{flex:1;min-width:0}.chk b{margin-right:8px}.chk p{font-size:calc(15px*var(--fs));color:var(--ink-2);margin-top:2px}.chk a{color:var(--leaf);font-weight:600}.head+.chk{margin-top:10px}
 .mus .track{position:relative}.mus .track em{position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--ink-2)}.mus .track i.part{background:var(--carbs)!important}
 .hist{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:calc(15px*var(--fs))}.hist:first-child{border:0}.hist b{flex:none;width:64px}
 
@@ -472,3 +471,4 @@ ol.guide{list-style:none;margin:14px 0 0;padding:0;counter-reset:g}.guide li{cou
 .tourc{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-bottom:12px}.tourc .btn{grid-column:span 2;margin-top:8px}.tourc p{margin-top:3px}@media (prefers-reduced-motion:reduce){.tring{transition:none}}
 .tile.tool:nth-child(3):not(:last-child){grid-column:auto}
 .daytiles{margin-top:12px}.tile.qtile{flex-direction:row;align-items:center;gap:10px;padding:11px 12px;text-align:left}.qtile .qtx{display:block;min-width:0;color:var(--ink)}.qtile .qtx b{font-size:calc(16px*var(--fs));margin:0;line-height:1.2}.qtile .qtx i{display:block;font-style:normal;margin-top:2px;font-size:calc(13.5px*var(--fs));color:var(--ink-2)}.qtile .qdot{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#F2B544}.qtile.pd .qdot{background:var(--period)}.qtile.qz .qdot svg{width:18px;height:18px}.qtile.now .qtx i{color:var(--chilli);font-weight:650}
+.wcard+.wcard{margin-top:12px}.wcard .area text{font-size:11px;fill:var(--ink-2)}
