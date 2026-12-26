@@ -1507,6 +1507,297 @@ Worked out from your weight. Change it if your watch says otherwise.|आपक�
 Water, fasting, steps, weight, measurements and notes open small, with the keyboard ready, and quick amounts stay in view while you type|पानी, उपवास, कदम, वज़न, नाप और नोट छोटे खुलते हैं, कीबोर्ड तैयार रहता है और झटपट मात्राएँ लिखते समय भी दिखती हैं
 Tap a food or a meal on Today and it opens in a small window|आज के पेज पर खाना या भोजन दबाने पर छोटी खिड़की खुलती है
 A new meal finds its own place in the day, so Move up is gone|नया भोजन अपने आप सही जगह आता है, इसलिए ऊपर ले जाने का बटन हट गया
+Small|छोटा
+Large|बड़ा
+Piece|पीस
+Katori|कटोरी
+Cup|कप
+Glass|गिलास
+Bowl|बड़ी कटोरी
+Plate|प्लेट
+Tbsp|बड़ा चम्मच
+Tsp|छोटा चम्मच
+Slice|स्लाइस
+Handful|मुट्ठी
+Serving|हिस्सा
+Scoop|स्कूप
+Cup sliced|कप कटा हुआ
+Cup cubed|कप टुकड़े
+Measure a food your way: small, medium, large, piece, katori, cup, glass, spoon, ml or grams, and the diary shows it the same way|खाना अपने तरीके से नापें: छोटा, मध्यम, बड़ा, पीस, कटोरी, कप, गिलास, चम्मच, मिली या ग्राम, और डायरी में वैसा ही दिखता है
+A bowl of curd and some ragi or til go a long way for your bones.|एक कटोरी दही और थोड़ी रागी या तिल हड्डियों के लिए बहुत अच्छे हैं।
+A lipid test.|लिपिड जाँच।
+A rough guess until you’ve logged three periods.|तीन माहवारी लिखने तक यह मोटा अंदाज़ा है।
+Any bleeding today?|आज खून आया?
+Any pain today?|आज दर्द है?
+Ask your doctor if you need a bone scan.|डॉक्टर से पूछें कि हड्डी की जाँच चाहिए या नहीं।
+Ask your doctor which ones you need, and how often.|डॉक्टर से पूछें कि आपको कौन सी जाँच और कितने समय में करानी है।
+BP and sugar|बीपी और शुगर
+Blood sugar|शुगर
+Bone check|हड्डी की जाँच
+Bones and blood|हड्डियाँ और खून
+Breast screening|स्तन की जाँच
+Calendar|कैलेंडर
+Cervical screening|गर्भाशय के मुँह की जाँच
+Change my answers|जवाब बदलें
+Changed just now|अभी बदला
+Chest pain or new breathlessness: get help at once.|सीने में दर्द या नई साँस फूलना: तुरंत मदद लें।
+Coming dates are estimates. Don’t use them as birth control.|आगे की तारीखें अंदाज़ा हैं। इन्हें गर्भ रोकने के लिए न मानें।
+Common around menopause. Write things down, sleep well, and keep active.|माहवारी बंद होने के समय यह आम है। बातें लिख लें, अच्छी नींद लें और चलते-फिरते रहें।
+Copied|कॉपी हो गया
+Copying wasn’t allowed|कॉपी नहीं हो पाया
+Curd, milk, paneer, ragi, til and greens give calcium.|दही, दूध, पनीर, रागी, तिल और हरी सब्ज़ी से कैल्शियम मिलता है।
+Daily check-in|आज का हाल
+Dal, chana, greens and dates bring iron, with lemon or amla to help.|दाल, चना, हरी सब्ज़ी और खजूर से आयरन मिलता है, नींबू या आँवला इसमें मदद करता है।
+Did you know?|क्या आप जानती हैं?
+Done. See what’s for you today|हो गया। देखें आज आपके लिए क्या है
+# quick questions|# छोटे सवाल
+Due now|अब करानी है
+Eat|खाना
+Eyes and teeth|आँखें और दाँत
+Fasting sugar|खाली पेट शुगर
+Fasting sugar or HbA#c.|खाली पेट शुगर या HbA#c।
+Finish|पूरा करें
+For you|आपके लिए
+For you today|आज आपके लिए
+Forgetful|भूलने लगी हूँ
+From about #, periods often come closer together or further apart. See a doctor if you bleed more than before.|लगभग # के बाद माहवारी जल्दी या देर से आने लगती है। पहले से ज़्यादा खून आए तो डॉक्टर को दिखाएँ।
+From age #, an HPV test every # to # years.|# की उम्र से, हर # से # साल में HPV जाँच।
+HDL cholesterol|HDL कोलेस्ट्रॉल
+Haemoglobin|हीमोग्लोबिन
+Haemoglobin and iron|हीमोग्लोबिन और आयरन
+Heart racing|दिल तेज़ धड़कना
+Hot flushes|अचानक गर्मी लगना
+Hot flushes, poor sleep or low mood that get in the way of your day.|गर्मी लगना, खराब नींद या उदासी जो रोज़ के काम रोके।
+How is your mood?|मन कैसा है?
+How many hot flushes today?|आज कितनी बार अचानक गर्मी लगी?
+Something cute to watch|कुछ प्यारा देखें
+If it hurts, itches or burns, ask a doctor.|दर्द, खुजली या जलन हो तो डॉक्टर से पूछें।
+If it worries you or gets worse, tell your doctor.|चिंता हो या बढ़ता जाए तो डॉक्टर को बताएँ।
+If nothing eases it, or it’s worse than usual, get medical help the same day.|किसी चीज़ से आराम न मिले या हमेशा से ज़्यादा हो, तो उसी दिन डॉक्टर को दिखाएँ।
+Joint pain|जोड़ों का दर्द
+Joint pain that lasts more than # weeks, or stiffness for over # minutes after waking.|# हफ़्ते से ज़्यादा जोड़ों का दर्द, या उठने के बाद # मिनट से ज़्यादा जकड़न।
+Keep it moving gently, and rest it when it’s sore. Try an ice pack wrapped in a towel for up to # minutes.|हल्के-हल्के चलाते रहें और दर्द हो तो आराम दें। तौलिए में लपेटी बर्फ़ # मिनट तक लगाएँ।
+Keep pads with you.|पैड साथ रखें।
+Keep the room cool, use light bedding, and keep water beside you. Regular exercise in the day can help.|कमरा ठंडा रखें, हल्की चादर लें और पास में पानी रखें। दिन में रोज़ कसरत से मदद मिलती है।
+Know what’s normal for your breasts|जानें आपके स्तन सामान्य रूप से कैसे हैं
+Lifting something light twice a week keeps bones and muscles strong at any age.|हफ़्ते में दो बार कुछ हल्का उठाने से हर उम्र में हड्डियाँ और मांसपेशियाँ मज़बूत रहती हैं।
+Log a full day of food to see calcium and vitamin D.|कैल्शियम और विटामिन D देखने के लिए पूरे दिन का खाना लिखें।
+Log a period first|पहले माहवारी लिखें
+Log every period, even a light one. The gaps are what a doctor will ask about.|हर माहवारी लिखें, हल्की भी। डॉक्टर बीच का समय ही पूछेंगे।
+Log your periods and how you feel, and after two or three cycles you’ll see what repeats.|माहवारी और अपना हाल लिखें, दो-तीन चक्र बाद दिखेगा कि क्या दोहराता है।
+Make my page|मेरा पेज बनाएँ
+Mild|हल्का
+More so if periods are heavy or you’re often tired.|खून ज़्यादा आता हो या अक्सर थकान रहती हो तो ज़रूर।
+My numbers|मेरे नंबर
+My week|मेरा हफ़्ता
+Night sweats|रात को पसीना
+No food or workout is proven best for one part of the cycle, so go by how you feel.|चक्र के किसी हिस्से के लिए कोई खास खाना या कसरत साबित नहीं है, इसलिए जैसा लगे वैसा करें।
+No period for # months? See a doctor, even if you feel well.|# महीने से माहवारी नहीं आई? ठीक लगे तब भी डॉक्टर को दिखाएँ।
+Not yet|अभी नहीं
+Nothing much|कुछ खास नहीं
+Once a month, look and feel in the shower. See a doctor for a lump, even one that doesn’t hurt, a change in size or shape, dimpled or red skin, or a change or fluid from the nipple.|महीने में एक बार नहाते समय देखें और छूकर जाँचें। गाँठ हो, चाहे दर्द न करे, आकार बदले, त्वचा में गड्ढे या लाली हो, या निप्पल में बदलाव या पानी आए तो डॉक्टर को दिखाएँ।
+Once a year is a good habit.|साल में एक बार अच्छी आदत है।
+Once a year, or as your doctor says.|साल में एक बार, या जैसा डॉक्टर कहें।
+One page with your cycles, bleeding, pain and symptoms. You read it first, and it goes only where you send it.|एक पेज पर आपके चक्र, खून, दर्द और लक्षण। पहले आप पढ़ती हैं, और यह वहीं जाता है जहाँ आप भेजें।
+Open the file to add it to your calendar|कैलेंडर में जोड़ने के लिए फ़ाइल खोलें
+Pad change|पैड बदलना
+Pale and tired? Ask your doctor for an iron test.|पीलापन और थकान? डॉक्टर से आयरन की जाँच के लिए कहें।
+Pale skin|त्वचा पीली
+Patterns|मेरा रुझान
+Regular movement and enough sleep help, whatever your weight.|वज़न जो भी हो, रोज़ की हलचल और पूरी नींद से फ़ायदा होता है।
+Remind me|याद दिलाएँ
+Remind me after|इतने में याद दिलाएँ
+Rest, and take it easy today.|आराम करें, आज ज़्यादा काम न करें।
+See a doctor|डॉक्टर को दिखाएँ
+See a doctor if it lasts more than # weeks, or if the joint is hot and swollen.|# हफ़्ते से ज़्यादा रहे या जोड़ गरम और सूजा हो तो डॉक्टर को दिखाएँ।
+Seeing a doctor?|डॉक्टर के पास जा रही हैं?
+Short of breath|साँस फूलना
+Sit down and breathe out slowly.|बैठ जाएँ और धीरे-धीरे साँस छोड़ें।
+Some sun on your skin helps your body make vitamin D. Food has very little.|थोड़ी धूप से शरीर विटामिन D बनाता है। खाने में यह बहुत कम होता है।
+Stand on one leg beside a counter, 10 seconds a side, once a day.|रोज़ एक बार, स्लैब के पास एक पैर पर 10-10 सेकंड खड़ी रहें।
+Strong bones and muscles|मज़बूत हड्डियाँ और मांसपेशियाँ
+Strong pain|तेज़ दर्द
+Tap each day you had your period|जिस-जिस दिन माहवारी थी, उसे दबाएँ
+Tap one to add a new reading. Fixed rules decide what’s in range, not AI.|नई माप जोड़ने के लिए दबाएँ। क्या ठीक है, यह तय नियम बताते हैं, AI नहीं।
+Tell your doctor if it keeps happening. With chest pain or fainting, get help at once.|बार-बार हो तो डॉक्टर को बताएँ। सीने में दर्द या बेहोशी हो तो तुरंत मदद लें।
+Thali can remind you while it’s open. For a tampon or cup, follow the time on its packet.|थाली खुली हो तो याद दिला सकती है। टैम्पोन या कप के लिए पैकेट पर लिखा समय मानें।
+Thali doesn’t guess ovulation for you, because long or changing cycles make it unreliable.|थाली आपके लिए ओव्यूलेशन का अंदाज़ा नहीं लगाती, क्योंकि लंबे या बदलते चक्र में यह भरोसेमंद नहीं होता।
+Thyroid (TSH)|थायराइड (TSH)
+Time to change|बदलने का समय
+Time to change your pad|पैड बदलने का समय
+Tip for today|आज का सुझाव
+Tired, breathless or pale? With periods, that can mean low iron. Ask your doctor for a blood test.|थकान, साँस फूलना या पीलापन? माहवारी के साथ यह आयरन की कमी हो सकती है। डॉक्टर से खून की जाँच के लिए कहें।
+Total cholesterol|कुल कोलेस्ट्रॉल
+Triglycerides|ट्राइग्लिसराइड
+Usually offered from # to #. Ask your doctor how often.|आम तौर पर # से # की उम्र में होती है। कितने समय में, डॉक्टर से पूछें।
+Vaginal dryness|योनि में सूखापन
+Very common, and nothing to be shy about. A chemist has moisturisers you can buy.|यह बहुत आम है, शर्माने की बात नहीं। केमिस्ट के पास मॉइस्चराइज़र मिलता है।
+Vitamin D a day|रोज़ विटामिन D
+Walk, climb stairs, and lift something light twice a week.|चलें, सीढ़ियाँ चढ़ें और हफ़्ते में दो बार कुछ हल्का उठाएँ।
+Wear light cotton, keep the bedroom cool, and use a fan or a cold drink. See if spicy food, tea, coffee or alcohol sets them off.|हल्का सूती पहनें, कमरा ठंडा रखें, पंखा या ठंडा पानी लें। देखें कि तीखा खाना, चाय, कॉफ़ी या शराब से तो नहीं होता।
+What do you notice in your body?|शरीर में क्या लग रहा है?
+What to eat|क्या खाएँ
+What went well today|आज क्या अच्छा हुआ
+What went well today?|आज क्या अच्छा हुआ?
+With heavy periods this can mean low iron, so ask for a blood test. If it’s sudden or comes with chest pain, get help at once.|ज़्यादा खून आता हो तो यह आयरन की कमी हो सकती है, खून की जाँच कराएँ। अचानक हो या सीने में दर्द हो तो तुरंत मदद लें।
+Worst|सबसे ज़्यादा
+Yoga, tai chi and a daily walk can lift your mood and steady your balance.|योग, ताई ची और रोज़ की सैर से मन अच्छा रहता है और संतुलन सुधरता है।
+You bleed between periods, or after sex.|दो माहवारी के बीच या संबंध के बाद खून आए।
+You wrote|आपने लिखा
+Your cycles vary, so this is a wide guess.|आपका चक्र बदलता रहता है, इसलिए यह मोटा अंदाज़ा है।
+Your mood has dipped before more than one period. If it’s severe or stops you living normally, tell a doctor. It can be treated.|एक से ज़्यादा माहवारी से पहले मन उदास रहा। बहुत ज़्यादा हो या काम रुकें तो डॉक्टर को बताएँ। इसका इलाज है।
+Your patterns come here|आपका रुझान यहाँ दिखेगा
+Your period may start soon.|माहवारी जल्दी शुरू हो सकती है।
+Next period|अगली माहवारी
+This period so far|अब तक यह माहवारी
+Your last period|पिछली माहवारी
+Started|शुरू हुई
+Bleeding|खून
+Cycle before it|इससे पहले का चक्र
+Worst pain|सबसे ज़्यादा दर्द
+Most pads in a day|एक दिन में सबसे ज़्यादा पैड
+You noticed|आपने बताया
+better than last time|पिछली बार से कम
+more than last time|पिछली बार से ज़्यादा
+What went well|क्या अच्छा हुआ
+Even something tiny, like good chai|छोटी सी बात भी, जैसे अच्छी चाय
+Nice|बढ़िया
+A small thing to try|एक छोटी सी कोशिश
+Living with PCOS / PCOD|PCOS / PCOD के साथ
+When periods are irregular|जब माहवारी अनियमित हो
+Gentle stretches|हल्का स्ट्रेच
+Home workouts|घर की कसरत
+My periods are irregular, or I have PCOS|माहवारी अनियमित है, या मुझे PCOS है
+Shows a wider guess, no ovulation, and advice for long gaps.|मोटा अंदाज़ा दिखता है, ओव्यूलेशन नहीं, और लंबे अंतर पर सलाह।
+Tell me two days before|दो दिन पहले बताएँ
+A line on Today when a period may start soon.|माहवारी पास हो तो आज के पेज पर एक लाइन।
+Add a reminder to my Calendar|मेरे कैलेंडर में याद जोड़ें
+The calendar entry only says “Thali reminder”.|कैलेंडर में सिर्फ़ “Thali reminder” लिखा होगा।
+After your period|माहवारी के बाद
+Fertile days|गर्भ के दिन
+After ovulation|ओव्यूलेशन के बाद
+Before your period|माहवारी से पहले
+During your period|माहवारी के दौरान
+Go easy on yourself. Bleeding is usually heaviest in the first two days.|खुद पर ज़ोर न डालें। पहले दो दिन खून सबसे ज़्यादा आता है।
+Warm, simple food. Dal, chana, greens and dates for iron, with lemon or amla.|गरम, सादा खाना। आयरन के लिए दाल, चना, हरी सब्ज़ी और खजूर, नींबू या आँवले के साथ।
+Whatever feels good. A walk or gentle yoga can ease cramps.|जो अच्छा लगे। टहलने या हल्के योग से ऐंठन कम होती है।
+Keep a hot water bottle, wrapped in a towel, near you.|तौलिए में लपेटी गरम पानी की बोतल पास रखें।
+Drink water through the day. It’s easy to forget.|दिन भर पानी पिएँ, भूलना आसान है।
+Have tea an hour or more away from meals, so you take in more iron.|चाय खाने से एक घंटा दूर पिएँ, ताकि आयरन ज़्यादा मिले।
+Rest early tonight if you can.|हो सके तो आज जल्दी सोएँ।
+Many women feel lighter and more energetic now.|अब बहुत सी महिलाएँ हल्का और चुस्त महसूस करती हैं।
+Refill on iron: rajma, chana, spinach, eggs or fish if you eat them.|आयरन पूरा करें: राजमा, चना, पालक, और खाती हों तो अंडे या मछली।
+A good time for a longer walk, or a workout you enjoy.|लंबी सैर या पसंद की कसरत का अच्छा समय।
+Try something you put off last week.|पिछले हफ़्ते टाला हुआ कोई काम करें।
+Add a squeeze of lemon to dal or greens. It helps you take in the iron.|दाल या सब्ज़ी में नींबू निचोड़ें। इससे आयरन बेहतर मिलता है।
+Write down how long your period lasted. Thali keeps count.|माहवारी कितने दिन चली, लिखें। थाली गिनती रखती है।
+Plan your week’s walks now, while energy is good.|ऊर्जा अच्छी है, हफ़्ते की सैर अभी तय कर लें।
+The middle of your cycle|चक्र का बीच
+Ovulation is likely around now. You may notice clearer, stretchy discharge, which is normal.|इस समय ओव्यूलेशन हो सकता है। साफ़, खिंचने वाला स्राव दिख सकता है, यह सामान्य है।
+Regular meals with plenty of vegetables, dal or curd.|समय पर खाना, खूब सब्ज़ी, दाल या दही।
+Train as usual if you feel well.|ठीक लगे तो रोज़ जैसी कसरत करें।
+A little one-sided tummy ache now can be ovulation. If it’s strong, see a doctor.|पेट के एक तरफ़ हल्का दर्द ओव्यूलेशन का हो सकता है। तेज़ हो तो डॉक्टर को दिखाएँ।
+These days are only an estimate, so don’t use them as birth control.|ये दिन सिर्फ़ अंदाज़ा हैं, इन्हें गर्भ रोकने के लिए न मानें।
+Clear, stretchy discharge now is normal.|इस समय साफ़, खिंचने वाला स्राव सामान्य है।
+The second half of your cycle|चक्र का दूसरा हिस्सा
+Energy is usually steady here. Some women start to feel hungrier.|इस समय ऊर्जा ठीक रहती है। कुछ महिलाओं को भूख ज़्यादा लगती है।
+Filling food: dal, whole grains, fruit, curd and nuts.|पेट भरने वाला खाना: दाल, साबुत अनाज, फल, दही और मेवे।
+Keep your usual routine.|रोज़ जैसा चलने दें।
+Keep a fruit or roasted chana handy for when you feel hungry.|भूख के लिए फल या भुने चने पास रखें।
+Same bedtime all week makes the next days easier.|पूरे हफ़्ते एक ही समय सोने से आगे के दिन आसान होते हैं।
+Log how you feel. It shows a pattern after two cycles.|अपना हाल लिखें। दो चक्र बाद रुझान दिखता है।
+The days before your period|माहवारी से पहले के दिन
+Bloating, cravings, tender breasts or a low mood are common now, and pass.|पेट फूलना, कुछ खाने की तलब, छाती में दर्द या उदासी अभी आम है और चली जाती है।
+Smaller meals every # to # hours. Go easy on salty snacks if you feel bloated.|हर # से # घंटे में थोड़ा खाएँ। पेट फूले तो नमकीन कम खाएँ।
+Regular, gentle movement and slow breathing help.|रोज़ हल्की हलचल और धीमी साँस से मदद मिलती है।
+Put pads in your bag today.|आज बैग में पैड रख लें।
+Be kind to yourself, and say no to one thing.|खुद का ख्याल रखें और एक काम को मना कर दें।
+Sleep a little more tonight.|आज थोड़ा ज़्यादा सोएँ।
+A short walk can help with bloating and mood.|थोड़ी सैर से पेट और मन दोनों हल्के होते हैं।
+Lie on your side with your knees pulled up, and a warm bottle on your tummy.|करवट लेकर घुटने मोड़ें और पेट पर गरम बोतल रखें।
+Rub your tummy and lower back in slow circles.|पेट और कमर पर धीरे-धीरे गोल मालिश करें।
+Try child’s pose or a slow # minute walk when it eases a little.|थोड़ा आराम हो तो बालासन करें या # मिनट धीरे टहलें।
+Sit with a pillow behind your lower back.|कमर के पीछे तकिया लगाकर बैठें।
+Bend one knee to your chest, then the other, slowly.|धीरे से एक घुटना छाती तक लाएँ, फिर दूसरा।
+A warm shower on your back loosens it.|पीठ पर गुनगुना पानी डालने से जकड़न खुलती है।
+Sleep half an hour earlier tonight.|आज आधा घंटा पहले सोएँ।
+Ask someone to share one job today.|आज एक काम किसी के साथ बाँटें।
+Have dal or chana with lemon at your next meal.|अगले खाने में दाल या चना नींबू के साथ लें।
+Eat slowly, and stop when you’re comfortably full.|धीरे खाएँ और आराम से पेट भरने पर रुकें।
+Go easy on salty snacks and fizzy drinks.|नमकीन और गैस वाले पेय कम लें।
+A # minute walk after food helps.|खाने के बाद # मिनट टहलने से आराम मिलता है।
+Have a banana, dates or curd first, then a small piece of what you want.|पहले केला, खजूर या दही लें, फिर मन की चीज़ का छोटा टुकड़ा।
+Don’t skip meals. It makes cravings stronger.|खाना न छोड़ें। इससे तलब बढ़ती है।
+A small sweet, enjoyed slowly, is fine.|थोड़ा मीठा, आराम से खाएँ तो ठीक है।
+Drink a glass of water now.|अभी एक गिलास पानी पिएँ।
+Look away from the screen for # minutes.|# मिनट स्क्रीन से दूर रहें।
+Eat something if it has been more than # hours.|# घंटे से ज़्यादा हो गए हों तो कुछ खाएँ।
+Put the phone away half an hour before bed.|सोने से आधा घंटा पहले फ़ोन रख दें।
+Keep the room cool and dark.|कमरा ठंडा और अंधेरा रखें।
+No tea or coffee after # in the evening.|शाम # के बाद चाय या कॉफ़ी नहीं।
+Sleep on your back or side with a soft pillow.|मुलायम तकिए के साथ पीठ या करवट के बल सोएँ।
+Skip running and jumping today if it hurts.|दर्द हो तो आज दौड़ना-कूदना छोड़ें।
+It usually eases once your period starts.|माहवारी शुरू होने पर अक्सर आराम हो जाता है।
+Do one small thing you usually enjoy, even for # minutes.|# मिनट के लिए ही सही, अपनी पसंद का कुछ करें।
+Get some daylight.|थोड़ी धूप में बैठें।
+Tell someone how you feel. You don’t have to fix it alone.|किसी को अपना हाल बताएँ। अकेले सब ठीक करना ज़रूरी नहीं।
+Step away for a minute before you answer.|जवाब देने से पहले एक मिनट हट जाएँ।
+Breathe in for 4, and out for 6, five times.|4 गिनते साँस लें, 6 गिनते छोड़ें, 5 बार।
+Eat something. Hunger makes it worse.|कुछ खाएँ। भूख से चिड़चिड़ापन बढ़ता है।
+Breathe in for #, and out for #, for two minutes.|# गिनते साँस लें, # गिनते छोड़ें, दो मिनट तक।
+Name five things you can see around you.|आसपास दिखती पाँच चीज़ों के नाम लें।
+Write the worry down, and come back to it tomorrow.|चिंता लिख लें और कल उस पर सोचें।
+Wear layers you can take off.|ऐसे कपड़े पहनें जो उतारे जा सकें।
+Keep a small fan or a wet cloth near you.|छोटा पंखा या गीला कपड़ा पास रखें।
+Breathe slowly until it passes.|निकल जाने तक धीरे साँस लें।
+Cotton sheets and nightwear help.|सूती चादर और कपड़े से आराम मिलता है।
+Have dinner earlier, and less spicy.|रात का खाना जल्दी और कम तीखा लें।
+Keep a change of clothes beside the bed.|बिस्तर के पास बदलने के कपड़े रखें।
+Bend and straighten the joint gently ten times.|जोड़ को धीरे से दस बार मोड़ें और सीधा करें।
+Avoid sitting for more than an hour at a time.|एक घंटे से ज़्यादा लगातार न बैठें।
+Put a pillow under your knees at night.|रात को घुटनों के नीचे तकिया रखें।
+Keep one list, and one place for keys and glasses.|एक सूची रखें, और चाबी-चश्मे की एक जगह।
+Do one thing at a time.|एक समय में एक काम करें।
+A short walk can clear your head.|थोड़ी सैर से दिमाग साफ़ होता है।
+You’re doing well, even if today is only about getting through it.|आप अच्छा कर रही हैं, चाहे आज बस दिन निकालना ही हो।
+Resting is not being lazy. Your body is working hard.|आराम करना आलस नहीं है। आपका शरीर मेहनत कर रहा है।
+This will pass, and you don’t have to be brave every minute.|यह निकल जाएगा, हर पल मज़बूत बनना ज़रूरी नहीं।
+Your feelings are real, and they won’t stay this heavy.|आपकी भावनाएँ सच्ची हैं, और यह बोझ हमेशा नहीं रहेगा।
+You’ve come through hard days before, and you will again.|आप पहले भी मुश्किल दिनों से निकली हैं, फिर निकलेंगी।
+You don’t have to earn rest or kindness.|आराम और प्यार कमाना नहीं पड़ता, वे आपके हैं।
+Doing less today is allowed.|आज कम काम करना ठीक है।
+You carry a lot. Put something down for tonight.|आप बहुत कुछ सँभालती हैं। आज रात कुछ रख दीजिए।
+Slow is still moving.|धीरे चलना भी चलना है।
+Enjoy it. You deserve good days.|इसका आनंद लें। अच्छे दिन आपका हक हैं।
+Your smile is somebody’s favourite thing today.|आपकी मुस्कान आज किसी की सबसे प्यारी चीज़ है।
+Remember this feeling. It comes back.|यह एहसास याद रखें। यह लौटकर आता है।
+You’re doing better than you think.|आप जितना सोचती हैं उससे बेहतर कर रही हैं।
+Taking a minute for yourself is a good habit. You just did it.|अपने लिए एक मिनट निकालना अच्छी आदत है। आपने अभी यही किया।
+Small steps count. So do you.|छोटे कदम भी मायने रखते हैं। और आप भी।
+Have you had a real chat with someone you like today?|क्या आज किसी अपने से दिल की बात हुई?
+That matters more than it seems. People you like are good for your mind.|इसका असर जितना लगता है उससे ज़्यादा है। अपने लोग मन के लिए अच्छे होते हैं।
+Call or message one person now, just to say hello. Two minutes is enough.|अभी किसी एक को फ़ोन या मैसेज करें, बस हाल पूछने के लिए। दो मिनट काफ़ी हैं।
+Have you moved your body today?|क्या आज शरीर को चलाया?
+Well done. Moving lifts your mood as well as your energy.|शाबाश। चलने-फिरने से मन और ऊर्जा दोनों अच्छे होते हैं।
+Put on one song and move until it ends. That counts.|एक गाना लगाएँ और खत्म होने तक झूमें। यह भी गिना जाता है।
+Have you been outside today?|क्या आज बाहर निकलीं?
+Lovely. Time outdoors is good for your mind.|बहुत अच्छे। बाहर का समय मन के लिए अच्छा है।
+Stand on the balcony or walk to the gate for five minutes.|पाँच मिनट बालकनी में खड़ी हों या गेट तक टहल आएँ।
+Have you thanked someone today?|क्या आज किसी को धन्यवाद कहा?
+You made two people’s day better, theirs and yours.|आपने दो लोगों का दिन अच्छा किया, उनका और अपना।
+Think of one person who helped you this week, and tell them.|इस हफ़्ते मदद करने वाले किसी एक को याद करें और उन्हें बताएँ।
+Have you done one thing just for yourself today?|क्या आज सिर्फ़ अपने लिए कुछ किया?
+Good. You deserve that every day.|अच्छा किया। यह हर दिन आपका हक है।
+Take ten minutes for tea, music or a book. Nothing else has to happen in them.|दस मिनट चाय, संगीत या किताब के लिए निकालें। उसमें और कुछ नहीं करना।
+Have you learned or tried something new this week?|क्या इस हफ़्ते कुछ नया सीखा या किया?
+Wonderful. New things keep the mind happy.|बहुत बढ़िया। नई चीज़ें मन को खुश रखती हैं।
+Cook something new, or learn one word in another language.|कुछ नया पकाएँ या किसी और भाषा का एक शब्द सीखें।
+Have you had one quiet minute today?|क्या आज एक शांत मिनट मिला?
+That calm stays with you longer than a minute.|वह शांति एक मिनट से ज़्यादा साथ रहती है।
+Sit, breathe in slowly, and breathe out even slower. Do it five times.|बैठें, धीरे साँस लें और उससे भी धीरे छोड़ें। पाँच बार करें।
+Cycle is now a full tab for women: a daily check-in with something for you each day, a scrolling calendar, patterns, pad and pain log, and a page for the doctor|महिलाओं के लिए माहवारी अब पूरा टैब है: रोज़ का हाल और आपके लिए कुछ खास, पूरा कैलेंडर, रुझान, पैड और दर्द, और डॉक्टर के लिए पेज
+Women without periods get their own section: hot flushes, sleep, mood, joints, bones, check-ups, and BP, sugar and cholesterol together|जिन्हें माहवारी नहीं होती उनका अपना हिस्सा: गर्मी लगना, नींद, मन, जोड़, हड्डियाँ, जाँचें, और बीपी, शुगर, कोलेस्ट्रॉल एक साथ
+Small windows take about half the space, with everything on one line|छोटी खिड़कियाँ लगभग आधी जगह लेती हैं, सब एक लाइन में
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -2078,7 +2369,7 @@ const HI_DAYS = {Monday:'सोमवार',Tuesday:'मंगलवार',Wed
 /* Beginnings of messages that end with something changeable, such as a food's name. */
 const HI_START = [['Not understood: ','समझ नहीं आया: '],['Left out, as they don’t suit your health or weight goal: ','ये छोड़ दिए, क्योंकि आपकी सेहत या वज़न के लिए ठीक नहीं: '],['Left out because they break your food rules: ','ये छोड़ दिए, क्योंकि आपकी सेहत के नियमों में नहीं आते: '],['Starts on ','शुरू होगा: '],['Approved on ','मंज़ूर किया: ']];
 /* Sentences with a date or amount inside. */
-const HI_FORMS = [[/^([\d.,]+) of max ([\d.,]+) (g|mg|mcg)$/,m=> `${m[1]}, ज़्यादा से ज़्यादा ${m[2]} ${m[3]}`],[/^against (.+)$/,m=> `बाकी दिन ${m[1]}`],[/^([\d.]+) g protein, (.+)$/,(m,f)=> `${m[1]} g प्रोटीन, ${f(m[2])||m[2]}`],[/^(.+) \((g|mg|mcg|kcal)\)$/,(m,f)=>{ const x = f(m[1]); return x && x !== m[1] ? `${x} (${m[2]})` : null; }],[/^Delete (.+)\?$/,m=> `${m[1]} को मिटाएँ?`],[/^(.+), target set by your doctor$/,m=> `${m[1]}, लक्ष्य डॉक्टर तय करेंगे`],[/^(.+), target ([\d.]+) to ([\d.]+)$/,m=> `${m[1]}, लक्ष्य ${m[2]} से ${m[3]}`],[/^([\d.,]+) of ([\d.,]+) (g|mg|mcg)$/,m=> `${m[2]} में से ${m[1]} ${m[3]}`],[/^([\d.,]+) \/ ([\d.,]+) min$/,m=> `${m[1]} / ${m[2]} मिनट`],[/^([\d.]+) hours a night$/,m=> `रात में ${m[1]} घंटे`],[/^On since (.+?)\. (Lifting is switched off.+)$/,(m,f)=> `${m[1]} से चालू। ${f(m[2])}`],[/^“(.+)” isn’t in the list\.$/,m=> `“${m[1]}” सूची में नहीं है।`],[/^Nothing here matches(?: “(.+)”)?, but there (?:is|are) ([\d,]+) foods? outside this filter\.$/,m=> `यहाँ ${m[1] ? `“${m[1]}” ` : ''}नहीं मिला, पर इस छँटाई के बाहर ${m[2]} चीज़ें हैं।`],[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
+const HI_FORMS = [[/^(\d+) in (\d+) days?$/,m=> `${m[2]} दिन में ${m[1]} बार`],[/^on (\d+) days?$/,m=> `${m[1]} दिन`],[/^Text (XS|S|M|L|XL)$/,m=> `अक्षर ${m[1]}`],[/^(\d+) quick questions$/,m=> `${m[1]} छोटे सवाल`],[/^Next around (.+)$/,m=> `अगला लगभग ${m[1]}`],[/^Next (\d.*)$/,m=> `अगली ${m[1]}`],[/^1 (small|medium|large|piece|katori|cup|glass|tbsp|tsp) is about ([\d.]+) g$/,m=> `1 ${HI_WORDS[m[1]]} लगभग ${m[2]} ग्राम`],[/^([\d.,]+) of max ([\d.,]+) (g|mg|mcg)$/,m=> `${m[1]}, ज़्यादा से ज़्यादा ${m[2]} ${m[3]}`],[/^against (.+)$/,m=> `बाकी दिन ${m[1]}`],[/^([\d.]+) g protein, (.+)$/,(m,f)=> `${m[1]} g प्रोटीन, ${f(m[2])||m[2]}`],[/^(.+) \((g|mg|mcg|kcal)\)$/,(m,f)=>{ const x = f(m[1]); return x && x !== m[1] ? `${x} (${m[2]})` : null; }],[/^Delete (.+)\?$/,m=> `${m[1]} को मिटाएँ?`],[/^(.+), target set by your doctor$/,m=> `${m[1]}, लक्ष्य डॉक्टर तय करेंगे`],[/^(.+), target ([\d.]+) to ([\d.]+)$/,m=> `${m[1]}, लक्ष्य ${m[2]} से ${m[3]}`],[/^([\d.,]+) of ([\d.,]+) (g|mg|mcg)$/,m=> `${m[2]} में से ${m[1]} ${m[3]}`],[/^([\d.,]+) \/ ([\d.,]+) min$/,m=> `${m[1]} / ${m[2]} मिनट`],[/^([\d.]+) hours a night$/,m=> `रात में ${m[1]} घंटे`],[/^On since (.+?)\. (Lifting is switched off.+)$/,(m,f)=> `${m[1]} से चालू। ${f(m[2])}`],[/^“(.+)” isn’t in the list\.$/,m=> `“${m[1]}” सूची में नहीं है।`],[/^Nothing here matches(?: “(.+)”)?, but there (?:is|are) ([\d,]+) foods? outside this filter\.$/,m=> `यहाँ ${m[1] ? `“${m[1]}” ` : ''}नहीं मिला, पर इस छँटाई के बाहर ${m[2]} चीज़ें हैं।`],[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
 let hiMap = null; const NUMRE = /\d+(?:,\d+)*(?:\.\d+)?/g;
 /* food(name) gives a food's Hindi name, or nothing. */
 function toHindi(text,food){
