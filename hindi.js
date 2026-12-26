@@ -1798,6 +1798,7 @@ Sit, breathe in slowly, and breathe out even slower. Do it five times.|बैठ
 Cycle is now a full tab for women: a daily check-in with something for you each day, a scrolling calendar, patterns, pad and pain log, and a page for the doctor|महिलाओं के लिए माहवारी अब पूरा टैब है: रोज़ का हाल और आपके लिए कुछ खास, पूरा कैलेंडर, रुझान, पैड और दर्द, और डॉक्टर के लिए पेज
 Women without periods get their own section: hot flushes, sleep, mood, joints, bones, check-ups, and BP, sugar and cholesterol together|जिन्हें माहवारी नहीं होती उनका अपना हिस्सा: गर्मी लगना, नींद, मन, जोड़, हड्डियाँ, जाँचें, और बीपी, शुगर, कोलेस्ट्रॉल एक साथ
 Small windows take about half the space, with everything on one line|छोटी खिड़कियाँ लगभग आधी जगह लेती हैं, सब एक लाइन में
+The rings and bars style is gone. Everyone has the thali plate|गोले और पट्टियाँ वाला रूप हटा दिया। अब सबके लिए थाली
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -1858,8 +1859,6 @@ Updating…|अपडेट हो रहा है…
 Text size|अक्षरों का आकार
 Photo credits|फ़ोटो किसने खींचे
 Style|ढंग
-Thali plate|थाली
-Rings and bars|गोले और पट्टियाँ
 Past days are compared with the targets you have now. In each box: the date, calories consumed, then how far over (+) or under (−) your target. “low P” means calories were fine but protein was short. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। “प्रो. कम” यानी कैलोरी ठीक थी पर प्रोटीन कम था। बिंदु व्यायाम वाला दिन दिखाता है।
 Past days are compared with the targets you have now. In each box: the date, calories consumed, then how far over (+) or under (−) your target. A dot marks a day you trained.|पुराने दिनों की तुलना आपके अभी के लक्ष्य से होती है। हर खाने में: तारीख, खाई हुई कैलोरी, फिर लक्ष्य से कितनी ज़्यादा (+) या कम (−)। बिंदु व्यायाम वाला दिन दिखाता है।
 Left|बाकी
