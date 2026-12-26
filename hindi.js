@@ -1490,6 +1490,23 @@ Setup asks women whether they get periods. If not, Cycle makes way for #+ or Wel
 Every recipe is explained step by step, with a tip and a link to videos|हर रेसिपी कदम-कदम पर समझाई गई है, सुझाव और वीडियो के लिंक के साथ
 At least 20 choices each for vrat, low-cost protein, high protein, high fibre, under 200 and under 150 kcal|व्रत, सस्ता प्रोटीन, ज़्यादा प्रोटीन, ज़्यादा फ़ाइबर, 200 और 150 कैलोरी से कम, हर एक में कम से कम 20 चीज़ें
 The shopping list is gone|खरीदारी की सूची हटा दी गई है
+Amount|मात्रा
+Without food|बिना खाए
+Ending today. With diabetes medicine or in pregnancy, ask your doctor first.|आज खत्म हुआ। डायबिटीज़ की दवा लेते हैं या गर्भवती हैं तो पहले डॉक्टर से पूछें।
+Ending that day. With diabetes medicine or in pregnancy, ask your doctor first.|उस दिन खत्म हुआ। डायबिटीज़ की दवा लेते हैं या गर्भवती हैं तो पहले डॉक्टर से पूछें।
+Recent fasts|पिछले उपवास
+So far today|आज अब तक
+That day|उस दिन
+What this adds|इससे क्या जुड़ता है
+optional|ज़रूरी नहीं
+Delete meal|भोजन हटाएँ
+Save as my meal|मेरा भोजन बनाएँ
+More about this food|इस खाने के बारे में और
+Edit it|बदलें
+Worked out from your weight. Change it if your watch says otherwise.|आपके वज़न से निकाला गया। घड़ी कुछ और बताए तो बदल लें।
+Water, fasting, steps, weight, measurements and notes open small, with the keyboard ready, and quick amounts stay in view while you type|पानी, उपवास, कदम, वज़न, नाप और नोट छोटे खुलते हैं, कीबोर्ड तैयार रहता है और झटपट मात्राएँ लिखते समय भी दिखती हैं
+Tap a food or a meal on Today and it opens in a small window|आज के पेज पर खाना या भोजन दबाने पर छोटी खिड़की खुलती है
+A new meal finds its own place in the day, so Move up is gone|नया भोजन अपने आप सही जगह आता है, इसलिए ऊपर ले जाने का बटन हट गया
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
