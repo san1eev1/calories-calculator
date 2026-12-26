@@ -352,6 +352,13 @@ const showW = k=> imp() ? kgToLb(k) : k, readW = v=> imp() ? v*0.45359237 : v, w
 const weights = ()=> [...STATE.weightLog].sort((a,b)=> a.date < b.date ? -1 : 1);
 const latestKg = ()=>{ const w = weights(); return w.length ? w[w.length-1].kg : STATE.goals.startWeightKg; };
 function setWeight(date,kg){ const w = STATE.weightLog.find(x=> x.date === date); if(w) w.kg = kg; else STATE.weightLog.push({date,kg}); if(STATE.goals.startWeightKg == null) STATE.goals.startWeightKg = kg; }
+/* A weigh-in outside Profile. Someone still on the suggested targets gets the ones for the new weight; targets they chose are left alone.
+   Gives back the new calories, or 0, and how to undo everything. */
+const followSuggested = ()=>{ const s = suggested(), g = STATE.goals, on = s && g.calorieGoal === s.calorieGoal && g.proteinGoal === s.proteinGoal; return ()=>{ const n = on && !expecting() ? suggested() : null; if(n && (n.calorieGoal !== s.calorieGoal || n.proteinGoal !== s.proteinGoal)) applySuggested(n); }; };
+function weighIn(date,kg){
+  const g = STATE.goals, was = [JSON.stringify(STATE.weightLog),{...g}], follow = followSuggested(); setWeight(date,kg); follow();
+  return {kcal:g.calorieGoal !== was[1].calorieGoal ? g.calorieGoal : 0,undo(){ STATE.weightLog = JSON.parse(was[0]); Object.assign(STATE.goals,was[1]); save(); redrawAll(); }};
+}
 /* Mifflin-St Jeor was made from adults, so under 18 uses Schofield's equations for ages 10 to 18, the ones FAO and WHO use. */
 function bmr(){ const p = STATE.profile, w = latestKg(); if(p.sex && p.heightCm && w && minor()) return p.sex === 'male' ? 17.686*w+658.2 : 13.384*w+692.6; return p.sex && p.age && p.heightCm && w ? 10*w + 6.25*p.heightCm - 5*p.age + (p.sex === 'male' ? 5 : -161) : null; }
 /* Energy out has four parts: resting (BMR), daily movement (NEAT), digesting food (TEF) and exercise.
@@ -449,23 +456,29 @@ const budget = k=> STATE.goals.calorieGoal+burn(k).total;
 const onDiet = k=>{ const t = totals(k), b = budget(k); return Math.abs(t.kcal-b) <= b*.1 && (STATE.conds.includes('kidney') || t.protein >= STATE.goals.proteinGoal*.9); };
 const trained = k=>{ const d = STATE.diary[k]; return !!d && ((d.workouts||[]).length > 0 || !!d.session && doneSets(d.session) > 0); };
 /* When will the goal weight arrive? Real weigh-ins win once there are enough; until then, the calorie plan. */
+/* Worked out afresh every time it is shown, from the latest weight. The last month's own pace comes first, if it is heading the
+   right way at a believable speed; otherwise what the calorie target would do. Not used in pregnancy. */
 function forecast(){
-  const goal = STATE.goals.weightGoalKg, cur = latestKg(); if(!goal || !cur) return null;
-  const need = goal-cur, start = STATE.goals.startWeightKg;
-  if(Math.abs(need) < .15 || start && (start-goal)*(cur-goal) < 0) return {done:true,goal};
-  const t = tdee(); let rate = slope(35), how = rate === null ? '' : 'trend';
-  const ok = v=> v !== null && v*need > 0 && Math.abs(v)*7 >= .05;
-  if(!ok(rate) && t){ const p = (STATE.goals.calorieGoal-t)/7700; if(ok(p) && how !== 'trend') { rate = p; how = 'plan'; } }
-  if(!ok(rate)) return {goal,stuck:how === 'trend' ? 'trend' : 'plan',known:!!t};
-  const days = Math.ceil(need/rate); return {goal,how,week:Math.abs(rate)*7,days,date:days > 1825 ? null : addDays(today(),days)};
+  const goal = STATE.goals.weightGoalKg, cur = latestKg(); if(!goal || !cur || expecting()) return null;
+  const need = goal-cur, a = aim(); if(Math.abs(need) < .15 || a === 'cut' && need > 0 || a === 'bulk' && need < 0) return {done:true,goal};
+  const t = tdee(), own_ = slope(35), ok = v=> v !== null && v*need > 0 && Math.abs(v)*7 >= .05, real = ok(own_) && Math.abs(own_)*7 <= cur*.015, plan = t ? (STATE.goals.calorieGoal-t)/7700 : null, rate = real ? own_ : plan;
+  if(!ok(rate)) return {goal,stuck:'plan',known:!!t};
+  const days = Math.ceil(need/rate); return {goal,how:real ? 'trend' : 'plan',away:!real && own_ !== null && !ok(own_),week:Math.abs(rate)*7,days,date:days > 1825 ? null : addDays(today(),days)};
+}
+/* Under the thali: always the date, or what is missing to get one. */
+function goalLine(){
+  const f = forecast(), kg = f && `${r1(showW(f.goal))} ${wUnit()}`, b = (v,t,x)=> `<button data-act="go" data-v="${v}" ${t ? `data-t="${t}"` : ''}>${x}</button>`; if(expecting()) return '';
+  if(!f) return aim() === 'maintain' || minor() ? '' : b('me','',latestKg() ? '<b>Set a target weight</b> to see when you’ll reach it' : '<b>Add your weight</b> to see when you’ll reach your target');
+  if(f.done) return b('trends','body',`<b>You’ve reached ${kg}</b>`); if(f.stuck) return b('me','',f.known ? `<b>These calories won’t get you to ${kg}.</b> Change them` : `<b>Finish your profile</b> to see when you’ll reach ${kg}`);
+  return b('trends','body',f.date ? `${kg} around <b>${longDay(f.date)}</b>` : `${kg} is over five years away at this pace`);
 }
 const longDay = k=> dateOf(k).toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'});
 function forecastText(f){
   const g = `${r1(showW(f.goal))} ${wUnit()}`;
   if(f.done) return `You've reached your goal of ${g}.`;
-  if(f.stuck) return f.stuck === 'trend' ? `Your weigh-ins over the last month aren't moving towards ${g} yet.` : f.known ? `Your calorie target won't move you towards ${g}. Check it in Profile.` : `Add your age, height and weight in Profile to see when you'll reach ${g}.`;
+  if(f.stuck) return f.known ? `Your calorie target won't move you towards ${g}. Check it in Profile.` : `Add your age, height and weight in Profile to see when you'll reach ${g}.`;
   if(!f.date) return `At this pace ${g} is more than five years away.`;
-  return f.how === 'trend' ? `At your pace over the last month (${r1(showW(f.week))} ${wUnit()} a week), you'll reach ${g} around ${longDay(f.date)}.` : `If you keep to your calorie target, you'll reach ${g} around ${longDay(f.date)}.`;
+  return f.how === 'trend' ? `At your pace over the last month (${r1(showW(f.week))} ${wUnit()} a week), you'll reach ${g} around ${longDay(f.date)}.` : `${f.away ? 'Your weigh-ins over the last month aren’t moving that way yet. ' : ''}If you keep to your calorie target, you'll reach ${g} around ${longDay(f.date)}.`;
 }
 
 /* ---------- Food check ---------- */
@@ -757,10 +770,10 @@ function moreCard(){
 const pastDays = ()=> Object.keys(STATE.diary).filter(k=> k < date && k >= addDays(date,-60) && logged(k)).sort().reverse().slice(0,14);
 function viewToday(){
   if(STATE.goals.simple) return simpleToday();
-  const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), f = forecast(), sp = spent(date);
+  const t = totals(date), g = STATE.goals, name = STATE.profile.name.trim(), sp = spent(date);
   return dateBar('', date === today() ? midDate(date) : '') + installNote() + lowNote() + firstWeek() + burnNote() + dueNote() + mealNote() + (g.look === 'rings' ? ringsHtml(t,sp) : `<section class="card plate">${thali(t)}<button class="mbs" data-act="go" data-v="nutrients" aria-label="Calories consumed: ${nf(t.kcal)} of ${nf(budget(date))}, ${macroSay(t)}. Show all nutrients."><span class="mb" style="--c:var(--leaf)"><b class="cc">Calories consumed</b><span class="num">${nf(t.kcal)} / ${nf(budget(date))}</span><span class="track"><i style="width:${budget(date) > 0 ? clamp(t.kcal/budget(date),0,1)*100 : 0}%"></i></span></span>${macroBars(t,true)}</button></section>`) + `
   <div class="btns trio"><button class="btn main" data-act="add">${ICON.plus} Add food</button><button class="btn" data-act="speak">${ICON.mic} Speak</button><button class="btn" data-act="go" data-v="nutrients">Nutrients</button></div>
-  <div class="facts">${f && f.date && date === today() ? `<button data-act="go" data-v="trends" data-t="body">${r1(showW(f.goal))} ${wUnit()} around <b>${longDay(f.date)}</b></button>` : ''}${sp ? `<button data-act="energy">Body uses <b class="num">${nf(sp.total)} kcal</b></button>` : ''}</div>`
+  <div class="facts">${date === today() ? goalLine() : ''}${sp ? `<button data-act="energy">Body uses <b class="num">${nf(sp.total)} kcal</b></button>` : ''}</div>`
   + waterCard() + cycleRow() + tabletCard() + activityCard() + STATE.mealSlots.map(mealCard).join('')
   + `<div class="btns" style="margin-top:12px"><button class="btn" style="background:none;color:var(--leaf)" data-act="slotnew">${ICON.plus} Add a meal</button>${!logged(date) && logged(addDays(date,-1)) ? `<button class="btn" style="background:none;color:var(--leaf)" data-act="copyday">Copy yesterday</button>` : ''}</div>` + (pastDays().length ? `<button class="btn wide" style="background:none;color:var(--leaf);margin-top:4px" data-act="repeat">Repeat another day</button>` : '') + moreCard();
 }
@@ -1994,6 +2007,7 @@ function askProfile(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
+  ['3.2',['The date you’ll reach your target weight is always under the thali, and works itself out again after every weigh-in','Logging your weight on Today also updates Profile, and your daily target if you use the suggested one']],
   ['3.1',['Protein, carbs, fat and fibre show one decimal, and always add up exactly: food to meal, meal to day','Pasted diet plans: protein on its own line, or with other separators, is now read']],
   ['3.0',['“Log your last period” opens a calendar to choose the days','Workout tabs: Today with your progress below, Ready-made plans with every plan on one page, and My plan with your workouts and week']],
   ['2.13',['Periods: limits checked against NHS and ACOG advice, heavy bleeding and clots to log, and what can help','Aged 50 or over: a 50+ page in Trends with your activity, strength days, protein and calcium']],
@@ -2254,17 +2268,17 @@ const ACT = {
   async steppaste(){ let t = ''; try{ t = await navigator.clipboard.readText(); }catch(e){ toast('Paste wasn’t allowed. Type the steps instead.'); return; } const v = readSteps(t); if(!v){ toast('There’s no number to paste. Copy your steps first.'); return; } $('stepval').value = v; }, fillin(){ const m = missing()[0]; if(sheet) closeSheet(true); go('me'); const e = m && document.querySelector('#view '+m[1]); if(e) setTimeout(()=> scrollTo({top:e.getBoundingClientRect().top+scrollY-140,behavior:'smooth'}),60); }, hfile(){ openSheet({type:'hfile',stage:'pick',off:{},span:90},!!sheet); }, hpick(){ $('phonefile').click(); }, hspan(d){ sheet.span = +d.v; drawSheet(true); }, hkind(d){ sheet.off[d.k] = !sheet.off[d.k]; drawSheet(true); },
   /* Saved in one go, or not at all: if the phone has no room, the diary goes back to exactly what it was. */
   hbring(){ const x = sheet, id = PROFILES.cur, was = JSON.stringify(STATE), cut = addDays(today(),1-x.span), have = new Set(STATE.metrics.map(m=> m.k+m.date)), days = new Set(), on = k=> x.off[k] ? [] : Object.entries(x.r.days[k]||{}).filter(([d])=> d >= cut && d <= today()).sort(), at = d=>{ days.add(d); return d; };
-    const top = new Map(STATE.metrics.filter(m=> m.k === 'steps' || m.k === 'dist').map(m=> [m.k+m.date,m]));
+    const follow = followSuggested(), top = new Map(STATE.metrics.filter(m=> m.k === 'steps' || m.k === 'dist').map(m=> [m.k+m.date,m]));
     Object.keys(PHONE_KINDS).forEach(k=> on(k).forEach(([d,v])=>{
       if(k === 'active'){ day(at(d)).active = Math.max(v,day(d).active||0); }
       else if(k === 'weight'){ if(!STATE.weightLog.some(w=> w.date === d)) setWeight(at(d),v); }
       else if(k === 'bp'){ if(!STATE.tests.some(t=> t.k === 'bp' && t.date === d)) putTest({k:'bp',v:v[0],v2:v[1],unit:'mmHg',lo:null,hi:null,date:at(d)}); }
       else { const old = top.get(k+d); if(old) old.v = Math.max(old.v,v); else if(!have.has(k+d)) STATE.metrics.push({k,date:d,v}); at(d); } }));
-    STATE = sanitize(JSON.parse(JSON.stringify(STATE))); try{ localStorage.setItem(slot(id),JSON.stringify(STATE)); }catch(e){ STATE = sanitize(JSON.parse(was)); save(); toast('There isn’t room for that much. Choose a shorter time.'); drawSheet(true); return; }
+    follow(); STATE = sanitize(JSON.parse(JSON.stringify(STATE))); try{ localStorage.setItem(slot(id),JSON.stringify(STATE)); }catch(e){ STATE = sanitize(JSON.parse(was)); save(); toast('There isn’t room for that much. Choose a shorter time.'); drawSheet(true); return; }
     closeSheet(true); render(); toast(`${days.size} ${days.size === 1 ? 'day' : 'days'} added`,()=>{ if(PROFILES.cur !== id) return; STATE = sanitize(JSON.parse(was)); save(); render(); }); },
   watch(){ STATE.goals.watch = !STATE.goals.watch; save(); if(sheet && sheet.type === 'health'){ const v = $('hval').value; sheet.setup = true; drawSheet(); $('hval').value = v; } render(); },
   htick(d){ const x = sheet.got[+d.i]; x.on = !x.on; drawSheet(); },
-  hsaveall(){ const was = JSON.stringify(STATE), id = PROFILES.cur, n = sheet.got.filter(x=> x.on); n.forEach(x=>{ if(x.k === 'active') day(date).active = x.v; else if(x.k === 'weight') setWeight(date,x.v); else if(x.k === 'bp') putTest({k:'bp',v:x.v,v2:x.v2,unit:'mmHg',lo:null,hi:null,date}); else { STATE.metrics = STATE.metrics.filter(m=> !(m.k === x.k && m.date === date)); STATE.metrics.push({k:x.k,date,v:x.v}); } }); save(); closeSheet(true); toast(`${n.length} number${n.length === 1 ? '' : 's'} added from Health`,()=>{ if(PROFILES.cur !== id) return; STATE = sanitize(JSON.parse(was)); save(); render(); }); },
+  hsaveall(){ const was = JSON.stringify(STATE), id = PROFILES.cur, n = sheet.got.filter(x=> x.on); n.forEach(x=>{ if(x.k === 'active') day(date).active = x.v; else if(x.k === 'weight') weighIn(date,x.v); else if(x.k === 'bp') putTest({k:'bp',v:x.v,v2:x.v2,unit:'mmHg',lo:null,hi:null,date}); else { STATE.metrics = STATE.metrics.filter(m=> !(m.k === x.k && m.date === date)); STATE.metrics.push({k:x.k,date,v:x.v}); } }); save(); closeSheet(true); toast(`${n.length} number${n.length === 1 ? '' : 's'} added from Health`,()=>{ if(PROFILES.cur !== id) return; STATE = sanitize(JSON.parse(was)); save(); render(); }); },
   fast(){ const f = STATE.fast; openSheet({type:'fast',v:f && !day(date).fasted && date === today() ? Math.min(72,Math.max(0,Math.round((Date.now()-f.start)/6e4)/60)) : undefined}); }, fastset(d){ sheet.v = +d.v; drawSheet(); }, fastdrop(){ const x = day(date), was = x.fasted; delete x.fasted; save(); closeSheet(true); toast('Removed',()=>{ x.fasted = was; save(); render(); }); },
   metrics(){ openSheet({type:'metrics'}); }, metric(d){ openSheet({type:'metric',k:d.k},true); }, delmetric(d){ STATE.metrics = STATE.metrics.filter(m=> !(m.k === d.k && m.date === d.d)); reform(); }, note(){ openSheet({type:'note'}); },
   jump(d){ const e = $(d.to); if(e) window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-($('view').querySelector('.bar')||{offsetHeight:70}).offsetHeight-12,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); },
@@ -2471,7 +2485,7 @@ const SUBMIT = {
   'f-reppaste'(fd){ if(!draft) draft = {stage:'pick',pages:[],rows:[],left:[],date:'',msg:''}; runReport(String(fd.get('text'))); },
   'f-aikey'(fd){ const q = sheet.q; setAiKey(String(fd.get('key')).trim()); toast('Key saved'); if(q){ sheet = {type:'ai',q,state:'load'}; drawSheet(true); runAi(); } else closeSheet(); },
   'f-aireply'(fd){ try{ const food = readAiFood(fd.get('text')); sheet = {type:'ai',q:sheet.q,state:'done',food}; drawSheet(true); }catch(e){ toast(e.message); } },
-  'f-weight'(fd){ const w = parseFloat(fd.get('w')), d = String(fd.get('date')); if(!(w > 0) || !DATE_RE.test(d) || d > today()){ toast('Check the weight and date'); return; } setWeight(d,readW(w)); save(); closeSheet(); toast('Weight saved'); },
+  'f-weight'(fd){ const w = parseFloat(fd.get('w')), d = String(fd.get('date')); if(!(w > 0) || !DATE_RE.test(d) || d > today()){ toast('Check the weight and date'); return; } const n = weighIn(d,readW(w)); save(); closeSheet(); toast(n.kcal ? `Weight saved. Your daily target is now ${nf(n.kcal)} kcal` : 'Weight saved',n.undo); },
   'f-profile'(fd){ const name = String(fd.get('name')).trim(); if(!name) return; const s = defaultState(); s.profile.name = name; s.goals.theme = STATE.goals.theme; addProfile(name,s); },
   'f-code'(fd){ foundCode(String(fd.get('code')).replace(/\D/g,'')); },
   'f-food'(fd){

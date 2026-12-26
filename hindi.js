@@ -1102,6 +1102,19 @@ Protein, carbs, fat and fibre show one decimal, and always add up exactly: food 
 Protein, carbs and fat don’t account for these calories, so one may be missing. Tap Edit name and numbers to fix it.|प्रोटीन, कार्ब और फैट से इतनी कैलोरी नहीं बनती, इसलिए कोई नंबर छूटा हो सकता है। ठीक करने के लिए नाम और नंबर बदलें दबाएँ।
 Pasted diet plans: protein on its own line, or with other separators, is now read|चिपकाए गए डाइट प्लान: अलग लाइन में या दूसरे चिह्नों के साथ लिखा प्रोटीन भी अब पढ़ा जाता है
 g protein|ग्राम प्रोटीन
+Set a target weight|लक्ष्य वज़न चुनें
+to see when you’ll reach it|और देखें कब तक पहुँचेंगे
+Add your weight|अपना वज़न लिखें
+to see when you’ll reach your target|और देखें लक्ष्य तक कब पहुँचेंगे
+You’ve reached # kg|आप # किलो तक पहुँच गए
+These calories won’t get you to # kg.|इतनी कैलोरी से # किलो तक नहीं पहुँचेंगे।
+Change them|इसे बदलें
+to see when you’ll reach # kg|और देखें # किलो तक कब पहुँचेंगे
+# kg is over five years away at this pace|इस रफ़्तार से # किलो पाँच साल से भी दूर है
+Weight saved. Your daily target is now # kcal|वज़न सेव हुआ। रोज़ का लक्ष्य अब # कैलोरी है
+The date you’ll reach your target weight is always under the thali, and works itself out again after every weigh-in|लक्ष्य वज़न की तारीख़ हमेशा थाली के नीचे रहती है, और हर बार वज़न लिखने पर फिर से निकलती है
+Logging your weight on Today also updates Profile, and your daily target if you use the suggested one|आज वाले पेज पर वज़न लिखने से प्रोफ़ाइल भी बदलती है, और सुझाया लक्ष्य रखा हो तो वह भी
+Your weigh-ins over the last month aren’t moving that way yet.|पिछले महीने का वज़न अभी उस ओर नहीं जा रहा।
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -1673,7 +1686,7 @@ const HI_DAYS = {Monday:'सोमवार',Tuesday:'मंगलवार',Wed
 /* Beginnings of messages that end with something changeable, such as a food's name. */
 const HI_START = [['Not understood: ','समझ नहीं आया: '],['Left out, as they don’t suit your health or weight goal: ','ये छोड़ दिए, क्योंकि आपकी सेहत या वज़न के लिए ठीक नहीं: '],['Left out because they break your food rules: ','ये छोड़ दिए, क्योंकि आपकी सेहत के नियमों में नहीं आते: '],['Starts on ','शुरू होगा: '],['Approved on ','मंज़ूर किया: ']];
 /* Sentences with a date or amount inside. */
-const HI_FORMS = [[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
+const HI_FORMS = [[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
 let hiMap = null; const NUMRE = /\d+(?:,\d+)*(?:\.\d+)?/g;
 /* food(name) gives a food's Hindi name, or nothing. */
 function toHindi(text,food){
