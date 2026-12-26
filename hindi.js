@@ -1924,6 +1924,20 @@ Wellness is new: one focus picked for you each week, calm breathing and pelvic f
 Workout shows your weight as a trend. Tap it for every weigh-in|कसरत में वज़न का रुझान दिखता है। हर माप के लिए दबाएँ
 The doctor page is only your facts, with no lines about the app|डॉक्टर वाले पेज पर सिर्फ़ आपकी बातें हैं, ऐप की कोई लाइन नहीं
 Pad change can be added to your phone’s Calendar|पैड बदलना फ़ोन के कैलेंडर में जोड़ सकते हैं
+Log period|माहवारी लिखें
+Log or delete a period|माहवारी लिखें या मिटाएँ
+Tap each day you had your period. Tap a red day to remove it.|जिस दिन माहवारी थी, उसे दबाएँ। हटाने के लिए लाल दिन दबाएँ।
+Show earlier months|पहले के महीने दिखाएँ
+Logged by mistake? You can take it out.|गलती से लिख दिया? इसे हटा सकती हैं।
+Remove this day|यह दिन हटाएँ
+Delete whole period|पूरी माहवारी मिटाएँ
+How you felt on those days is kept.|उन दिनों का आपका हाल बना रहता है।
+This is part of the period from|यह इस माहवारी का हिस्सा है:
+to|से
+Day removed|दिन हटा दिया
+Period deleted|माहवारी मिटा दी
+Logged as bleeding between periods, because another period is under # days away|दो माहवारी के बीच का खून लिखा गया, क्योंकि दूसरी माहवारी # दिन से कम दूर है
+Log period sits beside the ring: pick any past day or today, and delete a period logged by mistake|गोले के पास माहवारी लिखें: कोई भी पुराना दिन या आज चुनें, और गलती से लिखी माहवारी मिटाएँ
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
