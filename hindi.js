@@ -1214,6 +1214,239 @@ Fixed: deleting the profile you were using stopped the app|ठीक किय�
 Fixed: a tap on the bottom bar could open a meal behind it|ठीक किया: नीचे की पट्टी दबाने पर पीछे का भोजन खुल सकता था
 Running low in Trends leaves out chloride and others that aren’t worth acting on|प्रगति की कमी वाली सूची में अब क्लोराइड जैसी चीज़ें नहीं आतीं जिन पर कुछ करने की ज़रूरत नहीं
 Now using|अब चल रही है:
+of your vitamin, mineral and fibre targets|आपके विटामिन, मिनरल और फ़ाइबर के लक्ष्य का
+Main|मुख्य
+Carbohydrate|कार्बोहाइड्रेट
+Added sugar|ऊपर से डाली चीनी
+Net carbs, without fibre|फ़ाइबर के बिना कार्ब्स
+Fats|फ़ैट
+Monounsaturated|मोनोअनसैचुरेटेड
+Polyunsaturated|पॉलीअनसैचुरेटेड
+Omega-# ALA|ओमेगा-# ALA
+Omega-# EPA|ओमेगा-# EPA
+Omega-# DHA|ओमेगा-# DHA
+Omega-# LA|ओमेगा-# LA
+Cholesterol|कोलेस्ट्रॉल
+Vitamins|विटामिन
+B# Thiamine|B# थायमिन
+B# Riboflavin|B# राइबोफ्लेविन
+B# Niacin|B# नियासिन
+B# Pantothenic acid|B# पैंटोथेनिक एसिड
+B# Biotin|B# बायोटिन
+B# Folate|B# फ़ोलेट
+Vitamin E|विटामिन E
+Vitamin K|विटामिन K
+Minerals|मिनरल
+over limit|सीमा से ज़्यादा
+Phosphorus|फ़ॉस्फ़ोरस
+Chloride|क्लोराइड
+Copper|कॉपर
+Manganese|मैंगनीज़
+Selenium|सेलेनियम
+Iodine|आयोडीन
+Chromium|क्रोमियम
+Molybdenum|मोलिब्डेनम
+Amino acids|अमीनो एसिड
+Leucine|ल्यूसीन
+Essential amino acids|ज़रूरी अमीनो एसिड
+Other|बाकी
+Caffeine|कैफ़ीन
+Soluble fibre|घुलने वाला फ़ाइबर
+Creatine|क्रिएटिन
+Tap any nutrient to see what it does, where to get it and its safe limit. Green is fine; red means you’ve passed a limit. Targets are general adult reference values, not medical advice. Vitamins and minerals for cooked dishes are close estimates: your recipe will differ from the typical one.|किसी भी पोषक तत्व को दबाकर देखें कि वह क्या करता है, किसमें मिलता है और कितना सुरक्षित है। हरा यानी ठीक, लाल यानी सीमा पार। लक्ष्य आम वयस्कों के लिए हैं, डॉक्टर की सलाह नहीं। पके खाने के विटामिन और मिनरल लगभग हैं।
+Feeling low|मन उदास
+Export|फ़ाइल बनाएँ
+Export saves everything in this profile as one file. Delete removes it from this phone for good.|फ़ाइल में इस प्रोफ़ाइल का सब कुछ रहता है। मिटाने पर यह इस फ़ोन से हमेशा के लिए हट जाती है।
+Contact a doctor today.|आज ही डॉक्टर से बात करें।
+Its diary, workouts, weights, meals and settings will be deleted from this phone. This cannot be undone, so export it first if you might want it.|इसकी डायरी, कसरत, वज़न, खाना और सेटिंग इस फ़ोन से मिट जाएँगे। इसे वापस नहीं लाया जा सकता, इसलिए ज़रूरत हो तो पहले फ़ाइल बना लें।
+Targets differ from person to person. If your doctor gave you others, follow those. Never change a medicine because of this app.|लक्ष्य हर किसी के अलग होते हैं। डॉक्टर ने कुछ और बताया है तो वही मानें। इस ऐप की वजह से कोई दवा न बदलें।
+Exercises, one on each line|कसरत, हर लाइन में एक
+You can paste a list. Add reps like # x #-# if you want to aim for them. Start a line with + to pair it with the one above, as a superset.|आप सूची चिपका सकते हैं। चाहें तो # x #-# जैसे लिखें। ऊपर वाली कसरत के साथ जोड़ने के लिए लाइन + से शुरू करें।
+Note|नोट
+Slept badly, skipped the gym|नींद ठीक नहीं आई, जिम नहीं गए
+Tap a day to add all its food to today.|किसी दिन को दबाएँ, उसका सारा खाना आज में जुड़ जाएगा।
+Upper and lower, # days|ऊपर और नीचे का शरीर, # दिन
+Full body, # days|पूरा शरीर, # दिन
+Push, pull, legs, # days|पुश, पुल, पैर, # दिन
+A good balance once you’ve trained for a few months.|कुछ महीने कसरत करने के बाद अच्छा संतुलन।
+Best if you’re new, coming back, or short of time.|नए हैं, दोबारा शुरू कर रहे हैं या समय कम है, तो सबसे अच्छा।
+For experienced lifters who sleep and eat enough to recover.|अनुभवी लोगों के लिए, जो पूरी नींद और खाना लेते हैं।
+No gym. A pair of dumbbells or a loaded bag is enough.|जिम नहीं चाहिए। डंबल की जोड़ी या भरा हुआ बैग काफ़ी है।
+You already squat, bench and deadlift with good form, and want your heaviest single lift to go up.|आप स्क्वाट, बेंच और डेडलिफ़्ट सही तरीके से करते हैं और सबसे भारी वज़न बढ़ाना चाहते हैं।
+For a handstand you need about # push-ups. For a muscle-up, about # pull-ups and # dips.|हैंडस्टैंड के लिए लगभग # पुश-अप चाहिए। मसल-अप के लिए लगभग # पुल-अप और # डिप।
+You can run # km, or for # minutes, without stopping.|आप बिना रुके # किमी या # मिनट दौड़ लेते हैं।
+Start running: # to # km|दौड़ना शुरू करें: # से # किमी
+Never run before, or not for years. Three days a week, mixing running and walking.|कभी नहीं दौड़े या सालों से नहीं। हफ़्ते में तीन दिन, थोड़ा दौड़ना थोड़ा चलना।
+Half marathon|हाफ़ मैराथन
+Marathon|मैराथन
+You can run # km.|आप # किमी दौड़ लेते हैं।
+You’ve been running at least # km a week, with a longest run of # km or more.|आप हफ़्ते में कम से कम # किमी दौड़ते हैं और सबसे लंबी दौड़ # किमी या ज़्यादा है।
+You can run # km and about # km at an easy pace, and want a better time.|आप # किमी और आराम से लगभग # किमी दौड़ लेते हैं और समय घटाना चाहते हैं।
+You already run # km and want a better time. Four runs a week.|आप # किमी दौड़ते हैं और समय घटाना चाहते हैं। हफ़्ते में चार दौड़।
+Eight # km runs with a workout station after each. Train with race equipment, or with what any normal gym has.|# किमी की आठ दौड़ और हर एक के बाद एक कसरत। रेस के सामान से या आम जिम के सामान से करें।
+From one slow length to steady kilometres. If you can’t swim a length yet, take lessons first.|एक धीमी लंबाई से लगातार किलोमीटर तक। अभी तैरना नहीं आता तो पहले सीखें।
+Push-up|पुश-अप
+Plank|प्लैंक
+Split squat|स्प्लिट स्क्वाट
+Hollow hold|हॉलो होल्ड
+Band-assisted pull-up|बैंड के साथ पुल-अप
+Band-assisted dip|बैंड के साथ डिप
+Pike push-up, feet raised|पाइक पुश-अप, पैर ऊपर
+Hamstring slide|हैमस्ट्रिंग स्लाइड
+Inverted row|इनवर्टेड रो
+Worked out from your weight, not counting what you’d burn at rest. Change it if your watch says otherwise.|आपके वज़न से निकाला गया, आराम में जलने वाली कैलोरी छोड़कर। घड़ी कुछ और बताए तो बदल लें।
+Jeera aloo|जीरा आलू
+Kadhi pakora|कढ़ी पकौड़ा
+Jeera rice|जीरा राइस
+Naan|नान
+Chicken biryani|चिकन बिरयानी
+Paneer butter masala|पनीर बटर मसाला
+Butter chicken|बटर चिकन
+Keema (mince curry)|कीमा
+Pani puri (# pieces)|पानी पूरी (# पीस)
+Kachori|कचौड़ी
+Gulab jamun|गुलाब जामुन
+Kaju barfi|काजू बर्फ़ी
+Butter naan|बटर नान
+Coconut chutney|नारियल चटनी
+Vada, medu|मेदू वड़ा
+Veg fried rice|वेज फ्राइड राइस
+Veg manchurian, gravy|वेज मंचूरियन, ग्रेवी
+Veg burger|वेज बर्गर
+French fries|फ्रेंच फ्राइज़
+Soda, cola|कोला
+Samak rice|समक चावल
+Kuttu ki puri|कुट्टू की पूरी
+Rajgira puri|राजगिरा पूरी
+Sabudana vada|साबूदाना वड़ा
+Sabudana thalipeeth|साबूदाना थालीपीठ
+Makhana kheer|मखाना खीर
+Sabudana kheer|साबूदाना खीर
+Sweet potato, baked (Shakarkandi)|शकरकंदी, भुनी
+Egg bhurji|अंडा भुर्जी
+Lobia masala|लोबिया मसाला
+Milk, toned (packaged, # fat)|टोंड दूध (पैकेट, # फ़ैट)
+Milk, toned (packaged, #% fat)|टोंड दूध (पैकेट, #% फ़ैट)
+Sattu sharbat|सत्तू शरबत
+Dalia with milk|दूध दलिया
+Ragi dosa|रागी डोसा
+Grilled chicken salad|ग्रिल्ड चिकन सलाद
+Matar mushroom|मटर मशरूम
+Lauki chana dal|लौकी चना दाल
+Bajra khichdi|बाजरा खिचड़ी
+Tandoori chicken|तंदूरी चिकन
+Paste a diet plan|डाइट प्लान चिपकाएँ
+What to eat with this condition|इस बीमारी में क्या खाएँ
+Calculated from a typical recipe. Home cooking varies most in oil and salt.|आम रेसिपी से निकाला गया। घर के खाने में तेल और नमक सबसे ज़्यादा बदलता है।
+High in sodium: # mg in this portion. Too much salt raises blood pressure.|सोडियम ज़्यादा: इतने में # mg। ज़्यादा नमक से ब्लड प्रेशर बढ़ता है।
+High in added sugar: # g in this portion. Sugar raises blood glucose quickly.|चीनी ज़्यादा: इतने में # g। चीनी से शुगर तेज़ी से बढ़ती है।
+A large carb portion: # g. Whole grains, dal and vegetables raise blood sugar less.|कार्ब्स ज़्यादा: # g। साबुत अनाज, दाल और सब्ज़ी से शुगर कम बढ़ती है।
+It would take today’s sodium to # mg, over your limit of #.|इससे आज का सोडियम # mg हो जाएगा, जो आपकी सीमा # से ज़्यादा है।
+In its favour: # g fibre.|अच्छी बात: # g फ़ाइबर।
+This is far outside the usual range. Contact a doctor today.|यह सामान्य से बहुत बाहर है। आज ही डॉक्टर से बात करें।
+No lifting until cleared.|इजाज़त मिलने तक वज़न न उठाएँ।
+Lifting is switched off here. Log walking or other activity if your doctor has said that’s fine.|यहाँ वज़न वाली कसरत बंद है। डॉक्टर ने हाँ कहा हो तो चलना या दूसरी गतिविधि लिखें।
+Check your food for these too?|खाने को इनके लिए भी जाँचें?
+Based on results outside their range.|सीमा से बाहर आए नतीजों के आधार पर।
+Turn on|चालू करें
+LDL cholesterol|LDL कोलेस्ट्रॉल
+Tree nut allergy|मेवों से एलर्जी
+Soy allergy|सोया से एलर्जी
+Fish allergy|मछली से एलर्जी
+Shellfish allergy|झींगा-केकड़े से एलर्जी
+Sesame allergy|तिल से एलर्जी
+Ask your doctor first|पहले डॉक्टर से पूछें
+Taking warfarin (blood thinner)|वारफेरिन (खून पतला करने की दवा) लेते हैं
+Take photos of your lab report, or choose the PDF the lab sent you.|लैब रिपोर्ट की फ़ोटो लें या लैब की भेजी PDF चुनें।
+Your phone turns it into text and takes out your name, phone number, IDs and address.|आपका फ़ोन उसे अक्षरों में बदलता है और नाम, फ़ोन नंबर, आईडी और पता हटा देता है।
+You check the text. Only that is sent to the AI, which copies out the results.|आप लिखा हुआ जाँचते हैं। सिर्फ़ वही AI को जाता है, जो नतीजे निकालता है।
+You tick each value that matches your report.|रिपोर्ट से मिलते हर नतीजे पर आप टिक करते हैं।
+Thali’s fixed rules show what’s in range and what needs a doctor.|थाली के तय नियम बताते हैं कि क्या ठीक है और किसके लिए डॉक्टर चाहिए।
+Choose photos or a PDF|फ़ोटो या PDF चुनें
+Thali doesn’t keep the photos or the PDF, so keep your own copy.|थाली फ़ोटो या PDF नहीं रखती, इसलिए अपनी कॉपी रखें।
+Use the ChatGPT or Claude app instead|इसके बजाय ChatGPT या Claude ऐप से करें
+No key needed. Copy the question, add your report to a new chat there with your name covered, send both, then paste the reply here.|की की ज़रूरत नहीं। सवाल कॉपी करें, वहाँ नई चैट में नाम ढककर रिपोर्ट जोड़ें, दोनों भेजें, फिर जवाब यहाँ चिपकाएँ।
+Check the results|नतीजे जाँचें
+Tested|जाँच की तारीख
+Limits:|सीमाएँ:
+Remind me to retest|दोबारा जाँच की याद दिलाएँ
+Reminders show inside the app, from a week before.|याद एक हफ़्ते पहले से ऐप के अंदर दिखती है।
+Add a new result|नया नतीजा जोड़ें
+Copy a question for ChatGPT or Claude|ChatGPT या Claude के लिए सवाल कॉपी करें
+It copies this result with your age and sex, not your name. The answer explains; it can’t change the status here.|इसमें नतीजा, उम्र और लिंग जाता है, नाम नहीं। जवाब समझाने के लिए है, यहाँ की स्थिति नहीं बदलता।
+Results|नतीजे
+Add a result|नतीजा जोड़ें
+Test|जाँच
+One serving is|एक बार में
+Weight of a serving (g)|एक बार का वज़न (ग्राम)
+The numbers below are for|नीचे के नंबर किसके हैं
+One serving|एक बार का
+# g, as on most packets|# ग्राम, जैसे ज़्यादातर पैकेट पर
+Fibre and sugar|फ़ाइबर और चीनी
+Save food|खाना सहेजें
+Amma’s sambar|माँ का सांभर
+Makes how many servings?|कितने लोगों के लिए बनता है?
+When I add it to a day|दिन में जोड़ने पर
+Show each food|हर चीज़ अलग दिखाएँ
+Keep as one line|एक लाइन में रखें
+Foods in it. Tap one to change it.|इसमें क्या है। बदलने के लिए दबाएँ।
+Add everything that goes in the pot, including the oil.|तेल समेत वह सब जोड़ें जो बर्तन में जाता है।
+Add a food|खाना जोड़ें
+a serving|एक बार में
+Sunday rajma|रविवार का राजमा
+Saving changes your daily target from|सहेजने पर आपका रोज़ का लक्ष्य बदलेगा:
+Not allowed for in this plan:|इस प्लान में इनका ध्यान नहीं रखा गया:
+Show the plan to your doctor first.|पहले यह प्लान डॉक्टर को दिखाएँ।
+Dashed ones aren’t understood, so the plan can’t allow for them.|बिंदु वाली चीज़ें समझ नहीं आईं, इसलिए प्लान में उनका ध्यान नहीं रखा जा सकता।
+You also like these. They didn’t fit these two days, so swap them in when you want:|आपको ये भी पसंद हैं। इन दो दिनों में नहीं आ पाए, जब चाहें बदल लें:
+Eating more is normal now. This isn’t the time to cut down.|अभी ज़्यादा खाना सामान्य है। यह घटाने का समय नहीं है।
+Not understood|समझ नहीं आया
+Light or dark?|हल्का या गहरा रंग?
+Repeat next week|अगले हफ़्ते दोहराएँ
+Don’t repeat|न दोहराएँ
+You’ll do this same week again from Monday.|सोमवार से यही हफ़्ता फिर से होगा।
+Missed a lot, or too sore? Do the same week again instead of catching up.|बहुत छूट गया या ज़्यादा दर्द है? पूरा करने के बजाय यही हफ़्ता दोहराएँ।
+This week repeats from Monday|सोमवार से यह हफ़्ता दोहराया जाएगा
+Next week moves on as planned|अगला हफ़्ता तय योजना से चलेगा
+This takes the place of your program:|यह आपके इस प्रोग्राम की जगह लेगा:
+, week #|, हफ़्ता #
+Seconds|सेकंड
+Enter the seconds|सेकंड लिखें
+Starts on|शुरू होगा
+Next:|अगला:
+Nothing planned yet|अभी कुछ तय नहीं
+Kept for later. Open it again to finish.|बाद के लिए रख लिया। पूरा करने के लिए फिर खोलें।
+Easy week: lighter than last time. Stop well before it gets hard.|आसान हफ़्ता: पिछली बार से हल्का। मुश्किल होने से पहले रुकें।
+Add to your meal|अपने खाने में जोड़ें
+Add the calories. Type # if it has none.|कैलोरी लिखें। न हो तो # लिखें।
+Deleted|मिटा दिया
+Won’t ask again|फिर नहीं पूछेंगे
+Simple mode is off|आसान मोड बंद है
+calories left|कैलोरी बाकी
+Brisk activity|तेज़ गतिविधि
+Use # to # days, or leave it empty|# से # दिन लिखें या खाली छोड़ें
+Logged as bleeding between periods, because your last period was under # days ago|दो माहवारी के बीच का खून लिखा गया, क्योंकि पिछली माहवारी को # दिन नहीं हुए
+Sets for each muscle|हर मांसपेशी के सेट
+Most people build muscle well on # to # hard sets a week.|ज़्यादातर लोगों की मांसपेशी हफ़्ते में # से # मुश्किल सेट से अच्छी बनती है।
+Shoulders|कंधे
+Biceps|बाइसेप्स
+Triceps|ट्राइसेप्स
+Quads|जाँघ का अगला हिस्सा
+Hamstrings|जाँघ का पिछला हिस्सा
+Glutes|कूल्हे
+Calves|पिंडली
+Abs|पेट
+Sit quietly for five minutes first, with your arm at heart level. Take two readings a minute apart. Never change a medicine because of this app.|पहले पाँच मिनट शांत बैठें, हाथ दिल की ऊँचाई पर रखें। एक मिनट के अंतर पर दो बार नापें। इस ऐप की वजह से कोई दवा न बदलें।
+Weight advice is off for you here. Your doctor is the right person for that.|यहाँ आपके लिए वज़न की सलाह बंद है। इसके लिए डॉक्टर ही सही हैं।
+Set a goal weight|लक्ष्य वज़न तय करें
+More health fixes: a new mother is never told to eat less, and a result that needs a doctor shows first, on Today too|सेहत के सुधार: नई माँ को कम खाने को नहीं कहा जाता, और डॉक्टर वाला नतीजा आज के पेज पर भी सबसे ऊपर दिखता है
+Search puts everyday food first, and works in Hindi letters|खोज में रोज़ का खाना पहले आता है और हिंदी में लिखकर भी मिलता है
+Your main tab is now in the middle: Cycle for women, Today in Workout, Foods, and My health|मुख्य टैब अब बीच में है: महिलाओं के लिए माहवारी, कसरत में आज, खाना, और मेरी सेहत
+New: setup asks for light or dark|नया: शुरुआत में हल्का या गहरा रंग पूछा जाता है
+Speak lets you change an amount after it’s added|बोलकर जोड़ने के बाद मात्रा बदल सकते हैं
+Workout: activities show on the page, planks count seconds, and a week can be repeated|कसरत: गतिविधियाँ पेज पर दिखती हैं, प्लैंक सेकंड में गिने जाते हैं और हफ़्ता दोहराया जा सकता है
+Speak and make a plan shows every illness it didn’t understand, and any change to your daily target|बोलकर बने प्लान में वह हर बीमारी दिखती है जो समझ नहीं आई, और रोज़ के लक्ष्य में बदलाव भी
+Half-written workouts and recipes are kept, and many more screens are in Hindi|अधूरी कसरत और रेसिपी बची रहती हैं, और कई और पेज हिंदी में हैं
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -1785,7 +2018,7 @@ const HI_DAYS = {Monday:'सोमवार',Tuesday:'मंगलवार',Wed
 /* Beginnings of messages that end with something changeable, such as a food's name. */
 const HI_START = [['Not understood: ','समझ नहीं आया: '],['Left out, as they don’t suit your health or weight goal: ','ये छोड़ दिए, क्योंकि आपकी सेहत या वज़न के लिए ठीक नहीं: '],['Left out because they break your food rules: ','ये छोड़ दिए, क्योंकि आपकी सेहत के नियमों में नहीं आते: '],['Starts on ','शुरू होगा: '],['Approved on ','मंज़ूर किया: ']];
 /* Sentences with a date or amount inside. */
-const HI_FORMS = [[/^“(.+)” isn’t in the list\.$/,m=> `“${m[1]}” सूची में नहीं है।`],[/^Nothing here matches(?: “(.+)”)?, but there (?:is|are) ([\d,]+) foods? outside this filter\.$/,m=> `यहाँ ${m[1] ? `“${m[1]}” ` : ''}नहीं मिला, पर इस छँटाई के बाहर ${m[2]} चीज़ें हैं।`],[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
+const HI_FORMS = [[/^([\d.,]+) of max ([\d.,]+) (g|mg|mcg)$/,m=> `${m[1]}, ज़्यादा से ज़्यादा ${m[2]} ${m[3]}`],[/^against (.+)$/,m=> `बाकी दिन ${m[1]}`],[/^([\d.]+) g protein, (.+)$/,(m,f)=> `${m[1]} g प्रोटीन, ${f(m[2])||m[2]}`],[/^(.+) \((g|mg|mcg|kcal)\)$/,(m,f)=>{ const x = f(m[1]); return x && x !== m[1] ? `${x} (${m[2]})` : null; }],[/^Delete (.+)\?$/,m=> `${m[1]} को मिटाएँ?`],[/^(.+), target set by your doctor$/,m=> `${m[1]}, लक्ष्य डॉक्टर तय करेंगे`],[/^(.+), target ([\d.]+) to ([\d.]+)$/,m=> `${m[1]}, लक्ष्य ${m[2]} से ${m[3]}`],[/^([\d.,]+) of ([\d.,]+) (g|mg|mcg)$/,m=> `${m[2]} में से ${m[1]} ${m[3]}`],[/^([\d.,]+) \/ ([\d.,]+) min$/,m=> `${m[1]} / ${m[2]} मिनट`],[/^([\d.]+) hours a night$/,m=> `रात में ${m[1]} घंटे`],[/^On since (.+?)\. (Lifting is switched off.+)$/,(m,f)=> `${m[1]} से चालू। ${f(m[2])}`],[/^“(.+)” isn’t in the list\.$/,m=> `“${m[1]}” सूची में नहीं है।`],[/^Nothing here matches(?: “(.+)”)?, but there (?:is|are) ([\d,]+) foods? outside this filter\.$/,m=> `यहाँ ${m[1] ? `“${m[1]}” ` : ''}नहीं मिला, पर इस छँटाई के बाहर ${m[2]} चीज़ें हैं।`],[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
 let hiMap = null; const NUMRE = /\d+(?:,\d+)*(?:\.\d+)?/g;
 /* food(name) gives a food's Hindi name, or nothing. */
 function toHindi(text,food){
