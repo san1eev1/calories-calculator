@@ -2151,6 +2151,109 @@ Cycle is replaced by My care in Trends.|रुझान में पीरि�
 Take a tour: the card at the top of Health walks you through every page and what it does|ऐप की सैर: सेहत में सबसे ऊपर का कार्ड हर पेज दिखाता है
 Pregnant, a new mother, past menopause, or periods stopped? You now get pages made for you, with the exercises and answers that fit|गर्भवती, नई माँ, या माहवारी बंद? अब आपके लिए बने पेज, सही कसरत और जवाबों के साथ
 The daily check-in fits your stage of life too|आज का हाल भी अब आपके जीवन के चरण के हिसाब से है
+See what’s for you today|देखें आज आपके लिए क्या है
+Set a reminder|याद दिलाने को लगाएँ
+Tap when you change, and Thali tells you when it’s time again.|बदलते ही दबाएँ, थाली अगला समय बताएगी।
+Do you have PCOS, thyroid or period trouble?|PCOS, थायराइड या माहवारी की परेशानी है?
+Choose it, and get a page made for it.|चुनें और उसके लिए बना पेज पाएँ।
+Living with|मेरी परेशानियाँ
+What do you live with?|आपको क्या परेशानी है?
+Choose what a doctor has told you. Not sure? Look under “Is this normal?” first.|जो डॉक्टर ने बताया हो वही चुनें। पक्का नहीं? पहले “क्या यह सामान्य है?” देखें।
+Small steps today|आज के छोटे कदम
+From your log|आपके लिखे से
+Ask your doctor about|डॉक्टर से पूछें
+Heavy periods|ज़्यादा माहवारी
+Endometriosis|एंडोमेट्रियोसिस
+Fibroids|फ़ाइब्रॉइड (गाँठ)
+Strong PMS or PMDD|तेज़ PMS या PMDD
+Your cycle gaps, food, movement and yearly tests.|माहवारी का अंतर, खाना, हलचल और सालाना जाँच।
+Tiredness, weight, and your TSH result.|थकान, वज़न और आपका TSH।
+Iron in your food, tiredness, and your haemoglobin.|खाने में आयरन, थकान और हीमोग्लोबिन।
+Pads, clots, and how long you bleed.|पैड, थक्के और कितने दिन खून आता है।
+Your pain, day by day, to show a doctor.|रोज़ का दर्द, डॉक्टर को दिखाने के लिए।
+Bleeding, pain, and toilet trouble.|खून, दर्द और शौच-पेशाब की परेशानी।
+See if hard days come before your period.|देखें कि मुश्किल दिन माहवारी से पहले आते हैं या नहीं।
+A #-minute walk after a meal|खाने के बाद # मिनट की सैर
+Protein with each meal|हर भोजन में प्रोटीन
+To bed on time|समय पर सोना
+Some movement, even # minutes|थोड़ी हलचल, # मिनट भी
+Fruit, vegetables or dal at each meal|हर भोजन में फल, सब्ज़ी या दाल
+My daily check-in|मेरा आज का हाल
+Lemon or amla with dal or greens|दाल या साग के साथ नींबू या आँवला
+Tea and coffee an hour away from meals|चाय-कॉफ़ी खाने से एक घंटा दूर
+One iron-rich food|आयरन वाली एक चीज़
+Counted my pads|पैड गिने
+Iron-rich food with lemon|नींबू के साथ आयरन वाला खाना
+Rested when I needed to|ज़रूरत पर आराम किया
+Heat on my tummy or back|पेट या कमर पर गर्म सेंक
+Gentle movement, like a walk or yoga|हल्की हलचल, जैसे सैर या योग
+Noted my pain today|आज का दर्द लिखा
+Noted bleeding and pads|खून और पैड लिखे
+Heat if it hurts|दर्द हो तो गर्म सेंक
+Moved my body|शरीर हिलाया-डुलाया
+Small meals every # to # hours|हर # से # घंटे में थोड़ा खाना
+Iron-rich food|आयरन वाला खाना
+Hormone blood tests, and an ultrasound if you haven’t had them.|हार्मोन की खून जाँच, और अल्ट्रासाउंड अगर न हुआ हो।
+Blood sugar, blood pressure and cholesterol, because PCOS raises the chance of diabetes and heart trouble.|शुगर, बीपी और कोलेस्ट्रॉल, क्योंकि PCOS में डायबिटीज़ और दिल की बीमारी का ख़तरा बढ़ता है।
+No period for # months, or bleeding that is very heavy or doesn’t stop.|# महीने माहवारी न आए, या खून बहुत ज़्यादा आए या न रुके।
+You’re trying for a baby and it’s taking time.|बच्चे की कोशिश में समय लग रहा हो।
+Low mood or worry about how you look or eat.|उदासी, या दिखने या खाने की चिंता।
+TSH and T# blood tests, to see that your treatment is right for you.|TSH और T# की खून जाँच, ताकि पता चले कि इलाज ठीक है।
+As often as your doctor says.|जितनी बार डॉक्टर कहें।
+You feel very tired, cold or low again, or your weight changes without reason.|फिर से बहुत थकान, ठंड या उदासी लगे, या बिना वजह वज़न बदले।
+Your heart races, you shake, or feel hot all the time.|दिल तेज़ धड़के, हाथ काँपें, या हर समय गर्मी लगे।
+You’re pregnant or planning to be. Tell your doctor early.|गर्भवती हों या योजना हो। डॉक्टर को जल्दी बताएँ।
+A full blood count, which includes haemoglobin.|पूरी खून जाँच (CBC), जिसमें हीमोग्लोबिन भी होता है।
+Vitamin B# and folate, and why your iron is low.|विटामिन B# और फ़ोलेट, और आयरन कम क्यों है।
+You’re short of breath, your heart pounds, or you look very pale.|साँस फूले, दिल ज़ोर से धड़के, या बहुत पीली दिखें।
+Your periods are heavy. That may be the reason.|माहवारी ज़्यादा आती हो। यही कारण हो सकता है।
+You still feel tired after treatment.|इलाज के बाद भी थकान रहे।
+A blood test for low iron.|आयरन की कमी की खून जाँच।
+What’s causing it, and what can be done.|इसका कारण क्या है और क्या हो सकता है।
+Heavy bleeding can use up your iron.|ज़्यादा खून आने से आयरन घट सकता है।
+You change a pad every # to # hours, bleed for over # days, or pass large clots.|हर # से # घंटे में पैड बदलना पड़े, # दिन से ज़्यादा खून आए, या बड़े थक्के आएँ।
+You bleed between periods or after sex.|माहवारी के बीच या संबंध के बाद खून आए।
+You feel tired, dizzy or short of breath.|थकान, चक्कर या साँस फूलना हो।
+An ultrasound or MRI, and seeing a gynaecologist.|अल्ट्रासाउंड या MRI, और स्त्री रोग डॉक्टर को दिखाना।
+Pelvic physiotherapy and help with living with pain.|पेल्विक फ़िज़ियोथेरेपी और दर्द के साथ जीने में मदद।
+Pain stops you doing normal things, or is getting worse.|दर्द से रोज़ के काम रुकें, या दर्द बढ़ रहा हो।
+It hurts to pee, poo or have sex.|पेशाब, शौच या संबंध में दर्द हो।
+The pain is severe or worse than usual and nothing helps. Get help the same day.|दर्द बहुत तेज़ हो और किसी से आराम न मिले। उसी दिन मदद लें।
+An ultrasound, to see how many there are, how big and where.|अल्ट्रासाउंड, ताकि पता चले कितनी, कितनी बड़ी और कहाँ हैं।
+A blood test for low iron, if you bleed a lot.|ज़्यादा खून आता हो तो आयरन की कमी की जाँच।
+Bleeding or pain gets in the way of your day.|खून या दर्द से दिन के काम में रुकावट हो।
+You need to pee often or suddenly, or are often constipated or bloated.|बार-बार या अचानक पेशाब लगे, या अक्सर कब्ज़ या पेट फूला रहे।
+You’re trying for a baby.|बच्चे की कोशिश कर रही हों।
+Show your record of at least # cycles. That’s what a doctor needs.|कम से कम # माहवारी चक्र का रिकॉर्ड दिखाएँ। डॉक्टर को यही चाहिए।
+Anger, sadness or worry before periods hurts your work or the people close to you.|माहवारी से पहले गुस्सा, उदासी या चिंता से काम या अपनों पर असर पड़े।
+Changes in food, sleep and movement haven’t helped.|खाने, नींद और हलचल में बदलाव से फ़र्क न पड़ा हो।
+You think of ending your life. Get help this minute: call #, or go to the nearest hospital.|जान देने का ख़याल आए। इसी पल मदद लें: # पर फ़ोन करें या पास के अस्पताल जाएँ।
+Last bleeding|पिछली बार खून
+Days since your last period began|पिछली माहवारी शुरू हुए दिन
+Your last gaps|पिछले अंतर
+Periods in # months|# महीने में माहवारी
+Brisk activity this week|इस हफ़्ते तेज़ हलचल
+Tired days, last #|थकान वाले दिन, पिछले # में
+Weight now|अभी वज़न
+Tired or pale days, last #|थकान या पीलेपन के दिन, पिछले # में
+Days with clots or a full pad in # to # hours, last #|थक्के या # से # घंटे में भरे पैड के दिन, पिछले # में
+Strong pain days, last #|तेज़ दर्द के दिन, पिछले # में
+Of those, outside a period|इनमें माहवारी के बाहर
+Not logged|नहीं लिखा
+Heavy days, last #|ज़्यादा खून के दिन, पिछले # में
+Hard days in the # weeks before a period|माहवारी से पहले के # हफ़्तों में मुश्किल दिन
+Hard days at other times|बाकी समय मुश्किल दिन
+Do your daily check-in for two cycles. Then you’ll see here if hard days come before your period.|दो माहवारी तक रोज़ का हाल भरें। फिर यहाँ दिखेगा कि मुश्किल दिन माहवारी से पहले आते हैं या नहीं।
+Add your HbA#c result|अपना HbA#c नतीजा जोड़ें
+Add your TSH result|अपना TSH नतीजा जोड़ें
+Add your haemoglobin result|अपना हीमोग्लोबिन नतीजा जोड़ें
+Iron a day|रोज़ का आयरन
+A focus for the week, help with PCOS and other conditions, and answers to “Is this normal?”|हफ़्ते का एक ध्यान, PCOS जैसी परेशानियों में मदद, और “क्या यह सामान्य है?” के जवाब
+Tell Wellness what you live with: PCOS / PCOD, thyroid, low iron, heavy periods, endometriosis, fibroids or strong PMS. Each gets its own page with small daily steps, what your log shows, tests to ask about, and when to see a doctor|सेहत में अपनी परेशानी चुनें: PCOS / PCOD, थायराइड, आयरन की कमी, ज़्यादा माहवारी, एंडोमेट्रियोसिस, फ़ाइब्रॉइड या तेज़ PMS। हर एक का अपना पेज, छोटे कदम, आपका रिकॉर्ड, पूछने वाली जाँच और डॉक्टर को कब दिखाएँ
+The daily check-in is now a small tile that opens as a full page, with pad change beside it|आज का हाल अब छोटा टाइल है जो पूरे पेज में खुलता है, साथ में पैड बदलना
+Fixed: the tour could get stuck on Daily check-in and Meals|ठीक किया: सैर आज के हाल और भोजन पर अटक सकती थी
+Weekly check-in is gone for women|महिलाओं के लिए हफ़्ते का हाल हटा दिया
+In Log period, tapping beside the small panel keeps you on the calendar|माहवारी लिखते समय छोटे पैनल के बाहर दबाने पर कैलेंडर खुला रहता है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -2720,7 +2823,7 @@ const HI_DAYS = {Monday:'सोमवार',Tuesday:'मंगलवार',Wed
 /* Beginnings of messages that end with something changeable, such as a food's name. */
 const HI_START = [['Not understood: ','समझ नहीं आया: '],['Left out, as they don’t suit your health or weight goal: ','ये छोड़ दिए, क्योंकि आपकी सेहत या वज़न के लिए ठीक नहीं: '],['Left out because they break your food rules: ','ये छोड़ दिए, क्योंकि आपकी सेहत के नियमों में नहीं आते: '],['Starts on ','शुरू होगा: '],['Approved on ','मंज़ूर किया: ']];
 /* Sentences with a date or amount inside. */
-const HI_FORMS = [[/^(\d+) good or calm days?, (\d+) harder\. It fills in from your daily check-in\.$/,m=> `${m[1]} अच्छे या शांत दिन, ${m[2]} मुश्किल। यह रोज़ के हाल से भरता है।`],[/^([+−][\d.]+) (kg|lb) since (.+)$/,m=> `${m[3]} से ${m[1]} ${m[2] === 'kg' ? 'किलो' : 'पाउंड'}`],[/^(\d+) days? this week$/,m=> `इस हफ़्ते ${m[1]} दिन`],[/^(\d+) in (\d+) days?$/,m=> `${m[2]} दिन में ${m[1]} बार`],[/^on (\d+) days?$/,m=> `${m[1]} दिन`],[/^Text (XS|S|M|L|XL)$/,m=> `अक्षर ${m[1]}`],[/^(\d+) quick questions$/,m=> `${m[1]} छोटे सवाल`],[/^Next around (.+)$/,m=> `अगला लगभग ${m[1]}`],[/^Next (\d.*)$/,m=> `अगली ${m[1]}`],[/^1 (small|medium|large|piece|katori|cup|glass|tbsp|tsp) is about ([\d.]+) g$/,m=> `1 ${HI_WORDS[m[1]]} लगभग ${m[2]} ग्राम`],[/^([\d.,]+) of max ([\d.,]+) (g|mg|mcg)$/,m=> `${m[1]}, ज़्यादा से ज़्यादा ${m[2]} ${m[3]}`],[/^against (.+)$/,m=> `बाकी दिन ${m[1]}`],[/^([\d.]+) g protein, (.+)$/,(m,f)=> `${m[1]} g प्रोटीन, ${f(m[2])||m[2]}`],[/^(.+) \((g|mg|mcg|kcal)\)$/,(m,f)=>{ const x = f(m[1]); return x && x !== m[1] ? `${x} (${m[2]})` : null; }],[/^Delete (.+)\?$/,m=> `${m[1]} को मिटाएँ?`],[/^(.+), target set by your doctor$/,m=> `${m[1]}, लक्ष्य डॉक्टर तय करेंगे`],[/^(.+), target ([\d.]+) to ([\d.]+)$/,m=> `${m[1]}, लक्ष्य ${m[2]} से ${m[3]}`],[/^([\d.,]+) of ([\d.,]+) (g|mg|mcg)$/,m=> `${m[2]} में से ${m[1]} ${m[3]}`],[/^([\d.,]+) \/ ([\d.,]+) min$/,m=> `${m[1]} / ${m[2]} मिनट`],[/^([\d.]+) hours a night$/,m=> `रात में ${m[1]} घंटे`],[/^On since (.+?)\. (Lifting is switched off.+)$/,(m,f)=> `${m[1]} से चालू। ${f(m[2])}`],[/^“(.+)” isn’t in the list\.$/,m=> `“${m[1]}” सूची में नहीं है।`],[/^Nothing here matches(?: “(.+)”)?, but there (?:is|are) ([\d,]+) foods? outside this filter\.$/,m=> `यहाँ ${m[1] ? `“${m[1]}” ` : ''}नहीं मिला, पर इस छँटाई के बाहर ${m[2]} चीज़ें हैं।`],[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
+const HI_FORMS = [[/^(\d+(?:, \d+)*) days$/,m=> `${m[1]} दिन`],[/^(\d+) good or calm days?, (\d+) harder\. It fills in from your daily check-in\.$/,m=> `${m[1]} अच्छे या शांत दिन, ${m[2]} मुश्किल। यह रोज़ के हाल से भरता है।`],[/^([+−][\d.]+) (kg|lb) since (.+)$/,m=> `${m[3]} से ${m[1]} ${m[2] === 'kg' ? 'किलो' : 'पाउंड'}`],[/^(\d+) days? this week$/,m=> `इस हफ़्ते ${m[1]} दिन`],[/^(\d+) in (\d+) days?$/,m=> `${m[2]} दिन में ${m[1]} बार`],[/^on (\d+) days?$/,m=> `${m[1]} दिन`],[/^Text (XS|S|M|L|XL)$/,m=> `अक्षर ${m[1]}`],[/^(\d+) quick questions$/,m=> `${m[1]} छोटे सवाल`],[/^Next around (.+)$/,m=> `अगला लगभग ${m[1]}`],[/^Next (\d.*)$/,m=> `अगली ${m[1]}`],[/^1 (small|medium|large|piece|katori|cup|glass|tbsp|tsp) is about ([\d.]+) g$/,m=> `1 ${HI_WORDS[m[1]]} लगभग ${m[2]} ग्राम`],[/^([\d.,]+) of max ([\d.,]+) (g|mg|mcg)$/,m=> `${m[1]}, ज़्यादा से ज़्यादा ${m[2]} ${m[3]}`],[/^against (.+)$/,m=> `बाकी दिन ${m[1]}`],[/^([\d.]+) g protein, (.+)$/,(m,f)=> `${m[1]} g प्रोटीन, ${f(m[2])||m[2]}`],[/^(.+) \((g|mg|mcg|kcal)\)$/,(m,f)=>{ const x = f(m[1]); return x && x !== m[1] ? `${x} (${m[2]})` : null; }],[/^Delete (.+)\?$/,m=> `${m[1]} को मिटाएँ?`],[/^(.+), target set by your doctor$/,m=> `${m[1]}, लक्ष्य डॉक्टर तय करेंगे`],[/^(.+), target ([\d.]+) to ([\d.]+)$/,m=> `${m[1]}, लक्ष्य ${m[2]} से ${m[3]}`],[/^([\d.,]+) of ([\d.,]+) (g|mg|mcg)$/,m=> `${m[2]} में से ${m[1]} ${m[3]}`],[/^([\d.,]+) \/ ([\d.,]+) min$/,m=> `${m[1]} / ${m[2]} मिनट`],[/^([\d.]+) hours a night$/,m=> `रात में ${m[1]} घंटे`],[/^On since (.+?)\. (Lifting is switched off.+)$/,(m,f)=> `${m[1]} से चालू। ${f(m[2])}`],[/^“(.+)” isn’t in the list\.$/,m=> `“${m[1]}” सूची में नहीं है।`],[/^Nothing here matches(?: “(.+)”)?, but there (?:is|are) ([\d,]+) foods? outside this filter\.$/,m=> `यहाँ ${m[1] ? `“${m[1]}” ` : ''}नहीं मिला, पर इस छँटाई के बाहर ${m[2]} चीज़ें हैं।`],[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
 let hiMap = null; const NUMRE = /\d+(?:,\d+)*(?:\.\d+)?/g;
 /* food(name) gives a food's Hindi name, or nothing. */
 function toHindi(text,food){
