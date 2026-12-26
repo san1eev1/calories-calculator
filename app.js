@@ -674,13 +674,13 @@ function render(enter){
 }
 /* What the details suggested when Profile was opened, so Done can tell whether they changed. */
 let meFrom = null, badAt = 0;
-const go = v=>{ dropAsk(); const ask = view === 'me' && v !== 'me' ? newTargets() : null; if(v !== view && (v === 'nutrients' || v === 'me') && view !== 'nutrients' && view !== 'me') came = view; if(view === 'health' && v !== 'health' && healthTab === 'app') newsRead(); if(view !== 'health') healthTab = 'me'; if(v !== view){ wTab = 'now'; wAll = false; } if(v === 'me' && view !== 'me'){ const z = suggested(); meFrom = {sug:z && z.calorieGoal,goal:STATE.goals.calorieGoal}; } view = v; chartPick = null; render(true); armBack(); if(ask) openSheet(ask); };
+const go = (v,still)=>{ dropAsk(); const ask = view === 'me' && v !== 'me' ? newTargets() : null; if(v !== view && (v === 'nutrients' || v === 'me') && view !== 'nutrients' && view !== 'me') came = view; if(view === 'health' && v !== 'health' && healthTab === 'app') newsRead(); if(view !== 'health') healthTab = 'me'; if(v !== view){ wTab = 'now'; wAll = false; } if(v === 'me' && view !== 'me'){ const z = suggested(); meFrom = {sug:z && z.calorieGoal,goal:STATE.goals.calorieGoal}; } view = v; chartPick = null; render(!still); armBack(); if(ask) openSheet(ask); };
 /* Details changed in Profile and the calorie target didn't follow: what to ask, once. */
 function newTargets(){ const z = suggested(), g = STATE.goals, was = meFrom; meFrom = null; return z && was && !goalNote() && z.calorieGoal !== was.sug && g.calorieGoal === was.goal && z.calorieGoal !== g.calorieGoal && !STATE.locks.includes('calorieGoal') ? {type:'retarget',to:z.calorieGoal,now:g.calorieGoal,p:z.proteinGoal} : null; }
 /* The phone's own back button or swipe closes what is open, then steps back a page, instead of leaving the app. */
 let armed = false;
 const armBack = ()=>{ if(!armed && (tour || sheet || view !== 'today')){ armed = true; try{ history.pushState({thali:1},''); }catch(e){} } };
-const stepBack = ()=>{ if(tour) tourEnd(); else if(sheet) closeSheet(); else if(view === 'nutrients' || view === 'me') go(came); else if(view !== 'today') go('today'); };
+const stepBack = ()=>{ if(tour) tourEnd(); else if(sheet) closeSheet(); else if(view === 'nutrients' || view === 'me') go(came,true); else if(view !== 'today') go('today',true); };
 addEventListener('popstate',()=>{ armed = false; if(document.body.classList.contains('pinned')) return; stepBack(); armBack(); });
 /* A profile's photo, or its first letter. The list keeps its own small copy so every profile can be shown at once. */
 const faceOf = x=>{ const pic = x === here() ? STATE.profile.photo : x.pic; return pic ? `<img src="${pic}" alt="">` : esc(nameOf(x).trim().charAt(0).toUpperCase()); };
@@ -1293,7 +1293,7 @@ function openSheet(s, keep){ oldToast();
   dropAsk();
   if(sheet && keep){ const el = $('sheet'), b = el.querySelector('.body'); sheet.y = b ? b.scrollTop : 0; if(isPage(sheet)) el.querySelectorAll('input').forEach(x=>{ if(x.type !== 'password' && x.type !== 'file') x.setAttribute('value',x.value); }); if(isPage(sheet)) sheet.look = el.innerHTML.replace(/ (id|for|aria-labelledby)="[^"]*"/g,''); stack.push(sheet); } else if(!keep) stack = [];
   if(!sheet){ lastFocus = document.activeElement; lockY = window.scrollY; document.documentElement.classList.add('locked'); document.body.classList.add('has-sheet'); }
-  sheet = s; drawSheet(true); armBack();
+  sheet = s; drawSheet(true,true); armBack();
 }
 /* After a panel or the keyboard closes, an iPhone can go on feeling for buttons where they were before, until the page moves.
    So the page is moved by one point and back. */
@@ -1313,14 +1313,15 @@ function closeSheet(all){ oldToast(); if(sheet && sheet.fresh && !sheet.kept && 
   render();
   if(lastFocus && lastFocus.isConnected) lastFocus.focus({preventScroll:true}); settle();
 }
-function drawSheet(fresh){
+/* Only opening something new moves. Going back, or a page updating itself, is simply there. */
+function drawSheet(fresh,enter){
   const el = $('sheet'), was = fresh ? 0 : (el.querySelector('.body')||{}).scrollTop;
   const o = SHEETS[sheet.type](sheet), page = isPage(sheet), under = page ? null : [...stack].reverse().find(isPage), u = $('under');
   u.hidden = !under; if(under){ if(fresh){ u.innerHTML = under.look||''; const b = u.querySelector('.body'); if(b) b.scrollTop = under.y||0; } } else u.innerHTML = '';
   el.innerHTML = `<header>${page ? `<button class="round" data-act="close" aria-label="Back">${ICON.left}</button>` : ''}<h2 id="sheet-title">${o.title}</h2>${page ? '' : `<button class="round" data-act="close" aria-label="Close">${ICON.x}</button>`}</header>${o.pin ? `<div class="pin">${o.pin}</div>` : ''}<div class="body">${o.body}</div>${o.foot ? `<footer>${o.foot}</footer>` : ''}`;
   el.setAttribute('aria-labelledby','sheet-title'); el.classList.toggle('page',page);
   el.hidden = $('scrim').hidden = false;
-  if(fresh){ el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; if(o.focus){ const f = $(o.focus); if(f){ f.focus({preventScroll:true}); if(f.tagName === 'INPUT' && f.value) try{ f.select(); }catch(e){} } } else el.focus({preventScroll:true}); }
+  if(fresh){ el.style.animation = 'none'; if(enter){ void el.offsetWidth; el.style.animation = ''; } if(o.focus){ const f = $(o.focus); if(f){ f.focus({preventScroll:true}); if(f.tagName === 'INPUT' && f.value) try{ f.select(); }catch(e){} } } else el.focus({preventScroll:true}); }
   else el.querySelector('.body').scrollTop = was;
   if(draft) paintPages();
 }
@@ -2155,7 +2156,7 @@ function askKey(tries = 0){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['3.13',['Fixed: the tour could get stuck on Daily check-in and Meals','Tell Wellness what you live with: PCOS / PCOD, thyroid, low iron, heavy periods, endometriosis, fibroids or strong PMS. Each gets its own page with small daily steps, what your log shows, tests to ask about, and when to see a doctor','The daily check-in is now a small tile that opens as a full page, with pad change beside it','Weekly check-in is gone for women','In Log period, tapping beside the small panel keeps you on the calendar']],
+  ['3.13',['Going back shows the page at once, with no slide','Fixed: the tour could get stuck on Daily check-in and Meals','Tell Wellness what you live with: PCOS / PCOD, thyroid, low iron, heavy periods, endometriosis, fibroids or strong PMS. Each gets its own page with small daily steps, what your log shows, tests to ask about, and when to see a doctor','The daily check-in is now a small tile that opens as a full page, with pad change beside it','Weekly check-in is gone for women','In Log period, tapping beside the small panel keeps you on the calendar']],
   ['3.12',['Take a tour: the card at the top of Health walks you through every page and what it does','Pregnant, a new mother, past menopause, or periods stopped? You now get pages made for you, with the exercises and answers that fit','The daily check-in fits your stage of life too']],
   ['3.11',['Log period sits beside the ring: pick any past day or today, and delete a period logged by mistake','Wellness is new: one focus picked for you each week, calm breathing and pelvic floor minutes, your mood over two weeks, and clear answers to “Is this normal?”','Workout shows your weight as a trend. Tap it for every weigh-in','The doctor page is only your facts, with no lines about the app','Pad change can be added to your phone’s Calendar']],
   ['3.10',['Fertile days are now the 6 likely ones, not 10','The rings and bars style is gone. Everyone has the thali plate','Cycle is now a full tab for women: a daily check-in with something for you each day, a scrolling calendar, patterns, pad and pain log, and a page for the doctor','Women without periods get their own section: hot flushes, sleep, mood, joints, bones, check-ups, and BP, sugar and cholesterol together','Small windows take about half the space, with everything on one line','Measure a food your way: small, medium, large, piece, katori, cup, glass, spoon, ml or grams, and the diary shows it the same way']],
@@ -2366,7 +2367,7 @@ const redrawList = ()=>{ const was = chipBar(), x = was ? was.scrollLeft : 0; if
 const redrawAll = ()=>{ if(sheet) drawSheet(); render(); };
 const reform = ()=>{ save(); if(sheet) drawSheet(); else render(); };
 const ACT = {
-  back(){ if(sheet) closeSheet(true); go(came); }, go(d){ if(sheet) closeSheet(true); if(d.v === 'today') date = today(); if(d.v === 'trends') trendTab = d.t||(view === 'trends' ? trendTab : ''); cyEdit = false; go(d.v); }, tome(){ closeSheet(true); go('me'); },
+  back(){ if(sheet) closeSheet(true); go(came,true); }, go(d){ if(sheet) closeSheet(true); if(d.v === 'today') date = today(); if(d.v === 'trends') trendTab = d.t||(view === 'trends' ? trendTab : ''); cyEdit = false; go(d.v); }, tome(){ closeSheet(true); go('me'); },
   day(d){ date = addDays(date,+d.n); render(); }, cal(){ openSheet({type:'cal',ym:date.slice(0,7)}); }, calmove(d){ const [y,m] = sheet.ym.split('-').map(Number); sheet.ym = keyOf(new Date(y,m-1+(+d.n),1)).slice(0,7); drawSheet(); },
   setday(d){ date = d.d; if(sheet) closeSheet(true); else render(); }, close(){ closeSheet(); }, closeall(){ if(sheet && sheet.type === 'add' && sheet.recipe) closeSheet(); else closeSheet(true); },
   seen(d){ STATE.seen[d.k] = true; save(); render(); }, energy(){ openSheet({type:'energy'}); },

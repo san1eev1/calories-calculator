@@ -2254,6 +2254,7 @@ The daily check-in is now a small tile that opens as a full page, with pad chang
 Fixed: the tour could get stuck on Daily check-in and Meals|ठीक किया: सैर आज के हाल और भोजन पर अटक सकती थी
 Weekly check-in is gone for women|महिलाओं के लिए हफ़्ते का हाल हटा दिया
 In Log period, tapping beside the small panel keeps you on the calendar|माहवारी लिखते समय छोटे पैनल के बाहर दबाने पर कैलेंडर खुला रहता है
+Going back shows the page at once, with no slide|वापस जाने पर पेज तुरंत दिखता है, सरकता नहीं
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
