@@ -605,7 +605,6 @@ A calorie measures the energy in food. Your body uses energy all day, even when 
 Eat about as much as you use, and your weight stays the same. Eat a little less, and you slowly lose weight. Eat a little more, and you gain.|जितना खर्च करते हैं उतना खाएँ तो वज़न वैसा ही रहता है। थोड़ा कम खाएँ तो धीरे-धीरे घटता है। थोड़ा ज़्यादा खाएँ तो बढ़ता है।
 a day. You don’t have to hit it exactly. Being close on most days is what counts.|रोज़। बिल्कुल उतना ही होना ज़रूरी नहीं। ज़्यादातर दिन आसपास रहना ही मायने रखता है।
 Say what you ate or did|बोलिए, क्या खाया या किया
-Say food and movement together, such as “walked 30 minutes and ate two rotis and dal”. Or say them one by one: tap the mic again to add more. “In the morning” or “for lunch” chooses the meal.|खाना और चलना साथ में बोलें, जैसे “तीस मिनट टहला और दो रोटी, दाल खाई”। या एक-एक करके बोलें: और जोड़ने के लिए माइक फिर दबाएँ। “सुबह” या “दोपहर में” बोलने से सही खाना चुना जाता है।
 # minutes, # kcal used|# मिनट, # कैलोरी खर्च
 # minutes, # kcal used. Set the minutes|# मिनट, # कैलोरी खर्च। मिनट ठीक करें
 Food and activity added|खाना और गतिविधि जुड़ गई
@@ -1196,6 +1195,21 @@ Copy question|सवाल कॉपी करें
 Its reply|उसका जवाब
 Use reply|जवाब इस्तेमाल करें
 AI answers start from measured Indian food values and are checked before you see them|एआई के जवाब अब नापे हुए भारतीय खाने के आँकड़ों से शुरू होते हैं और दिखाने से पहले जाँचे जाते हैं
+Say food and movement together, such as “walked 30 minutes and ate two rotis and dal”. It’s added as soon as you stop. “In the morning” or “for lunch” chooses the meal.|खाना और चलना साथ में बोलें, जैसे “30 मिनट टहली और दो रोटी दाल खाई”। रुकते ही सब जुड़ जाता है। “सुबह” या “दोपहर में” कहने से समय चुन जाता है।
+Not in the list. AI will look it up|सूची में नहीं है। एआई खोज लेगा
+Adding…|जोड़ा जा रहा है…
+Added|जुड़ गया
+Nothing was added|कुछ नहीं जुड़ा
+AI is finding the numbers|एआई नंबर ढूँढ रहा है
+Not added. Tap to find it|नहीं जुड़ा। खोजने के लिए दबाएँ
+Doesn’t sound like a food, so it wasn’t added|यह खाना नहीं लगता, इसलिए नहीं जोड़ा
+Set up AI, and it finds these by itself|एआई शुरू करें, फिर ये अपने आप मिल जाएँगे
+Undo, take it all out|वापस लें, सब हटाएँ
+Say something else|कुछ और बोलें
+Taken out|हटा दिया
+What you said was added|आपने जो कहा वह जुड़ गया
+Speak adds what it hears straight away, with a big Undo|बोलकर जोड़ें में सुना हुआ तुरंत जुड़ जाता है, और वापस लेने का बड़ा बटन है
+Foods Speak doesn’t know are looked up by AI and added by themselves|जो खाना पता न हो उसे एआई खोजकर अपने आप जोड़ देता है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

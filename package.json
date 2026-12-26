@@ -1,6 +1,6 @@
 {
   "name": "thali",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "description": "A private food diary for the cooking of the Indian subcontinent and beyond.",
   "main": "app.js",
   "scripts": {
