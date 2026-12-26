@@ -2312,18 +2312,18 @@ Hot flushes, sleep and mood.|अचानक गर्मी लगना, न�
 Pelvic floor days, and drinks that make it worse.|पेल्विक फ़्लोर के दिन, और नुकसान करने वाले पेय।
 Checked my BP|बीपी नापा
 Went easy on salt, pickle and papad|नमक, अचार और पापड़ कम लिया
-Walked, even # minutes|चली, # मिनट भी
+Walked, even # minutes|पैदल चलना, # मिनट भी
 Looked at my feet|अपने पैर देखे
-Walked after a meal|खाने के बाद चली
+Walked after a meal|खाने के बाद सैर
 Dal, vegetables or salad at each meal|हर भोजन में दाल, सब्ज़ी या सलाद
 Less butter, ghee and fried food|मक्खन, घी और तला खाना कम
 Oats, dal, fruit or nuts today|आज ओट्स, दाल, फल या मेवे
-Walked briskly, even # minutes|तेज़ चली, # मिनट भी
+Walked briskly, even # minutes|तेज़ चलना, # मिनट भी
 Curd, milk, ragi or til today|आज दही, दूध, रागी या तिल
 Some sun on my skin|थोड़ी धूप ली
 Balance or strength exercise|संतुलन या ताकत की कसरत
 Moved my joints gently|जोड़ों को धीरे-धीरे हिलाया
-Didn’t sit for too long at once|एक साथ ज़्यादा देर नहीं बैठी
+Didn’t sit for too long at once|एक साथ ज़्यादा देर न बैठना
 Wore comfortable shoes|आरामदायक जूते पहने
 Light clothes and a cool room|हल्के कपड़े और ठंडा कमरा
 Less spicy food, tea and coffee|तीखा खाना, चाय और कॉफ़ी कम
@@ -2488,6 +2488,130 @@ A lab PDF is read on your phone in under a second: every number, word result and
 Your report becomes a plan: what you can fix, what to test again, what needs a doctor, tests to ask for and dates|आपकी रिपोर्ट से प्लान बनता है: क्या खुद ठीक करें, क्या फिर जाँचें, किसके लिए डॉक्टर, कौन सी जाँच और कब
 Photos: only your name and personal details come out, and the rest goes to your AI in one quicker question|फ़ोटो: सिर्फ़ नाम और निजी जानकारी हटती है, बाकी एक ही तेज़ सवाल में AI को जाता है
 Reports is short, and opens and closes with a tap|रिपोर्ट छोटी दिखती है, दबाने पर खुलती और बंद होती है
+Wellness sections|सेहत के हिस्से
+How is your energy today?|आज ऊर्जा कैसी है?
+How much pressure are you under?|कितना दबाव है?
+Any of these today?|आज इनमें से कुछ?
+None of these|इनमें से कुछ नहीं
+Up at night to pass urine?|रात में पेशाब के लिए उठे?
+All right|ठीक-ठाक
+Little|थोड़ा
+A lot|बहुत
+Once|एक बार
+# or more times|# या ज़्यादा बार
+Cigarettes|सिगरेट
+Alcohol|शराब
+Skipped a meal|खाना छोड़ा
+Sat most of the day|ज़्यादातर बैठे रहे
+Chest tightness|छाती में जकड़न
+Dizzy|चक्कर
+Swollen feet|पैरों में सूजन
+Stiff in the morning|सुबह अकड़न
+Low energy|कम ऊर्जा
+Under a lot of pressure|बहुत दबाव में
+Up at night to pass urine|रात में पेशाब के लिए उठना
+One line, and a kind word back|एक लाइन लिखें, अच्छे शब्द पाएँ
+How was today? One line is enough.|आज कैसा रहा? एक लाइन काफ़ी है।
+Reading your note…|आपका नोट पढ़ रहे हैं…
+Earlier notes|पुराने नोट
+Keep my notes on this phone|मेरे नोट इसी फ़ोन पर रखें
+The reply comes from Thali itself.|जवाब थाली खुद देती है।
+Now your note goes to your AI, without your name, to write the reply.|अभी जवाब लिखने के लिए नोट बिना नाम के आपके AI को जाता है।
+You matter, and you don’t have to carry this alone.|आप ज़रूरी हैं, और यह अकेले उठाना ज़रूरी नहीं।
+Please talk to someone now. Tele MANAS is free, day or night, in many languages. If you’re in danger, call #.|अभी किसी से बात करें। टेली मानस दिन-रात मुफ़्त है, कई भाषाओं में। ख़तरा हो तो # पर फ़ोन करें।
+Call #|# पर फ़ोन
+Do you have BP, sugar, liver or uric acid trouble?|बीपी, शुगर, लिवर या यूरिक एसिड की परेशानी है?
+Do you have BP, sugar, prostate or joint trouble?|बीपी, शुगर, प्रोस्टेट या जोड़ों की परेशानी है?
+Sleep apnoea or heavy snoring|स्लीप एपनिया या तेज़ खर्राटे
+Enlarged prostate|बढ़ा हुआ प्रोस्टेट
+Movement, weight, and your liver tests.|हलचल, वज़न और लिवर की जाँच।
+Your uric acid, water and food.|यूरिक एसिड, पानी और खाना।
+Water, salt, and signs to act on.|पानी, नमक और ध्यान देने वाले लक्षण।
+Sleep, tiredness and weight.|नींद, थकान और वज़न।
+Night trips, and drinks that make it worse.|रात में उठना, और नुकसान करने वाले पेय।
+Erection problems|इरेक्शन की परेशानी
+Is it normal now and then?|क्या कभी-कभार होना सामान्य है?
+Checking your testicles|अंडकोष की जाँच
+How do I check, and what’s normal?|कैसे जाँचूँ, और क्या सामान्य है?
+Trouble passing urine|पेशाब में दिक्कत
+Is it my prostate?|क्या यह प्रोस्टेट है?
+Loud snoring|तेज़ खर्राटे
+Is snoring harmful?|क्या खर्राटे नुकसान करते हैं?
+Low energy and drive|ऊर्जा और इच्छा कम
+Is it my testosterone?|क्या यह टेस्टोस्टेरोन है?
+Fuller chest or breasts|छाती का बढ़ना
+Why has my chest grown?|छाती क्यों बढ़ी?
+Chest pain|छाती में दर्द
+Is it my heart?|क्या यह दिल है?
+Trying for a baby|बच्चे की कोशिश
+What can I do?|मैं क्या करूँ?
+Under pressure|दबाव में
+When is stress too much?|तनाव कब ज़्यादा है?
+Prostate check|प्रोस्टेट की जाँच
+Ask your doctor whether a PSA test suits you.|डॉक्टर से पूछें कि PSA जाँच आपके लिए ठीक है या नहीं।
+For bladder control|पेशाब पर काबू के लिए
+Most men have it sometimes. Stress, tiredness and too much alcohol are the usual reasons.|ज़्यादातर पुरुषों को कभी-कभी होता है। तनाव, थकान और ज़्यादा शराब आम कारण हैं।
+Move every day, sleep enough, and lose extra weight.|रोज़ चलें-फिरें, पूरी नींद लें और ज़्यादा वज़न घटाएँ।
+Stop smoking, and go easy on alcohol.|धूम्रपान छोड़ें, शराब कम करें।
+Talk to your partner. Worry makes it worse.|साथी से बात करें। चिंता से यह बढ़ता है।
+It keeps happening. It can be the first sign of high BP, diabetes or cholesterol, and it can be treated.|बार-बार हो। यह बीपी, डायबिटीज़ या कोलेस्ट्रॉल का पहला संकेत हो सकता है, और इसका इलाज है।
+They feel smooth and firm. One a little bigger or lower is common.|ये चिकने और ठोस लगते हैं। एक का थोड़ा बड़ा या नीचे होना आम है।
+Once a month, after a warm bath, roll each one gently between your thumb and fingers.|महीने में एक बार, गर्म पानी से नहाने के बाद, हर एक को अँगूठे और उँगलियों के बीच धीरे से घुमाएँ।
+You find a lump, swelling, or a change in size, shape or weight, or an ache that stays. Most aren’t cancer, but all need checking.|गाँठ, सूजन, आकार या वज़न में बदलाव, या बना रहने वाला दर्द मिले। ज़्यादातर कैंसर नहीं होते, पर जाँच सबकी ज़रूरी है।
+Sudden, severe pain, or pain for over an hour. Go to a hospital at once.|अचानक तेज़ दर्द, या एक घंटे से ज़्यादा दर्द। तुरंत अस्पताल जाएँ।
+Pain or pressure that doesn’t go away, spreads to the arm, neck, jaw or back, or comes with sweating, sickness or breathlessness. Call # now.|दर्द या दबाव जो न जाए, बाँह, गर्दन, जबड़े या पीठ तक फैले, या पसीना, मिचली या साँस फूलने के साथ हो। अभी # पर फ़ोन करें।
+It comes and goes. See a doctor soon.|आता-जाता रहे। जल्दी डॉक्टर को दिखाएँ।
+You can’t pass urine at all. Go to a hospital now.|पेशाब बिल्कुल न आए। अभी अस्पताल जाएँ।
+You see blood in your urine, or it hurts to pass. Get help the same day.|पेशाब में खून दिखे या दर्द हो। उसी दिन मदद लें।
+One less today still counts. The free National Tobacco Quitline is #-#-#. After a year without smoking, the risk of a heart attack halves.|आज एक कम भी मायने रखता है। मुफ़्त तंबाकू छोड़ने की हेल्पलाइन #-#-# है। एक साल न पीने से दिल के दौरे का ख़तरा आधा हो जाता है।
+You’re carrying a lot. Pick one small thing to finish, and let one thing wait. Say it to someone you trust.|आप पर बहुत बोझ है। एक छोटा काम पूरा करें, एक को रुकने दें। किसी अपने से कहें।
+If it’s too much to carry, call Tele MANAS on #, free, day or night.|बोझ ज़्यादा लगे तो टेली मानस # पर दिन-रात मुफ़्त फ़ोन करें।
+Go easy today. Eat regular meals, drink water, and aim for bed half an hour earlier.|आज आराम से चलें। समय पर खाएँ, पानी पिएँ और आधा घंटा पहले सोएँ।
+Looking up what helps…|देख रहे हैं कि किससे मदद मिलती है…
+Good to eat|खाने के लिए अच्छा
+Go easy on|कम लें
+Daily habits|रोज़ की आदतें
+Show what helps|देखें क्या मदद करता है
+Ask again|फिर पूछें
+See what helps|देखें क्या मदद करता है
+What to eat, avoid and do|क्या खाएँ, क्या नहीं, क्या करें
+Added by you. Tap to see what helps|आपने जोड़ा। मदद देखने के लिए दबाएँ
+Tap a dashed one to see what to look for in food and habits. Foods aren’t checked for those.|खाने और आदतों की सलाह के लिए डैश वाले को दबाएँ। इनके लिए खाने की जाँच नहीं होती।
+Thali has no food rules for this one, so your AI can tell you what to look for.|थाली में इसके लिए खाने के नियम नहीं हैं, इसलिए आपका AI बता सकता है कि क्या ध्यान रखें।
+Your AI doesn’t know this as a health condition. Check the spelling, or ask your doctor.|आपका AI इसे बीमारी के रूप में नहीं जानता। वर्तनी देखें, या डॉक्टर से पूछें।
+Your health and habits in one place.|आपकी सेहत और आदतें एक जगह।
+Calories and weight, a daily check-in, a focus for the week, and help with conditions you live with.|कैलोरी और वज़न, आज का हाल, हफ़्ते का ध्यान, और आपकी परेशानियों में मदद।
+Calm breathing, your mood, check-ups, and straight answers to common worries.|शांत साँस, आपका मन, जाँचें, और आम चिंताओं के सीधे जवाब।
+Write a line about today, and get a kind word back.|आज के बारे में एक लाइन लिखें और अच्छे शब्द पाएँ।
+Sleeping on your side can ease snoring.|करवट लेकर सोने से खर्राटे कम हो सकते हैं।
+A new icon: a calm, smiling red heart|नया आइकन: शांत मुस्कुराता लाल दिल
+Trends is Wellness for men, with a daily check-in, living with BP, sugar, liver, uric acid and more, answers to common worries, and check-ups, for under # and from #|पुरुषों के लिए रुझान अब सेहत है: आज का हाल, बीपी, शुगर, लिवर, यूरिक एसिड में मदद, आम चिंताओं के जवाब और जाँचें, # से कम और #+ के लिए अलग
+Note for the day sits in Wellness, and answers with a kind word|आज का नोट सेहत में है, और अच्छे शब्दों में जवाब देता है
+A condition you type yourself now shows what to eat, avoid and do, written by your AI|खुद लिखी बीमारी के लिए अब आपका AI बताता है क्या खाएँ, क्या नहीं और क्या करें
+The tabs at the top stay in view while you scroll, on every page|ऊपर के टैब हर पेज पर स्क्रोल करते समय दिखते रहते हैं
+In Add water, tapping # or # fills the box, and Add adds it|पानी जोड़ने में # या # दबाने पर संख्या भरती है, जोड़ें दबाने पर जुड़ता है
+From #, Aches and rehab comes right after the #+ plan|# से, दर्द और रिहैब #+ प्लान के ठीक बाद आता है
+Start workout|कसरत शुरू करें
+Finish here|यहीं पूरा करें
+Finished|पूरा हुआ
+Continue it|इसे जारी रखें
+Do another workout|दूसरी कसरत करें
+Add your own exercise|अपना व्यायाम जोड़ें
+The sets you’ve done stay in your day.|आपके किए सेट दिन में बने रहते हैं।
+Type your own|अपना लिखें
+Start my own|मेरी कसरत शुरू करें
+Or pick one|या एक चुनें
+# minutes at home|घर पर # मिनट
+Follow a plan for weeks|हफ़्तों का प्लान
+Remove this workout|यह कसरत हटाएँ
+Sets like “# x #”, or minutes like “Cycling # min”.|सेट जैसे “# x #”, या मिनट जैसे “Cycling # min”।
+Changed. The sets you did are kept.|बदल दिया। आपके किए सेट रखे गए हैं।
+Workout changed|कसरत बदल दी
+Well done. Workout saved.|शाबाश। कसरत सहेज ली।
+Write at least one exercise|कम से कम एक व्यायाम लिखें
+Write the exercise first|पहले व्यायाम लिखें
+My workout|मेरी कसरत
+Workouts bend to your day: start the planned one, change it, add your own exercise, or finish early. Sets you’ve done are always kept|कसरत आपके दिन के हिसाब से: तय कसरत शुरू करें, बदलें, अपना व्यायाम जोड़ें या जल्दी पूरा करें। किए हुए सेट हमेशा रहते हैं
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

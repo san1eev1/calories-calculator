@@ -74,7 +74,8 @@ const PHASES = {
   later:{n:'After ovulation',t:'The second half of your cycle',w:'Energy is usually steady here. Some women start to feel hungrier.',eat:'Filling food: dal, whole grains, fruit, curd and nuts.',move:'Keep your usual routine.',tips:['Keep a fruit or roasted chana handy for when you feel hungry.','Same bedtime all week makes the next days easier.','Log how you feel. It shows a pattern after two cycles.']},
   before:{n:'Before your period',t:'The days before your period',w:'Bloating, cravings, tender breasts or a low mood are common now, and pass.',eat:'Smaller meals every 2 to 3 hours. Go easy on salty snacks if you feel bloated.',move:'Regular, gentle movement and slow breathing help.',tips:['Put pads in your bag today.','Be kind to yourself, and say no to one thing.','Sleep a little more tonight.','A short walk can help with bloating and mood.']}};
 
-const anyDay = x=> !!(x.f || x.s.length || x.m.length || x.p !== undefined || x.n || x.h || x.t || x.q || x.c || x.w);
+const SIGNSM = [['smoke','Cigarettes'],['drink','Alcohol'],['skip','Skipped a meal'],['sat','Sat most of the day'],['chest','Chest tightness'],['dizzy','Dizzy'],['feet','Swollen feet'],['stiff','Stiff in the morning']];
+const anyDay = x=> !!(x.e || x.st !== undefined || x.u !== undefined || x.f || x.s.length || x.m.length || x.p !== undefined || x.n || x.h || x.t || x.q || x.c || x.w);
 
 /* On ordinary days one small thing that is good for mood takes its turn, from the NHS five steps to mental wellbeing and its top tips. */
 const ACTS = [
