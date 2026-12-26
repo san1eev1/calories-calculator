@@ -207,7 +207,8 @@ select.chip{-webkit-appearance:none;appearance:none;padding-right:32px;backgroun
 .scrim{position:fixed;inset:0;z-index:20;background:rgba(9,18,13,.5);animation:fade .2s}
 @keyframes fade{from{opacity:0}}
 .sheet{position:fixed;z-index:21;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:calc(var(--vvh,100dvh) - var(--top) - 10px);background:var(--ground);border-radius:24px 24px 0 0;display:flex;flex-direction:column;animation:up .3s cubic-bezier(.2,.8,.25,1);overflow:hidden}
-.sheet.tall{height:calc(var(--vvh,100dvh) - var(--top) - 10px)}
+.sheet.page{top:0;height:100dvh;max-height:none;border-radius:0;animation:page .22s ease-out}.sheet.page>header{padding:calc(var(--top) + 8px) 12px 6px 6px;gap:2px}.sheet.under{z-index:20;animation:none;pointer-events:none}
+@keyframes page{from{transform:translateX(28px);opacity:.2}}
 @keyframes up{from{transform:translateY(60%);opacity:.4}}
 .sheet>header{display:flex;align-items:center;gap:8px;padding:12px 8px 8px 18px;flex:none}
 .sheet>header h2{flex:1;font-size:calc(21px*var(--fs));font-stretch:92%;min-width:0;overflow-wrap:anywhere}
@@ -392,8 +393,8 @@ button.nut{display:block;width:100%}.nut .ul{color:var(--chilli);font-weight:650
 .upbar .shut{background:none;color:inherit;padding:0;width:40px;display:grid;place-items:center}.profbar .ask{flex:1}
 .copyrow{display:flex;align-items:center;gap:10px;margin:8px 0 4px}.copyrow b{flex:1;min-width:0;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 /* The keyboard is up: a sheet fills exactly what can be seen, and the bottom menu steps aside. */
-.keys .sheet:not(.tall){top:calc(var(--vvt,0px) + var(--vvh,100dvh));translate:0 -100%;bottom:auto;max-height:calc(var(--vvh,100dvh) - var(--top) - 6px)}
-.keys .sheet.tall{top:calc(var(--vvt,0px) + var(--top) + 6px);bottom:auto;height:calc(var(--vvh,100dvh) - var(--top) - 6px);max-height:none}
+.keys .sheet:not(.page){top:calc(var(--vvt,0px) + var(--vvh,100dvh));translate:0 -100%;bottom:auto;max-height:calc(var(--vvh,100dvh) - var(--top) - 6px)}
+.keys .sheet.page:not(.under){top:var(--vvt,0px);bottom:auto;height:var(--vvh,100dvh)}
 .keys .sheet>footer{padding-bottom:12px}.keys .sheet>.body:last-child{padding-bottom:20px}.keys .tabs{visibility:hidden}
 .keys .toasts{bottom:auto;top:calc(var(--vvt,0px) + var(--top) + 12px)}
 .hlist{margin-top:6px}.hlist .copyrow b{font-weight:550}.hlist .btn{flex:none}
@@ -430,3 +431,16 @@ input,textarea,select{font-size:max(16px,1rem,calc(16px*var(--fs)))!important}#l
 @media (max-width:350px){.next4 button{padding:8px 10px;gap:8px}.next4 b{font-size:calc(14px*var(--fs));font-stretch:88%}.next4 i{font-stretch:88%}}
 .sheet:has(.lost)>footer{display:none}@media (max-width:350px){.lost .next4 button{min-height:48px}.lost .next4 i{display:none}}
 .wform{display:flex;gap:8px;align-items:flex-end}.wform .f{flex:1;min-width:0;margin-top:4px}.wform .btn{flex:none;margin:0;min-height:48px;padding:0 20px;background:var(--card)}
+/* Panels: a number sits beside its name, not under it. */
+.sheet:not(.page)>header{padding:8px 6px 2px 18px}.sheet:not(.page)>.body{padding-bottom:16px}.sheet:not(.page)>.body:last-child{padding-bottom:calc(16px + var(--bot))}
+.sheet:not(.page) :not(.two):not(.wform)>label.f:has(>input:is([type=number],[type=date],[type=time],#stepval)){display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}.sheet:not(.page) :not(.two):not(.wform)>label.f>span+input:is([type=number],[type=date],[type=time],#stepval){width:150px;flex:none;text-align:right;margin-top:0}.sheet:not(.page) .btn.main.wide{margin-top:12px!important}
+.keys .sheet:not(.page) .hidekeys,.keys .sheet:not(.page):has(.hidekeys)>footer{display:none}
+/* Tighter lists. */
+#view>.card{margin-top:8px}#view .card.meal{padding-top:0}.meal .head{min-height:48px;padding:3px 6px 3px 14px}.meal .head .round,.water .round{width:42px;height:42px;margin:0 1px;border:4px solid transparent;background-clip:padding-box}.row{min-height:52px}.water{padding:5px 8px 5px 14px;gap:6px}.mline{padding-bottom:8px}.row .t i{margin-top:0}
+.pic{width:38px;height:38px;border-radius:10px;background:var(--well) url(foods.webp) calc(var(--x)*-38px) calc(var(--y)*-38px)/380px auto no-repeat}
+.sheet .pin .diets,.pin .chips{margin-top:8px}
+#view .meal .row{min-height:46px}.meal .row .incl .mute.small{display:block;line-height:1.25}#view>.facts{margin:0 0 -6px}#view>.facts button{min-height:40px}
+.sheet .list .row,#res .row{min-height:50px}.sheet .list .row>button:not(.round),#res .row>button:not(.round),#view .meal .row>button:not(.round):not(.incl){padding-top:5px;padding-bottom:5px}
+.search input{height:44px}.diets button{min-height:40px;padding-top:2px;padding-bottom:2px}.diets{padding:3px}#res>.title:first-child{margin-top:8px!important}
+.sheet .look .amount .round{width:44px;height:44px}.sheet .look .size{padding:8px 12px;gap:4px}.sheet .look .seg button{min-height:40px}.sheet .look .seg{padding:3px}.sheet #facts{padding:12px 16px}.sheet #facts .macros{margin-top:8px!important}
+.sheet.page label.f:has(>select[data-chg=meal]){display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}.sheet.page label.f>select[data-chg=meal]{width:58%;flex:none;margin-top:0}

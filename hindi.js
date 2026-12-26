@@ -1135,6 +1135,10 @@ of # ml|# मिली में से
 Add water stays open, so you can tap more than once, with an undo|पानी जोड़ें वाला पैनल खुला रहता है, एक से ज़्यादा बार दबा सकते हैं, और वापस भी ले सकते हैं
 This is the AI’s estimate. For exact numbers from a packet, photograph the label or scan the barcode.|यह एआई का अनुमान है। पैकेट के सही नंबर के लिए लेबल की फ़ोटो लें या बारकोड स्कैन करें।
 AI food search just asks once and shows the answer, so it’s much faster|एआई खाना खोज अब बस एक बार पूछती है और जवाब दिखाती है, इसलिए बहुत तेज़ है
+One rule everywhere: big things open as a full page with a back arrow, quick ones as a small panel|हर जगह एक नियम: बड़ी चीज़ें पूरे पेज में खुलती हैं, वापस जाने के तीर के साथ, और छोटी चीज़ें छोटे पैनल में
+Today, food lists and small panels take much less room|आज वाला पेज, खाने की सूची और छोटे पैनल अब बहुत कम जगह लेते हैं
+Water + and − answer every tap, with a light vibration where the phone allows it|पानी के + और − हर बार काम करते हैं, और फ़ोन में सुविधा हो तो हल्का कंपन भी
+AI search uses everything you type: “aloo litti” and “aloo litti deep fried in oil” get different numbers, with vitamins and minerals|एआई खोज आपके लिखे हर शब्द पर ध्यान देती है: “आलू लिट्टी” और “तेल में तली आलू लिट्टी” के नंबर अलग आते हैं, विटामिन और खनिज के साथ
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
