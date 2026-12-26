@@ -78,6 +78,8 @@ svg{display:block;flex:none}
 .btn[disabled]{opacity:.45}
 .link{color:var(--leaf);font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .link.tight{min-height:0;position:relative}.link.tight::after{content:"";position:absolute;inset:-13px -10px}
+.ease{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.ease p{margin-top:4px}.ease.bad{border:2px solid var(--chilli);border-radius:14px;padding:12px}
+.round.vid{color:var(--leaf)}a.btn{text-decoration:none;color:var(--ink)}
 .btns{display:flex;gap:10px;margin-top:16px}.btns>*{flex:1}
 
 /* thali */

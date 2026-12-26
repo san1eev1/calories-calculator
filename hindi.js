@@ -1447,6 +1447,49 @@ Speak lets you change an amount after it’s added|बोलकर जोड़�
 Workout: activities show on the page, planks count seconds, and a week can be repeated|कसरत: गतिविधियाँ पेज पर दिखती हैं, प्लैंक सेकंड में गिने जाते हैं और हफ़्ता दोहराया जा सकता है
 Speak and make a plan shows every illness it didn’t understand, and any change to your daily target|बोलकर बने प्लान में वह हर बीमारी दिखती है जो समझ नहीं आई, और रोज़ के लक्ष्य में बदलाव भी
 Half-written workouts and recipes are kept, and many more screens are in Hindi|अधूरी कसरत और रेसिपी बची रहती हैं, और कई और पेज हिंदी में हैं
+More dishes, with a video|और पकवान, वीडियो के साथ
+Watch a video|वीडियो देखें
+Do you get periods?|क्या आपको माहवारी होती है?
+No, or they’ve stopped|नहीं, या बंद हो गई
+If they stopped for # months or more and you’re not pregnant, see a doctor to find out why.|अगर # महीने या ज़्यादा से बंद है और आप गर्भवती नहीं हैं, तो कारण जानने के लिए डॉक्टर से मिलें।
+Cycle is replaced by #+ in Trends.|प्रगति में माहवारी की जगह #+ आएगा।
+Cycle is replaced by Wellness in Trends.|प्रगति में माहवारी की जगह सेहत आएगा।
+Adds a cycle calendar. It stays on this phone.|माहवारी का कैलेंडर जुड़ जाता है। यह इसी फ़ोन पर रहता है।
+Whether you get periods|आपको माहवारी होती है या नहीं
+Wellness|सेहत
+If your periods have stopped, say so in Profile. Your notes are kept.|माहवारी बंद हो गई हो तो प्रोफ़ाइल में बताएँ। आपके नोट बने रहते हैं।
+How do you feel today?|आज कैसा लग रहा है?
+I feel good|अच्छा लग रहा है
+Lovely. Did you know?|बहुत अच्छे। क्या आप जानती हैं?
+Try a warm bath, or a hot water bottle wrapped in a towel on your tummy. Gentle yoga, a walk or rubbing your tummy can ease it too.|गुनगुने पानी से नहाएँ या तौलिए में लपेटी गरम पानी की बोतल पेट पर रखें। हल्का योग, टहलना या पेट की मालिश से भी आराम मिलता है।
+Rub your lower back, keep it warm, and try gentle stretching or a short walk.|कमर के निचले हिस्से की मालिश करें, गरम रखें और हल्का स्ट्रेच या थोड़ा टहलें।
+Eat smaller meals every # to # hours, and take a gentle walk.|हर # से # घंटे में थोड़ा-थोड़ा खाएँ और आराम से टहलें।
+Smaller meals every # to # hours keep hunger steady. Fruit, curd, roasted chana or nuts fill you up, and enjoying something sweet is fine too.|हर # से # घंटे में थोड़ा खाने से भूख काबू में रहती है। फल, दही, भुने चने या मेवे पेट भरते हैं, और कुछ मीठा खा लेना भी ठीक है।
+Rest when you can, and go to bed early. Dal, chana, greens and dates bring iron. Have tea an hour or more away from meals.|जब हो सके आराम करें और जल्दी सोएँ। दाल, चना, हरी सब्ज़ी और खजूर से आयरन मिलता है। चाय खाने से एक घंटा दूर पिएँ।
+Tired most of the time, or your periods are heavy? Ask your doctor about an iron test.|ज़्यादातर थकान रहती है या खून ज़्यादा आता है? डॉक्टर से आयरन की जाँच के बारे में पूछें।
+Keep the same bedtime, and try slow breathing or gentle yoga before it.|रोज़ एक ही समय सोएँ और सोने से पहले धीमी साँस या हल्का योग करें।
+Drink some water, eat something, and rest in a quiet, dark room.|पानी पिएँ, कुछ खाएँ और शांत, अंधेरे कमरे में आराम करें।
+A sudden, very bad headache needs medical help straight away.|अचानक बहुत तेज़ सिरदर्द हो तो तुरंत डॉक्टर को दिखाएँ।
+Wear a bra that fits well in the day, and a soft one to sleep in.|दिन में सही नाप की ब्रा पहनें और सोते समय मुलायम।
+A lump, a change in the skin or nipple, or a hot, swollen breast should be checked by a doctor.|गाँठ, त्वचा या निप्पल में बदलाव, या गरम-सूजा स्तन हो तो डॉक्टर को दिखाएँ।
+Be kind to yourself today. A walk, slow breathing, or a talk with someone you trust can help.|आज खुद का ख्याल रखें। टहलना, धीमी साँस या किसी अपने से बात करने से मदद मिलती है।
+If low mood comes back before most periods, or stops you doing things, talk to a doctor. In India you can call Tele MANAS on #, free, day or night.|अगर ज़्यादातर माहवारी से पहले मन उदास रहता है या काम रुकते हैं, तो डॉक्टर से बात करें। भारत में टेली मानस को # पर मुफ़्त फ़ोन करें, दिन हो या रात।
+It isn’t just you: mood changes around a period are common. Slow breathing, some movement and enough sleep can help.|यह सिर्फ़ आपके साथ नहीं है: माहवारी के आसपास मन बदलना आम है। धीमी साँस, थोड़ी हलचल और पूरी नींद से मदद मिलती है।
+Try breathing out slowly for a few minutes, or gentle yoga. Good sleep helps too.|कुछ मिनट धीरे-धीरे साँस छोड़ें या हल्का योग करें। अच्छी नींद भी मदद करती है।
+Change pads often and rest if you need to.|पैड बार-बार बदलें और ज़रूरत हो तो आराम करें।
+Clots bigger than a ₹# coin, or pads soaked every hour or two, need a doctor.|₹# के सिक्के से बड़े थक्के, या हर एक-दो घंटे में पैड भरना, डॉक्टर को दिखाने की बात है।
+That is heavy bleeding. Rest, drink water, and keep someone near you.|यह बहुत ज़्यादा खून है। आराम करें, पानी पिएँ और किसी को पास रखें।
+See a doctor soon. Go to hospital now if a pad fills every hour for more than two hours and you have chest pain, breathlessness or feel faint.|जल्दी डॉक्टर को दिखाएँ। दो घंटे से ज़्यादा हर घंटे पैड भरे और सीने में दर्द, साँस फूलना या चक्कर हो तो अभी अस्पताल जाएँ।
+A whole period is usually only # to # ml of blood, about # to # tablespoons. It just looks like more.|पूरी माहवारी में आम तौर पर सिर्फ़ # से # मिली खून जाता है, यानी # से # बड़े चम्मच। बस दिखता ज़्यादा है।
+Bleeding is usually heaviest in the first # days, so it should get easier from here.|सबसे ज़्यादा खून पहले # दिन आता है, अब आसान होता जाएगा।
+Your cycle doesn’t have to be # days. Anything from # to # days is common.|चक्र का # दिन का होना ज़रूरी नहीं। # से # दिन आम है।
+Moving gently today, even a short walk, can help keep cramps away.|आज थोड़ा चलना-फिरना भी ऐंठन कम रखने में मदद करता है।
+Across # cycles, the average was # days, not #. Your body has its own rhythm.|# चक्रों का औसत # दिन था, # नहीं। हर शरीर की अपनी लय होती है।
+During a period, Thali asks how you feel and answers with something that helps, or a good fact|माहवारी के दौरान थाली पूछती है कैसा लग रहा है, और मदद की बात या अच्छी जानकारी देती है
+Setup asks women whether they get periods. If not, Cycle makes way for #+ or Wellness|शुरुआत में महिलाओं से पूछा जाता है कि माहवारी होती है या नहीं। न हो तो माहवारी की जगह #+ या सेहत आता है
+Every recipe is explained step by step, with a tip and a link to videos|हर रेसिपी कदम-कदम पर समझाई गई है, सुझाव और वीडियो के लिंक के साथ
+At least 20 choices each for vrat, low-cost protein, high protein, high fibre, under 200 and under 150 kcal|व्रत, सस्ता प्रोटीन, ज़्यादा प्रोटीन, ज़्यादा फ़ाइबर, 200 और 150 कैलोरी से कम, हर एक में कम से कम 20 चीज़ें
+The shopping list is gone|खरीदारी की सूची हटा दी गई है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
