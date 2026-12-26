@@ -122,9 +122,8 @@ The tables don't measure B12, choline, iodine or creatine, so those are set per 
   With 14 logged days and 4 weigh-ins, the app also measures the real figure from intake and weight change.
 - **Sets** with weight, reps and effort (1-10) use time under load plus rest, a MET scaled by effort, and the
   mechanical work of the lift at 22% efficiency.
-- **AI food search** runs from the phone with each person's own key, with web search on. "From a label" is shown only if
-  the search really returned that page. The key is stored apart from the diary and never goes into a backup. Only the
-  food's name, or a label photo the user takes, is sent.
+- **AI food search** runs from the phone with each person's own key. It asks once and shows the answer as an estimate;
+  "From a label" is only said of a photo of one.
 
 Thali gives estimates, not medical advice.
 

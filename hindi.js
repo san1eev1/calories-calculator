@@ -1115,6 +1115,26 @@ Weight saved. Your daily target is now # kcal|वज़न सेव हुआ�
 The date you’ll reach your target weight is always under the thali, and works itself out again after every weigh-in|लक्ष्य वज़न की तारीख़ हमेशा थाली के नीचे रहती है, और हर बार वज़न लिखने पर फिर से निकलती है
 Logging your weight on Today also updates Profile, and your daily target if you use the suggested one|आज वाले पेज पर वज़न लिखने से प्रोफ़ाइल भी बदलती है, और सुझाया लक्ष्य रखा हो तो वह भी
 Your weigh-ins over the last month aren’t moving that way yet.|पिछले महीने का वज़न अभी उस ओर नहीं जा रहा।
+Add it one of these ways:|इनमें से किसी तरीके से जोड़ें:
+Finds the numbers|नंबर ढूँढता है
+Packaged food|पैकेट वाला खाना
+Search more labels|और लेबल खोजें
+Photo of label|लेबल की फ़ोटो
+Reads the packet|पैकेट पढ़ता है
+Type the numbers|नंबर खुद लिखें
+Clear search|खोज मिटाएँ
+Not the one you want?|यह नहीं चाहिए?
+Show it|दिखाएँ
+Show them|दिखाएँ
+When a food isn’t in the list, four clear choices show right under the search box, above the keyboard|खाना सूची में न हो तो खोज बॉक्स के ठीक नीचे, कीबोर्ड के ऊपर, चार साफ़ विकल्प दिखते हैं
+Ask AI|एआई से पूछें
+Working out the numbers. Usually a few seconds…|नंबर निकाले जा रहे हैं। आम तौर पर कुछ सेकंड…
+Enter it myself|खुद लिखें
+Undo # ml|# मिली वापस लें
+of # ml|# मिली में से
+Add water stays open, so you can tap more than once, with an undo|पानी जोड़ें वाला पैनल खुला रहता है, एक से ज़्यादा बार दबा सकते हैं, और वापस भी ले सकते हैं
+This is the AI’s estimate. For exact numbers from a packet, photograph the label or scan the barcode.|यह एआई का अनुमान है। पैकेट के सही नंबर के लिए लेबल की फ़ोटो लें या बारकोड स्कैन करें।
+AI food search just asks once and shows the answer, so it’s much faster|एआई खाना खोज अब बस एक बार पूछती है और जवाब दिखाती है, इसलिए बहुत तेज़ है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -1686,7 +1706,7 @@ const HI_DAYS = {Monday:'सोमवार',Tuesday:'मंगलवार',Wed
 /* Beginnings of messages that end with something changeable, such as a food's name. */
 const HI_START = [['Not understood: ','समझ नहीं आया: '],['Left out, as they don’t suit your health or weight goal: ','ये छोड़ दिए, क्योंकि आपकी सेहत या वज़न के लिए ठीक नहीं: '],['Left out because they break your food rules: ','ये छोड़ दिए, क्योंकि आपकी सेहत के नियमों में नहीं आते: '],['Starts on ','शुरू होगा: '],['Approved on ','मंज़ूर किया: ']];
 /* Sentences with a date or amount inside. */
-const HI_FORMS = [[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
+const HI_FORMS = [[/^“(.+)” isn’t in the list\.$/,m=> `“${m[1]}” सूची में नहीं है।`],[/^Nothing here matches(?: “(.+)”)?, but there (?:is|are) ([\d,]+) foods? outside this filter\.$/,m=> `यहाँ ${m[1] ? `“${m[1]}” ` : ''}नहीं मिला, पर इस छँटाई के बाहर ${m[2]} चीज़ें हैं।`],[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
 let hiMap = null; const NUMRE = /\d+(?:,\d+)*(?:\.\d+)?/g;
 /* food(name) gives a food's Hindi name, or nothing. */
 function toHindi(text,food){

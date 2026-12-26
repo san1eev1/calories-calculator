@@ -1055,6 +1055,8 @@ function foodRow(b,adding,qty,del){
   return `<div class="row"><button data-act="food" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" ${qty ? `data-q="${qty}"` : ''}>${pic(b.ref)}${mark(b.diet)}<span class="t"><b>${esc(b.name)}</b><i>${vb}${esc(sub)}</i></span><span class="kc num">${nf(b.n.kcal*q)}</span></button>
   ${adding ? `<button class="round add" data-act="quick" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" data-q="${q}" aria-label="Add ${esc(b.name)}">${ICON.plus}</button>` : sheet && (sheet.link || sheet.recipe) ? '' : starBtn(b.ref,b.name,'round')}${del ? `<button class="round" data-act="forget" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" aria-label="Delete ${esc(b.name)}">${ICON.bin}</button>` : ''}</div>`;
 }
+/* What to do when a food isn't in the list. Four big buttons that fit between the search box and the keyboard. */
+const nextSteps = q=> `<div class="next4"><button data-act="ai">${ICON.search}<span><b>Ask AI</b><i>Finds the numbers</i></span></button><button data-act="online">${ICON.scan}<span><b>Packaged food</b><i>Search more labels</i></span></button><button data-act="label">${ICON.cam}<span><b>Photo of label</b><i>Reads the packet</i></span></button><button data-act="newfood">${ICON.edit}<span><b>Enter it myself</b><i>Type the numbers</i></span></button></div>`;
 function results(f,adding){
   if(adding && !f.q && !f.kind && !f.region && !f.diet){
     const r = recent(25).filter(b=> !isFav(b.ref) && !(b.ref.type === 'meal' && sheet && sheet.recipe));
@@ -1062,9 +1064,13 @@ function results(f,adding){
     if(r.length){ const had = new Set(r.map(b=> b.ref.id)); return part('You often eat',r.slice(0,8).map(b=> foodRow(b,true,b.lastQty)))+part('Everyday food',find(f).filter(b=> !had.has(b.ref.id) && !isFav(b.ref)).slice(0,f.more).map(b=> foodRow(b,true))); }
   }
   const hits = find(f), q = f.q.trim(), mine = /^My /.test(f.kind), link = sheet && sheet.link;
-  const more = q.length > 1 && !(sheet && (sheet.recipe || link)) ? `<button class="btn" data-act="online">Search more packaged foods</button><button class="btn" data-act="ai">Ask AI about “${esc(q)}”</button><button class="btn" data-act="label">${ICON.cam} Photograph the label</button>` : '';
-  if(!hits.length) return `<div class="list"><p>Nothing matches${q ? ` “${esc(q)}”` : ''}. Try another spelling, or one of these.</p>${more}<button class="btn" data-act="newfood">Enter it myself</button></div>`;
-  return `<div class="list">${hits.slice(0,f.more).map(b=> foodRow(b,adding,0,mine && !link)).join('')}${hits.length > f.more ? `<button class="btn" data-act="more">Show more (${nf(hits.length-f.more)})</button>` : ''}${more}</div>${!q && !f.region && !/^(My |Fav|Packaged)/.test(f.kind) && hits.length <= f.more ? '<p class="mute small" style="margin:10px 2px">Food from other places: search for it, or pick one in All cuisines.</p>' : ''}`;
+  const whole = q.length > 1 && !(sheet && (sheet.recipe || link)), more = whole ? nextSteps(q) : '';
+  if(!hits.length){
+    const all = f.kind || f.region || f.diet ? find({...f,kind:'',region:'',diet:''}).length : 0;   // hidden by a filter, not missing
+    if(all) return `<div class="list"><p>Nothing here matches${q ? ` “${esc(q)}”` : ''}, but there ${all === 1 ? 'is 1 food' : `are ${nf(all)} foods`} outside this filter.</p><button class="btn" data-act="unfilter">Show ${all === 1 ? 'it' : 'them'}</button></div>`;
+    return whole ? `<div class="lost"><p><b>“${esc(q)}” isn’t in the list.</b> Add it one of these ways:</p>${more}<button class="link" data-act="clearq">Clear search</button></div>` : `<div class="list"><p>Nothing matches${q ? ` “${esc(q)}”` : ''}. Try another spelling.</p><button class="btn" data-act="newfood">Enter it myself</button></div>`;
+  }
+  return `<div class="list">${hits.slice(0,f.more).map(b=> foodRow(b,adding,0,mine && !link)).join('')}${hits.length > f.more ? `<button class="btn" data-act="more">Show more (${nf(hits.length-f.more)})</button>` : ''}</div>${more ? `<h3 class="title">Not the one you want?</h3>${more}` : ''}${!q && !f.region && !/^(My |Fav|Packaged)/.test(f.kind) && hits.length <= f.more ? '<p class="mute small" style="margin:10px 2px">Food from other places: search for it, or pick one in All cuisines.</p>' : ''}`;
 }
 /* ---------- Recipes ---------- */
 let foodTab = 'foods', rxKind = '';
@@ -1395,7 +1401,7 @@ const SHEETS = {
   trend(x){ const [t,b,f] = TREND_PAGES[x.k](); return {title:t, tall:true, body:`<div class="tpage">${b}</div>`, foot:f}; },
   credits(){ return {title:'Photo credits', body:`<p class="mute">Food photos are from Wikimedia Commons, cropped and made smaller. Each keeps its own licence.</p><div class="card" style="margin-top:12px">${PHOTOS.map(p=>{ const f = FOOD_BY_ID.get(p[0]); return `<p class="small" style="padding:5px 0"><a href="${esc(p[1])}" target="_blank" rel="noopener">${esc(f ? f.name : p[0])}</a>, ${esc(p[2])}, ${esc(p[3])}</p>`; }).join('')}</div>`}; },
   savemeal(s){ return {title:'Save as my meal', focus:'smname', body:`<p class="mute">Next time, add all ${s.items.length} foods in one tap from My meals.</p><form id="f-savemeal"><label class="f"><span>Name</span><input id="smname" name="name" type="text" maxlength="80" required placeholder="Gym day breakfast"></label><button class="btn main wide" style="margin-top:16px">Save</button></form>`}; },
-  water(){ return {title:'Add water', body:`<div class="quick">${[150,330,500,750,1000].map(v=> `<button class="chip num" data-act="water" data-n="${v}" data-close="1">${v}</button>`).join('')}</div><form id="f-water"><label class="f"><span>Another amount (ml)</span><input id="wml" name="ml" type="number" inputmode="numeric" min="1" max="5000" required></label><button class="btn main wide" style="margin-top:16px">Add</button></form>`}; },
+  water(x){ const w = day(date).water, goal = STATE.goals.waterGoalMl, last = (x.adds||[]).slice(-1)[0]; return {title:'Add water', body:`<div class="big num" aria-live="polite">${nf(w)}<small>of ${nf(goal)} ml</small></div><span class="track" style="display:block;margin:10px 0 14px"><i style="width:${goal > 0 ? clamp(w/goal,0,1)*100 : 0}%;background:var(--water)"></i></span><div class="quick">${[150,330,500,750,1000].map(v=> `<button class="chip num" data-act="wadd" data-n="${v}" aria-label="Add ${v} millilitres">+${v}</button>`).join('')}</div><button class="link" data-act="wundo" style="display:block;margin:4px auto 0;${last ? '' : 'visibility:hidden'}">${last ? `Undo ${nf(last)} ml` : 'Undo'}</button><form id="f-water" class="wform"><label class="f"><span>Another amount (ml)</span><input id="wml" name="ml" type="number" inputmode="numeric" min="1" max="5000" required></label><button class="btn">Add</button></form>`, foot:'<button class="btn main" data-act="close">Done</button>'}; },
   fast(x){ const v = x.v === undefined ? day(date).fasted : x.v, h = v ? Math.floor(v+1e-6) : '', n = v ? Math.round((v-Math.floor(v+1e-6))*60) : '', hist = fastDays().slice(0,7);
     return {title:'Fasting', body:`<form id="f-fast"><div class="two"><label class="f"><span>Hours</span><input name="h" type="number" inputmode="numeric" min="0" max="72" value="${h}"></label><label class="f"><span>Minutes</span><input name="m" type="number" inputmode="numeric" min="0" max="59" value="${n||''}"></label></div><div class="quick">${[12,14,16,18,20].map(z=> `<button type="button" class="chip num" data-act="fastset" data-v="${z}" ${pressed(v === z)}>${z} h</button>`).join('')}</div><button class="btn main wide" style="margin-top:16px">Save</button>${day(date).fasted ? '<button type="button" class="link" style="color:var(--chilli);margin-top:6px" data-act="fastdrop">Remove</button>' : ''}</form><p class="mute small" style="margin-top:12px">How long you went without food, ending ${date === today() ? 'today' : 'that day'}. If you take medicine for diabetes, or you’re pregnant, ask your doctor before fasting.</p>${hist.length ? `<h3 class="title">Recent fasts</h3><div class="card" style="margin-top:6px;padding:4px 16px">${hist.map(([k,f])=> kv(shortDate(k),fastText(f))).join('')}</div>` : ''}`}; },
   metrics(){ const w = [...STATE.weightLog].sort((a,b)=> a.date < b.date ? -1 : 1).pop(), bp = testsOf('bp').pop(), line = (act,l,on,v)=> `<div class="row"><button data-act="${act}" ${act === 'testadd' ? 'data-k="bp"' : ''}><span class="t"><b>${l}</b><i>${on ? shortDate(on) : 'Not logged yet'}</i></span><span class="kc num">${v}</span></button></div>`; return {title:'Body measurements', body:`<div class="list">${line('weigh','Weight',w && w.date,w ? `${r1(showW(w.kg))} <i>${wUnit()}</i>` : '')}${line('testadd','Blood pressure',bp && bp.date,bp ? `${bp.v}/${bp.v2} <i>mmHg</i>` : '')}${Object.keys(METRICS).map(k=>{ const [l,u] = METRICS[k], v = metric(k).pop(); return `<div class="row"><button data-act="${k === 'steps' && android() ? 'stepsheet' : 'metric'}" data-k="${k}"><span class="t"><b>${l}</b><i>${v ? shortDate(v.date) : 'Not logged yet'}</i></span><span class="kc num">${v ? `${nf(v.v) === String(v.v) || v.v >= 1000 ? nf(v.v) : r1(v.v)} <i>${u}</i>` : ''}</span></button></div>`; }).join('')}</div>`}; },
@@ -1403,13 +1409,13 @@ const SHEETS = {
     return {title:l, body:`${log.length > 1 ? `<div class="card" style="margin-top:0">${lineChart(log,v=> v,u,null,false)}</div>` : ''}<form id="f-metric"><div class="two"><label class="f"><span>${l}${u ? ` (${u})` : ''}</span><input id="mval" name="v" type="number" inputmode="decimal" step="any" min="${lo}" max="${hi}" required></label>${field('Date',`name="date" type="date" max="${today()}" required`,date > today() ? today() : date)}</div><button class="btn main wide" style="margin-top:16px">Save</button></form>
       ${log.length ? `<h3 class="title">History</h3><div class="list" style="margin-top:6px">${[...log].reverse().slice(0,30).map(x=> `<div class="row"><span class="main"><span class="t"><b>${r1(x.v)} ${u}</b><i>${longDate(x.date)}</i></span></span><button class="round" data-act="delmetric" data-k="${s.k}" data-d="${x.date}" aria-label="Delete">${ICON.x}</button></div>`).join('')}</div>` : ''}`}; },
   note(){ return {title:'Note for the day', focus:'dnote', body:`<label class="f" style="margin-top:4px"><span class="sr">Note</span><textarea id="dnote" maxlength="2000" placeholder="Slept badly, skipped the gym">${esc(day(date).note||'')}</textarea></label>`, foot:`<button class="btn main" data-act="closeall">Done</button>`}; },
-  aikey(s){ return {title:'AI food search', body:`<p>Thali can ask an AI to find a food’s label on the web, or to copy the numbers from a photo of a label or a lab report. It uses your own key, which stays on this phone.</p><ol class="steps"><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> and sign in with a Google account. It’s free for this kind of use.</li><li>Tap <b>Create API key</b> and copy it.</li><li>Paste it here.</li></ol><form id="f-aikey"><label class="f"><span>Key</span><input name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required minlength="20" placeholder="${aiKey() ? 'A key is saved' : ''}"></label><button class="btn main wide" style="margin-top:14px">Save key</button></form>${aiKey() ? `<button class="link" style="color:var(--chilli);margin-top:6px" data-act="aiforget">Remove key</button>` : ''}
+  aikey(s){ return {title:'AI food search', body:`<p>Thali can ask an AI for a food’s numbers, or to copy the numbers from a photo of a label or a lab report. It uses your own key, which stays on this phone.</p><ol class="steps"><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> and sign in with a Google account. It’s free for this kind of use.</li><li>Tap <b>Create API key</b> and copy it.</li><li>Paste it here.</li></ol><form id="f-aikey"><label class="f"><span>Key</span><input name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required minlength="20" placeholder="${aiKey() ? 'A key is saved' : ''}"></label><button class="btn main wide" style="margin-top:14px">Save key</button></form>${aiKey() ? `<button class="link" style="color:var(--chilli);margin-top:6px" data-act="aiforget">Remove key</button>` : ''}
       <p class="mute small" style="margin-top:12px">A Claude key from <a href="https://platform.claude.com" target="_blank" rel="noopener">platform.claude.com</a> works too. It costs a few cents a lookup, up to about ten when it searches a lot. On Google’s free plan, Google may use what you ask to improve its products.</p>
       ${s.q ? `<details><summary>Use ChatGPT or another app instead</summary><div><p>Copy the question, ask any AI app, and paste its reply here.</p><button class="btn wide" style="margin-top:10px" data-act="aicopy">Copy question</button><form id="f-aireply"><label class="f"><span>Its reply</span><textarea name="text" style="height:110px" required></textarea></label><button class="btn main wide" style="margin-top:12px">Use reply</button></form></div></details>` : ''}`}; },
   ai(s){ const f = s.food; return {title:s.state === 'done' ? esc(f.name) : s.photo ? 'Label photo' : `“${esc(s.q)}”`, body:
-      s.state === 'load' ? `<div class="card" style="text-align:center;padding:34px 16px"><div class="spin"></div><p style="margin-top:14px" class="mute">${s.photo ? 'Reading the label…' : 'Searching the web for the label. This can take a minute…'}</p></div>`
+      s.state === 'load' ? `<div class="card" style="text-align:center;padding:34px 16px"><div class="spin"></div><p style="margin-top:14px" class="mute">${s.photo ? 'Reading the label…' : 'Working out the numbers. Usually a few seconds…'}</p><button class="btn" style="margin-top:16px" data-act="aimanual">Enter it myself</button></div>`
       : s.state === 'err' ? `<div class="card"><p>${esc(s.msg)}</p><div class="btns"><button class="btn main" data-act="airetry">Try again</button><button class="btn" data-act="aimanual">Enter it myself</button></div></div>`
-      : `<p class="facts">${mark(f.diet)}<span>${esc(f.servingLabel)}, ${Math.round(f.servingGrams)} g</span></p><div class="card">${factsHtml(f)}</div>${f.doubt ? '<p style="color:var(--chilli);margin-top:12px">The calories and macros don’t quite agree. Check them before saving.</p>' : ''}<details><summary>All nutrients</summary><div>${allNut(f)}</div></details><p class="mute small" style="margin-top:8px">${f.photo ? 'Read from your photo. Check it against the packet before saving.' : f.url ? `Label values found at <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.site)}</a>. Compare them with your packet.` : 'No label was found, so this is an estimate. For a packet, photograph the label instead.'}</p>`,
+      : `<p class="facts">${mark(f.diet)}<span>${esc(f.servingLabel)}, ${Math.round(f.servingGrams)} g</span></p><div class="card">${factsHtml(f)}</div>${f.doubt ? '<p style="color:var(--chilli);margin-top:12px">The calories and macros don’t quite agree. Check them before saving.</p>' : ''}<details><summary>All nutrients</summary><div>${allNut(f)}</div></details><p class="mute small" style="margin-top:8px">${f.photo ? 'Read from your photo. Check it against the packet before saving.' : f.url ? `Label values found at <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.site)}</a>. Compare them with your packet.` : 'This is the AI’s estimate. For exact numbers from a packet, photograph the label or scan the barcode.'}</p>`,
       foot:s.state === 'done' ? `<button class="btn" data-act="aiedit">Edit</button><button class="btn main" data-act="aisave">Save and add</button>` : ''}; },
   weigh(){ return {title:'Log weight', focus:'wkg', body:`<form id="f-weight"><label class="f"><span>Weight (${wUnit()})</span><input id="wkg" name="w" type="number" inputmode="decimal" step="0.1" min="20" max="700" required></label>${field('Date',`name="date" type="date" max="${today()}" required`,today())}<button class="btn main wide" style="margin-top:18px">Save</button></form>`}; },
   slots(){
@@ -1630,10 +1636,11 @@ name (brand and product, properly spelled), servingLabel (such as "1 scoop", "1 
 basis ("label" only if the numbers were read from this exact product's nutrition label, otherwise "estimate"), source (the web address the label came from, or ""),
 and these as plain numbers PER 100 g (or per 100 ml for liquids), not per serving: kcal, ${AI_FIELDS.map(([k,u])=> `${k} (${u})`).join(', ')}.
 Copy label numbers exactly. carbs includes fibre. Use 0 for anything the label doesn't give and you can't estimate well.`;
-const aiPrompt = q=> `Find the nutrition of this food as sold or eaten in India: ${JSON.stringify(q)}.
-If it is a branded or packaged product, search the web for the nutrition label of that exact product, flavour and variant sold in India. Prefer the brand's own site, then large shops such as BigBasket, Amazon.in, Blinkit or 1mg, then Open Food Facts. If sources disagree, use the brand's own. Never average two products or fill in from a similar one.
-If it is a home-cooked or restaurant dish, estimate a typical Indian recipe, including its oil.
+/* One question, one answer. Nothing else is looked up. */
+const aiPrompt = q=> `Give the nutrition of this food as sold or eaten in India: ${JSON.stringify(q)}.
+For a home-cooked or restaurant dish, use a typical Indian recipe, including its oil. For a branded or packaged product, use that product's own nutrition label as you know it.
 ${AI_SHAPE}
+basis is always "estimate" and source is "".
 If the text is not a food, drink or supplement, reply {"error":"not a food"}.`;
 const LABEL_PROMPT = `This is a photo of a packaged food's nutrition label from India. Transcribe it exactly; do not guess unreadable numbers. If the label gives only per-serving values, convert them to per 100 g using the serving size printed. ${AI_SHAPE}
 basis is "label". If no nutrition table is readable, reply {"error":"unreadable"}.`;
@@ -1649,16 +1656,16 @@ function readAiFood(text,found){
   NUTRIENT_KEYS.forEach(k=> f[k] = num(k)*k100);
   const made = f.protein*4+f.carbs*4+f.fat*9, off = Math.abs(made-f.kcal)-2*f.fiber;
   f.doubt = f.kcal > 20 && made > 0 && off/f.kcal > .15;
-  // "From a label" is only claimed when the search really returned a page, never on the AI's word alone.
-  if(o.basis === 'label' && found){ if(found.photo) f.photo = true; else { const host = u=>{ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return ''; } }, src = String(o.source||''), hit = host(src) && found.pages.find(p=> p.site === host(src) || p.site.endsWith('.'+host(src)) || host(src).endsWith('.'+p.site)); if(hit){ f.url = /^https:/.test(src) && src.length < 900 ? src : hit.url; f.site = hit.site; } } }
+  if(found && found.photo && o.basis === 'label') f.photo = true;   // "From a label" is only ever said of a photo of one
   return f;
 }
-function askAi(q,photo){
-  const schema = {name:{type:'string'},servingLabel:{type:'string'},servingGrams:{type:'number'},diet:{type:'string',enum:['v','e','n','']},basis:{type:'string',enum:['label','estimate']},source:{type:'string'},error:{type:'string'},kcal:{type:'number'}}; AI_FIELDS.forEach(([k])=> schema[k] = {type:'number'});
-  return aiCall({prompt:photo ? LABEL_PROMPT : aiPrompt(q),photos:photo ? [photo] : [],schema,search:!photo,ms:photo ? 60000 : 120000}).then(r=> readAiFood(r.text,photo ? {photo:true} : {pages:r.pages}));
-}
-/* Sends a question, with photos if there are any, to whichever AI the key belongs to. Returns its text and the web pages it used. */
-async function aiCall({prompt,photos,schema,search,ms}){
+const foodSchema = ()=>{ const o = {name:{type:'string'},servingLabel:{type:'string'},servingGrams:{type:'number'},diet:{type:'string',enum:['v','e','n','']},basis:{type:'string',enum:['label','estimate']},source:{type:'string'},error:{type:'string'},kcal:{type:'number'}}; AI_FIELDS.forEach(([k])=> o[k] = {type:'number'}); return o; };
+const askPhoto = photo=> aiCall({prompt:LABEL_PROMPT,photos:[photo],schema:foodSchema(),quick:true,ms:60000}).then(r=> readAiFood(r.text,{photo:true}));
+const askFood = q=> aiCall({prompt:aiPrompt(q),photos:[],schema:foodSchema(),quick:true,ms:30000}).then(r=> readAiFood(r.text));
+/* Set when a model turns out not to know the thinking setting, so it isn't sent again. */
+let plainThink = false;
+/* Sends a question, with photos if there are any, to whichever AI the key belongs to. Returns its text. */
+async function aiCall({prompt,photos,schema,quick,ms}){
   const key = aiKey(), claude = key.startsWith('sk-ant-'), stop = new AbortController(), timer = setTimeout(()=> stop.abort(),ms);
   const post = async(url,headers,body)=>{
     const res = await fetch(url,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(body),signal:stop.signal});
@@ -1670,33 +1677,36 @@ async function aiCall({prompt,photos,schema,search,ms}){
   };
   try{
     if(claude){
-      const messages = [{role:'user',content:photos.map(data=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data}})).concat({type:'text',text:prompt+' Always include error, as an empty string when there is none.'})}], pages = []; let d;
-      for(let i = 0; i < 4; i++){
-        d = await post('https://api.anthropic.com/v1/messages',{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-          {model:'claude-opus-5-6',max_tokens:16000,messages,...(search ? {tools:[{type:'web_search_20260318',name:'web_search',max_uses:4,user_location:{type:'approximate',country:'IN'}}]} : {}),output_config:{effort:'low',format:{type:'json_schema',schema:{type:'object',properties:schema,required:Object.keys(schema),additionalProperties:false}}}});
-        (d.content||[]).forEach(b=>{ if(b.type === 'web_search_tool_result' && Array.isArray(b.content)) b.content.forEach(x=>{ try{ pages.push({url:x.url,site:new URL(x.url).hostname.replace(/^www\./,'')}); }catch(e){} }); });
-        if(d.stop_reason !== 'pause_turn') break; messages.push({role:'assistant',content:d.content});
-      }
+      const d = await post('https://api.anthropic.com/v1/messages',{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        {model:'claude-opus-5-6',max_tokens:16000,messages:[{role:'user',content:photos.map(data=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data}})).concat({type:'text',text:prompt+' Always include error, as an empty string when there is none.'})}],output_config:{effort:'low',format:{type:'json_schema',schema:{type:'object',properties:schema,required:Object.keys(schema),additionalProperties:false}}}});
       if(d.stop_reason !== 'end_turn') throw new AiError('The AI didn’t finish its answer. Try again.');
-      const texts = d.content.filter(b=> b.type === 'text').map(b=> b.text); return {text:texts.join('').includes('{') ? texts.join('') : '',pages};
+      const texts = d.content.filter(b=> b.type === 'text').map(b=> b.text); return {text:texts.join('').includes('{') ? texts.join('') : ''};
     }
     const base = 'https://generativelanguage.googleapis.com/v1beta/', h = {'x-goog-api-key':key}, parts = photos.map(data=>({inlineData:{mimeType:'image/jpeg',data}})).concat({text:prompt});
-    // The free plan can refuse search, or one model, while another still works. Try with web search first, then without.
-    let d, first; const ask = async(m,web)=>{ if(d) return; try{ d = await post(base+m+':generateContent',h,web ? {contents:[{parts}],tools:[{google_search:{}}]} : {contents:[{parts}],generationConfig:{responseMimeType:'application/json'}}); }catch(e){ if(!(e instanceof AiError) || e.key || ![400,403,404,429,503].includes(e.status)) throw e; first = first||e; } };
-    if(search){ await ask('models/gemini-flash-latest',true); await ask('models/gemini-flash-lite-latest',true); }
-    await ask('models/gemini-flash-latest'); await ask('models/gemini-flash-lite-latest');
-    if(!d && first.status === 404){
+    // Left alone, these models think for a long time. A food needs little of it. Models that don't know the setting are asked again without it.
+    const call = async m=>{ const body = t=>({contents:[{parts}],generationConfig:{responseMimeType:'application/json',...(t ? {thinkingConfig:{thinkingLevel:'low'}} : {})}}), t = !!quick && !plainThink;
+      try{ return await post(base+m+':generateContent',h,body(t)); }catch(e){ if(!t || e.key || e.status !== 400) throw e; const r = await post(base+m+':generateContent',h,body(false)); plainThink = true; return r; } };
+    const FAST = 'models/gemini-flash-latest', LITE = 'models/gemini-flash-lite-latest';
+    // The free plan can refuse one model while another still works.
+    let d, first; const ask = async m=>{ if(d) return; try{ d = await call(m); }catch(e){ if(!(e instanceof AiError) || e.key || ![400,403,404,429,503].includes(e.status)) throw e; first = first||e; } };
+    if(quick){
+      // If the first model is slow or refuses, the lighter one starts as well, and whichever answers first is used.
+      const a = call(FAST), slow = await Promise.race([a.then(()=> 0,()=> 1),new Promise(ok=> setTimeout(ok,6000,1))]);
+      if(!slow) d = await a; else { const b = call(LITE); d = await new Promise((ok,no)=>{ let left = 2, why; [a,b].forEach(x=> x.then(ok,e=>{ why = why && !e.key ? why : e; if(!--left) no(why); })); }).catch(e=>{ if(!(e instanceof AiError) || e.status !== 404) throw e; first = e; }); }
+    }
+    else { await ask(FAST); await ask(LITE); }
+    if(!d && first && first.status === 404){
       const list = await (await fetch(base+'models?pageSize=200',{headers:h,signal:stop.signal})).json(), m = (list.models||[]).filter(x=> /flash/.test(x.name) && !/image|audio|tts|live|preview/.test(x.name) && (x.supportedGenerationMethods||[]).includes('generateContent')).pop();
       if(m) await ask(m.name); }
     if(!d) throw first;
-    const c = (d.candidates||[])[0]||{}, pages = (((c.groundingMetadata||{}).groundingChunks)||[]).map(x=> x.web).filter(w=> w && /^https:/.test(w.uri||'')).map(w=>({url:w.uri,site:String(w.title||'').replace(/^www\./,'').slice(0,80)}));
-    return {text:((c.content||{}).parts||[]).map(p=> p.text||'').join(''),pages};
+    const c = (d.candidates||[])[0]||{}; return {text:((c.content||{}).parts||[]).map(p=> p.text||'').join('')};
   }catch(e){ if(e instanceof AiError) throw e; throw new AiError(e && e.name === 'AbortError' ? 'The AI took too long. Try again.' : 'No connection to the AI. Check your internet and try again.'); }
   finally{ clearTimeout(timer); }
 }
+const aiSeen = new Map();   // asked before in this visit: shown at once
 async function runAi(){
-  const s = sheet; s.state = 'load'; drawSheet();
-  try{ s.food = await askAi(s.q,s.photo); s.state = 'done'; }catch(e){ s.state = 'err'; s.msg = e.message; }
+  const s = sheet, key = foldAll(s.q||'').join(' '); s.state = 'load'; drawSheet();
+  try{ const had = !s.photo && aiSeen.get(key); s.food = had ? {...had,id:'custom-'+uid()} : s.photo ? await askPhoto(s.photo) : await askFood(s.q); if(!s.photo && !had) aiSeen.set(key,{...s.food}); s.state = 'done'; }catch(e){ s.state = 'err'; s.msg = e.message; }
   if(sheet === s) drawSheet();
 }
 /* Shrink the photo before it is sent; the text stays readable. */
@@ -1762,7 +1772,7 @@ async function photosToText(){
 async function runReport(pasted){
   const d = draft, back = d.stage === 'text' ? 'text' : 'pick', sent = back === 'text' ? d.text : ''; let text = pasted;
   if(!pasted){ d.stage = 'load'; d.msg = ''; redraw(d); const str = {type:'string'}, item = {type:'object',properties:{name:str,value:str,unit:str,range:str},required:['name','value','unit','range'],additionalProperties:false};
-    try{ text = (await aiCall({prompt:sent ? `${TEXT_PROMPT}\n\nREPORT TEXT\n"""\n${sent}\n"""` : REPORT_PROMPT,photos:sent ? [] : d.pages.map(pageJpeg),schema:{date:str,tests:{type:'array',items:item},error:str},search:false,ms:180000})).text; }catch(e){ d.stage = back; d.msg = e.message; redraw(d); return; } }
+    try{ text = (await aiCall({prompt:sent ? `${TEXT_PROMPT}\n\nREPORT TEXT\n"""\n${sent}\n"""` : REPORT_PROMPT,photos:sent ? [] : d.pages.map(pageJpeg),schema:{date:str,tests:{type:'array',items:item},error:str},ms:180000})).text; }catch(e){ d.stage = back; d.msg = e.message; redraw(d); return; } }
   if(draft !== d) return;   // another profile was opened, or the reading was thrown away
   const r = readReport(text,today(),sent);
   if(r.error){ d.stage = back; d.msg = r.error; } else Object.assign(d,r,{stage:'check',msg:'',date:r.date || (sent ? d.date0 : '')}); covering = null; if(sheet && sheet.type === 'report') drawSheet(true); else { redraw(d); if(!r.error) toast('Your report is ready to check, in Health'); }
@@ -1828,7 +1838,7 @@ const coachDraw = c=>{ if(coach === c){ if(sheet && sheet.type === 'coach') draw
 async function coachPrep(c){ if(!c.ctx){ c.step = 'Looking for studies on PubMed…'; coachDraw(c); const st = await findStudies(); c.studies = st.length; c.ctx = coachContext(st); } return coachPrompt({...c.ctx,before:c.r && c.change ? beforeText(c.r) : '',change:c.change ? scrub(c.change,PROFILES.list.map(x=> x.name)).slice(0,500) : ''}); }
 async function runCoach(copy){
   const c = coach, from = c.stage; c.msg = ''; c.stage = 'load';
-  try{ const prompt = await coachPrep(c); if(coach !== c) return; if(copy){ c.prompt = prompt; c.stage = 'paste'; coachDraw(c); return; } c.step = 'Writing your plan. This can take a minute or two. You can close this and carry on.'; coachDraw(c); const res = await aiCall({prompt,photos:[],schema:COACH_SCHEMA,search:false,ms:240000}); if(coach === c) coachTake(res.text,from); }
+  try{ const prompt = await coachPrep(c); if(coach !== c) return; if(copy){ c.prompt = prompt; c.stage = 'paste'; coachDraw(c); return; } c.step = 'Writing your plan. This can take a minute or two. You can close this and carry on.'; coachDraw(c); const res = await aiCall({prompt,photos:[],schema:COACH_SCHEMA,ms:240000}); if(coach === c) coachTake(res.text,from); }
   catch(e){ if(coach !== c) return; c.stage = from; c.msg = e instanceof AiError ? e.message : 'Something went wrong. Try again.'; coachDraw(c); }
 }
 function coachTake(text,from){ const c = coach, r = readCoach(text,c.ctx,levelOf); if(r.error){ c.stage = from; c.msg = r.error; coachDraw(c); return; } r.days.forEach(d=> fitDay(d,planGoal(),levelOf)); Object.assign(c,{r,stage:'review',change:'',tab:r.days.length ? 'food' : 'work',day:0,food:r.days.length > 0,work:r.work.length > 0}); const open = sheet && sheet.type === 'coach'; coachDraw(c); if(!open) toast('Your plan is ready to look at, in Health'); }
@@ -2007,6 +2017,7 @@ function askProfile(){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
+  ['3.3',['Add water stays open, so you can tap more than once, with an undo','AI food search just asks once and shows the answer, so it’s much faster','When a food isn’t in the list, four clear choices show right under the search box, above the keyboard']],
   ['3.2',['The date you’ll reach your target weight is always under the thali, and works itself out again after every weigh-in','Logging your weight on Today also updates Profile, and your daily target if you use the suggested one']],
   ['3.1',['Protein, carbs, fat and fibre show one decimal, and always add up exactly: food to meal, meal to day','Pasted diet plans: protein on its own line, or with other separators, is now read']],
   ['3.0',['“Log your last period” opens a calendar to choose the days','Workout tabs: Today with your progress below, Ready-made plans with every plan on one page, and My plan with your workouts and week']],
@@ -2212,6 +2223,7 @@ const ACT = {
   add(d){ openSheet({type:'add',meal:d.meal||slotNow(),f:newFilter(),added:[],focus:!recent(1).length}); },
   anycuisine(){ setCuisine(''); }, diet(d){ const f = filterNow(); f.diet = f.diet === d.v ? '' : d.v; f.more = 60; redrawList(); },
   kind(d){ const f = filterNow(); f.kind = f.kind === d.k ? '' : d.k; f.more = 60; redrawList(); },
+  unfilter(){ const f = filterNow(); f.kind = f.region = f.diet = ''; f.more = 60; if(sheet) drawSheet(true); else render(); }, clearq(){ const f = filterNow(); f.q = ''; f.more = 60; const e = $('q'); e.value = ''; $res().innerHTML = results(f,!!sheet && !sheet.link); e.focus(); },
   more(){ const f = filterNow(); f.more += 100; $res().innerHTML = results(f, !!sheet && !sheet.link); },
   food(d){
     const ref = {type:d.t,id:d.id};
@@ -2335,7 +2347,9 @@ const ACT = {
   aicopy(){ const t = aiPrompt(sheet.q); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=> toast('Copied. Paste it into any AI app.'),()=> toast('Copying wasn’t allowed')); },
   aisave(){ const f = sheet.food; delete f.doubt; STATE.customFoods.push(f); if(sheet.code) STATE.barcodeMap[sheet.code] = {type:'custom',id:f.id}; save(); sheet = foodSheet({type:'custom',id:f.id},{meal:prevMeal(),from:stack.find(x=> x.type === 'add')}); drawSheet(true); toast('Saved to My foods'); },
   aiedit(){ const f = sheet.food; openSheet({type:'newfood',draft:f,code:sheet.code},true); },
-  water(d){ const w = day(date); w.water = Math.max(0,w.water+(+d.n)); save(); if(d.close) closeSheet(true); else render(); },
+  water(d){ const w = day(date); w.water = Math.max(0,w.water+(+d.n)); save(); render(); },
+  /* The panel stays open, so several glasses can be added, and the last one taken back. */
+  wadd(d){ const n = +d.n; day(date).water += n; (sheet.adds||(sheet.adds = [])).push(n); save(); const v = $('wml').value; drawSheet(); if(d.typed) $('wml').value = ''; else $('wml').value = v; render(); }, wundo(){ const n = (sheet.adds||[]).pop(); if(!n) return; const w = day(date); w.water = Math.max(0,w.water-n); save(); const v = $('wml').value; drawSheet(); $('wml').value = v; render(); },
   workout(){ openSheet({type:'workout',mi:1,min:30,kcal:moveNow(1,30)}); }, delworkout(d){ const l = day(date).workouts, [w] = l.splice(+d.i,1); save(); render(); toast('Removed',()=>{ l.splice(+d.i,0,w); save(); render(); }); },
   weigh(){ openSheet({type:'weigh'},!!sheet); }, delweight(d){ const w = STATE.weightLog.find(x=> x.date === d.d); STATE.weightLog = STATE.weightLog.filter(x=> x !== w); save(); redrawAll(); toast('Weigh-in deleted',()=>{ STATE.weightLog.push(w); save(); redrawAll(); }); },
   pick(d){ chartPick = chartPick && chartPick.c === d.c && chartPick.i === +d.i ? null : {c:d.c,i:+d.i}; redrawAll(); },
@@ -2477,7 +2491,7 @@ const SUBMIT = {
   'f-fast'(fd){ const v = (+fd.get('h')||0)+(+fd.get('m')||0)/60; if(!(v > 0) || v > 72){ toast('Enter your fasting hours, up to 72'); return; } day(date).fasted = v; STATE.fast = null; save(); closeSheet(true); toast('Saved'); },
   'f-steps'(fd){ const v = readSteps(fd.get('v')), d = day(date); if(v > 0) d.steps = Math.min(100000,v); else delete d.steps; STATE.metrics = STATE.metrics.filter(m=> !(m.k === 'steps' && m.date === date)); if(v > 0) STATE.metrics.push({k:'steps',date,v:d.steps}); save(); drawSheet(true); toast(v > 0 ? 'Steps saved' : 'Steps removed'); },
   'f-health'(fd){ const t = String(fd.get('v')).trim(), got = readHealth(t), d = day(date); if(t && !got.length){ toast(onlyNA(t) ? 'Every line is empty or NA, so there’s nothing to add' : 'Write it like this: Active: 320'); return; } if(got.length > 1 || got.length && got[0].k !== 'active'){ openSheet({type:'hcheck',got:got.map(x=>({...x,on:true}))}); return; } const v = got.length ? got[0].v : 0; if(v > 0) d.active = Math.min(15000,Math.round(v)); else delete d.active; save(); drawSheet(true); toast(v > 0 ? 'Active energy saved' : 'Active energy removed'); },
-  'f-water'(fd){ const v = parseFloat(fd.get('ml')); if(v > 0){ day(date).water += v; save(); } closeSheet(true); },
+  'f-water'(fd){ const v = parseFloat(fd.get('ml')); if(v > 0) ACT.wadd({n:v,typed:true}); },
   'f-savemeal'(fd){ const name = String(fd.get('name')).trim(); if(!name) return; STATE.customMeals.push({id:'meal-'+uid(),name,serves:1,split:true,items:sheet.items}); save(); closeSheet(true); toast(`${name} saved to My meals`); },
   'f-metric'(fd){ const k = sheet.k, v = parseFloat(fd.get('v')), d = String(fd.get('date')); if(!finite(v) || !DATE_RE.test(d) || d > today()) return; STATE.metrics = STATE.metrics.filter(m=> !(m.k === k && m.date === d)); STATE.metrics.push({k,date:d,v}); save(); drawSheet(true); toast('Saved'); },
   'f-coach'(fd){ coachTake(String(fd.get('text')),'paste'); },
@@ -2502,7 +2516,7 @@ const SUBMIT = {
 /* ---------- Events ---------- */
 document.addEventListener('click', e=>{ const t = e.target.closest('[data-act]'); if(t && !t.disabled && ACT[t.dataset.act]) ACT[t.dataset.act](t.dataset,t,e); });
 document.addEventListener('input', e=>{ const el = e.target; if(el.id === 'cropz'){ if(crop) moveCrop(+el.value,crop.x*el.value/crop.z,crop.y*el.value/crop.z); return; }
-  if(el.id === 'q'){ const f = filterNow(); f.q = el.value; f.more = 60; $res().innerHTML = results(f, !!sheet && !sheet.link); }
+  if(el.id === 'q'){ const f = filterNow(); f.q = el.value; f.more = 60; $res().innerHTML = results(f, !!sheet && !sheet.link); const b = sheet && $('sheet').querySelector('.body'); if(b) b.scrollTop = 0; }
   else if(el.id === 'amt'){ const v = parseFloat(el.value); sheet.amt = v > 0 ? Math.min(v,100000) : 0; refreshAmount(); }
   else if(el.id === 'rname') sheet.name = el.value;
   else if(el.id === 'pname'){ const x = PROFILES.list.find(p=> p.id === sheet.id); x.name = el.value.trim(); saveProfiles(); if(x.id === PROFILES.cur){ STATE.profile.name = x.name; save(); } }

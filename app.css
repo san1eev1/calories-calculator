@@ -423,3 +423,10 @@ input,textarea,select{font-size:max(16px,1rem,calc(16px*var(--fs)))!important}#l
 .planbar{position:sticky;top:64px;z-index:4;margin-top:0;padding-top:4px;padding-bottom:10px;background:var(--ground)}
 .cyc.edit button:disabled{opacity:.35}
 .four .mb .num{font-stretch:88%}@media (max-width:350px){.mbs.four{gap:6px}.four .mb .num{font-stretch:75%;font-size:calc(11.5px*var(--fs));letter-spacing:-.01em}}
+.next4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.next4 button{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 12px;border-radius:16px;background:var(--card);text-align:left;box-shadow:var(--shadow,none)}.next4 .ico{width:22px;height:22px;flex:none;color:var(--leaf)}.next4 b,.next4 i{display:block;font-style:normal;line-height:1.2}.next4 b{font-size:calc(15px*var(--fs));font-weight:600}.next4 i{font-size:calc(13px*var(--fs));color:var(--ink-2);margin-top:2px}
+.lost p{margin:2px 2px 0;overflow-wrap:anywhere}.lost .link{display:block;margin:6px auto 0}
+/* Nothing found: the filters and the bottom tabs step aside until the search changes. */
+.sheet:has(.lost) .diets,.sheet:has(.lost) .chips,#view:has(.lost) .diets,#view:has(.lost) .chips,#view:has(.lost) #res~*{display:none}#view:has(.lost)~.tabs,body:has(#view .lost) .tabs{display:none}#view .lost{margin-top:10px}
+@media (max-width:350px){.next4 button{padding:8px 10px;gap:8px}.next4 b{font-size:calc(14px*var(--fs));font-stretch:88%}.next4 i{font-stretch:88%}}
+.sheet:has(.lost)>footer{display:none}@media (max-width:350px){.lost .next4 button{min-height:48px}.lost .next4 i{display:none}}
+.wform{display:flex;gap:8px;align-items:flex-end}.wform .f{flex:1;min-width:0;margin-top:4px}.wform .btn{flex:none;margin:0;min-height:48px;padding:0 20px;background:var(--card)}
