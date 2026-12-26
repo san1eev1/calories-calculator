@@ -1071,7 +1071,7 @@ function foodRow(b,adding,qty,del){
   ${adding ? `<button class="round add" data-act="quick" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" data-q="${q}" aria-label="Add ${esc(b.name)}">${ICON.plus}</button>` : sheet && (sheet.link || sheet.recipe) ? '' : starBtn(b.ref,b.name,'round')}${del ? `<button class="round" data-act="forget" data-t="${b.ref.type}" data-id="${esc(b.ref.id)}" aria-label="Delete ${esc(b.name)}">${ICON.bin}</button>` : ''}</div>`;
 }
 /* What to do when a food isn't in the list. Four big buttons that fit between the search box and the keyboard. */
-const nextSteps = q=> `<div class="next4"><button data-act="ai">${ICON.search}<span><b>Ask AI</b><i>Finds the numbers</i></span></button><button data-act="online">${ICON.scan}<span><b>Packaged food</b><i>Search more labels</i></span></button><button data-act="label">${ICON.cam}<span><b>Photo of label</b><i>Reads the packet</i></span></button><button data-act="newfood">${ICON.edit}<span><b>Enter it myself</b><i>Type the numbers</i></span></button></div>`;
+const nextSteps = q=> `<div class="next4"><button data-act="ai">${ICON.search}<span><b>${aiKey() ? 'Ask AI' : 'Set up AI'}</b><i>${aiKey() ? 'Finds the numbers' : 'Free, finds any food'}</i></span></button><button data-act="online">${ICON.scan}<span><b>Packaged food</b><i>Search more labels</i></span></button><button data-act="label">${ICON.cam}<span><b>Photo of label</b><i>Reads the packet</i></span></button><button data-act="newfood">${ICON.edit}<span><b>Enter it myself</b><i>Type the numbers</i></span></button></div>`;
 function results(f,adding){
   if(adding && !f.q && !f.kind && !f.region && !f.diet){
     const r = recent(25).filter(b=> !isFav(b.ref) && !(b.ref.type === 'meal' && sheet && sheet.recipe));
@@ -1270,11 +1270,11 @@ function viewMe(){
 /* ---------- Pages and panels ----------
    One rule for the whole app: anything quick, a number or two or a yes or no, is a small panel floating at the bottom.
    Everything else opens as a full page with a back arrow. A panel opened from a page floats over that page. */
-const PANELS = new Set(['water','workout','fast','note','weigh','metric','steps','setlog','savemeal','confirm','retarget','newprofile','profile','explain','cyday','cyset','cal','pinset']), isPage = s=> !PANELS.has(s.type);
+const PANELS = new Set(['water','workout','fast','note','weigh','metric','steps','setlog','savemeal','confirm','retarget','newprofile','profile','explain','cyday','cyset','cal','pinset','ai']), isPage = s=> !PANELS.has(s.type);
 let lastFocus = null, lockY = 0;
 function openSheet(s, keep){
   dropAsk();
-  if(sheet && keep){ const el = $('sheet'), b = el.querySelector('.body'); sheet.y = b ? b.scrollTop : 0; if(isPage(sheet)) sheet.look = el.innerHTML.replace(/ (id|for|aria-labelledby)="[^"]*"/g,''); stack.push(sheet); } else if(!keep) stack = [];
+  if(sheet && keep){ const el = $('sheet'), b = el.querySelector('.body'); sheet.y = b ? b.scrollTop : 0; if(isPage(sheet)) el.querySelectorAll('input').forEach(x=>{ if(x.type !== 'password' && x.type !== 'file') x.setAttribute('value',x.value); }); if(isPage(sheet)) sheet.look = el.innerHTML.replace(/ (id|for|aria-labelledby)="[^"]*"/g,''); stack.push(sheet); } else if(!keep) stack = [];
   if(!sheet){ lastFocus = document.activeElement; lockY = window.scrollY; document.body.style.top = -lockY+'px'; document.body.classList.add('locked','has-sheet'); }
   sheet = s; drawSheet(true); armBack();
 }
@@ -1428,8 +1428,18 @@ const SHEETS = {
     return {title:l, body:`${log.length > 1 ? `<div class="card" style="margin-top:0">${lineChart(log,v=> v,u,null,false)}</div>` : ''}<form id="f-metric"><div class="two"><label class="f"><span>${l}${u ? ` (${u})` : ''}</span><input id="mval" name="v" type="number" inputmode="decimal" step="any" min="${lo}" max="${hi}" required></label>${field('Date',`name="date" type="date" max="${today()}" required`,date > today() ? today() : date)}</div><button class="btn main wide" style="margin-top:16px">Save</button></form>
       ${log.length ? `<h3 class="title">History</h3><div class="list" style="margin-top:6px">${[...log].reverse().slice(0,30).map(x=> `<div class="row"><span class="main"><span class="t"><b>${r1(x.v)} ${u}</b><i>${longDate(x.date)}</i></span></span><button class="round" data-act="delmetric" data-k="${s.k}" data-d="${x.date}" aria-label="Delete">${ICON.x}</button></div>`).join('')}</div>` : ''}`}; },
   note(){ return {title:'Note for the day', focus:'dnote', body:`<label class="f" style="margin-top:4px"><span class="sr">Note</span><textarea id="dnote" maxlength="2000" placeholder="Slept badly, skipped the gym">${esc(day(date).note||'')}</textarea></label>`, foot:`<button class="btn main" data-act="closeall">Done</button>`}; },
-  aikey(s){ return {title:'AI food search', body:`<p>Thali can ask an AI for a food’s numbers, or to copy the numbers from a photo of a label or a lab report. It uses your own key, which stays on this phone.</p><ol class="steps"><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> and sign in with a Google account. It’s free for this kind of use.</li><li>Tap <b>Create API key</b> and copy it.</li><li>Paste it here.</li></ol><form id="f-aikey"><label class="f"><span>Key</span><input name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required minlength="20" placeholder="${aiKey() ? 'A key is saved' : ''}"></label><button class="btn main wide" style="margin-top:14px">Save key</button></form>${aiKey() ? `<button class="link" style="color:var(--chilli);margin-top:6px" data-act="aiforget">Remove key</button>` : ''}
-      <p class="mute small" style="margin-top:12px">A Claude key from <a href="https://platform.claude.com" target="_blank" rel="noopener">platform.claude.com</a> works too. It costs a few cents a lookup, up to about ten when it searches a lot. On Google’s free plan, Google may use what you ask to improve its products.</p>
+  aikey(s){ const on = !!aiKey(); return {title:on ? 'AI key' : 'Set up AI, free', body:`${s.q ? `<div class="note" style="margin-top:0"><p>Do this once, and Thali looks up <b>“${esc(s.q)}”</b> right after.</p></div>` : ''}
+      <section class="card" style="margin-top:${s.q ? 8 : 0}px"><h2>What you get</h2><ul class="dots"><li>Type any food, even one that isn’t in the list, and get its calories, protein and vitamins.</li><li>Take a photo of a packet, and the numbers are filled in.</li><li>Lab reports read for you, and a food and workout plan made for you.</li></ul></section>
+      <section class="card"><h2>${on ? 'Your key is saved' : 'How to set it up'}</h2><p class="mute" style="margin-top:6px">${on ? 'To change it, get a new one the same way and paste it below.' : 'A key is like a password that lets Thali ask Google’s AI for you. It’s free, needs no card, and takes about two minutes.'}</p>
+      <ol class="guide"><li><b>Open Google’s page</b><span>Tap the button. If it asks, sign in with your Gmail, the same one you use on your phone.</span><a class="btn main" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Open Google AI Studio</a></li>
+      <li><b>Say yes to the terms</b><span>The first time, Google shows its terms. Tick the box and tap Continue. You need to be 18 or older.</span></li>
+      <li><b>Tap “Create API key”</b><span>If it asks for a name, type Thali. If it asks for a project, keep the one already chosen. Then tap Create. A key may already be in the list; you can use that one.</span></li>
+      <li><b>Copy the key</b><span>It’s a long line of letters and numbers. Tap the copy button beside it, which looks like two small squares.</span></li>
+      <li><b>Come back here and paste it</b><span>Tap Paste. If your phone asks, tap Paste again to allow it.</span>
+        <form id="f-aikey"><div class="wform"><label class="f"><span class="sr">Key</span><input name="key" id="aikeyin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required minlength="20" placeholder="${on ? 'A key is saved' : 'Your key'}"></label><button type="button" class="btn" data-act="keypaste">Paste</button></div><button class="btn main wide" style="margin-top:10px" ${s.busy ? 'disabled' : ''}>${s.busy ? 'Checking the key…' : 'Save and check'}</button></form>${s.msg ? `<div class="note stop"><p>${s.msg}</p></div>` : ''}</li></ol>
+      ${on ? '<button class="link" style="color:var(--chilli);margin-top:6px" data-act="aiforget">Remove key</button>' : ''}</section>
+      <details><summary>Something isn’t working</summary><div><p><b>“That key was refused.”</b> A letter may be missing. Go back, tap copy again and paste it whole.</p><p style="margin-top:8px"><b>The page won’t open or says not available.</b> Work and school accounts are often blocked. Use your own Gmail.</p><p style="margin-top:8px"><b>“Hit its limit for now.”</b> The free plan allows a certain number of questions. Wait a minute, or try tomorrow.</p><p style="margin-top:8px"><b>It asks for a card.</b> You don’t need one. Go back to the page in step 1.</p></div></details>
+      <details><summary>Is it safe?</summary><div><p>The key stays on this phone. It isn’t in your backup, and nobody else can see it. Don’t send it to anyone. You can delete it on Google’s page at any time.</p><p style="margin-top:8px">Only what you ask is sent: a food’s name, or a photo you choose. On the free plan, Google may use it to improve its products.</p><p style="margin-top:8px">A Claude key from <a href="https://platform.claude.com" target="_blank" rel="noopener">platform.claude.com</a> works too, but it isn’t free.</p></div></details>
       ${s.q ? `<details><summary>Use ChatGPT or another app instead</summary><div><p>Copy the question, ask any AI app, and paste its reply here.</p><button class="btn wide" style="margin-top:10px" data-act="aicopy">Copy question</button><form id="f-aireply"><label class="f"><span>Its reply</span><textarea name="text" style="height:110px" required></textarea></label><button class="btn main wide" style="margin-top:12px">Use reply</button></form></div></details>` : ''}`}; },
   ai(s){ const f = s.food; return {title:s.state === 'done' ? esc(f.name) : s.photo ? 'Label photo' : `“${esc(s.q)}”`, body:
       s.state === 'load' ? `<div class="card" style="text-align:center;padding:34px 16px"><div class="spin"></div><p style="margin-top:14px" class="mute">${s.photo ? 'Reading the label…' : 'Working out the numbers. Usually a few seconds…'}</p><button class="btn" style="margin-top:16px" data-act="aimanual">Enter it myself</button></div>`
@@ -1649,18 +1659,35 @@ function addPack(x){ x.ix = indexOf(x.name,x.brand); if(!PACKS.has(x.code)) PACK
 const AI_KEY = 'thali_ai_key';
 const aiKey = ()=>{ try{ return localStorage.getItem(AI_KEY)||''; }catch(e){ return ''; } };
 const setAiKey = k=>{ try{ if(k) localStorage.setItem(AI_KEY,k); else localStorage.removeItem(AI_KEY); }catch(e){} };
+/* Asks for the list of models, which costs nothing. Only a clear refusal counts; with no internet the key is kept. */
+async function keyBad(k){
+  const claude = k.startsWith('sk-ant-'); try{ const r = await fetch(claude ? 'https://api.anthropic.com/v1/models?limit=1' : 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:claude ? {'x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'} : {'x-goog-api-key':k},signal:AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined}); return [400,401,403].includes(r.status); }catch(e){ return false; }
+}
 const AI_FIELDS = NUTRIENT_GROUPS.flatMap(g=> g.rows).map(r=> [r[0],r[2]]);
 const AI_SHAPE = `Reply with one JSON object and nothing else. Keys:
 name (brand and product, properly spelled), servingLabel (such as "1 scoop", "1 piece", "1 katori"), servingGrams (number), diet ("v" vegetarian, "e" contains egg, "n" meat or fish),
 basis ("label" only if the numbers were read from this exact product's nutrition label, otherwise "estimate"), source (the web address the label came from, or ""),
 and these as plain numbers PER 100 g (or per 100 ml for liquids), not per serving: kcal, ${AI_FIELDS.map(([k,u])=> `${k} (${u})`).join(', ')}.
 Copy label numbers exactly. carbs includes fibre. Use 0 for anything the label doesn't give and you can't estimate well.`;
+/* The nearest foods in Thali's own tables, sent along so the AI starts from measured Indian values instead of memory. */
+function nearFoods(q){
+  const how = /^(deep|fried|fry|shallow|roasted|roast|baked|steamed|boiled|grilled|cooked|tawa|with|and|the|raw|small|big|large|medium|piece|pieces|plate|bowl|cup|glass|homemade|home|made|style|special|moms?|mums?|mummy|oil|ghee|tel|one|two|three|without|extra|less|more|for)$/, all = [...new Set(foldAll(q))].filter(w=> w.length > 2 && !how.test(w)), ws = all.length > 2 ? all.filter(w=> w !== 'butter') : all, fried = /\b(fried|fry|tala|tali|tawa|ghee|oil|butter|makhan|tel)\b/i.test(q) || /तल|तेल|घी|मक्खन/.test(q);
+  // A word few foods have, such as litti, says more than one that many have, such as aloo.
+  const had = ws.map(w=> FOODS.map(f=> score(f.ix,[w],w,false)).map(v=> v > 5 ? v : 0)), worth = had.map(l=>{ const n = l.filter(Boolean).length; return n ? Math.log(1+FOODS.length/n) : 0; });
+  const top = FOODS.map((f,x)=>({f,s:had.reduce((n,l,w)=> n+(l[x] ? worth[w]*(1+l[x]/60) : 0),0)*(1+had.filter(l=> l[x]).length/4)})).filter(x=> x.s > 0).sort((a,b)=> b.s-a.s || a.f.name.length-b.f.name.length).slice(0,7).map(x=> x.f), oil = fried && FOODS.find(f=> f.kind === 'Oils & fats' && /sunflower|mustard|vegetable/i.test(f.name)); if(oil && !top.includes(oil)) top.push(oil);
+  return top.map(f=>{ const k = 100/f.servingGrams, v = n=> r1(f[n]*k); return `${f.name}: ${v('kcal')} kcal, protein ${v('protein')}, carbs ${v('carbs')}, fat ${v('fat')}, fibre ${v('fiber')}`; });
+}
 /* One question, one answer. Nothing else is looked up. */
 const aiPrompt = q=> `Someone in India typed this into their food diary: ${JSON.stringify(q)}
 Give the complete nutrition of exactly that. Every word they typed counts: the cooking method (deep fried, shallow fried, roasted, baked, steamed, boiled), the oil, ghee or butter and how much of it the food soaks up, the filling, the size, the number and the brand.
 The same dish cooked another way is a different food. "aloo litti" is roasted; "aloo litti deep fried in oil" soaks up oil, so it has clearly more fat and more calories. Never give the plain dish's numbers when they typed something more specific. Where they didn't say, use the usual Indian way of making it.
-Work it out from the ingredients and their amounts, including all cooking fat, then turn it into cooked weight. For a branded or packaged product, use its own label as you know it.
-If they typed an amount, such as "2 pieces" or "250 g", servingLabel and servingGrams are that whole amount. Otherwise use one usual serving. In name, keep what makes it different, such as "Aloo litti, deep fried".
+Accuracy matters more than anything else here: someone manages their health with these numbers. Work like a dietitian:
+1. List the ingredients with realistic raw weights for one serving, including every gram of cooking fat. Deep fried dough and snacks usually soak up 8 to 15% of their weight in oil.
+2. Use standard food composition values, IFCT 2017 for Indian foods and USDA for the rest, not a guess for the whole dish.
+3. Add it up, then divide by the cooked weight, allowing for water gained or lost.
+4. Check before you answer: 4 x protein + 4 x carbs + 9 x fat must be within 5% of kcal, protein + carbs + fat can't be more than 100 per 100 g, and the result must make sense beside similar dishes. If it doesn't, work it out again.
+For a branded or packaged product, use its own printed label as you know it.
+${(l=> l.length ? `Measured values per 100 g for the closest foods in our tables. Use them as your starting point, and change them only for what is really different in what they typed:\n- ${l.join('\n- ')}\n` : '')(nearFoods(q))}If they typed an amount, such as "2 pieces" or "250 g", servingLabel and servingGrams are that whole amount. Otherwise use one usual serving. In name, keep what makes it different, such as "Aloo litti, deep fried".
 ${AI_SHAPE.replace('Use 0 for anything the label doesn\'t give and you can\'t estimate well.','Give your best estimate for every macro, vitamin and mineral listed, from the ingredients; use 0 only for what the food really doesn\'t contain. kcal must agree with protein, carbs and fat.')}
 basis is always "estimate" and source is "".
 If the text is not a food, drink or supplement, reply {"error":"not a food"}.`;
@@ -1683,7 +1710,11 @@ function readAiFood(text,found){
 }
 const foodSchema = ()=>{ const o = {name:{type:'string'},servingLabel:{type:'string'},servingGrams:{type:'number'},diet:{type:'string',enum:['v','e','n','']},basis:{type:'string',enum:['label','estimate']},source:{type:'string'},error:{type:'string'},kcal:{type:'number'}}; AI_FIELDS.forEach(([k])=> o[k] = {type:'number'}); return o; };
 const askPhoto = photo=> aiCall({prompt:LABEL_PROMPT,photos:[photo],schema:foodSchema(),quick:true,ms:60000}).then(r=> readAiFood(r.text,{photo:true}));
-const askFood = q=> aiCall({prompt:aiPrompt(q),photos:[],schema:foodSchema(),quick:true,ms:30000}).then(r=> readAiFood(r.text));
+/* Numbers that contradict each other are sent back once to be put right, and the better answer is kept. */
+async function askFood(q){
+  const ask = more=> aiCall({prompt:aiPrompt(q)+more,photos:[],schema:foodSchema(),quick:true,ms:30000}).then(r=> readAiFood(r.text)), gap = f=> Math.abs(f.protein*4+f.carbs*4+f.fat*9-f.kcal)/Math.max(1,f.kcal), one = await ask(''); if(!one.doubt) return one;
+  try{ const k = 100/one.servingGrams, two = await ask(`\nYour last answer gave ${r1(one.kcal*k)} kcal with protein ${r1(one.protein*k)}, carbs ${r1(one.carbs*k)} and fat ${r1(one.fat*k)} per 100 g. Those don't agree with each other. Work it out again from the ingredients.`); return gap(two) < gap(one) ? two : one; }catch(e){ return one; }
+}
 /* Set when a model turns out not to know the thinking setting, so it isn't sent again. */
 let plainThink = false;
 /* Sends a question, with photos if there are any, to whichever AI the key belongs to. Returns its text. */
@@ -2037,9 +2068,15 @@ function askProfile(){
   dropAsk(); if(sheet || !STATE.seen.welcome || view !== 'today' || document.querySelector('.upbar') || !missing().length) return;
   const el = document.createElement('div'); el.className = 'upbar profbar'; el.setAttribute('role','status'); el.innerHTML = `<span class="ask"><b>Finish your profile</b><small>${missing().map(x=> `<span>${x[0]}</span>`).join(', ')}</small></span><button data-act="fillin">Fill in</button>`; document.body.append(el); setTimeout(()=> el.remove(),5000);
 }
+/* Until a key is saved, what AI can do is shown for five seconds at each opening. It waits its turn after the other reminders. */
+function askKey(tries = 0){
+  if(aiKey() || sheet || !STATE.seen.welcome || view !== 'today' || minor()) return; if(document.querySelector('.upbar')){ if(tries < 12) setTimeout(askKey,1200,tries+1); return; }
+  const el = document.createElement('div'); el.className = 'upbar profbar aibar'; el.setAttribute('role','status'); el.innerHTML = '<span class="ask"><b>Let AI find any food for you</b><small><span>Free, and set up once in two minutes</span></small></span><button data-act="aikey">Set up</button>'; document.body.append(el); setTimeout(()=> el.remove(),5000);
+}
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['3.4',['AI search uses everything you type: “aloo litti” and “aloo litti deep fried in oil” get different numbers, with vitamins and minerals','Water + and − answer every tap, with a light vibration where the phone allows it','One rule everywhere: big things open as a full page with a back arrow, quick ones as a small panel','Today, food lists and small panels take much less room']],
+  ['3.5',['AI answers start from measured Indian food values and are checked before you see them','Setting up AI is explained step by step, and your key is checked when you save it','Until AI is set up, a short reminder shows when you open the app']],
+  ['3.4',['AI search uses everything you type, and gives vitamins and minerals too','Water + and − answer every tap, with a light vibration where the phone allows it','One rule everywhere: big things open as a full page with a back arrow, quick ones as a small panel','Today, food lists and small panels take much less room']],
   ['3.3',['Add water stays open, so you can tap more than once, with an undo','AI food search just asks once and shows the answer, so it’s much faster','When a food isn’t in the list, four clear choices show right under the search box, above the keyboard']],
   ['3.2',['The date you’ll reach your target weight is always under the thali, and works itself out again after every weigh-in','Logging your weight on Today also updates Profile, and your daily target if you use the suggested one']],
   ['3.1',['Protein, carbs, fat and fibre show one decimal, and always add up exactly: food to meal, meal to day','Pasted diet plans: protein on its own line, or with other separators, is now read']],
@@ -2094,7 +2131,7 @@ async function update(btn){
 function enter(id){   // everything on screen, and any Undo still showing, belongs to the profile being left
   if(sheet) closeSheet(true); stopScan(); $('toasts').replaceChildren();
   draft = covering = coach = null; PROFILES.cur = id; saveProfiles(); STATE = loadState(); keepFace(); date = today(); setTimeout(keepCopy,1500); browse = newFilter(); stack = []; chartPick = null; folded.clear(); trendDays = 7;
-  applyTheme(); go('today'); if(!STATE.seen.welcome && !STATE.profile.age && !Object.keys(STATE.diary).some(logged)) openSheet({type:'welcome'}); else { setTimeout(askProfile,900); setTimeout(askBackup,2500); }
+  applyTheme(); go('today'); if(!STATE.seen.welcome && !STATE.profile.age && !Object.keys(STATE.diary).some(logged)) openSheet({type:'welcome'}); else { setTimeout(askProfile,900); setTimeout(askBackup,2500); setTimeout(askKey,1400); }
 }
 function addProfile(name,state){
   const id = 'p'+uid(); save();
@@ -2365,7 +2402,8 @@ const ACT = {
     const items = day(date)[sheet.id].flatMap(e=>{ if(e.ref.type !== 'meal') return [{ref:{...e.ref},qty:e.qty}]; const m = STATE.customMeals.find(x=> x.id === e.ref.id); return m ? m.items.map(i=>({ref:{...i.ref},qty:i.qty*e.qty/(m.serves||1)})) : []; }); openSheet({type:'savemeal',items},true); },
   copymeal(){ const id = sheet.id, a = cleanItems(STATE.diary[addDays(date,-1)][id]), l = day(date)[id]; l.push(...a); save(); closeSheet(true); toast('Copied',()=>{ a.forEach(e=> l.splice(l.indexOf(e),1)); save(); render(); }); },
   accent(d){ STATE.goals.accent = d.v; STATE.seen.tone = true; applyTheme(); reform(); }, update(d,el){ update(el); },
-  aikey(){ openSheet({type:'aikey'},!!sheet && ['report','coach'].includes(sheet.type)); }, aiforget(){ setAiKey(''); closeSheet(); toast('Key removed'); },
+  async keypaste(){ let t = ''; try{ t = await navigator.clipboard.readText(); }catch(e){ toast('Paste wasn’t allowed. Press and hold in the box, then tap Paste.'); $('aikeyin').focus(); return; } t = t.trim(); if(!t){ toast('Nothing is copied yet. Copy the key on Google’s page first.'); return; } $('aikeyin').value = t; SUBMIT['f-aikey'](new FormData($('f-aikey'))); },
+  aikey(){ dropAsk(); openSheet({type:'aikey'},!!sheet && ['report','coach'].includes(sheet.type)); }, aiforget(){ setAiKey(''); closeSheet(); toast('Key removed'); },
   ai(){ const q = (sheet && sheet.type === 'online' ? sheet.q : filterNow().q).trim().slice(0,120); if(!aiKey()){ openSheet({type:'aikey',q},!!sheet); return; } openSheet({type:'ai',q,state:'load'},!!sheet); runAi(); }, airetry(){ runAi(); }, aimanual(){ openSheet({type:'newfood',name:sheet.q},true); },
   aicopy(){ const t = aiPrompt(sheet.q); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=> toast('Copied. Paste it into any AI app.'),()=> toast('Copying wasn’t allowed')); },
   aisave(){ const f = sheet.food; delete f.doubt; STATE.customFoods.push(f); if(sheet.code) STATE.barcodeMap[sheet.code] = {type:'custom',id:f.id}; save(); sheet = foodSheet({type:'custom',id:f.id},{meal:prevMeal(),from:stack.find(x=> x.type === 'add')}); drawSheet(true); toast('Saved to My foods'); },
@@ -2520,7 +2558,8 @@ const SUBMIT = {
   'f-coach'(fd){ coachTake(String(fd.get('text')),'paste'); },
   async 'f-reppw'(fd){ const d = draft; d.stage = 'open'; redraw(d); try{ await openPdf(d,String(fd.get('pw'))); if(d.stage !== 'pw'){ d.stage = 'pick'; await pdfToText(d); } }catch(e){ if(draft === d) draft = null; toast('That PDF couldn’t be opened. Try screenshots of it instead.'); if(sheet) drawSheet(true); return; } d.msg = d.stage === 'pw' ? d.msg : ''; redraw(d); },
   'f-reppaste'(fd){ if(!draft) draft = {stage:'pick',pages:[],rows:[],left:[],date:'',msg:''}; runReport(String(fd.get('text'))); },
-  'f-aikey'(fd){ const q = sheet.q; setAiKey(String(fd.get('key')).trim()); toast('Key saved'); if(q){ sheet = {type:'ai',q,state:'load'}; drawSheet(true); runAi(); } else closeSheet(); },
+  async 'f-aikey'(fd){ const s = sheet, k = String(fd.get('key')).replace(/\s+/g,''); if(s.busy) return; s.busy = true; s.msg = ''; drawSheet(); $('aikeyin').value = k; const bad = await keyBad(k); s.busy = false; if(sheet !== s) return; if(bad){ s.msg = 'That key was refused. Copy the whole key again from Google’s page and paste it.'; drawSheet(); $('aikeyin').value = k; $('aikeyin').scrollIntoView({block:'center'}); return; }
+    setAiKey(k); toast('AI is ready'); if(s.q){ sheet = {type:'ai',q:s.q,state:'load'}; drawSheet(true); runAi(); } else closeSheet(); },
   'f-aireply'(fd){ try{ const food = readAiFood(fd.get('text')); sheet = {type:'ai',q:sheet.q,state:'done',food}; drawSheet(true); }catch(e){ toast(e.message); } },
   'f-weight'(fd){ const w = parseFloat(fd.get('w')), d = String(fd.get('date')); if(!(w > 0) || !DATE_RE.test(d) || d > today()){ toast('Check the weight and date'); return; } const n = weighIn(d,readW(w)); save(); closeSheet(); toast(n.kcal ? `Weight saved. Your daily target is now ${nf(n.kcal)} kcal` : 'Weight saved',n.undo); },
   'f-profile'(fd){ const name = String(fd.get('name')).trim(); if(!name) return; const s = defaultState(); s.profile.name = name; s.goals.theme = STATE.goals.theme; addProfile(name,s); },
@@ -2620,7 +2659,7 @@ try{ const b = JSON.parse(sessionStorage.getItem('thali_back')); sessionStorage.
 applyTheme(); render(true); setTimeout(loadPacks,400);
 if(!STATE.seen.welcome && !Object.keys(STATE.diary).some(logged) && !STATE.profile.age && !installNote()) openSheet({type:'welcome'});
 if('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor || /^(localhost|127\.)/.test(location.hostname) && 'serviceWorker' in navigator && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(()=>{});
-let leftAt = 0; setTimeout(askProfile,900); setTimeout(askBackup,2500); document.addEventListener('visibilitychange',()=>{ if(document.hidden) leftAt = Date.now(); else if(leftAt && Date.now()-leftAt > 3e4){ askProfile(); setTimeout(askBackup,2500); } });   // phones often reopen the app without loading it again
+let leftAt = 0; setTimeout(askProfile,900); setTimeout(askBackup,2500); setTimeout(askKey,1400); document.addEventListener('visibilitychange',()=>{ if(document.hidden) leftAt = Date.now(); else if(leftAt && Date.now()-leftAt > 3e4){ askProfile(); setTimeout(askBackup,2500); setTimeout(askKey,1400); } });   // phones often reopen the app without loading it again
 keepFace(); setTimeout(()=>{ keepCopy(); keepFile(); },3000); document.addEventListener('visibilitychange',()=>{ if(document.hidden){ keepCopy(); keepFile(); } }); setInterval(()=>{ keepCopy(); keepFile(); },6e5);
 setTimeout(lookForUpdate,600); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) lookForUpdate(); }); ['online','pageshow','focus'].forEach(e=> addEventListener(e,()=> lookForUpdate())); setInterval(()=>{ if(!document.hidden) lookForUpdate(); },3e5);
 })();

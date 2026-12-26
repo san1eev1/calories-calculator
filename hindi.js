@@ -1138,7 +1138,64 @@ AI food search just asks once and shows the answer, so it’s much faster|एआ
 One rule everywhere: big things open as a full page with a back arrow, quick ones as a small panel|हर जगह एक नियम: बड़ी चीज़ें पूरे पेज में खुलती हैं, वापस जाने के तीर के साथ, और छोटी चीज़ें छोटे पैनल में
 Today, food lists and small panels take much less room|आज वाला पेज, खाने की सूची और छोटे पैनल अब बहुत कम जगह लेते हैं
 Water + and − answer every tap, with a light vibration where the phone allows it|पानी के + और − हर बार काम करते हैं, और फ़ोन में सुविधा हो तो हल्का कंपन भी
-AI search uses everything you type: “aloo litti” and “aloo litti deep fried in oil” get different numbers, with vitamins and minerals|एआई खोज आपके लिखे हर शब्द पर ध्यान देती है: “आलू लिट्टी” और “तेल में तली आलू लिट्टी” के नंबर अलग आते हैं, विटामिन और खनिज के साथ
+AI search uses everything you type, and gives vitamins and minerals too|एआई खोज आपके लिखे हर शब्द पर ध्यान देती है, और विटामिन और खनिज भी बताती है
+AI key|एआई की
+Set up AI, free|एआई मुफ़्त में शुरू करें
+Do this once, and Thali looks up|इसे एक बार करें, फिर थाली
+right after.|तुरंत खोजेगी।
+What you get|इससे क्या मिलेगा
+Type any food, even one that isn’t in the list, and get its calories, protein and vitamins.|कोई भी खाना लिखें, सूची में न हो तब भी, और उसकी कैलोरी, प्रोटीन और विटामिन पाएँ।
+Take a photo of a packet, and the numbers are filled in.|पैकेट की फ़ोटो लें, नंबर अपने आप भर जाएँगे।
+Lab reports read for you, and a food and workout plan made for you.|लैब रिपोर्ट पढ़ी जाएगी, और खाने और व्यायाम का प्लान बनेगा।
+Your key is saved|आपकी की सेव है
+How to set it up|कैसे करें
+To change it, get a new one the same way and paste it below.|बदलने के लिए इसी तरह नई की लें और नीचे चिपकाएँ।
+A key is like a password that lets Thali ask Google’s AI for you. It’s free, needs no card, and takes about two minutes.|की एक पासवर्ड जैसी होती है, जिससे थाली आपके लिए गूगल के एआई से पूछ सकती है। यह मुफ़्त है, कार्ड नहीं चाहिए, और लगभग दो मिनट लगते हैं।
+Open Google’s page|गूगल का पेज खोलें
+Tap the button. If it asks, sign in with your Gmail, the same one you use on your phone.|बटन दबाएँ। पूछे तो अपने जीमेल से साइन इन करें, वही जो फ़ोन में चलता है।
+Open Google AI Studio|गूगल एआई स्टूडियो खोलें
+Say yes to the terms|शर्तें मान लें
+The first time, Google shows its terms. Tick the box and tap Continue. You need to be 18 or older.|पहली बार गूगल अपनी शर्तें दिखाता है। डिब्बे में टिक करें और Continue दबाएँ। आपकी उम्र 18 या ज़्यादा होनी चाहिए।
+Tap “Create API key”|“Create API key” दबाएँ
+If it asks for a name, type Thali. If it asks for a project, keep the one already chosen. Then tap Create. A key may already be in the list; you can use that one.|नाम पूछे तो Thali लिखें। प्रोजेक्ट पूछे तो जो चुना हुआ है वही रहने दें। फिर Create दबाएँ। सूची में पहले से की हो तो वही ले सकते हैं।
+Copy the key|की कॉपी करें
+It’s a long line of letters and numbers. Tap the copy button beside it, which looks like two small squares.|यह अक्षरों और अंकों की लंबी लाइन है। उसके पास वाला कॉपी बटन दबाएँ, जो दो छोटे चौकोर जैसा दिखता है।
+Come back here and paste it|यहाँ लौटकर चिपकाएँ
+Tap Paste. If your phone asks, tap Paste again to allow it.|पेस्ट दबाएँ। फ़ोन पूछे तो अनुमति के लिए फिर पेस्ट दबाएँ।
+Your key|आपकी की
+A key is saved|की सेव है
+Save and check|सेव करें और जाँचें
+Checking the key…|की जाँची जा रही है…
+That key was refused. Copy the whole key again from Google’s page and paste it.|यह की नहीं मानी गई। गूगल के पेज से पूरी की फिर कॉपी करके चिपकाएँ।
+Something isn’t working|कुछ काम नहीं कर रहा
+“That key was refused.”|“यह की नहीं मानी गई।”
+A letter may be missing. Go back, tap copy again and paste it whole.|कोई अक्षर छूटा हो सकता है। वापस जाएँ, फिर कॉपी दबाएँ और पूरा चिपकाएँ।
+The page won’t open or says not available.|पेज नहीं खुलता या उपलब्ध नहीं बताता।
+Work and school accounts are often blocked. Use your own Gmail.|दफ़्तर और स्कूल के खाते अक्सर बंद होते हैं। अपना जीमेल इस्तेमाल करें।
+“Hit its limit for now.”|“अभी सीमा पूरी हो गई।”
+The free plan allows a certain number of questions. Wait a minute, or try tomorrow.|मुफ़्त प्लान में गिनती के सवाल होते हैं। एक मिनट रुकें, या कल कोशिश करें।
+It asks for a card.|कार्ड माँग रहा है।
+You don’t need one. Go back to the page in step 1.|कार्ड की ज़रूरत नहीं। पहले कदम वाले पेज पर लौटें।
+Is it safe?|क्या यह सुरक्षित है?
+The key stays on this phone. It isn’t in your backup, and nobody else can see it. Don’t send it to anyone. You can delete it on Google’s page at any time.|की इसी फ़ोन पर रहती है। यह बैकअप में नहीं जाती, और कोई और इसे नहीं देख सकता। इसे किसी को न भेजें। गूगल के पेज पर इसे कभी भी मिटा सकते हैं।
+Only what you ask is sent: a food’s name, or a photo you choose. On the free plan, Google may use it to improve its products.|सिर्फ़ वही भेजा जाता है जो आप पूछें: खाने का नाम, या आपकी चुनी फ़ोटो। मुफ़्त प्लान में गूगल इसे अपनी सेवाएँ सुधारने में इस्तेमाल कर सकता है।
+A Claude key from|Claude की
+works too, but it isn’t free.|भी चलती है, पर मुफ़्त नहीं है।
+Paste wasn’t allowed. Press and hold in the box, then tap Paste.|पेस्ट की अनुमति नहीं मिली। डिब्बे को दबाकर रखें, फिर पेस्ट दबाएँ।
+Nothing is copied yet. Copy the key on Google’s page first.|अभी कुछ कॉपी नहीं हुआ। पहले गूगल के पेज पर की कॉपी करें।
+AI is ready|एआई तैयार है
+Let AI find any food for you|एआई से कोई भी खाना खोजें
+Free, and set up once in two minutes|मुफ़्त, बस एक बार दो मिनट में
+Set up AI|एआई शुरू करें
+Free, finds any food|मुफ़्त, हर खाना खोजे
+Setting up AI is explained step by step, and your key is checked when you save it|एआई शुरू करना अब कदम-कदम समझाया गया है, और सेव करते समय की जाँची जाती है
+Until AI is set up, a short reminder shows when you open the app|जब तक एआई शुरू न हो, ऐप खोलने पर छोटी सी याद दिलाई जाती है
+Use ChatGPT or another app instead|इसकी जगह ChatGPT या कोई और ऐप इस्तेमाल करें
+Copy the question, ask any AI app, and paste its reply here.|सवाल कॉपी करें, किसी भी एआई ऐप से पूछें, और जवाब यहाँ चिपकाएँ।
+Copy question|सवाल कॉपी करें
+Its reply|उसका जवाब
+Use reply|जवाब इस्तेमाल करें
+AI answers start from measured Indian food values and are checked before you see them|एआई के जवाब अब नापे हुए भारतीय खाने के आँकड़ों से शुरू होते हैं और दिखाने से पहले जाँचे जाते हैं
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
