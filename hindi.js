@@ -2612,6 +2612,51 @@ Write at least one exercise|कम से कम एक व्यायाम �
 Write the exercise first|पहले व्यायाम लिखें
 My workout|मेरी कसरत
 Workouts bend to your day: start the planned one, change it, add your own exercise, or finish early. Sets you’ve done are always kept|कसरत आपके दिन के हिसाब से: तय कसरत शुरू करें, बदलें, अपना व्यायाम जोड़ें या जल्दी पूरा करें। किए हुए सेट हमेशा रहते हैं
+Edit workout|कसरत बदलें
+Edit activity|गतिविधि बदलें
+Do another|दूसरी करें
+Continue|जारी रखें
+Add a set|एक सेट जोड़ें
+Another exercise, like Curl # x #|एक और व्यायाम, जैसे Curl # x #
+Calories follow the minutes unless you type your own.|कैलोरी मिनट के हिसाब से बदलती है, जब तक आप खुद न लिखें।
+Changed|बदल दिया
+A finished workout can be edited: weights, reps, sets, exercises and minutes, on any day|पूरी हो चुकी कसरत बदल सकते हैं: वज़न, रेप, सेट, व्यायाम और मिनट, किसी भी दिन की
+Went twice before bed|सोने से पहले दो बार गए
+Move your body, even for ten minutes.|शरीर हिलाएँ, दस मिनट ही सही।
+Write it down|लिख लें
+Do today’s check-in|आज का हाल भरें
+Your mood, check-ups, and straight answers to common worries.|आपका मन, जाँचें, और आम चिंताओं के सीधे जवाब।
+Calm breathing and pelvic floor are gone from men’s Support|पुरुषों के सहारा से शांत साँस और पेल्विक फ़्लोर हटा दिए
+My own workout|मेरी अपनी कसरत
+Enter my own workout|अपनी कसरत लिखें
+Just for this day. Type any exercises.|सिर्फ़ इस दिन के लिए। कोई भी व्यायाम लिखें।
+Name, if you like|नाम, अगर चाहें
+Keep it in Your workouts too|इसे “आपकी कसरतें” में भी रखें
+Enter my own workout sits on the Workout page: type any exercises, just for that day|कसरत पेज पर अब अपनी कसरत लिखें: कोई भी व्यायाम, सिर्फ़ उस दिन के लिए
+Start custom workout|अपनी कसरत शुरू करें
+Custom workout|अपनी कसरत
+Start custom workout, on the Workout page: type any exercises, just for that day|कसरत पेज पर “अपनी कसरत शुरू करें”: कोई भी व्यायाम लिखें, सिर्फ़ उस दिन के लिए
+What’s in my kitchen|मेरी रसोई में क्या है
+What to cook|क्या पकाएँ
+Tap the star beside any food, and it’s kept here.|किसी भी खाने के पास का तारा दबाएँ, वह यहाँ रहेगा।
+Save a meal you often eat, and add it in one tap.|जो खाना अक्सर खाते हैं उसे सहेजें, फिर एक टैप में जोड़ें।
+Foods you type in or scan are kept here.|जो खाने आप लिखते या स्कैन करते हैं, वे यहाँ रहते हैं।
+Edit exercise|व्यायाम बदलें
+Only this day changes. Your plan stays as it is.|सिर्फ़ यह दिन बदलेगा। आपका प्लान वैसा ही रहेगा।
+Remove this exercise|यह व्यायाम हटाएँ
+Workout finished|कसरत पूरी हुई
+Tick the sets you did first|पहले किए हुए सेट पर टिक करें
+Enter the sets|सेट लिखें
+Write reps like #, or #-#|रेप ऐसे लिखें: # या #-#
+Any food, your own foods, and what to cook.|कोई भी खाना, आपके अपने खाने, और क्या पकाएँ।
+Type any food, or scan a barcode, to see its nutrition.|कोई भी खाना लिखें या बारकोड स्कैन करें और उसका पोषण देखें।
+Your own|आपके अपने
+Foods you’ve starred, meals you’ve saved, and foods you’ve added.|तारे वाले खाने, सहेजे हुए भोजन, और आपके जोड़े खाने।
+Recipes and ideas in one list. Pick a filter, like high protein or vrat.|रेसिपी और सुझाव एक ही सूची में। फ़िल्टर चुनें, जैसे ज़्यादा प्रोटीन या व्रत।
+Tap what you have at home, and see what you can make.|घर में जो है उसे चुनें और देखें क्या बना सकते हैं।
+Foods is one page: search on top, then Favourites, My meals and My foods, then one list of what to cook with filters|खाना अब एक ही पेज है: ऊपर खोज, फिर पसंदीदा, मेरे भोजन और मेरे खाने, फिर फ़िल्टर के साथ क्या पकाएँ
+What’s in my kitchen sits at the top of Foods, and shows what you can make|“मेरी रसोई में क्या है” खाना पेज पर सबसे ऊपर है, और बताता है क्या बना सकते हैं
+Each exercise has an edit button, and Workout finished ends the workout|हर व्यायाम के पास बदलने का बटन है, और “कसरत पूरी हुई” से कसरत खत्म होती है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
