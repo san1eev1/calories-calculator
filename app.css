@@ -28,7 +28,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--ground)}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 calc(16px*var(--fs))/1.4 "Anek",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
-body.locked{position:fixed;left:0;right:0;overflow:hidden}
+html.locked{overflow:hidden;overscroll-behavior:none}.scrim{touch-action:none}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
 h1,h2,h3{font-weight:650;line-height:1.15;text-wrap:balance}

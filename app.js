@@ -1029,7 +1029,9 @@ function average(days){
 }
 const targetRows = ()=>{ return NUTRIENT_GROUPS.flatMap(g=> g.rows).filter(r=> r[3] && !r[4] && !['protein','carbs','fat','chromium','molybdenum','vitB7','iodine'].includes(r[0])).map(r=>({k:r[0],label:r[1],unit:r[2],goal:goalOf(r[0],r[3])})); };
 const nutScore = t=>{ const rs = targetRows(); return rs.reduce((n,x)=> n+Math.min(1,t[x.k]/x.goal),0)/rs.length*100; };
-const lowest = t=> targetRows().map(x=>({...x,p:t[x.k]/x.goal,v:t[x.k]})).filter(x=> x.p < .7).sort((a,b)=> a.p-b.p).slice(0,4);
+/* Left out of "Running low": salt gives chloride and iodine, few foods list the rest, and running short of them is rare. */
+const NOT_LOW = new Set(['chloride','iodine','chromium','molybdenum','vitB5','vitB7','manganese','copper','omega3Epa','omega3Dha']);
+const lowest = t=> targetRows().filter(x=> !NOT_LOW.has(x.k)).map(x=>({...x,p:t[x.k]/x.goal,v:t[x.k]})).filter(x=> x.p < .7).sort((a,b)=> a.p-b.p).slice(0,4);
 /* Target, eaten and left, then what the body used: on its own sheet and inside Nutrients. */
 function energyHtml(page){
   const t = totals(date), g = STATE.goals, d = budget(date)-t.kcal, x = spent(date), m = measured(), gap = x && x.eaten-x.total;
@@ -1271,13 +1273,17 @@ function viewMe(){
    One rule for the whole app: anything quick, a number or two or a yes or no, is a small panel floating at the bottom.
    Everything else opens as a full page with a back arrow. A panel opened from a page floats over that page. */
 const PANELS = new Set(['water','workout','fast','note','weigh','metric','steps','setlog','savemeal','confirm','retarget','newprofile','profile','explain','cyday','cyset','cal','pinset','ai']), isPage = s=> !PANELS.has(s.type);
+try{ history.scrollRestoration = 'manual'; }catch(e){}   // the app puts the page back itself
 let lastFocus = null, lockY = 0;
 function openSheet(s, keep){
   dropAsk();
   if(sheet && keep){ const el = $('sheet'), b = el.querySelector('.body'); sheet.y = b ? b.scrollTop : 0; if(isPage(sheet)) el.querySelectorAll('input').forEach(x=>{ if(x.type !== 'password' && x.type !== 'file') x.setAttribute('value',x.value); }); if(isPage(sheet)) sheet.look = el.innerHTML.replace(/ (id|for|aria-labelledby)="[^"]*"/g,''); stack.push(sheet); } else if(!keep) stack = [];
-  if(!sheet){ lastFocus = document.activeElement; lockY = window.scrollY; document.body.style.top = -lockY+'px'; document.body.classList.add('locked','has-sheet'); }
+  if(!sheet){ lastFocus = document.activeElement; lockY = window.scrollY; document.documentElement.classList.add('locked'); document.body.classList.add('has-sheet'); }
   sheet = s; drawSheet(true); armBack();
 }
+/* After a panel or the keyboard closes, an iPhone can go on feeling for buttons where they were before, until the page moves.
+   So the page is moved by one point and back. */
+function settle(){ [30,380].forEach(t=> setTimeout(()=>{ if(sheet || document.documentElement.classList.contains('keys')) return; const y = window.scrollY; window.scrollTo(0,y > 0 ? y-1 : 1); window.scrollTo(0,y); },t)); }
 function closeSheet(all){ if(sheet && sheet.type === 'crop') crop = null;
   micStop();
   stopScan();
@@ -1285,9 +1291,9 @@ function closeSheet(all){ if(sheet && sheet.type === 'crop') crop = null;
   if(!sheet) return;
   sheet = null; stack = [];
   $('sheet').hidden = $('scrim').hidden = $('under').hidden = true; $('sheet').innerHTML = $('under').innerHTML = '';
-  document.body.classList.remove('locked','has-sheet'); document.body.style.top = ''; window.scrollTo(0,lockY);
+  document.documentElement.classList.remove('locked'); document.body.classList.remove('has-sheet'); window.scrollTo(0,lockY);
   render();
-  if(lastFocus && lastFocus.isConnected) lastFocus.focus({preventScroll:true});
+  if(lastFocus && lastFocus.isConnected) lastFocus.focus({preventScroll:true}); settle();
 }
 function drawSheet(fresh){
   const el = $('sheet'), was = fresh ? 0 : (el.querySelector('.body')||{}).scrollTop;
@@ -2094,7 +2100,7 @@ function askKey(tries = 0){
 }
 /* What changed, newest first. The first entry is always the version being released; a test checks that. */
 const NEWS = [
-  ['3.6',['Speak adds what it hears straight away, with a big Undo','Foods Speak doesn’t know are looked up by AI and added by themselves']],
+  ['3.6',['Fixed: deleting the profile you were using stopped the app','Fixed: a tap on the bottom bar could open a meal behind it','Running low in Trends leaves out chloride and others that aren’t worth acting on','Speak adds what it hears straight away, with a big Undo','Foods Speak doesn’t know are looked up by AI and added by themselves']],
   ['3.5',['AI answers start from measured Indian food values and are checked before you see them','Setting up AI is explained step by step, and your key is checked when you save it','Until AI is set up, a short reminder shows when you open the app']],
   ['3.4',['AI search uses everything you type, and gives vitamins and minerals too','Water + and − answer every tap, with a light vibration where the phone allows it','One rule everywhere: big things open as a full page with a back arrow, quick ones as a small panel','Today, food lists and small panels take much less room']],
   ['3.3',['Add water stays open, so you can tap more than once, with an undo','AI food search just asks once and shows the answer, so it’s much faster','When a food isn’t in the list, four clear choices show right under the search box, above the keyboard']],
@@ -2162,7 +2168,8 @@ function dropProfile(id){
   try{ localStorage.removeItem(slot(id)); localStorage.removeItem(slot(id)+'_unreadable'); ['thali_backup_','thali_saved_','thali_asked_'].forEach(k=> localStorage.removeItem(k+id)); }catch(e){} fileDo('readwrite',f=> f.delete(id)).catch(()=>{}); dropCopies(id);
   PROFILES.list = PROFILES.list.filter(x=> x.id !== id);
   if(!PROFILES.list.length){ setAiKey(''); PROFILES.list.push({id:'main',name:''}); STATE = defaultState(); STATE.seen.welcome = STATE.seen.burn = true; PROFILES.cur = 'main'; save(); enter('main'); }
-  else if(id === PROFILES.cur) enter(PROFILES.list[0].id); else { saveProfiles(); closeSheet(true); render(); }
+  // Move to a profile that still exists before anything is drawn: drawing for the deleted one stops the app.
+  else if(id === PROFILES.cur){ const next = PROFILES.list[0].id; PROFILES.cur = next; STATE = loadState(); saveProfiles(); enter(next); toast(`Now using ${nameOf(here())}`); } else { saveProfiles(); closeSheet(true); render(); }
 }
 
 /* ---------- Profile photo ---------- */
@@ -2598,7 +2605,9 @@ const SUBMIT = {
 };
 
 /* ---------- Events ---------- */
-document.addEventListener('click', e=>{ const t = e.target.closest('[data-act]'); if(t && !t.disabled && ACT[t.dataset.act]) ACT[t.dataset.act](t.dataset,t,e); });
+/* A tap on the bottom bar belongs to the bar, even if the phone hands it to something underneath. */
+const onBar = e=>{ if(sheet || !e.clientY || e.target.closest('#tabs,.upbar,.toasts,#lock')) return null; const n = $('tabs'), r = n.getBoundingClientRect(); if(!r.height || getComputedStyle(n).visibility === 'hidden' || e.clientY < r.top) return null; return [...n.children].find(b=>{ const x = b.getBoundingClientRect(); return e.clientX >= x.left && e.clientX < x.right; })||n; };
+document.addEventListener('click', e=>{ const bar = onBar(e), t = bar ? bar.closest('[data-act]') : e.target.closest('[data-act]'); if(t && !t.disabled && ACT[t.dataset.act]) ACT[t.dataset.act](t.dataset,t,e); });
 document.addEventListener('input', e=>{ const el = e.target; if(el.id === 'cropz'){ if(crop) moveCrop(+el.value,crop.x*el.value/crop.z,crop.y*el.value/crop.z); return; }
   if(el.id === 'q'){ const f = filterNow(); f.q = el.value; f.more = 60; $res().innerHTML = results(f, !!sheet && !sheet.link); const b = sheet && $('sheet').querySelector('.body'); if(b) b.scrollTop = 0; }
   else if(el.id === 'amt'){ const v = parseFloat(el.value); sheet.amt = v > 0 ? Math.min(v,100000) : 0; refreshAmount(); }
@@ -2659,7 +2668,7 @@ if(window.visualViewport){
   const fit = ()=>{ const w = Math.round(vv.width); full[w] = Math.max(full[w]||0,vv.height); const was = up; up = typing() && full[w]-vv.height > 120;
     root.style.setProperty('--vvh',vv.height+'px'); root.style.setProperty('--vvt',Math.max(0,vv.offsetTop)+'px'); root.classList.toggle('keys',up);
     if(up && !was) setTimeout(()=>{ const e = document.activeElement, body = $('sheet').querySelector('.body'); if(!up || !e || !body || !body.contains(e)) return; const r = e.getBoundingClientRect(), b = body.getBoundingClientRect(); if(r.top < b.top+34 || r.bottom > b.bottom-12) body.scrollTop += r.top-b.top-40; },60);
-    if(was && !up && vv.offsetTop > 0) window.scrollTo(window.scrollX,window.scrollY); };
+    if(was && !up) settle(); };
   ['resize','scroll'].forEach(n=> vv.addEventListener(n,fit)); ['focusin','focusout'].forEach(n=> document.addEventListener(n,()=>{ [50,350,700].forEach(t=> setTimeout(fit,t)); })); fit();
 }
 // An installed app stays in memory overnight; roll over to the new day when it comes back.

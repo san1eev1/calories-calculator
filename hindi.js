@@ -1210,6 +1210,10 @@ Taken out|हटा दिया
 What you said was added|आपने जो कहा वह जुड़ गया
 Speak adds what it hears straight away, with a big Undo|बोलकर जोड़ें में सुना हुआ तुरंत जुड़ जाता है, और वापस लेने का बड़ा बटन है
 Foods Speak doesn’t know are looked up by AI and added by themselves|जो खाना पता न हो उसे एआई खोजकर अपने आप जोड़ देता है
+Fixed: deleting the profile you were using stopped the app|ठीक किया: इस्तेमाल हो रही प्रोफ़ाइल मिटाने पर ऐप रुक जाता था
+Fixed: a tap on the bottom bar could open a meal behind it|ठीक किया: नीचे की पट्टी दबाने पर पीछे का भोजन खुल सकता था
+Running low in Trends leaves out chloride and others that aren’t worth acting on|प्रगति की कमी वाली सूची में अब क्लोराइड जैसी चीज़ें नहीं आतीं जिन पर कुछ करने की ज़रूरत नहीं
+Now using|अब चल रही है:
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
