@@ -1938,6 +1938,219 @@ Day removed|दिन हटा दिया
 Period deleted|माहवारी मिटा दी
 Logged as bleeding between periods, because another period is under # days away|दो माहवारी के बीच का खून लिखा गया, क्योंकि दूसरी माहवारी # दिन से कम दूर है
 Log period sits beside the ring: pick any past day or today, and delete a period logged by mistake|गोले के पास माहवारी लिखें: कोई भी पुराना दिन या आज चुनें, और गलती से लिखी माहवारी मिटाएँ
+Support|सहारा
+My care|मेरी देखभाल
+Broken nights are part of these months. Let the housework wait, and let others help.|इन महीनों में नींद टूटना आम है। घर का काम रुक सकता है, दूसरों को मदद करने दें।
+Seven or more helps with mood and hunger.|सात या ज़्यादा से मन और भूख में मदद मिलती है।
+You slept about # hours a night this week. Seven or more helps with mood and hunger.|इस हफ़्ते रात में लगभग # घंटे नींद हुई। सात या ज़्यादा से मन और भूख में मदद मिलती है।
+You’re getting about #% of the iron you need.|आपको ज़रूरत का लगभग #% आयरन मिल रहा है।
+You, not just the baby|सिर्फ़ बच्चा नहीं, आप भी
+Your body is healing. Eat well, drink when you feed, and take every offer of help.|आपका शरीर ठीक हो रहा है। अच्छा खाएँ, दूध पिलाते समय पानी पिएँ और मदद लेने में न झिझकें।
+Sleep or lie down when the baby sleeps.|जब बच्चा सोए तब सोएँ या लेटें।
+Ask one person for one job today.|आज किसी एक से एक काम करवा लें।
+Keep water and a snack where you feed.|जहाँ दूध पिलाती हैं वहाँ पानी और कुछ खाने को रखें।
+For stress and sleep|तनाव और नींद के लिए
+Gets you ready for birth|प्रसव की तैयारी के लिए
+Helps you heal, and stops leaks|ठीक होने और पेशाब टपकना रोकने में मदद
+Back stretch|पीठ का खिंचाव
+Eases a sore lower back|कमर दर्द में आराम
+Foot exercise|पैरों की कसरत
+For swollen feet and ankles|पैर और टखने की सूजन के लिए
+Tummy exercise|पेट की कसरत
+Helps the muscles close|मांसपेशियाँ जुड़ने में मदद
+Balance|संतुलन
+Keeps you steady on your feet|पैरों पर मज़बूत रखता है
+Pregnancy check-up|गर्भावस्था की जाँच
+Go to every visit, even when you feel well.|ठीक लगे तब भी हर जाँच पर जाएँ।
+Round your back up gently|पीठ धीरे से ऊपर गोल करें
+Come back to flat|पीठ सीधी करें
+# times|# बार
+Go on your hands and knees, knees under your hips, hands under your shoulders.|हाथों और घुटनों के बल आएँ, घुटने कूल्हों के नीचे, हाथ कंधों के नीचे।
+Pull your tummy in, raise your back towards the ceiling, and let your head and bottom relax.|पेट अंदर लें, पीठ ऊपर उठाएँ, सिर और कूल्हे ढीले छोड़ें।
+Don’t let your back sag. Stop if anything hurts.|पीठ नीचे न झुकने दें। दर्द हो तो रुक जाएँ।
+Bend your feet up|पंजे ऊपर मोड़ें
+Stretch them down|पंजे नीचे खींचें
+Do it sitting or standing.|बैठकर या खड़े होकर करें।
+Afterwards, turn each foot in a circle, # times one way and # times the other.|फिर हर पैर को गोल घुमाएँ, # बार एक तरफ़ और # बार दूसरी तरफ़।
+Draw in your lower tummy and hold|पेट का निचला हिस्सा अंदर खींचें और रोकें
+Let go|ढीला छोड़ें
+Lie on your side with your knees a little bent.|करवट लेटें, घुटने थोड़े मुड़े हों।
+Breathe out, draw in your lower tummy, and squeeze your pelvic floor. Keep breathing while you hold.|साँस छोड़ें, पेट का निचला हिस्सा अंदर खींचें और पेल्विक फ़्लोर कसें। रोकते हुए साँस लेती रहें।
+Stand on one leg|एक पैर पर खड़ी हों
+Rest, then swap legs|रुकें, फिर पैर बदलें
+# each leg|हर पैर # बार
+Face a wall, arms out, fingertips touching it.|दीवार की ओर मुँह करें, हाथ आगे, उँगलियाँ दीवार पर।
+Lift one leg, keep your hips level, and bend the standing knee a little.|एक पैर उठाएँ, कूल्हे सीधे रखें, खड़े पैर का घुटना थोड़ा मोड़ें।
+Do it at least twice a week. If you’ve had falls, have someone beside you.|हफ़्ते में कम से कम दो बार करें। पहले गिर चुकी हों तो किसी को पास रखें।
+Morning sickness|जी मिचलाना
+How do I get through the day?|दिन कैसे निकालूँ?
+It’s very common early on, at any time of day, and usually settles by weeks # to #.|शुरू में यह बहुत आम है, दिन में कभी भी, और अक्सर # से # हफ़्ते तक ठीक हो जाता है।
+Dry toast or a plain biscuit before you get up.|उठने से पहले सूखा टोस्ट या सादा बिस्कुट।
+Small, plain meals often. Cold food if smells upset you.|थोड़ा-थोड़ा सादा खाना बार-बार। गंध से परेशानी हो तो ठंडा खाना।
+Sip water little and often. Ginger in food or tea helps some women.|थोड़ा-थोड़ा पानी बार-बार पिएँ। खाने या चाय में अदरक से कुछ महिलाओं को आराम मिलता है।
+You can’t keep food or water down for # hours.|# घंटे तक खाना या पानी न टिके।
+Your urine is very dark, or you haven’t passed any for # hours.|पेशाब बहुत गहरा हो, या # घंटे से न आया हो।
+You feel very weak or faint, have tummy pain or fever, vomit blood, or lose weight.|बहुत कमज़ोरी या चक्कर, पेट दर्द या बुखार, उल्टी में खून, या वज़न घटे।
+Back pain in pregnancy|गर्भावस्था में कमर दर्द
+Why does my back hurt?|कमर में दर्द क्यों है?
+Your ligaments soften to make room for the baby, which strains the lower back.|बच्चे के लिए जगह बनाने को जोड़ ढीले होते हैं, इससे कमर पर ज़ोर पड़ता है।
+Bend your knees to lift, and avoid heavy things.|उठाते समय घुटने मोड़ें, भारी चीज़ें न उठाएँ।
+Flat shoes, a firm mattress, and a pillow for support.|सपाट जूते, सख़्त गद्दा और सहारे के लिए तकिया।
+The back stretch above, slowly, # times.|ऊपर वाला पीठ का खिंचाव, धीरे-धीरे, # बार।
+The pain comes in the second half of pregnancy. It can be early labour, so call the same day.|गर्भावस्था के दूसरे आधे में दर्द हो। यह जल्दी प्रसव हो सकता है, उसी दिन फ़ोन करें।
+You also have fever, bleeding, pain when you pee, or pain under the ribs.|साथ में बुखार, खून, पेशाब में दर्द या पसलियों के नीचे दर्द हो।
+You lose feeling in your legs or bottom. Go to hospital at once.|पैर या कूल्हे सुन्न हों। तुरंत अस्पताल जाएँ।
+Swollen feet and hands|पैर और हाथ की सूजन
+Is this swelling normal?|क्या यह सूजन सामान्य है?
+Feet, ankles and fingers often swell slowly, and more by evening.|पैर, टखने और उँगलियाँ अक्सर धीरे-धीरे सूजते हैं, शाम तक ज़्यादा।
+Rest with your feet up, and don’t stand for long.|पैर ऊपर रखकर आराम करें, देर तक खड़ी न रहें।
+Comfortable shoes, no tight straps.|आरामदायक जूते, कसी पट्टी नहीं।
+A short walk, and the foot exercise above.|थोड़ी सैर, और ऊपर वाली पैरों की कसरत।
+The swelling of your face, hands or feet comes on suddenly.|चेहरे, हाथ या पैर की सूजन अचानक आए।
+You have a very bad headache, blurred vision or flashing lights.|बहुत तेज़ सिरदर्द, धुंधला दिखना या चमक दिखे।
+You have strong pain just under the ribs, or feel very unwell.|पसलियों के ठीक नीचे तेज़ दर्द हो या तबीयत बहुत ख़राब लगे।
+Call your doctor or hospital now if|अभी डॉक्टर या अस्पताल को फ़ोन करें अगर
+Your baby’s movements|बच्चे की हलचल
+How much should my baby move?|बच्चे को कितना हिलना चाहिए?
+Most women feel it between # and # weeks, and later with a first baby.|ज़्यादातर महिलाओं को # से # हफ़्ते में महसूस होता है, पहले बच्चे में थोड़ा बाद में।
+There’s no right number. Learn what’s usual for your baby. It should go on right up to and during labour.|कोई तय गिनती नहीं। अपने बच्चे की आदत पहचानें। हलचल प्रसव तक और उसके दौरान भी रहनी चाहिए।
+Notice the times your baby is usually active.|ध्यान दें कि बच्चा अक्सर कब ज़्यादा हिलता है।
+Don’t rely on a home heartbeat device.|घर की धड़कन सुनने वाली मशीन पर भरोसा न करें।
+Your baby moves less than usual, stops, or the pattern changes. Call at once, even at night. Don’t wait for tomorrow.|बच्चा कम हिले, रुक जाए या आदत बदले। तुरंत फ़ोन करें, रात हो तब भी। कल का इंतज़ार न करें।
+You’ve felt nothing by # weeks.|# हफ़्ते तक कुछ महसूस न हुआ हो।
+Discharge in pregnancy|गर्भावस्था में सफ़ेद पानी
+Is more discharge normal?|क्या ज़्यादा सफ़ेद पानी सामान्य है?
+More clear or white discharge without a strong smell is normal now.|अभी बिना तेज़ बदबू का ज़्यादा साफ़ या सफ़ेद पानी सामान्य है।
+You see any blood, or fluid keeps leaking. Call straight away.|खून दिखे या पानी रिसता रहे। तुरंत फ़ोन करें।
+Feeling low after birth|प्रसव के बाद उदासी
+Is it baby blues, or more?|यह आम उदासी है या कुछ और?
+Feeling tearful, anxious or irritable for a few days is very common. It usually passes within # weeks.|कुछ दिन रोना आना, घबराहट या चिड़चिड़ापन बहुत आम है। अक्सर # हफ़्ते में ठीक हो जाता है।
+Tell someone how you really feel.|किसी को सच-सच बताएँ कि कैसा लग रहा है।
+Ask for practical help, and sleep when you can.|काम में मदद माँगें और जब हो सके सोएँ।
+A short walk outside each day.|रोज़ बाहर थोड़ी सैर।
+It lasts more than # weeks, gets worse, or starts later in the first year.|# हफ़्ते से ज़्यादा रहे, बढ़े, या पहले साल में बाद में शुरू हो।
+You feel hopeless or guilty, can’t enjoy anything, or find it hard to bond with your baby. It’s common, it isn’t your fault, and it can be treated.|निराशा या अपराधबोध हो, कुछ अच्छा न लगे, या बच्चे से जुड़ना मुश्किल लगे। यह आम है, आपकी गलती नहीं, और इसका इलाज है।
+You think of harming yourself or your baby. Get help this minute: call # or go to the nearest hospital.|खुद को या बच्चे को नुकसान पहुँचाने का ख़याल आए। इसी पल मदद लें: # पर फ़ोन करें या पास के अस्पताल जाएँ।
+Get help if|मदद लें अगर
+Breast pain while feeding|दूध पिलाते समय स्तन दर्द
+Why does feeding hurt?|दूध पिलाने में दर्द क्यों?
+Often it’s how the baby is latched, very full breasts or a blocked duct.|अक्सर बच्चे के मुँह की पकड़, बहुत भरे स्तन या बंद नली से होता है।
+Ask a nurse or feeding adviser to watch a feed.|नर्स या सलाहकार को दूध पिलाते हुए दिखाएँ।
+Feed often, and start with the sore side.|बार-बार पिलाएँ, दर्द वाली तरफ़ से शुरू करें।
+A warm cloth just before a feed, a cold one between feeds.|पिलाने से ठीक पहले गर्म कपड़ा, बीच में ठंडा।
+Gently stroke a lump towards the nipple. Don’t stop feeding suddenly.|गाँठ को धीरे से निप्पल की ओर सहलाएँ। अचानक पिलाना बंद न करें।
+A breast is hot and painful, and you have fever or feel like you have flu, with no change in # to # hours.|स्तन गर्म और दर्द वाला हो, बुखार या फ़्लू जैसा लगे, और # से # घंटे में आराम न हो।
+You feel worse at any time, or the pain doesn’t go away.|कभी भी तबीयत बिगड़े, या दर्द न जाए।
+A gap in your tummy|पेट में अंतर
+Will my tummy close again?|क्या पेट फिर से जुड़ेगा?
+The muscles often part in pregnancy. The gap usually closes by about # weeks.|गर्भावस्था में मांसपेशियाँ अक्सर अलग हो जाती हैं। अंतर लगभग # हफ़्ते में भर जाता है।
+Lie on your back with knees bent, lift your head a little, and feel the gap above your navel.|पीठ के बल घुटने मोड़कर लेटें, सिर थोड़ा उठाएँ और नाभि के ऊपर अंतर महसूस करें।
+Do the tummy exercise above. Leave sit-ups and planks for later.|ऊपर वाली पेट की कसरत करें। सिट-अप और प्लैंक बाद में।
+Avoid heavy lifting and straining on the toilet.|भारी वज़न न उठाएँ, शौच में ज़ोर न लगाएँ।
+The gap is still clear # weeks after birth.|प्रसव के # हफ़्ते बाद भी अंतर साफ़ हो।
+Leaking urine|पेशाब टपकना
+Why do I leak?|पेशाब क्यों टपकता है?
+Leaking when you cough, laugh or rush to the toilet is common. It isn’t something you have to live with.|खाँसने, हँसने या जल्दी में टपकना आम है। इसे सहते रहना ज़रूरी नहीं।
+Squeeze your pelvic floor every day. The exercise above guides you.|रोज़ पेल्विक फ़्लोर कसें। ऊपर वाली कसरत बताएगी कैसे।
+Wait a little longer between toilet visits, bit by bit.|धीरे-धीरे दो बार जाने के बीच का समय बढ़ाएँ।
+Less tea, coffee and cola. Drink enough by day, and less before bed.|चाय, कॉफ़ी और कोला कम। दिन में पूरा पानी, सोने से पहले कम।
+You leak at all. It can be treated, and doctors hear this every day.|थोड़ा भी टपके। इसका इलाज है, डॉक्टर रोज़ यह सुनते हैं।
+It burns when you pee, or you see blood.|पेशाब में जलन हो या खून दिखे।
+Dryness and pain|सूखापन और दर्द
+Why does it feel dry or sore?|सूखापन या दर्द क्यों है?
+It’s common after periods stop, and while breastfeeding. Diabetes and scented products can cause it too.|माहवारी बंद होने के बाद और दूध पिलाते समय आम है। डायबिटीज़ और खुशबू वाली चीज़ों से भी होता है।
+Use plain, unscented soap outside only.|सिर्फ़ बाहर, बिना खुशबू वाला साबुन लगाएँ।
+A water-based lubricant before sex, or a vaginal moisturiser from a pharmacy.|संबंध से पहले पानी वाला लुब्रिकेंट, या दवा दुकान से योनि का मॉइस्चराइज़र।
+Don’t use creams that aren’t made for the vagina.|जो क्रीम योनि के लिए नहीं बनी, वह न लगाएँ।
+It lasts a few weeks even so, or gets in the way of your life.|फिर भी कुछ हफ़्ते रहे, या रोज़ के जीवन में रुकावट बने।
+You have unusual discharge, or bleed after sex.|अलग तरह का पानी आए, या संबंध के बाद खून आए।
+Trouble sleeping|नींद न आना
+How can I sleep through?|पूरी नींद कैसे आए?
+Adults need about # to # hours. Worry, heat, tea late in the day and naps all get in the way.|बड़ों को लगभग # से # घंटे चाहिए। चिंता, गर्मी, देर की चाय और दिन की झपकी रुकावट बनते हैं।
+Get up at the same time every day, even after a bad night.|रोज़ एक ही समय उठें, नींद ख़राब रही हो तब भी।
+No tea or coffee for # hours before bed.|सोने से # घंटे पहले चाय-कॉफ़ी नहीं।
+Keep the room dark and quiet, and wind down for an hour.|कमरा अँधेरा और शांत रखें, एक घंटा पहले से आराम करें।
+Skip daytime naps.|दिन में झपकी न लें।
+You’ve slept badly for months, or it spoils your days.|महीनों से नींद ख़राब हो, या दिन बिगड़ते हों।
+Better habits haven’t helped.|अच्छी आदतों से फ़र्क न पड़ा हो।
+Staying steady|गिरने से बचाव
+How do I avoid a fall?|गिरने से कैसे बचूँ?
+Falls aren’t just a part of getting older. Most can be made less likely.|गिरना उम्र का ज़रूरी हिस्सा नहीं। इसका ख़तरा कम किया जा सकता है।
+Do strength and balance exercise at least twice a week.|हफ़्ते में कम से कम दो बार ताकत और संतुलन की कसरत करें।
+Clear loose rugs and wires, and use a non-slip mat in the bathroom.|ढीली दरी और तार हटाएँ, बाथरूम में न फिसलने वाली चटाई रखें।
+Wear shoes or slippers that fit and grip.|ठीक नाप के, पकड़ वाले जूते या चप्पल पहनें।
+Have your eyes and hearing checked.|आँख और कान की जाँच करवाएँ।
+You’ve had a fall, or feel unsteady.|गिर चुकी हों, या डगमगाहट लगे।
+You hit your head, or can’t get up. Call #.|सिर में चोट लगे या उठ न पाएँ। # पर फ़ोन करें।
+A medicine makes you dizzy. Ask before you change it.|किसी दवा से चक्कर आएँ। बदलने से पहले पूछें।
+Why periods stop|माहवारी क्यों रुकती है
+What could be the reason?|क्या कारण हो सकता है?
+Pregnancy, breastfeeding, some birth control, and the years around menopause, usually # to #.|गर्भावस्था, दूध पिलाना, कुछ गर्भनिरोधक, और माहवारी बंद होने के आसपास के साल, अक्सर # से #।
+Stress, losing weight fast, or too much exercise can stop them.|तनाव, तेज़ी से वज़न घटना या बहुत ज़्यादा कसरत से रुक सकती है।
+PCOS, thyroid trouble or diabetes can too.|PCOS, थायराइड या डायबिटीज़ से भी।
+Eat enough, and don’t crash diet.|पूरा खाएँ, बहुत कम खाने वाली डाइट न करें।
+Ease off very hard training for a while.|कुछ समय बहुत भारी कसरत कम करें।
+Write down when your last period was. A doctor will ask.|पिछली माहवारी कब थी, लिख लें। डॉक्टर पूछेंगे।
+You’ve missed # periods in a row and don’t know why.|लगातार # माहवारी न आई हों और कारण न पता हो।
+You also notice a weight change, tiredness, hair on your face, or very dry or oily skin.|साथ में वज़न बदलना, थकान, चेहरे पर बाल, या बहुत रूखी या तैलीय त्वचा हो।
+You’re also very tired. Ask about iron and thyroid tests.|साथ में बहुत थकान हो। आयरन और थायराइड की जाँच पूछें।
+Several of these stay for weeks: very tired, feeling cold, putting on weight, constipation, dry skin or hair fall, or low mood. A simple blood test can check it.|इनमें से कई हफ़्तों तक रहें: बहुत थकान, ठंड लगना, वज़न बढ़ना, कब्ज़, रूखी त्वचा या बाल झड़ना, या उदासी। एक आसान खून की जाँच से पता चलता है।
+Each woman’s normal is different.|हर महिला का सामान्य अलग होता है।
+Periods that stop or come far apart can be one sign.|माहवारी रुकना या बहुत अंतर से आना एक लक्षण हो सकता है।
+You’re # or older, pregnant, have diabetes, or it keeps coming back.|उम्र # या ज़्यादा हो, गर्भवती हों, डायबिटीज़ हो, या बार-बार हो।
+If low mood lasts two weeks, or stops you doing things, talk to a doctor. In India you can call Tele MANAS on #, free, day or night.|उदासी दो हफ़्ते रहे या काम रुकें तो डॉक्टर से बात करें। भारत में टेली मानस # पर दिन-रात मुफ़्त फ़ोन करें।
+Slow breathing, some movement and enough sleep can help. It’s fine to ask for a little space.|धीमी साँस, थोड़ी हलचल और पूरी नींद से मदद मिलती है। थोड़ा अकेला समय माँगना ठीक है।
+Tired most of the time? Ask your doctor about an iron test.|ज़्यादातर समय थकान? डॉक्टर से आयरन की जाँच पूछें।
+New here? Take a tour|नए हैं? ऐप की सैर करें
+See what everything does and where it is, in about two minutes.|लगभग दो मिनट में देखें कि क्या कहाँ है और क्या करता है।
+Show me around|मुझे दिखाएँ
+Take the tour|ऐप की सैर
+The tour is in Health, App, whenever you want it|सैर सेहत के ऐप हिस्से में है, जब चाहें देखें
+That’s everything. The tour stays in Health, App, if you want it again.|बस इतना ही। दोबारा देखनी हो तो सैर सेहत के ऐप हिस्से में है।
+Plan and log your exercise here. It has three pages.|यहाँ कसरत चुनें और लिखें। इसमें तीन पेज हैं।
+Pick a type and a level, and Thali fills your week for you.|तरह और स्तर चुनें, थाली आपका हफ़्ता भर देगी।
+The workout for today. Tick each set as you do it.|आज की कसरत। हर सेट करते ही टिक करें।
+A walk, cricket, yoga or anything else you did.|सैर, क्रिकेट, योग या जो भी किया।
+Your weight and how it’s moving. Tap it to add a new one.|आपका वज़न और उसका रुझान। नया लिखने के लिए दबाएँ।
+Write your own workouts, and choose which day each one falls on.|अपनी कसरत लिखें और दिन चुनें।
+Your health, made for your stage of life.|आपकी सेहत, आपकी उम्र और हालत के हिसाब से।
+How your food, weight and activity are going over time.|समय के साथ खाना, वज़न और हलचल कैसी चल रही है।
+Your last cycles side by side, what you often feel, and a page for your doctor.|पिछली माहवारियाँ साथ-साथ, अक्सर क्या महसूस होता है, और डॉक्टर के लिए पेज।
+Where you are in your cycle, and when the next period is likely.|चक्र में आप कहाँ हैं और अगली माहवारी कब संभव है।
+One thing to focus on each week, calm breathing, and answers to “Is this normal?”|हर हफ़्ते एक ध्यान, शांत साँस, और “क्या यह सामान्य है?” के जवाब
+What to eat, how to move, and when to call a doctor, stage by stage.|क्या खाएँ, कैसे चलें-फिरें और कब डॉक्टर को फ़ोन करें, हर चरण के लिए।
+Recovery, feeding and food for you, and when to call a doctor.|ठीक होना, दूध पिलाना, आपका खाना, और कब डॉक्टर को फ़ोन करें।
+Your blood pressure, sugar, cholesterol and other tests in one place.|बीपी, शुगर, कोलेस्ट्रॉल और बाकी जाँच एक जगह।
+Your daily check-in, bones and strength, and the check-ups worth having.|आज का हाल, हड्डियाँ और ताकत, और ज़रूरी जाँचें।
+What helps at your stage of life, and answers to common worries.|जीवन के इस चरण में क्या मदद करता है, और आम चिंताओं के जवाब।
+The week|यह हफ़्ता
+Tap the week to open the full calendar.|पूरा कैलेंडर खोलने के लिए हफ़्ते को दबाएँ।
+Pick the days on the calendar. You can delete a mistake there too.|कैलेंडर पर दिन चुनें। गलती भी वहीं मिटा सकती हैं।
+A few quick questions once a day, then something kind and useful for you.|दिन में एक बार कुछ छोटे सवाल, फिर आपके लिए कुछ अच्छा और काम का।
+Your averages and what your food adds up to.|आपका औसत और खाने का कुल हिसाब।
+Bones, strength and activity, and what to watch for.|हड्डियाँ, ताकत, हलचल, और किन बातों पर ध्यान दें।
+Weight, sleep and workouts, with a weekly check-in on what to work on.|वज़न, नींद और कसरत, और हर हफ़्ते क्या सुधारना है।
+The page you’ll use most. Everything you eat and drink today goes here.|सबसे ज़्यादा काम आने वाला पेज। आज का सारा खाना-पीना यहाँ।
+Your plate|आपकी थाली
+It fills as you eat, and shows the calories you have left.|खाने के साथ भरती है और बची कैलोरी दिखाती है।
+Search, tap a food, and choose how much.|खोजें, खाना दबाएँ और मात्रा चुनें।
+Say “two rotis and dal”, and it’s added for you.|बोलें “दो रोटी और दाल”, अपने आप जुड़ जाएगा।
+Vitamins, minerals, fibre, salt and sugar for the day.|दिन के विटामिन, खनिज, फ़ाइबर, नमक और चीनी।
+Tap to add a glass or type an amount.|गिलास जोड़ने या मात्रा लिखने के लिए दबाएँ।
+What you ate at each meal. Tap a food to change or remove it.|हर भोजन में क्या खाया। बदलने या हटाने के लिए दबाएँ।
+Your details, targets and favourite diet. Other people can have their own profile.|आपकी जानकारी, लक्ष्य और खान-पान। बाकी लोग अपनी प्रोफ़ाइल बना सकते हैं।
+Every food in Thali, with its nutrition.|थाली का हर खाना, पोषण के साथ।
+Indian recipes with steps, a video, and calories for each serving.|भारतीय रेसिपी, तरीका, वीडियो और हर परोस की कैलोरी।
+Search any food, scan a barcode, or save a food of your own.|कोई भी खाना खोजें, बारकोड स्कैन करें, या अपना खाना सहेजें।
+High protein, low calorie, fasting days and more, when you can’t decide.|ज़्यादा प्रोटीन, कम कैलोरी, व्रत और बहुत कुछ, जब तय न कर पाएँ।
+Your body, your data and the app itself.|आपका शरीर, आपका डेटा और ऐप।
+Bring in steps and calories from your phone or watch, and save a backup.|फ़ोन या घड़ी से कदम और कैलोरी लाएँ, और बैकअप सहेजें।
+Conditions, blood reports, tablets, and a page for your doctor.|बीमारियाँ, खून की रिपोर्ट, दवाएँ, और डॉक्टर के लिए पेज।
+Colours, language, text size, AI food search and what’s new.|रंग, भाषा, अक्षर का आकार, AI खोज और नया क्या है।
+Cycle is replaced by My care in Trends.|रुझान में पीरियड की जगह मेरी देखभाल आता है।
+Take a tour: the card at the top of Health walks you through every page and what it does|ऐप की सैर: सेहत में सबसे ऊपर का कार्ड हर पेज दिखाता है
+Pregnant, a new mother, past menopause, or periods stopped? You now get pages made for you, with the exercises and answers that fit|गर्भवती, नई माँ, या माहवारी बंद? अब आपके लिए बने पेज, सही कसरत और जवाबों के साथ
+The daily check-in fits your stage of life too|आज का हाल भी अब आपके जीवन के चरण के हिसाब से है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।

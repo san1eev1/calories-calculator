@@ -32,7 +32,7 @@ def compact(js):
     return done.stdout.replace("</script", "<\\/script")
 
 def build(out_dir):
-    css, js, foods = read("app.css"), read("app.js").replace("/*__HEALTH__*/", read("health.js") + "\n" + read("train.js") + "\n" + read("programs.js") + "\n" + read("report.js") + "\n" + read("plan.js") + "\n" + read("voice.js") + "\n" + read("hindi.js") + "\n" + read("photos.js") + "\n" + read("recipes.js") + "\n" + read("cycle.js") + "\n" + read("phonefile.js")).replace("/*__MORE__*/", read("more.js") + "\n" + read("women.js")), read("food_db.json").replace("</", "<\\/")
+    css, js, foods = read("app.css"), read("app.js").replace("/*__HEALTH__*/", read("health.js") + "\n" + read("train.js") + "\n" + read("programs.js") + "\n" + read("report.js") + "\n" + read("plan.js") + "\n" + read("voice.js") + "\n" + read("hindi.js") + "\n" + read("photos.js") + "\n" + read("recipes.js") + "\n" + read("cycle.js") + "\n" + read("phonefile.js")).replace("/*__MORE__*/", read("more.js") + "\n" + read("women.js") + "\n" + read("tour.js")), read("food_db.json").replace("</", "<\\/")
     js = compact(js)
     font = base64.b64encode((ROOT / "web/anek-latin.woff2").read_bytes()).decode("ascii")
     hashes = " ".join(f"'sha256-{digest(b)}'" for b in ("\nconst FOOD_DB = " + foods + ";\n", "\n" + js + "\n"))
