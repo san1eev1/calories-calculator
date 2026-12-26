@@ -30,7 +30,7 @@ function doctorText(){
   add('Home readings, last 30 days',[...BP_AT.map(([k,l])=>{ const m = bpMean(k,30); return m && `Blood pressure, ${l.toLowerCase()}: average ${m} from ${vitalsOf('bp',k,30).length}`; }),...SUGAR_AT.map(([k,l])=>{ const x = vitalsOf('sugar',k,30); return x.length && `Sugar, ${l.toLowerCase()}: average ${meanOf(x.map(z=> z.v))} mg/dL, ${Math.min(...x.map(z=> z.v))} to ${Math.max(...x.map(z=> z.v))}, from ${x.length}`; })].filter(Boolean));
   add('Latest test results',latestTests().slice(0,20).map(t=> `${t.name}: ${valueText(t)} on ${on(t.date)}`)); add('Weight',w.length > 1 ? [`${r1(w[0].kg)} kg on ${on(w[0].date)}, ${r1(w[w.length-1].kg)} kg on ${on(w[w.length-1].date)}`] : []);
   add(`Food, average of ${d30.length} logged days`,d30.length ? [`${nf(avg('kcal'))} kcal, protein ${avg('protein')} g, fibre ${avg('fiber')} g, sodium ${nf(avg('sodium'))} mg`] : []); add('Activity',[(n=> `${n} active day${n === 1 ? '' : 's'} in the last 30`)(Array.from({length:30},(_,i)=> addDays(today(),-i)).filter(trained).length)]);
-  return out.concat('','Logged by me in Thali. Food values are estimates.').join('\n');
+  return out.join('\n');
 }
 /* ---------- What to eat now ---------- */
 function eatNow(m){

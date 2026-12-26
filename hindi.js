@@ -1799,6 +1799,131 @@ Cycle is now a full tab for women: a daily check-in with something for you each 
 Women without periods get their own section: hot flushes, sleep, mood, joints, bones, check-ups, and BP, sugar and cholesterol together|जिन्हें माहवारी नहीं होती उनका अपना हिस्सा: गर्मी लगना, नींद, मन, जोड़, हड्डियाँ, जाँचें, और बीपी, शुगर, कोलेस्ट्रॉल एक साथ
 Small windows take about half the space, with everything on one line|छोटी खिड़कियाँ लगभग आधी जगह लेती हैं, सब एक लाइन में
 The rings and bars style is gone. Everyone has the thali plate|गोले और पट्टियाँ वाला रूप हटा दिया। अब सबके लिए थाली
+Most likely fertile|गर्भ के सबसे संभव दिन
+Fertile days can shift, so don’t use them as birth control.|ये दिन आगे-पीछे हो सकते हैं, इन्हें गर्भ रोकने के लिए न मानें।
+Fertile days are now the 6 likely ones, not 10|गर्भ के दिन अब 10 नहीं, सबसे संभव 6 दिन दिखते हैं
+Your focus this week|इस हफ़्ते का ध्यान
+Your mood|आपका मन
+Moving a little more|थोड़ा और चलना-फिरना
+Keep it going|ऐसे ही चलते रहें
+It has been a heavy fortnight. That’s worth taking seriously, not pushing through.|पिछले दो हफ़्ते भारी रहे। इसे गंभीरता से लें, बस झेलते न रहें।
+You slept about # hours a night this week. Seven or more helps with mood, hunger and cramps.|इस हफ़्ते रात में लगभग # घंटे नींद हुई। सात या ज़्यादा से मन, भूख और ऐंठन में मदद मिलती है।
+You’re getting about #% of the iron you need. #% of women in India have anaemia.|आपको ज़रूरत का लगभग #% आयरन मिल रहा है। भारत में #% महिलाओं को खून की कमी है।
+You’re getting about #% of the calcium your bones need.|हड्डियों को जितना कैल्शियम चाहिए, उसका लगभग #% मिल रहा है।
+# brisk minutes this week so far. Even # minutes a day makes a difference.|इस हफ़्ते अब तक # मिनट तेज़ हलचल। रोज़ # मिनट से भी फ़र्क पड़ता है।
+No brisk minutes this week so far. Even # minutes a day makes a difference.|इस हफ़्ते अब तक तेज़ हलचल नहीं। रोज़ # मिनट से भी फ़र्क पड़ता है।
+Your food, sleep and movement look good this week. Keep one small habit for yourself too.|इस हफ़्ते खाना, नींद और हलचल अच्छे हैं। अपने लिए भी एक छोटी आदत रखें।
+Log your food for a few days, and Thali picks what would help you most.|कुछ दिन खाना लिखें, फिर थाली बताएगी कि सबसे ज़्यादा किससे मदद मिलेगी।
+Good sources. Tap one to add it.|अच्छे स्रोत। जोड़ने के लिए दबाएँ।
+Tell one person how you’ve been feeling.|किसी एक को बताएँ कि आपको कैसा लग रहा है।
+Get outside for ten minutes a day.|रोज़ दस मिनट बाहर निकलें।
+If it stays for two weeks or stops you doing things, see a doctor.|दो हफ़्ते तक रहे या काम रुकें तो डॉक्टर को दिखाएँ।
+Breathe for a minute|एक मिनट साँस लें
+Call #, free|# पर मुफ़्त फ़ोन
+Tele MANAS, day or night, in many languages.|टेली मानस, दिन हो या रात, कई भाषाओं में।
+Same bedtime and wake time, even on Sunday.|रविवार को भी सोने-उठने का एक ही समय।
+No phone for an hour before bed.|सोने से एक घंटा पहले फ़ोन नहीं।
+Write tomorrow’s jobs down, so they leave your head.|कल के काम लिख लें ताकि दिमाग हल्का हो।
+Still awake after # minutes? Get up, do something calm, then try again.|# मिनट बाद भी नींद नहीं? उठें, कुछ शांत करें, फिर कोशिश करें।
+Add lemon or amla to dal and greens. It helps you take in the iron.|दाल और सब्ज़ी में नींबू या आँवला डालें। इससे आयरन बेहतर मिलता है।
+Keep tea and coffee an hour away from meals.|चाय-कॉफ़ी खाने से एक घंटा दूर रखें।
+Find something to do|कुछ करने के लिए चुनें
+Two minutes for you|दो मिनट आपके लिए
+Calm breathing|शांत साँस
+For stress, cramps and sleep|तनाव, ऐंठन और नींद के लिए
+Pelvic floor|पेल्विक फ़्लोर
+For leaks, after birth and later life|पेशाब टपकने, प्रसव के बाद और बढ़ती उम्र के लिए
+Last # months|पिछले # महीने
+Is this normal?|क्या यह सामान्य है?
+Breathe in through your nose|नाक से साँस लें
+Breathe out through your mouth|मुँह से साँस छोड़ें
+Squeeze and hold|कसें और रोकें
+Let go completely|पूरा ढीला छोड़ दें
+Ready when you are|जब तैयार हों
+Well done|शाबाश
+That’s logged for today|आज के लिए लिख लिया
+Stop|रोकें
+Once more|एक बार और
+Sit or lie down comfortably, and loosen anything tight.|आराम से बैठें या लेटें, तंग कपड़े ढीले करें।
+Let the breath go deep into your belly. Don’t force it.|साँस पेट तक जाने दें। ज़ोर न लगाएँ।
+Five minutes is best. One is a good start.|पाँच मिनट सबसे अच्छा है। एक से शुरू करना भी ठीक है।
+Go to the toilet first, then sit or lie down.|पहले पेशाब कर लें, फिर बैठें या लेटें।
+Squeeze the muscles you’d use to stop passing gas or urine. Keep your tummy, legs and bottom loose, and keep breathing.|वे मांसपेशियाँ कसें जिनसे गैस या पेशाब रोकती हैं। पेट, पैर और कूल्हे ढीले रखें और साँस लेती रहें।
+Aim for three times a day. Don’t do it while you pee.|दिन में तीन बार करें। पेशाब करते समय न करें।
+Not sure you’re doing it right, or it hurts? Ask a doctor or physiotherapist.|ठीक कर रही हैं या नहीं, या दर्द हो? डॉक्टर या फ़िज़ियो से पूछें।
+What’s usual|क्या सामान्य है
+What helps|किससे मदद मिलती है
+See a doctor if|डॉक्टर को दिखाएँ अगर
+General guidance, not a diagnosis.|आम जानकारी, बीमारी की पहचान नहीं।
+What to eat with PCOS|PCOS में क्या खाएँ
+Alert in Calendar|कैलेंडर में अलर्ट
+Thali can remind you only while it’s open. For an alert any time, add it to your phone’s Calendar. For a tampon or cup, follow the time on its packet.|थाली सिर्फ़ खुली होने पर याद दिला सकती है। कभी भी अलर्ट के लिए फ़ोन के कैलेंडर में जोड़ें। टैम्पोन या कप के लिए पैकेट पर लिखा समय मानें।
+White discharge|सफ़ेद पानी
+Is my discharge normal?|क्या मेरा सफ़ेद पानी सामान्य है?
+Clear or white, slippery or sticky, with no strong smell, is normal.|साफ़ या सफ़ेद, फिसलन वाला या चिपचिपा, बिना तेज़ बदबू के सामान्य है।
+It’s wetter in the middle of your cycle, and heavier in pregnancy.|चक्र के बीच में यह ज़्यादा गीला और गर्भावस्था में ज़्यादा होता है।
+Wash outside only, with warm water and plain soap.|सिर्फ़ बाहर से गुनगुने पानी और सादे साबुन से धोएँ।
+Skip scented soaps, sprays and wipes, and never wash inside.|खुशबू वाले साबुन, स्प्रे और वाइप न लें, और अंदर कभी न धोएँ।
+It smells strong or fishy, or turns green, yellow or like curd.|तेज़ या मछली जैसी बदबू हो, या हरा, पीला या दही जैसा हो।
+It itches, feels sore, or hurts when you pee.|खुजली, जलन या पेशाब में दर्द हो।
+You bleed between periods or after sex, or have pain low in your tummy.|माहवारी के बीच या संबंध के बाद खून आए, या पेट के निचले हिस्से में दर्द हो।
+Burning when you pee|पेशाब में जलन
+Could it be a urine infection?|क्या यह पेशाब का इन्फ़ेक्शन है?
+Dark urine is often just too little water.|गहरा पेशाब अक्सर कम पानी पीने से होता है।
+Burning, going again and again, cloudy urine or pain low in the tummy are signs of an infection.|जलन, बार-बार जाना, धुंधला पेशाब या पेट के नीचे दर्द इन्फ़ेक्शन के लक्षण हैं।
+Drink enough water that your urine is pale.|इतना पानी पिएँ कि पेशाब हल्के रंग का रहे।
+Don’t hold it in, and empty your bladder fully.|पेशाब न रोकें और पूरा करें।
+Wipe front to back, wear cotton underwear, and pee soon after sex.|आगे से पीछे की ओर पोंछें, सूती अंडरवियर पहनें और संबंध के बाद जल्दी पेशाब करें।
+You think you have an infection. It’s easy to treat early.|इन्फ़ेक्शन लगे। जल्दी इलाज आसान होता है।
+Get help the same day with fever or shivering, blood in your urine, or pain in your back under the ribs.|बुखार या कँपकँपी, पेशाब में खून, या पसलियों के नीचे पीठ में दर्द हो तो उसी दिन दिखाएँ।
+You’re pregnant or have diabetes, or it keeps coming back.|गर्भवती हों, डायबिटीज़ हो, या बार-बार हो।
+Itching down there|नीचे खुजली
+Why does it itch?|खुजली क्यों होती है?
+Thrush is common and not serious. It often itches, with thick white discharge and little smell.|फंगल इन्फ़ेक्शन आम है, गंभीर नहीं। इसमें खुजली और गाढ़ा सफ़ेद पानी आता है, बदबू कम होती है।
+Sweat, tight clothes and scented products can irritate too.|पसीने, तंग कपड़ों और खुशबू वाली चीज़ों से भी खुजली होती है।
+Use water instead of soap there, and dry well.|वहाँ साबुन की जगह पानी लें और अच्छी तरह सुखाएँ।
+Wear loose cotton underwear, and change out of damp clothes.|ढीला सूती अंडरवियर पहनें और गीले कपड़े बदल लें।
+High sugar makes thrush more likely, so keep it in check if you have diabetes.|शुगर ज़्यादा हो तो यह ज़्यादा होता है, डायबिटीज़ हो तो शुगर काबू में रखें।
+It’s the first time, or it comes back more than # times a year.|पहली बार हो, या साल में # से ज़्यादा बार हो।
+You’re pregnant, or you have sores or a strong smell.|गर्भवती हों, या छाले या तेज़ बदबू हो।
+Hair fall|बाल झड़ना
+How much hair fall is normal?|कितने बाल झड़ना सामान्य है?
+Losing # to # hairs a day is normal.|रोज़ # से # बाल झड़ना सामान्य है।
+Illness, stress, losing weight and low iron can cause more for a few months. It usually grows back.|बीमारी, तनाव, वज़न घटने और आयरन की कमी से कुछ महीने ज़्यादा झड़ सकते हैं। अक्सर वापस आ जाते हैं।
+Eat enough protein and iron. Crash diets make it worse.|प्रोटीन और आयरन पूरा लें। बहुत कम खाने से यह बढ़ता है।
+Be gentle with wet hair, and avoid tight styles.|गीले बालों को आराम से सँभालें और कसकर न बाँधें।
+It comes out in patches, or suddenly.|गुच्छों में या अचानक झड़ें।
+You’re also very tired, or your periods are heavy or irregular. Ask about iron and thyroid tests.|साथ में बहुत थकान हो, या माहवारी ज़्यादा या अनियमित हो। आयरन और थायराइड की जाँच पूछें।
+Always tired or cold|हमेशा थकान या ठंड
+Could it be my thyroid?|क्या यह थायराइड है?
+Everyone has tired weeks. Thyroid trouble comes slowly and stays.|थकान वाले हफ़्ते सबके आते हैं। थायराइड की परेशानी धीरे-धीरे आती है और बनी रहती है।
+Sleep, iron-rich food and gentle movement help ordinary tiredness.|आम थकान में नींद, आयरन वाला खाना और हल्की हलचल काम आती है।
+Several of these stay for weeks: very tired, feeling cold, putting on weight, constipation, dry skin or hair fall, low mood, heavy or irregular periods. A simple blood test can check it.|इनमें से कई हफ़्तों तक रहें: बहुत थकान, ठंड लगना, वज़न बढ़ना, कब्ज़, रूखी त्वचा या बाल झड़ना, उदासी, ज़्यादा या अनियमित माहवारी। एक आसान खून की जाँच से पता चलता है।
+Signs of PCOS / PCOD|PCOS / PCOD के लक्षण
+Do I have the signs?|क्या मुझमें ये लक्षण हैं?
+Now and then a late period is normal.|कभी-कभार माहवारी देर से आना सामान्य है।
+Log your periods here, so a doctor can see the gaps.|माहवारी यहाँ लिखें, ताकि डॉक्टर बीच का समय देख सकें।
+You have more than one of these: long gaps between periods, extra hair on the face or body, thinning hair, acne, dark thick skin on the neck or armpits, or trouble getting pregnant.|इनमें से एक से ज़्यादा हों: माहवारी में लंबा अंतर, चेहरे या शरीर पर ज़्यादा बाल, सिर के बाल पतले होना, मुँहासे, गर्दन या बगल की काली मोटी त्वचा, या गर्भ ठहरने में दिक्कत।
+Breast changes|स्तन में बदलाव
+What should I look for?|क्या देखना चाहिए?
+Breasts can feel lumpy or tender before a period. Each woman’s normal is different.|माहवारी से पहले स्तन में गाँठ जैसा या दर्द लग सकता है। हर महिला का सामान्य अलग होता है।
+Once a month, look and feel in the shower, so you know what’s normal for you.|महीने में एक बार नहाते समय देखें और छूकर जाँचें, ताकि आपको अपना सामान्य पता हो।
+A lump, even one that doesn’t hurt.|गाँठ, चाहे दर्द न करे।
+A change in size or shape, dimpled or red skin, or a change or fluid from the nipple.|आकार बदलना, त्वचा में गड्ढे या लाली, या निप्पल में बदलाव या पानी आना।
+HPV vaccine for girls|लड़कियों के लिए HPV टीका
+Who should get it?|किसे लगवाना चाहिए?
+It helps prevent cervical cancer.|यह गर्भाशय के मुँह के कैंसर से बचाता है।
+It’s meant for girls from # to # years, in # or # doses.|यह # से # साल की लड़कियों के लिए है, # या # खुराक में।
+If you have a daughter or niece of that age, ask her doctor or school about it.|इस उम्र की बेटी या भतीजी हो तो डॉक्टर या स्कूल से पूछें।
+For women from age #, screening matters most. Ask for an HPV test.|# की उम्र से महिलाओं के लिए जाँच सबसे ज़रूरी है। HPV जाँच के लिए कहें।
+Holding steady|वज़न स्थिर है
+Weigh in again to see a trend|रुझान देखने के लिए फिर वज़न लिखें
+Tap to log your weight|वज़न लिखने के लिए दबाएँ
+# squeezes|# बार
+Wellness is new: one focus picked for you each week, calm breathing and pelvic floor minutes, your mood over two weeks, and clear answers to “Is this normal?”|सेहत नया है: हर हफ़्ते आपके लिए एक ध्यान, शांत साँस और पेल्विक फ़्लोर, दो हफ़्ते का मन, और “क्या यह सामान्य है?” के साफ़ जवाब
+Workout shows your weight as a trend. Tap it for every weigh-in|कसरत में वज़न का रुझान दिखता है। हर माप के लिए दबाएँ
+The doctor page is only your facts, with no lines about the app|डॉक्टर वाले पेज पर सिर्फ़ आपकी बातें हैं, ऐप की कोई लाइन नहीं
+Pad change can be added to your phone’s Calendar|पैड बदलना फ़ोन के कैलेंडर में जोड़ सकते हैं
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -2368,7 +2493,7 @@ const HI_DAYS = {Monday:'सोमवार',Tuesday:'मंगलवार',Wed
 /* Beginnings of messages that end with something changeable, such as a food's name. */
 const HI_START = [['Not understood: ','समझ नहीं आया: '],['Left out, as they don’t suit your health or weight goal: ','ये छोड़ दिए, क्योंकि आपकी सेहत या वज़न के लिए ठीक नहीं: '],['Left out because they break your food rules: ','ये छोड़ दिए, क्योंकि आपकी सेहत के नियमों में नहीं आते: '],['Starts on ','शुरू होगा: '],['Approved on ','मंज़ूर किया: ']];
 /* Sentences with a date or amount inside. */
-const HI_FORMS = [[/^(\d+) in (\d+) days?$/,m=> `${m[2]} दिन में ${m[1]} बार`],[/^on (\d+) days?$/,m=> `${m[1]} दिन`],[/^Text (XS|S|M|L|XL)$/,m=> `अक्षर ${m[1]}`],[/^(\d+) quick questions$/,m=> `${m[1]} छोटे सवाल`],[/^Next around (.+)$/,m=> `अगला लगभग ${m[1]}`],[/^Next (\d.*)$/,m=> `अगली ${m[1]}`],[/^1 (small|medium|large|piece|katori|cup|glass|tbsp|tsp) is about ([\d.]+) g$/,m=> `1 ${HI_WORDS[m[1]]} लगभग ${m[2]} ग्राम`],[/^([\d.,]+) of max ([\d.,]+) (g|mg|mcg)$/,m=> `${m[1]}, ज़्यादा से ज़्यादा ${m[2]} ${m[3]}`],[/^against (.+)$/,m=> `बाकी दिन ${m[1]}`],[/^([\d.]+) g protein, (.+)$/,(m,f)=> `${m[1]} g प्रोटीन, ${f(m[2])||m[2]}`],[/^(.+) \((g|mg|mcg|kcal)\)$/,(m,f)=>{ const x = f(m[1]); return x && x !== m[1] ? `${x} (${m[2]})` : null; }],[/^Delete (.+)\?$/,m=> `${m[1]} को मिटाएँ?`],[/^(.+), target set by your doctor$/,m=> `${m[1]}, लक्ष्य डॉक्टर तय करेंगे`],[/^(.+), target ([\d.]+) to ([\d.]+)$/,m=> `${m[1]}, लक्ष्य ${m[2]} से ${m[3]}`],[/^([\d.,]+) of ([\d.,]+) (g|mg|mcg)$/,m=> `${m[2]} में से ${m[1]} ${m[3]}`],[/^([\d.,]+) \/ ([\d.,]+) min$/,m=> `${m[1]} / ${m[2]} मिनट`],[/^([\d.]+) hours a night$/,m=> `रात में ${m[1]} घंटे`],[/^On since (.+?)\. (Lifting is switched off.+)$/,(m,f)=> `${m[1]} से चालू। ${f(m[2])}`],[/^“(.+)” isn’t in the list\.$/,m=> `“${m[1]}” सूची में नहीं है।`],[/^Nothing here matches(?: “(.+)”)?, but there (?:is|are) ([\d,]+) foods? outside this filter\.$/,m=> `यहाँ ${m[1] ? `“${m[1]}” ` : ''}नहीं मिला, पर इस छँटाई के बाहर ${m[2]} चीज़ें हैं।`],[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
+const HI_FORMS = [[/^(\d+) good or calm days?, (\d+) harder\. It fills in from your daily check-in\.$/,m=> `${m[1]} अच्छे या शांत दिन, ${m[2]} मुश्किल। यह रोज़ के हाल से भरता है।`],[/^([+−][\d.]+) (kg|lb) since (.+)$/,m=> `${m[3]} से ${m[1]} ${m[2] === 'kg' ? 'किलो' : 'पाउंड'}`],[/^(\d+) days? this week$/,m=> `इस हफ़्ते ${m[1]} दिन`],[/^(\d+) in (\d+) days?$/,m=> `${m[2]} दिन में ${m[1]} बार`],[/^on (\d+) days?$/,m=> `${m[1]} दिन`],[/^Text (XS|S|M|L|XL)$/,m=> `अक्षर ${m[1]}`],[/^(\d+) quick questions$/,m=> `${m[1]} छोटे सवाल`],[/^Next around (.+)$/,m=> `अगला लगभग ${m[1]}`],[/^Next (\d.*)$/,m=> `अगली ${m[1]}`],[/^1 (small|medium|large|piece|katori|cup|glass|tbsp|tsp) is about ([\d.]+) g$/,m=> `1 ${HI_WORDS[m[1]]} लगभग ${m[2]} ग्राम`],[/^([\d.,]+) of max ([\d.,]+) (g|mg|mcg)$/,m=> `${m[1]}, ज़्यादा से ज़्यादा ${m[2]} ${m[3]}`],[/^against (.+)$/,m=> `बाकी दिन ${m[1]}`],[/^([\d.]+) g protein, (.+)$/,(m,f)=> `${m[1]} g प्रोटीन, ${f(m[2])||m[2]}`],[/^(.+) \((g|mg|mcg|kcal)\)$/,(m,f)=>{ const x = f(m[1]); return x && x !== m[1] ? `${x} (${m[2]})` : null; }],[/^Delete (.+)\?$/,m=> `${m[1]} को मिटाएँ?`],[/^(.+), target set by your doctor$/,m=> `${m[1]}, लक्ष्य डॉक्टर तय करेंगे`],[/^(.+), target ([\d.]+) to ([\d.]+)$/,m=> `${m[1]}, लक्ष्य ${m[2]} से ${m[3]}`],[/^([\d.,]+) of ([\d.,]+) (g|mg|mcg)$/,m=> `${m[2]} में से ${m[1]} ${m[3]}`],[/^([\d.,]+) \/ ([\d.,]+) min$/,m=> `${m[1]} / ${m[2]} मिनट`],[/^([\d.]+) hours a night$/,m=> `रात में ${m[1]} घंटे`],[/^On since (.+?)\. (Lifting is switched off.+)$/,(m,f)=> `${m[1]} से चालू। ${f(m[2])}`],[/^“(.+)” isn’t in the list\.$/,m=> `“${m[1]}” सूची में नहीं है।`],[/^Nothing here matches(?: “(.+)”)?, but there (?:is|are) ([\d,]+) foods? outside this filter\.$/,m=> `यहाँ ${m[1] ? `“${m[1]}” ` : ''}नहीं मिला, पर इस छँटाई के बाहर ${m[2]} चीज़ें हैं।`],[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
 let hiMap = null; const NUMRE = /\d+(?:,\d+)*(?:\.\d+)?/g;
 /* food(name) gives a food's Hindi name, or nothing. */
 function toHindi(text,food){
