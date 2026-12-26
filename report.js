@@ -3,24 +3,26 @@
    the unit is one we know, and what the printed range means. Anything uncertain keeps the lab's own name, unit and range,
    so a wrong guess can never pick the wrong limits. Nothing here saves; the person confirms each value first. */
 const REPORT_PROMPT = `This is a medical laboratory report. Copy the results out of it; do not interpret them, and do not add advice.
-Reply with one JSON object and nothing else: {"date":"YYYY-MM-DD","tests":[{"name":"","value":"","unit":"","range":""}],"error":""}
+Reply with one JSON object and nothing else: {"date":"YYYY-MM-DD","tests":[{"name":"","value":"","unit":"","range":""}],"scans":[{"name":"","says":[""]}],"error":""}
 - date: the day the sample was collected. If that isn't shown, the reported date. Indian dates are day/month/year. "" if there is none.
 - tests: one entry for every result line, in the order printed, from every page.
 - name: exactly as printed. If the sample is urine or anything other than blood, add it in brackets, such as "Creatinine (urine)".
 - value: the result exactly as printed, as text, including any < or > sign. Copy every digit and the decimal point. Never round, convert or calculate.
 - unit: exactly as printed, or "".
 - range: this line's reference range exactly as printed, or "". If it differs by sex or age, copy all of it.
+- Word results such as Absent, Nil, Present or 2-3 count too: put the word in value.
+- scans: for every X-ray, ultrasound, ECG or other scan, its name, and each sentence of its impression or conclusion copied exactly, plus any sentence that gives the size of something abnormal. [] if there are none.
 - If you can't read a value clearly, use "" for it. Never guess a digit.
 - Leave out the person's name, age, phone number, ID, doctor and laboratory.
-If this isn't a lab report, reply {"date":"","tests":[],"error":"not a report"}. If it can't be read, use "error":"unreadable".`;
+If this isn't a lab report, reply {"date":"","tests":[],"scans":[],"error":"not a report"}. If it can't be read, use "error":"unreadable".`;
 
 const NAMES = {
   a1c:'hba1c|hbalc|hba1lc|hbaic|hba1lc glycated hemoglobin|hbalc glycated hemoglobin|a1c|hb a1c|hemoglobin a1c|glycated hemoglobin|glycosylated hemoglobin|glyco hemoglobin|glycohemoglobin|hba1c glycated hemoglobin|hba1c glycosylated hemoglobin',
   fpg:'fasting glucose|fasting sugar|fbs|fpg|fasting plasma glucose|glucose f|fasting blood sugar fbs',
   ogtt:'ogtt|gtt 2 hours|glucose 2 hours after 75 g glucose', ppbs:'ppbs|pp glucose|post prandial glucose|postprandial glucose|post prandial sugar|postprandial sugar|glucose pp|sugar pp|glucose post prandial 2 hours|glucose postprandial 2 hours',
   rbs:'rbs|random glucose|random sugar', insulin:'fasting insulin|insulin fasting', bp:'blood pressure|bp',
-  chol:'total cholesterol|cholesterol|cholesterol total', ldl:'ldl|ldl cholesterol|ldl c|ldl direct|ldl cholesterol direct|ldl cholesterol calculated|low density lipoprotein|low density lipoprotein cholesterol', nonhdl:'non hdl|non hdl cholesterol|non hdl c',
-  hdl:'hdl|hdl cholesterol|hdl c|hdl direct|hdl cholesterol direct|high density lipoprotein|high density lipoprotein cholesterol', tg:'triglycerides|triglyceride|tg|trigs', hscrp:'hs crp|hscrp|high sensitivity crp|high sensitivity c reactive protein|c reactive protein high sensitivity|cardio crp',
+  chol:'total cholesterol|cholesterol|cholesterol total', ldl:'ldl|ldl cholesterol|ldl c|ldl direct|ldl cholesterol direct|ldl cholesterol calculated|bad cholesterol|low density lipoprotein|low density lipoprotein cholesterol', nonhdl:'non hdl|non hdl cholesterol|non hdl c',
+  hdl:'hdl|hdl cholesterol|hdl c|hdl direct|hdl cholesterol direct|good cholesterol|high density lipoprotein|high density lipoprotein cholesterol', tg:'triglycerides|triglyceride|tg|trigs', hscrp:'hs crp|hscrp|high sensitivity crp|high sensitivity c reactive protein|c reactive protein high sensitivity|cardio crp',
   alt:'alt|sgpt|alt sgpt|alanine aminotransferase|alanine transaminase|alanine aminotransferase alt|alanine transaminase alt|alanine transaminase sgpt|alanine aminotransferase sgpt|alanine aminotransferase alt sgpt', ast:'ast|sgot|ast sgot|aspartate aminotransferase|aspartate transaminase|aspartate aminotransferase ast|aspartate transaminase sgot|aspartate aminotransferase sgot|aspartate aminotransferase ast sgot',
   bili:'total bilirubin|bilirubin total', ggt:'ggt|gamma gt|ggtp|gamma glutamyl transferase|gamma glutamyl transpeptidase|gamma glutamyl transferase ggt', alp:'alp|alkaline phosphatase|alkaline phosphatase alp', alb:'albumin', tp:'total protein|protein total|total proteins|proteins total',
   creat:'creatinine', egfr:'egfr|gfr estimated|estimated glomerular filtration rate|glomerular filtration rate estimated|egfr ckd epi|gfr', uacr:'uacr|urine albumin creatinine ratio|albumin creatinine ratio urine|microalbumin creatinine ratio urine|urine microalbumin creatinine ratio|albumin creatinine ratio|microalbumin creatinine ratio',
@@ -28,7 +30,7 @@ const NAMES = {
   phos:'phosphorus|phosphate|phosphorous|inorganic phosphorus|phosphorus inorganic', mgs:'magnesium',
   hb:'hemoglobin|hb|hgb|hemoglobin hb', ferritin:'ferritin', fe:'iron|iron fe', tibc:'tibc|total iron binding capacity|total iron binding capacity tibc', wbc:'wbc|tlc|total leucocyte count|total leukocyte count|total wbc count|wbc count|white cell count|white blood cell count|total leucocyte count tlc|total leukocyte count tlc|leucocyte count|leukocyte count', plt:'platelets|platelet count|plt|platelet',
   rbc:'rbc|rbc count|red cell count|red blood cell count|total rbc count|erythrocyte count', hct:'hct|pcv|hematocrit|packed cell volume|packed cell volume pcv|hematocrit pcv|pcv hct', mcv:'mcv|mean corpuscular volume|mean cell volume|mean corpuscular volume mcv', esr:'esr|erythrocyte sedimentation rate|erythrocyte sedimentation rate esr', crp:'crp|c reactive protein|c reactive protein crp',
-  vitd:'vitamin d|25 oh vitamin d|vitamin d 25 oh|25 hydroxy vitamin d|vitamin d 25 hydroxy|vitamin d total|25 oh vitamin d total|25 hydroxyvitamin d|vitamin d total 25 oh|25 hydroxy vitamin d total', b12:'vitamin b12|b12|vit b12|cobalamin|vitamin b 12|cyanocobalamin|vitamin b12 cyanocobalamin',
+  vitd:'vitamin d|vitamin d3|vitamin d3 25 oh|25 oh vitamin d3|25 hydroxy vitamin d3|25 oh vitamin d|vitamin d 25 oh|25 hydroxy vitamin d|vitamin d 25 hydroxy|vitamin d total|25 oh vitamin d total|25 hydroxyvitamin d|vitamin d total 25 oh|25 hydroxy vitamin d total', b12:'vitamin b12|b12|vit b12|cobalamin|vitamin b 12|cyanocobalamin|vitamin b12 cyanocobalamin',
   tsh:'tsh|thyroid stimulating hormone|tsh ultrasensitive|ultrasensitive tsh|thyroid stimulating hormone tsh|tsh 3rd generation', fol:'folate|folic acid|vitamin b9', ft4:'ft4|free t4|free thyroxine|free thyroxine ft4|free thyroxine t4', ft3:'ft3|free t3|free triiodothyronine|free triiodothyronine ft3|free triiodothyronine t3', t4:'t4|total t4|t4 total|thyroxine t4 total|thyroxine total|total thyroxine|total thyroxine t4|thyroxine t4', t3:'t3|total t3|t3 total|triiodothyronine total|total triiodothyronine|total triiodothyronine t3|triiodothyronine t3 total|triiodothyronine t3',
   testo:'testosterone total|total testosterone|testosterone', prl:'prolactin', psa:'psa|total psa|psa total|prostate specific antigen|prostate specific antigen total|prostate specific antigen psa',
 };
@@ -42,8 +44,8 @@ function testFor(name){
   const parts = String(name).split(/[()[\]/,;:]|\s-\s/).map(wordsOf).filter(Boolean), ks = new Set(parts.map(z=> NAME_TO.get(z)||'')); return parts.length > 1 && ks.size === 1 ? [...ks][0] : '';
 }
 const UNIT_WORDS = {'%':'%|percent','mmol/mol':'mmol/mol','mg/dL':'mg/dl|mg%|mg/100ml|mgs/dl','mmol/L':'mmol/l|mmols/l','µIU/mL':'uiu/ml|miu/l|mu/l|uu/ml|ulu/ml|mlu/l','mmHg':'mmhg|mm/hg|mmofhg','mg/L':'mg/l','U/L':'u/l|iu/l|units/l|lu/l','µmol/L':'umol/l','g/dL':'g/dl|gm/dl|gms/dl|g%|gm%|gms%','mg/g':'mg/g|mg/gcreatinine|mg/gcreat|mg/gmcreatinine|mg/gmofcreatinine|mg/gofcreatinine|ug/mg|ug/mgcreatinine','g/L':'g/l|gm/l','ng/mL':'ng/ml|ug/l','µg/dL':'ug/dl',
-  '×10³/µL':'x103/ul|103/ul|x103/cumm|103/cumm|x103/mm3|103/mm3|k/ul|thou/ul|thou/mm3|thou/cumm|thousand/ul|thousand/cumm|thousands/cumm|x109/l|109/l','/µL':'/ul|cells/ul|/cumm|cells/cumm|/mm3|cells/mm3|cell/cumm|/cmm|cells/cmm','lakh/µL':'lakh/ul|lakhs/ul|lakh/cumm|lakhs/cumm|lac/cumm|lacs/cumm|lakh/mm3|lakhs/mm3|lac/ul|lacs/ul','million/µL':'million/ul|millions/ul|million/cumm|millions/cumm|mill/cumm|mil/cumm|mill/ul|million/mm3|mill/mm3|m/ul|x106/ul|106/ul|x106/cumm|106/cumm|x1012/l|1012/l',
-  'fL':'fl|cu.micron|femtolitre','mm/hr':'mm/hr|mm/h|mm/1sthr|mm/1sthour|mm1sthr|mm1sthour|mm/hour|mmin1sthr|mmin1sthour|mmafter1hr','nmol/L':'nmol/l','pg/mL':'pg/ml|ng/l','pmol/L':'pmol/l','ng/dL':'ng/dl'};
+  '×10³/µL':'x103/ul|103/ul|x103/cumm|103/cumm|x103/mm3|103/mm3|k/ul|thou/ul|thou/mm3|thou/cumm|thousand/ul|thousand/cumm|thousands/cumm|x109/l|109/l','/µL':'/ul|cells/ul|/cumm|cells/cumm|/mm3|cells/mm3|cell/cumm|/cmm|cells/cmm','lakh/µL':'lakh/ul|lakhs/ul|lakh/cumm|lakhs/cumm|lac/cumm|lacs/cumm|lakh/mm3|lakhs/mm3|lac/ul|lacs/ul','million/µL':'million/ul|millions/ul|million/cumm|millions/cumm|mill/cumm|mill./cumm|mil/cumm|mill/ul|million/mm3|mill/mm3|m/ul|x106/ul|106/ul|x106/cumm|106/cumm|x1012/l|1012/l',
+  'fL':'fl|cu.micron|femtolitre','mm/hr':'mm/hr|mm/h|mm/1h|mmfor1sthr|mmfor1sthr.|mm/1sthr|mm/1sthour|mm1sthr|mm1sthour|mm/hour|mmin1sthr|mmin1sthour|mmafter1hr','nmol/L':'nmol/l','pg/mL':'pg/ml|ng/l','pmol/L':'pmol/l','ng/dL':'ng/dl'};
 const unitWord = u=> String(u).toLowerCase().normalize('NFKC').replace(/[μµ]|mcg/g,m=> m === 'mcg' ? 'ug' : 'u').replace(/[×✕*]/g,'x').replace(/[\s^]/g,'').replace(/litre|liter/,'l').replace(/\.$/,'');
 function unitFor(k,unit){
   const w = unitWord(unit); if(!w) return ''; if(k === 'egfr' && /^ml\/min/.test(w)) return 'mL/min'; if(['k','na','cl'].includes(k) && w === 'meq/l') return 'mmol/L';
@@ -51,11 +53,14 @@ function unitFor(k,unit){
 }
 /* A plain number only. "<0.01", "Trace", "5,6" and "12 H" all come back null, so they are never saved as something they aren't. */
 function plainNumber(s){ const t = String(s).trim(); if(/^\d+(\.\d+)?$/.test(t)) return +t; return /^\d{1,3}(,\d{2,3})*,\d{3}(\.\d+)?$/.test(t) ? +t.replace(/,/g,'') : null; }
+/* "> 65.00" and "14.2 H" are numbers with something beside them. g keeps the sign; the lab's H, L or * is dropped, because Thali decides that itself. */
+function signedNumber(s){ const t = String(s).normalize('NFKC').trim().replace(/\s*(?:\(?\b(?:H|L|HH|LL|High|Low)\b\)?|\*+)$/i,'').trim(), m = /^([<>])\s*=?\s*(.+)$/.exec(t), a = /^(?:acidic|alkaline|neutral)?\s*\(\s*([\d.]+)\s*\)$/i.exec(t), v = plainNumber(a ? a[1] : m ? m[2] : t); return v === null ? null : {v,g:m ? m[1] : ''}; }
 /* One simple range, or nothing. Ranges with several bands, or one for each sex, are shown to the person but not used. */
 function readRange(text,unit){
   let t = String(text).normalize('NFKC').toLowerCase().replace(/[μµ]/g,'u'); const u = String(unit).normalize('NFKC').toLowerCase().replace(/[μµ]/g,'u').trim(); if(u) t = t.split(u).join(' ');
-  t = t.replace(/^\s*(bio\.? ?)?(normal|desirable|optimal|optimum|reference|ref\.?|interval|range)( range)?\s*[:=-]?\s*/,'').trim(); const N = '(\\d[\\d,]*(?:\\.\\d+)?)', none = {lo:null,hi:null}; let m; if(/(^|[^\d.,])0\d/.test(t)) return none;   // "04-48" is 0.4-4.8 with its points lost
+  t = t.replace(/^\s*(bio\.? ?)?(normal|desirable|optimal|optimum|reference|ref\.?|interval|range|serum|adults?)( range)?\s*[:=-]?\s*/,'').replace(/\s+(desirable|optimal|normal|low risk)$/,'').trim(); const N = '(\\d[\\d,]*(?:\\.\\d+)?)', none = {lo:null,hi:null}; let m; if(/(^|[^\d.,])0\d/.test(t)) return none;   // "04-48" is 0.4-4.8 with its points lost
   if((m = new RegExp(`^\\[?\\(?${N}\\s*(?:-|–|—|~|to)\\s*${N}\\)?\\]?\\s*$`).exec(t))){ const a = plainNumber(m[1]), b = plainNumber(m[2]); return a !== null && b !== null && a < b ? {lo:a,hi:b} : none; }
+  if((m = new RegExp(`^<\\s*${N}\\s*-\\s*${N}$`).exec(t))) return {lo:null,hi:plainNumber(m[2])};
   if((m = new RegExp(`^(?:<|<=|≤|=<|up\\s?to|less than|below|under)\\s*=?\\s*${N}\\s*$`).exec(t))) return {lo:null,hi:plainNumber(m[1])};
   if((m = new RegExp(`^(?:>|>=|≥|=>|more than|greater than|above|over)\\s*=?\\s*${N}\\s*$`).exec(t))) return {lo:plainNumber(m[1]),hi:null};
   return none;
@@ -73,22 +78,65 @@ function readReport(text,now,pageText){
   const list = Array.isArray(o.tests) ? o.tests.filter(z=> z && typeof z === 'object').slice(0,200) : []; if(!list.length) return {error:o.error === 'unreadable' ? 'The report wasn’t readable. Take the photo closer, flat and in good light.' : 'No lab results were found. Check that you chose the right pages.'};
   const flat = pageText && String(pageText).replace(/\s+/g,' '), rows = [], left = [], day = /^\d{4}-\d{2}-\d{2}$/.test(o.date) && !isNaN(new Date(o.date)) && new Date(o.date).toISOString().slice(0,10) === o.date && o.date <= now && o.date > '1990-01-01' ? o.date : '';
   list.forEach(z=>{
-    const printed = tidy(z.name,60), raw = tidy(z.value,30), unit = tidy(z.unit,20), range = tidy(z.range,160); if(!printed) return; let k = testFor(printed), v, v2 = null;
-    if(k === 'bp'){ const b = /^(\d{2,3})\s*\/\s*(\d{2,3})$/.exec(raw); v = b ? +b[1] : null; v2 = b ? +b[2] : null; } else v = plainNumber(raw);
-    if(v === null){ left.push({name:printed,value:raw}); return; }
+    const printed = tidy(z.name,60), raw = tidy(z.value,30), unit = tidy(z.unit,20), range = tidy(z.range,160); if(!printed) return; let k = /\(urine\)/i.test(printed) ? '' : testFor(printed), v, v2 = null, g = '';
+    if(k === 'bp'){ const b = /^(\d{2,3})\s*\/\s*(\d{2,3})$/.exec(raw); v = b ? +b[1] : null; v2 = b ? +b[2] : null; } else { const q = signedNumber(raw); v = q ? q.v : null; if(q) g = q.g; }
+    if(v === null){ left.push({name:printed,value:raw,unit,range}); return; }
     const known = k && (unitFor(k,unit) || k === 'bp' && 'mmHg'); if(k && !known && unit) k = '';   // a unit we can't convert: the lab's range is used, not ours
-    const r = {k:k||'x',name:k ? TEST[k].n : printed,printed,raw,v,v2,unit:k ? known||'' : unit,range,...readRange(range,unit),ok:false,note:''};
-    if(flat && !new RegExp('(^|[^\\d.])'+raw.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'(?![\\d]|\\.\\d)').test(flat)) r.note = 'This number isn’t in your report’s text. Look closely.';
+    const r = {k:k||'x',name:k ? TEST[k].n : printed,printed,raw,v,v2,g,unit:k ? known||'' : unit,range,...readRange(range,unit),ok:false,note:''};
+    if(flat && raw && !new RegExp('(^|[^\\d.])'+raw.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'(?![\\d]|\\.\\d)').test(flat)) r.note = 'This number isn’t in your report’s text. Look closely.';
     rows.push(r);
   });
   rows.forEach(r=>{ if(!r.note && r.v > 0 && (r.hi > 0 && r.v >= r.hi*5 || r.lo > 0 && r.v <= r.lo/5)) r.note = 'Far from its range. Check the decimal points in both.'; });
   const key = r=> r.k === 'x' ? r.name.toLowerCase() : r.k; rows.forEach((r,i)=>{ if(rows.some((q,j)=> j !== i && key(q) === key(r))) r.note = r.note||'This test appears twice. Tick the right one.'; });
-  return rows.length || left.length ? {date:day,rows,left} : {error:'No lab results were found. Check that you chose the right pages.'};
+  const scans = (Array.isArray(o.scans) ? o.scans : []).filter(z=> z && Array.isArray(z.says)).slice(0,20).flatMap(z=> z.says.slice(0,20).map(v=>({n:tidy(z.name,60)||'Scan',v:tidy(v,400)}))).filter(z=> z.v);
+  return rows.length || left.length ? {date:day,rows,left,scans} : {error:'No lab results were found. Check that you chose the right pages.'};
 }
 
+/* ---------- Reading a PDF without any AI ----------
+   A lab PDF holds exact text in columns: name, result, unit, range, method. This reads those columns on the phone, so nothing is
+   sent anywhere and nothing can be misread. Lines that only explain a result start with a number or a word like "Low", and are left alone. */
+const WORD_RESULT = /^\(?(?:absent|present|nil|negative|positive|not detected|detected|non[- ]?reactive|reactive|trace|normal|clear|turbid|(?:slightly )?(?:hazy|cloudy)|(?:pale |light |dark |straw )?(?:yellow|straw|amber|red|brown)|colou?rless|acidic|alkaline|neutral|(?:a|b|ab|o)\s*(?:rh)?\s*(?:positive|negative|\+|-)|occasional|few|many|plenty)\)?(?:\s*\(?[+]{1,4}\)?)?\.?$/i;
+const COUNT_RESULT = /^\d+\s*-\s*\d+\s*(?:\/?\s*h\.?p\.?f\.?)?$/i;
+const NOT_A_TEST = /^(?:(?:very |extremely |borderline |near |nr\.? |slightly |moderate(?:ly)? )?(?:low|high|normal|moderate|optimal|desirable|optional|deficien\w*|insufficien\w*|sufficien\w*|toxic\w*)(?: risk)?|extreme.*|test name|test|result|optional\)?|premature|cord blood|child.*|adults?.*|new ?born.*|infant.*|adolescent.*|(?:first|second|third) trimester|males?|females?|pregnan\w*|page.*|note.*|method.*)$/i;
+const SCAN_HEAD = /\b(?:x-?\s?ray|ultra\s?sound|ultrasonograph\w*|usg|sonograph\w*|ct scan|mri|echocardio\w*|2d echo|ecg|ekg|tmt|treadmill|mammogra\w*|dexa|doppler)\b/i;
+const DEPT = /^department of\b/i;
+function readTable(text,now){
+  const tests = [], seen = new Set(); let head = '', urine = false, scan = false;
+  String(text).normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e]/g,'').split('\n').forEach(l=>{
+    const c = l.trim().split(/\s{3,}/).map(z=> z.trim()).filter(Boolean); if(!c.length) return;
+    if(DEPT.test(c[0])){ scan = SCAN_HEAD.test(c[0]) || /radiolog|imaging/i.test(c[0]); if(!/clinical pathology/i.test(c[0])) urine = false; return; } if(/^test name/i.test(c[0])){ scan = false; return; }
+    if(scan || PRIVATE.test(l) || PEOPLE.test(c[0])) return;
+    if(c.length === 1){ const t = c[0].replace(/\s*,.*$/,''); if(/\burine\b.*\b(?:exam|routine|analysis)|^urinalysis/i.test(c[0])) urine = true; else if(/\b(?:serum|plasma|whole blood)\b/i.test(c[0])) urine = false; if(testFor(t)) head = t; return; }
+    let name = c[0].replace(/[.:]+$/,''), value = c[1], rest = c.slice(2); if(!/[a-z]/i.test(name) || /^\W*\d/.test(name) || /^\(?[ivx]+\./i.test(name) || name.length > 60 || NOT_A_TEST.test(name) || name.split(' ').length > 9) return;
+    const word = WORD_RESULT.test(value), count = COUNT_RESULT.test(value), num = !word && signedNumber(value); if(!word && !count && !num) return;
+    let unit = '', range = ''; if(rest.length){ const u = rest[0], joined = /^(\D.*?)\s+((?:[<>≤≥]\s*=?\s*)?\d[\d.,]*(?:\s*(?:-|–|to)\s*[\d.,]+)?)$/.exec(u), isUnit = !/\d\s*(?:-|–|to)\s*\d|^[<>≤≥]|^\s*\d/.test(u) && !WORD_RESULT.test(u) && u.length <= 20;
+      if(joined && allUnits.has(unitWord(joined[1]))){ unit = joined[1]; range = joined[2]; } else if(isUnit && (allUnits.has(unitWord(u)) || rest.length > 1 && !/^[A-Z ]{6,}$/.test(u))){ unit = u; range = rest[1]||''; } else if(!/^[A-Z][A-Z /()-]{5,}$/.test(u) || WORD_RESULT.test(u)) range = u; }
+    if(range && !/\d/.test(range) && !WORD_RESULT.test(range)) range = ''; { const m = /^(mm .*?hr\.?)\s*([<>].*)$/i.exec(unit); if(m){ range = m[2]; unit = m[1]; } }
+    if(num && !unit && !range && !testFor(name)) return;
+    if(/^(?:observed|corrected|result|value)$/i.test(name)){ if(!head) return; name = /corrected/i.test(name) ? `${head}, corrected` : head; }
+    if(urine && !/urin/i.test(name)) name += ' (urine)'; const key = name.toLowerCase()+value; if(seen.has(key)) return; seen.add(key); tests.push({name,value,unit,range});
+  });
+  return {date:findDate(text,now),tests,error:''};
+}
+/* X-rays, ultrasounds and other scans are written in sentences. The conclusion is kept word for word, with the sentences that hold a size or a known finding. */
+function readScans(text){
+  const out = []; let cur = null; const end = ()=>{ if(!cur) return; const body = cur.l.join(' ').replace(/\s+/g,' '), i = body.search(/\b(?:final )?(?:impression|conclusion|opinion)\b\s*:?\s*-?/i), said = z=> z.replace(/\?\s*(?=post)/gi,'possibly ').split(/(?<=[a-z)]\.)(?<!\b(?:cms?|mm|gms?|cc|ml)\.)\s+(?=[A-Z])/).map(q=> q.replace(/^[\s:•\-–]+/,'').trim()).filter(q=> /[a-z]{3}/i.test(q) && q.length < 400), all = i < 0 ? [] : said(body.slice(i).replace(/^(?:final )?(?:impression|conclusion|opinion)\s*:?\s*-?/i,'')), more = said(i < 0 ? body : body.slice(0,i)).filter(q=> SCAN_FINDS.some(f=> scanHas(f,q))); if(all.length || more.length) out.push({name:cur.n,says:all.length ? all : more,more:all.length ? more : []}); cur = null; };
+  String(text).normalize('NFKC').split('\n').map(l=> l.replace(/\s+/g,' ').trim()).filter(Boolean).forEach(l=>{
+    if(DEPT.test(l) || /^test name/i.test(l)){ if(!SCAN_HEAD.test(l) && !/radiolog|imaging/i.test(l)) end(); else if(cur) cur.dept = l; else cur = {n:'',l:[],dept:l}; return; }
+    if(/^ecg\b.*(?:normal|abnormal|rhythm)/i.test(l)){ end(); out.push({name:'ECG',says:[l.replace(/\s*please correlate clinically\.?/i,'')],more:[]}); return; }
+    if(!cur || PRIVATE.test(l) || PEOPLE.test(l) || STREET.test(l) || /\b(?:ph|cin|add)\s*[:.]|centre$/i.test(l) || /^page \d|^cnh |home sample|24x7|medico|results?\/?s? to follow|end of report/i.test(l)){ if(cur && /end of report/i.test(l)) end(); return; }
+    if(SCAN_HEAD.test(l) && l.length < 60 && !/[a-z]{3}\.$/.test(l)){ if(cur.l.length && !(cur.n && l.toLowerCase().split(' ').some(w=> w.length > 4 && cur.n.toLowerCase().includes(w)))) { const d = cur.dept; end(); cur = {n:'',l:[],dept:d}; } if(!cur.n) cur.n = l.toLowerCase().replace(/\s*\(.*\)|report/g,'').replace(/\bx-?\s?ray\b/,'X-ray').replace(/\bpa\b/,'').replace(/\s+/g,' ').trim().replace(/^./,z=> z.toUpperCase()); return; }
+    if(/needs clinical|correlat/i.test(l) && l.length < 80) return; cur.l.push(/^[A-Z &]{4,24}$/.test(l) ? (/impression|conclusion|opinion/i.test(l) ? l+':' : l.charAt(0)+l.slice(1).toLowerCase()+':') : l);
+  }); end(); return out;
+}
+/* What fixed rules look for in a scan's words: [id, pattern]. A "no" earlier in the same sentence cancels it. */
+const SCAN_FINDS = [['fatty',/fatty (?:liver|infiltration|change)|steatosis|(?:raised|increased|bright)[a-z ]{0,14}echo ?(?:texture|genicity)[a-z ]{0,14}liver/i],['hydro',/hydronephrosis|dilat[a-z]* [a-z ]{0,20}(?:pelvi-?calyceal|pcs|calyceal|renal pelvis)/i],['gall',/chole(?:lith|docholith)|(?:gall ?bladder|gb)[^.]{0,60}(?:calcul|stone)|(?:calcul\w+|stones?)[^.]{0,30}gall ?bladder/i],['stone',/(?:renal|kidney|ureter\w*|calyx|calyceal|vesical|left|right)[^.]{0,80}(?:calcul(?:i|us)|stones?\b)|(?:calcul(?:i|us)|stones?)[^.]{0,60}(?:kidney|renal|ureter|calyx)|nephrolith|echogenic foci[^.]{0,60}kidney/i],['prost',/prostat\w+[^.]{0,40}enlarge|enlarged prostate|prostatomegaly/i]];
+const scanHas = ([,re],q)=>{ const m = re.exec(q); return !!m && !/\b(?:no|without|nil|not)\b[^.;]{0,70}$/i.test(q.slice(0,m.index)) && !/^[^.]{0,80}\b(?:not seen|absent)\b/i.test(q.slice(m.index)); };
+const scanIds = q=> SCAN_FINDS.filter(f=> scanHas(f,q)).map(f=> f[0]), scanNormal = q=> !scanIds(q).length && /\bno (?:significant|obvious|evidence)|within normal|normal (?:study|scan|limits)|unremarkable|^normal\b/i.test(q);
+
 /* ---------- Taking personal details out ----------
-   Runs on the phone, before anything is sent. It works by keeping what looks like a lab result and leaving out everything
-   else, so a detail in an unexpected place is dropped rather than missed. The person sees and can edit the outcome. */
+   Runs on the phone, before anything is sent. Lines with a name, number, doctor or address come out. Results, sentences and comments stay,
+   so the AI sees the whole report. A short line that is none of these, such as a bare name or place, comes out too. The person sees and can edit the outcome. */
 const PRIVATE = /\b(patient|pt\.?|name|age|sex|gender|d\.?\s?o\.?\s?b|date of birth|birth|address|addr|phone|mobile|mob|contact|tel|whats\s?app|e-?mail|ref(?:erred|erring|\.)?(?:\s*(?:by|dr\.?|doctor))?|doctor|consultant|physician|pathologist|technologist|uhid|mrn?|mrd|crn|reg(?:istration|d|n)?\.?|id|lab(?:oratory)?|sample|specimen|barcode|bill|invoice|receipt|accession|visit|order|client|customer|branch|centre|center|hospital|clinic|ward|bed|aadhaa?r|abha|pan|passport|insurance|policy|signature|signed|verified|approved|authori[sz]ed|father|husband|wife|guardian)\s*(?:no|id|number|name|code|by|details?)?\.?\s*[:#]/i;
 const PEOPLE = /\b(mr|mrs|ms|miss|master|smt|shri|sri|kumari|dr|prof)\b\.?\s*[a-z]|\b[sdwc]\s?\/\s?o\b|\b(m\.?b\.?b\.?s|m\.?d\.?|dnb|dcp)\b/i;
 const STREET = /\b(road|rd|street|nagar|marg|colony|sector|floor|plot|layout|opp|near|cross|lane|building|complex,|pin(?:code)?|bengaluru|bangalore|mumbai|delhi|chennai|hyderabad|pune|kolkata|gurgaon|gurugram|noida)\b/i;
@@ -109,9 +157,9 @@ function cleanReport(text,names,now){
   const hide = [...who].filter(w=> w.length > 2 && !NOTNAME.test(w) && !labWord(w)), nameRe = hide.length ? new RegExp(`(?<!\\p{L})(${hide.map(w=> w.replace(/[^\p{L}]/gu,'')).join('|')})(?!\\p{L})`,'giu') : null, keep = [], out = [];
   all.split('\n').map(l=> l.replace(/ {4,}/g,'   ').trim()).filter(Boolean).forEach(l=>{
     const words = l.match(/[\p{L}]+/gu)||[], known = words.filter(labWord).length, num = /\d/.test(l), unit = l.split(/\s+/).some(w=> allUnits.has(unitWord(w.replace(/^[(\[]|[)\],;]$/g,''))) && !/^[a-z]$/i.test(w)), range = /\d\s*(?:-|–|to)\s*\d|[<>≤≥]\s*\d|\bup\s?to\s+\d/i.test(l);
-    const result = num && words.length && (unit && (range || known) || known && (range || /\s\d[\d,.]*(\s|$)/.test(l)) || unit), said = known > 1 && /\b(nil|negative|positive|absent|present|trace|normal)\b/i.test(l), heading = !num && words.length > 0 && words.length <= 8 && known >= words.length/2;
-    if(PRIVATE.test(l) || PEOPLE.test(l) || STREET.test(l) || l.length > 220 || !(result || said || heading)){ out.push(l); return; }
-    let t = l.replace(EMAIL,' ').replace(WEB,' ').replace(PHONE,' ').replace(DATES,' ').replace(LONGID,z=> /^\d{1,3}(,\d{2,3})+$/.test(z) || labWord(z) ? z : ' '); if(nameRe) t = t.replace(nameRe,' '); t = t.replace(/ {4,}/g,'   ').trim(); if(t) keep.push(t);
+    const result = num && words.length && (unit && (range || known) || known && (range || /\s\d[\d,.]*(\s|$)/.test(l)) || unit), said = known > 1 && /\b(nil|negative|positive|absent|present|trace|normal)\b/i.test(l) || scanIds(l).length > 0 || scanNormal(l) && l.length < 90 || /^(final )?impression/i.test(l) || /^reaction|^ph\s+\d/i.test(l) && num || /^(observed|corrected)\b/i.test(l) && num, sentence = words.length > 4 && words.filter(w=> /^\p{Ll}/u.test(w)).length > words.length/2, heading = !num && words.length > 0 && words.length <= 8 && known >= words.length/2;
+    if(PRIVATE.test(l) || PEOPLE.test(l) || STREET.test(l) || l.length > 400 || !(result || said || heading || sentence)){ out.push(l); return; }
+    let t = l.replace(EMAIL,' ').replace(WEB,' ').replace(PHONE,' ').replace(DATES,' ').replace(LONGID,z=> /^\d{1,3}(,\d{2,3})+$/.test(z) || labWord(z) ? z : ' '); if(nameRe) t = t.replace(nameRe,' '); t = t.replace(/ {4,}/g,'   ').trim(); (t ? keep : out).push(t || l);
   });
   const d = findDate(all,now); return {text:(d ? `Collected: ${d}\n` : '')+keep.join('\n'),out,date:d,found:keep.length};
 }

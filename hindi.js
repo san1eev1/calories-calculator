@@ -2390,6 +2390,104 @@ Your weight and how it’s moving. Tap it for every weigh-in.|आपका व�
 Support for women #+ has Living with: thyroid, blood pressure, diabetes, cholesterol, thin bones, joint pain, menopause, leaks and low iron, each with its own page|#+ महिलाओं के सहारा में मेरी परेशानियाँ: थायराइड, बीपी, डायबिटीज़, कोलेस्ट्रॉल, हड्डियाँ, जोड़, माहवारी बंद होना, पेशाब टपकना और आयरन, हर एक का अपना पेज
 Trends for men is just calories a day and weight. The weekly check-in is gone|पुरुषों के रुझान में सिर्फ़ रोज़ की कैलोरी और वज़न। हफ़्ते का हाल हटा दिया
 The “No lifting until cleared” switch is gone, and lifting works again for anyone who had it on|“मंज़ूरी तक वज़न न उठाएँ” हटा दिया, जिनका चालू था वे फिर से वज़न उठा सकते हैं
+results read on this phone. Nothing was sent to any AI.|नतीजे इसी फ़ोन पर पढ़े गए। किसी AI को कुछ नहीं भेजा।
+results copied by the AI.|नतीजे AI ने लिखे।
+Every number matches your PDF.|हर नंबर आपकी PDF से मिलता है।
+Such as: treadmill test negative|जैसे: ट्रेडमिल टेस्ट ठीक
+See the report|रिपोर्ट देखें
+Couldn’t be read|पढ़ा नहीं गया
+Tick what’s correct|जो सही है उस पर टिक करें
+Your report, and what to do|आपकी रिपोर्ट, और क्या करें
+Nothing is out of range.|सब कुछ सीमा में है।
+None need a doctor right now.|अभी किसी के लिए डॉक्टर की ज़रूरत नहीं।
+Go to a hospital the same day for|इनके लिए उसी दिन अस्पताल जाएँ
+Sudden severe headache, weakness on one side, trouble speaking, or chest pain|अचानक तेज़ सिरदर्द, शरीर के एक तरफ़ कमज़ोरी, बोलने में दिक्कत, या छाती में दर्द
+Fever or shivering with side pain, very little urine, or severe pain with vomiting|बगल में दर्द के साथ बुखार या कँपकँपी, बहुत कम पेशाब, या उल्टी के साथ तेज़ दर्द
+New numbness, unsteady walking or confusion|नई सुन्नता, चलने में डगमगाहट या उलझन
+Muscle spasms or cramps, tingling around the mouth, or a fit|मांसपेशियों में ऐंठन, मुँह के आसपास झनझनाहट, या दौरा
+Severe pain under the right ribs with fever or yellow eyes|दाईं पसलियों के नीचे तेज़ दर्द, साथ में बुखार या पीली आँखें
+Dates to follow|इन तारीखों पर ध्यान दें
+In # to # weeks|# से # हफ़्ते में
+Repeat ALT and AST after a week without heavy lifting.|एक हफ़्ते भारी वज़न न उठाने के बाद ALT और AST फिर करवाएँ।
+Repeat the blood tests marked “Start, then retest” and “Fix yourself”.|जिन पर “शुरू करें, फिर जाँच” और “खुद ठीक करें” लिखा है, वे जाँच फिर करवाएँ।
+Tests to ask for|कौन सी जाँच के लिए पूछें
+Urologist|यूरोलॉजिस्ट
+Physician|फ़िज़िशियन
+Needs a doctor|डॉक्टर ज़रूरी
+Food and habits support treatment here. They don’t replace it.|यहाँ खाना और आदतें इलाज में मदद करते हैं, उसकी जगह नहीं लेते।
+Start yourself, then test again|खुद शुरू करें, फिर जाँच करवाएँ
+Habits help these, but may not fix them fully.|आदतों से मदद मिलती है, पर शायद पूरा ठीक न हो।
+You can work on these|इन पर आप खुद काम कर सकते हैं
+No doctor needed to start.|शुरू करने के लिए डॉक्टर की ज़रूरत नहीं।
+Your part|आपका काम
+What to do|क्या करें
+Doctor|डॉक्टर
+Food guide|खाने की गाइड
+Slightly out of range, low concern|थोड़ा सीमा से बाहर, चिंता कम
+Low concern|चिंता कम
+Show these at your next visit.|अगली बार डॉक्टर को दिखा दें।
+Match your food to this|खाना इसके हिसाब से करें
+Turn these on|इन्हें चालू करें
+Food checks are on|खाने की जाँच चालू है
+Make my food and workout plan|मेरा खाना और कसरत का प्लान बनाएँ
+Normal, and how to keep it that way|सामान्य, और इसे ऐसे ही कैसे रखें
+Made on this phone by fixed rules, not by AI. It isn’t a diagnosis and doesn’t replace your doctor. Never start, stop or change a medicine because of it.|इसी फ़ोन पर तय नियमों से बना, AI से नहीं। यह बीमारी की पहचान नहीं है और डॉक्टर की जगह नहीं लेता। इसकी वजह से कोई दवा शुरू, बंद या बदलें नहीं।
+See what to do|देखें क्या करना है
+Show less|कम दिखाएँ
+Nothing out of range|कुछ भी सीमा से बाहर नहीं
+Choose the PDF from your lab. Your phone reads it in seconds, and shows what you can work on and what needs a doctor.|लैब की PDF चुनें। फ़ोन उसे सेकंडों में पढ़ता है और बताता है कि आप क्या सुधार सकते हैं और किसके लिए डॉक्टर चाहिए।
+A PDF from the lab is read on your phone in seconds. Nothing is sent anywhere.|लैब की PDF फ़ोन पर ही सेकंडों में पढ़ी जाती है। कहीं कुछ नहीं भेजा जाता।
+A photo is turned into text, your personal details are taken out, and your AI copies the results.|फ़ोटो को लिखावट में बदला जाता है, निजी जानकारी हटाई जाती है, फिर AI नतीजे लिखता है।
+You get a plan: what you can fix, what to test again, and what needs a doctor.|आपको प्लान मिलता है: क्या खुद ठीक करें, क्या फिर जाँचें, और किसके लिए डॉक्टर चाहिए।
+Weight above the healthy range|वज़न सेहतमंद सीमा से ऊपर
+Fatty liver with raised liver tests|फ़ैटी लिवर, लिवर की जाँच बढ़ी हुई
+Raised liver tests|लिवर की जाँच बढ़ी हुई
+High LDL or non-HDL cholesterol|LDL या नॉन-HDL कोलेस्ट्रॉल ज़्यादा
+Low HDL (good) cholesterol|HDL (अच्छा) कोलेस्ट्रॉल कम
+Mild inflammation (hs-CRP)|हल्की सूजन (hs-CRP)
+High uric acid|यूरिक एसिड ज़्यादा
+Vitamin D on the low side|विटामिन D थोड़ा कम
+Mildly high TSH (thyroid)|TSH थोड़ा ज़्यादा (थायराइड)
+Low TSH (thyroid)|TSH कम (थायराइड)
+Swollen kidney, or urine not draining well|किडनी में सूजन, या पेशाब ठीक से न निकलना
+Kidney stones, with blood in the urine|किडनी में पथरी, पेशाब में खून के साथ
+Blood in the urine|पेशाब में खून
+Signs of a urine infection|पेशाब के इन्फ़ेक्शन के लक्षण
+Low vitamin B#, with high homocysteine|विटामिन B# कम, होमोसिस्टीन ज़्यादा
+High homocysteine|होमोसिस्टीन ज़्यादा
+Low calcium|कैल्शियम कम
+High calcium|कैल्शियम ज़्यादा
+Blood sugar out of range|शुगर सीमा से बाहर
+Low iron or haemoglobin|आयरन या हीमोग्लोबिन कम
+Kidney tests out of range|किडनी की जाँच सीमा से बाहर
+Gallstones|पित्त की पथरी
+Not needed to start.|शुरू करने के लिए ज़रूरी नहीं।
+Eat to your calorie target in Thali, with protein at each meal.|थाली के कैलोरी लक्ष्य तक खाएँ, हर भोजन में प्रोटीन।
+Lose about half a kilo a week. Crash diets and long fasts can raise uric acid and cause gallstones.|हफ़्ते में लगभग आधा किलो घटाएँ। बहुत कम खाने या लंबे उपवास से यूरिक एसिड बढ़ सकता है और पथरी हो सकती है।
+Walk briskly # minutes on most days.|ज़्यादातर दिन # मिनट तेज़ चलें।
+No sugary drinks, sweets or alcohol. If you drink every day, don’t stop suddenly on your own: ask a doctor first, because withdrawal can be dangerous.|मीठे पेय, मिठाई और शराब नहीं। रोज़ पीते हैं तो अचानक खुद बंद न करें: पहले डॉक्टर से पूछें, क्योंकि यह ख़तरनाक हो सकता है।
+At least # minutes of brisk activity a week, and lose extra weight slowly.|हफ़्ते में कम से कम # मिनट तेज़ हलचल, और ज़्यादा वज़न धीरे घटाएँ।
+No heavy lifting for a week before the repeat test. One session can keep these tests raised for # days.|दोबारा जाँच से एक हफ़्ता पहले भारी वज़न न उठाएँ। एक बार उठाने से जाँच # दिन बढ़ी रह सकती है।
+No sugar, cold drinks, juice, mithai or alcohol.|चीनी, कोल्ड ड्रिंक, जूस, मिठाई या शराब नहीं।
+Smaller portions of rice, roti and maida, with more dal and vegetables.|चावल, रोटी और मैदा कम, दाल और सब्ज़ी ज़्यादा।
+Oats, dal, chana or rajma every day, and a small handful of nuts.|रोज़ ओट्स, दाल, चना या राजमा, और थोड़े मेवे।
+No alcohol, above all beer, and no sugary drinks.|शराब नहीं, ख़ासकर बीयर, और मीठे पेय नहीं।
+Lose weight slowly. Fast loss can push it up.|वज़न धीरे घटाएँ। तेज़ी से घटाने पर यह बढ़ सकता है।
+Some midday sun on your face and arms each day, without burning.|रोज़ दोपहर की थोड़ी धूप चेहरे और बाँहों पर, जलने से पहले तक।
+Drink steadily through the day, a glass at a time, never a litre at once.|दिन भर थोड़ा-थोड़ा पानी पिएँ, एक बार में एक गिलास, कभी एक साथ एक लीटर नहीं।
+Ask a doctor or pharmacist before any painkiller. Some can harm the kidneys.|कोई भी दर्द की दवा लेने से पहले डॉक्टर या फ़ार्मासिस्ट से पूछें। कुछ किडनी को नुकसान करती हैं।
+If you pass a stone, keep it in a clean dry box for testing.|पथरी निकले तो जाँच के लिए साफ़ सूखे डिब्बे में रखें।
+Milk, curd, paneer, eggs, fish or meat every day.|रोज़ दूध, दही, पनीर, अंडा, मछली या मांस।
+Milk, curd, paneer, ragi and til every day.|रोज़ दूध, दही, पनीर, रागी और तिल।
+See a doctor this week, even if you feel well.|ठीक लगे तब भी इसी हफ़्ते डॉक्टर को दिखाएँ।
+If you smoke, stop.|धूम्रपान करते हैं तो छोड़ दें।
+Dal, chana, greens, eggs or meat, with lemon or amla.|दाल, चना, साग, अंडा या मांस, नींबू या आँवले के साथ।
+Tea and coffee an hour away from meals.|चाय-कॉफ़ी खाने से एक घंटा दूर।
+See a doctor to find the reason.|कारण जानने के लिए डॉक्टर को दिखाएँ।
+A lab PDF is read on your phone in under a second: every number, word result and scan conclusion. Nothing is sent to any AI|लैब की PDF फ़ोन पर एक सेकंड में पढ़ी जाती है: हर नंबर, शब्द और स्कैन का नतीजा। किसी AI को कुछ नहीं भेजा जाता
+Your report becomes a plan: what you can fix, what to test again, what needs a doctor, tests to ask for and dates|आपकी रिपोर्ट से प्लान बनता है: क्या खुद ठीक करें, क्या फिर जाँचें, किसके लिए डॉक्टर, कौन सी जाँच और कब
+Photos: only your name and personal details come out, and the rest goes to your AI in one quicker question|फ़ोटो: सिर्फ़ नाम और निजी जानकारी हटती है, बाकी एक ही तेज़ सवाल में AI को जाता है
+Reports is short, and opens and closes with a tap|रिपोर्ट छोटी दिखती है, दबाने पर खुलती और बंद होती है
 Target weight (kg)|लक्ष्य वज़न (किलो)
 Choose your goal: lose, maintain or gain|अपना लक्ष्य चुनें: घटाना, बनाए रखना या बढ़ाना
 To lose weight, choose a target below what you weigh now.|वज़न घटाने के लिए अभी के वज़न से कम लक्ष्य चुनें।
@@ -2959,7 +3057,7 @@ const HI_DAYS = {Monday:'सोमवार',Tuesday:'मंगलवार',Wed
 /* Beginnings of messages that end with something changeable, such as a food's name. */
 const HI_START = [['Not understood: ','समझ नहीं आया: '],['Left out, as they don’t suit your health or weight goal: ','ये छोड़ दिए, क्योंकि आपकी सेहत या वज़न के लिए ठीक नहीं: '],['Left out because they break your food rules: ','ये छोड़ दिए, क्योंकि आपकी सेहत के नियमों में नहीं आते: '],['Starts on ','शुरू होगा: '],['Approved on ','मंज़ूर किया: ']];
 /* Sentences with a date or amount inside. */
-const HI_FORMS = [[/^(\d+(?:, \d+)*) days$/,m=> `${m[1]} दिन`],[/^(\d+) good or calm days?, (\d+) harder\. It fills in from your daily check-in\.$/,m=> `${m[1]} अच्छे या शांत दिन, ${m[2]} मुश्किल। यह रोज़ के हाल से भरता है।`],[/^([+−][\d.]+) (kg|lb) since (.+)$/,m=> `${m[3]} से ${m[1]} ${m[2] === 'kg' ? 'किलो' : 'पाउंड'}`],[/^(\d+) days? this week$/,m=> `इस हफ़्ते ${m[1]} दिन`],[/^(\d+) in (\d+) days?$/,m=> `${m[2]} दिन में ${m[1]} बार`],[/^on (\d+) days?$/,m=> `${m[1]} दिन`],[/^Text (XS|S|M|L|XL)$/,m=> `अक्षर ${m[1]}`],[/^(\d+) quick questions$/,m=> `${m[1]} छोटे सवाल`],[/^Next around (.+)$/,m=> `अगला लगभग ${m[1]}`],[/^Next (\d.*)$/,m=> `अगली ${m[1]}`],[/^1 (small|medium|large|piece|katori|cup|glass|tbsp|tsp) is about ([\d.]+) g$/,m=> `1 ${HI_WORDS[m[1]]} लगभग ${m[2]} ग्राम`],[/^([\d.,]+) of max ([\d.,]+) (g|mg|mcg)$/,m=> `${m[1]}, ज़्यादा से ज़्यादा ${m[2]} ${m[3]}`],[/^against (.+)$/,m=> `बाकी दिन ${m[1]}`],[/^([\d.]+) g protein, (.+)$/,(m,f)=> `${m[1]} g प्रोटीन, ${f(m[2])||m[2]}`],[/^(.+) \((g|mg|mcg|kcal)\)$/,(m,f)=>{ const x = f(m[1]); return x && x !== m[1] ? `${x} (${m[2]})` : null; }],[/^Delete (.+)\?$/,m=> `${m[1]} को मिटाएँ?`],[/^(.+), target set by your doctor$/,m=> `${m[1]}, लक्ष्य डॉक्टर तय करेंगे`],[/^(.+), target ([\d.]+) to ([\d.]+)$/,m=> `${m[1]}, लक्ष्य ${m[2]} से ${m[3]}`],[/^([\d.,]+) of ([\d.,]+) (g|mg|mcg)$/,m=> `${m[2]} में से ${m[1]} ${m[3]}`],[/^([\d.,]+) \/ ([\d.,]+) min$/,m=> `${m[1]} / ${m[2]} मिनट`],[/^([\d.]+) hours a night$/,m=> `रात में ${m[1]} घंटे`],[/^On since (.+?)\. (Lifting is switched off.+)$/,(m,f)=> `${m[1]} से चालू। ${f(m[2])}`],[/^“(.+)” isn’t in the list\.$/,m=> `“${m[1]}” सूची में नहीं है।`],[/^Nothing here matches(?: “(.+)”)?, but there (?:is|are) ([\d,]+) foods? outside this filter\.$/,m=> `यहाँ ${m[1] ? `“${m[1]}” ` : ''}नहीं मिला, पर इस छँटाई के बाहर ${m[2]} चीज़ें हैं।`],[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
+const HI_FORMS = [[/^Save all (\d+)$/,m=> `सभी ${m[1]} सहेजें`],[/^(Numbers|Word results|Scans and heart tests) \((\d+)\)$/,m=> `${{Numbers:'नंबर','Word results':'शब्दों में नतीजे','Scans and heart tests':'स्कैन और दिल की जाँच'}[m[1]]} (${m[2]})`],[/^(\d+) of (\d+) findings$/,m=> `${m[2]} में से ${m[1]} बातें`],[/^(\d+) results$/,m=> `${m[1]} नतीजे`],[/^(\d+(?:, \d+)*) days$/,m=> `${m[1]} दिन`],[/^(\d+) good or calm days?, (\d+) harder\. It fills in from your daily check-in\.$/,m=> `${m[1]} अच्छे या शांत दिन, ${m[2]} मुश्किल। यह रोज़ के हाल से भरता है।`],[/^([+−][\d.]+) (kg|lb) since (.+)$/,m=> `${m[3]} से ${m[1]} ${m[2] === 'kg' ? 'किलो' : 'पाउंड'}`],[/^(\d+) days? this week$/,m=> `इस हफ़्ते ${m[1]} दिन`],[/^(\d+) in (\d+) days?$/,m=> `${m[2]} दिन में ${m[1]} बार`],[/^on (\d+) days?$/,m=> `${m[1]} दिन`],[/^Text (XS|S|M|L|XL)$/,m=> `अक्षर ${m[1]}`],[/^(\d+) quick questions$/,m=> `${m[1]} छोटे सवाल`],[/^Next around (.+)$/,m=> `अगला लगभग ${m[1]}`],[/^Next (\d.*)$/,m=> `अगली ${m[1]}`],[/^1 (small|medium|large|piece|katori|cup|glass|tbsp|tsp) is about ([\d.]+) g$/,m=> `1 ${HI_WORDS[m[1]]} लगभग ${m[2]} ग्राम`],[/^([\d.,]+) of max ([\d.,]+) (g|mg|mcg)$/,m=> `${m[1]}, ज़्यादा से ज़्यादा ${m[2]} ${m[3]}`],[/^against (.+)$/,m=> `बाकी दिन ${m[1]}`],[/^([\d.]+) g protein, (.+)$/,(m,f)=> `${m[1]} g प्रोटीन, ${f(m[2])||m[2]}`],[/^(.+) \((g|mg|mcg|kcal)\)$/,(m,f)=>{ const x = f(m[1]); return x && x !== m[1] ? `${x} (${m[2]})` : null; }],[/^Delete (.+)\?$/,m=> `${m[1]} को मिटाएँ?`],[/^(.+), target set by your doctor$/,m=> `${m[1]}, लक्ष्य डॉक्टर तय करेंगे`],[/^(.+), target ([\d.]+) to ([\d.]+)$/,m=> `${m[1]}, लक्ष्य ${m[2]} से ${m[3]}`],[/^([\d.,]+) of ([\d.,]+) (g|mg|mcg)$/,m=> `${m[2]} में से ${m[1]} ${m[3]}`],[/^([\d.,]+) \/ ([\d.,]+) min$/,m=> `${m[1]} / ${m[2]} मिनट`],[/^([\d.]+) hours a night$/,m=> `रात में ${m[1]} घंटे`],[/^On since (.+?)\. (Lifting is switched off.+)$/,(m,f)=> `${m[1]} से चालू। ${f(m[2])}`],[/^“(.+)” isn’t in the list\.$/,m=> `“${m[1]}” सूची में नहीं है।`],[/^Nothing here matches(?: “(.+)”)?, but there (?:is|are) ([\d,]+) foods? outside this filter\.$/,m=> `यहाँ ${m[1] ? `“${m[1]}” ` : ''}नहीं मिला, पर इस छँटाई के बाहर ${m[2]} चीज़ें हैं।`],[/^(Your weigh-ins over the last month .+? yet\.) (If you keep .+)$/,(m,f)=> `${f(m[1])} ${f(m[2])}`],[/^(\d+) weeks, gentle on joints, starting (.+?)\. This is the first week\. It gets a little harder as you get stronger\.$/,(m,f)=> `${m[1]} हफ़्ते, जोड़ों के लिए आसान, शुरू ${f(m[2])}. यह पहला हफ़्ता है। ताकत बढ़ने के साथ थोड़ा-थोड़ा बढ़ेगा।`],[/^Approved on (.+?)\. (Meals are .+)$/,(m,f)=> `मंज़ूर किया: ${m[1]}. ${f(m[2])}`],[/^At your pace over the last month \((.+?) kg a week\), you'll reach (.+?) kg around (.+)$/,m=> `पिछले महीने की रफ़्तार (हफ़्ते में ${m[1]} किलो) से आप ${m[3]} के आस-पास ${m[2]} किलो पर पहुँचेंगे।`],[/^If you keep to your calorie target, you'll reach (.+?) kg around (.+)$/,m=> `कैलोरी लक्ष्य पर रहें तो आप ${m[2]} के आस-पास ${m[1]} किलो पर पहुँचेंगे।`]];
 let hiMap = null; const NUMRE = /\d+(?:,\d+)*(?:\.\d+)?/g;
 /* food(name) gives a food's Hindi name, or nothing. */
 function toHindi(text,food){

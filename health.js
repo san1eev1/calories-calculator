@@ -83,15 +83,15 @@ const TESTS = [
     {k:'tg',n:'Triglycerides',a:'tg',u:['mg/dL',['mmol/L',x(88.57)]],ok:[10,8000],r:[[150,'in'],[200,'retest'],[INF,'doctor']],now:v=> v >= 1000,t:'Below 150',d:90,s:'ldl',c:'tg'},
     {k:'hscrp',n:'hs-CRP',a:'high sensitivity crp',u:['mg/L'],ok:[0,500],r:[[1,'in'],[3.0001,'self'],[10.0001,'retest'],[INF,'doctor']],t:'Below 1',d:14,s:'crp'}]],
   ['Liver',[
-    {k:'alt',n:'ALT (SGPT)',a:'sgpt, alanine',u:['U/L'],ok:[0,20000],lab:1,r:[[36.0001,'in'],[72.0001,'retest'],[INF,'doctor']],now:v=> v >= 500,t:'36 or less',d:90,s:'alt',c:'liver'},
+    {k:'alt',n:'ALT (SGPT)',a:'sgpt, alanine',u:['U/L'],ok:[0,20000],lab:1,x:2,r:[[36.0001,'in'],[72.0001,'retest'],[INF,'doctor']],now:v=> v >= 500,t:'36 or less',d:90,s:'alt',c:'liver'},
     {k:'bili',n:'Bilirubin, total',a:'',u:['mg/dL',['µmol/L',x(.05848)]],ok:[0,60],lab:1,r:[[1.2001,'in'],[INF,'doctor']],now:v=> v >= 5,t:'1.2 or less',s:'bili'},
-    {k:'ast',n:'AST (SGOT)',a:'sgot',u:['U/L'],ok:[0,20000],now:v=> v >= 500},{k:'ggt',n:'GGT',a:'gamma gt',u:['U/L'],ok:[0,10000]},{k:'alp',n:'Alkaline phosphatase',a:'alp',u:['U/L'],ok:[0,10000]},{k:'alb',n:'Albumin',a:'',u:['g/dL'],ok:[.5,8]},{k:'tp',n:'Total protein',a:'',u:['g/dL'],ok:[1,15]}]],
+    {k:'ast',n:'AST (SGOT)',a:'sgot',u:['U/L'],ok:[0,20000],x:3,d:90,s:'alt',c:'liver',now:v=> v >= 500},{k:'ggt',n:'GGT',a:'gamma gt',u:['U/L'],ok:[0,10000]},{k:'alp',n:'Alkaline phosphatase',a:'alp',u:['U/L'],ok:[0,10000]},{k:'alb',n:'Albumin',a:'',u:['g/dL'],ok:[.5,8]},{k:'tp',n:'Total protein',a:'',u:['g/dL'],ok:[1,15]}]],
   ['Kidney and salts',[
     {k:'creat',n:'Creatinine',a:'',u:['mg/dL',['µmol/L',x(.01131)]],ok:[.1,30],lab:1,men:[[.7,'doctor'],[1.3001,'in'],[INF,'doctor']],women:[[.5,'doctor'],[.9501,'in'],[INF,'doctor']],tm:'0.7 to 1.3',tw:'0.5 to 0.95',now:v=> v >= 4,s:'creat',c:'kidney',note:'Creatine supplements, a lot of muscle and hard training can raise creatinine without kidney damage. Tell your doctor if you use creatine.'},
     {k:'egfr',n:'eGFR',a:'gfr',u:['mL/min'],ok:[1,200],r:[[60,'doctor'],[INF,'in']],now:v=> v <= 15,t:'60 or more',s:'kidney',c:'kidney'},
     {k:'uacr',n:'Urine albumin/creatinine ratio',a:'uacr, acr, microalbumin',u:['mg/g'],ok:[0,20000],r:[[30.0001,'in'],[INF,'doctor']],t:'30 or less',s:'kidney',c:'kidney'},
     {k:'k',n:'Potassium',a:'',u:['mmol/L'],ok:[1,12],lab:1,r:[[3.7,'doctor'],[5.2001,'in'],[INF,'doctor']],now:v=> v < 3 || v >= 6,t:'3.7 to 5.2',s:'cmp'},
-    {k:'uric',n:'Uric acid',a:'urate',u:['mg/dL',['µmol/L',x(.01681)]],ok:[.2,30],c:'uric'},
+    {k:'uric',n:'Uric acid',a:'urate',u:['mg/dL',['µmol/L',x(.01681)]],ok:[.2,30],x:1.45,d:90,s:'app',c:'uric'},
     {k:'urea',n:'Urea',a:'blood urea',u:['mg/dL'],ok:[1,500]},{k:'bun',n:'Urea nitrogen (BUN)',a:'',u:['mg/dL'],ok:[1,300]},{k:'na',n:'Sodium',a:'',u:['mmol/L'],ok:[90,200],now:v=> v < 125 || v > 155},{k:'cl',n:'Chloride',a:'',u:['mmol/L'],ok:[50,160]},{k:'ca',n:'Calcium',a:'',u:['mg/dL',['mmol/L',x(4.008)]],ok:[3,20],now:v=> v < 7 || v > 13},{k:'phos',n:'Phosphorus',a:'phosphate',u:['mg/dL'],ok:[.3,20]},{k:'mgs',n:'Magnesium',a:'',u:['mg/dL'],ok:[.3,10]}]],
   ['Blood count and iron',[
     {k:'hb',n:'Haemoglobin',a:'hb, hemoglobin',u:['g/dL',['g/L',x(.1)]],ok:[2,25],men:[[13,'doctor'],[INF,'in']],women:[[12,'doctor'],[INF,'in']],tm:'13 or more',tw:'12 or more',now:v=> v < 8,s:'hb',c:'iron'},
@@ -109,9 +109,11 @@ const unitsOf = t=> t.u.map(z=> Array.isArray(z) ? z[0] : z);
 const toBase = (t,v,unit)=>{ const z = t.u.find(q=> Array.isArray(q) && q[0] === unit); return z ? z[1](v) : v; };
 const bandOf = (r,v)=> r.find(b=> v < b[0])[1];
 const WORST = ['in','self','retest','doctor'];
+/* x: a result over the lab's own limit but under this many times it is started at home and tested again. Higher than that needs a doctor. */
 /* The one place a status is decided. p: {k, v, v2, unit, lo, hi}, who: {sex, age, conds}. */
 function testStatus(p,who){
   const t = TEST[p.k], v = t ? toBase(t,p.v,p.unit) : p.v, range = p.lo != null || p.hi != null, inside = (p.lo == null || p.v >= p.lo) && (p.hi == null || p.v <= p.hi), has = c=> who.conds.includes(c);
+  const near = !!(t && t.x && p.hi && p.v > p.hi && p.v < p.hi*t.x);
   const now = !!(t && t.now && t.now(v,p.v2)), out = (st,why,target)=> ({st:now ? 'doctor' : st,now,why:now ? 'This is far outside the usual range. Contact a doctor today.' : why || SELF[st],target:target||''});
   const labTarget = range ? p.lo == null ? `${p.hi} or less` : p.hi == null ? `${p.lo} or more` : `${p.lo} to ${p.hi}` : '';
   const bands = t && (t.r || (who.sex === 'male' ? t.men : who.sex === 'female' ? t.women : null)), target = t ? t.t || (who.sex === 'male' ? t.tm : who.sex === 'female' ? t.tw : '') || '' : '';
@@ -122,10 +124,10 @@ function testStatus(p,who){
   if(t && (t.k === 'ldl' || t.k === 'nonhdl') && (has('heart') || has('diabetes'))) return bandOf(t.r,v) === 'in' ? out('in','In the usual range. With diabetes or heart disease your own goal may be lower, so ask.',target) : out('doctor','With diabetes or heart disease the goal is lower than usual, so your doctor should see this.','Set by your doctor');
   if(!bands){
     if(t && (t.men || t.women) && !range) return out('none','Add your sex on the Me page. The limits differ for men and women.');
-    return range ? inside ? out('in','Inside the range on your report.',labTarget) : out('doctor','Outside the range on your report. There’s no general rule for this one, so ask a doctor.',labTarget) : out('none');
+    return range ? inside ? out('in','Inside the range on your report.',labTarget) : near ? out('retest','',labTarget) : out('doctor','Outside the range on your report. There’s no general rule for this one, so ask a doctor.',labTarget) : out('none');
   }
   let st = bandOf(bands,v); if(t.two && p.v2 != null) st = WORST[Math.max(WORST.indexOf(st),WORST.indexOf(bandOf(t.r2,p.v2)))];
-  if(range && t.lab) return inside ? out('in','Inside the range on your report.',labTarget) : out(st === 'retest' ? 'retest' : 'doctor','',labTarget);
+  if(range && t.lab) return inside ? out('in','Inside the range on your report.',labTarget) : out(st === 'retest' || near ? 'retest' : 'doctor','',labTarget);
   if(range && !inside && st === 'in') return out('doctor','Inside the usual limits but outside the range on your report, so ask a doctor.',labTarget);
   return out(st,'',target);
 }
