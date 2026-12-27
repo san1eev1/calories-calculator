@@ -1,0 +1,16 @@
+Copyright (c) 2026 san1eev1. All rights reserved.
+
+You may use the Be Better app. You may not copy, change, republish, resell or reverse engineer its code, design, name or
+icon, in whole or in part, without written permission from the owner.
+
+This doesn't cover work that belongs to others, which keeps its own licence:
+- Food photos from Wikimedia Commons, under Creative Commons licences. The photographer, page and licence of each are
+  listed in the app: Settings, Help, privacy and sharing, Photo credits.
+- Packaged food data from Open Food Facts contributors, under the Open Database License 1.0.
+- Food composition data from the Indian Food Composition Tables 2017, National Institute of Nutrition, Hyderabad, through
+  @ifct2017/compositions (MIT).
+- The font Anek Latin (SIL Open Font License), and the libraries ZXing, pdf.js and Tesseract (Apache License 2.0). Their
+  licences are kept beside them.
+- Published nutrition data, health guidance and studies, which are named in the app.
+
+Be Better gives general guidance and estimates. It is not medical advice, and it comes without any warranty.
